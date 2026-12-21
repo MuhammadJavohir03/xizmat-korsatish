@@ -1,0 +1,39 @@
+{% extends "certificates/pdf/_base.html" %}
+{% block content %}
+  {% if d.country_text %}<div class="country">{{ d.country_text }}</div>{% endif %}
+  {% if emblem %}<img class="emblem" src="{{ emblem }}" alt="">{% else %}<div class="emblem-gap"></div>{% endif %}
+  <div class="title">{{ d.title_text|linebreaksbr }}</div>
+  <div class="big">SERTIFIKAT</div>
+
+  <table class="rows">
+    <tr><td class="k">(O’qitish va bilimlarni tekshirish ta’lim muassasasining nomi)</td><td class="v upper">{{ d.institution_name|linebreaksbr }}</td></tr>
+    {% if d.license_text %}<tr><td class="k">Ta´lim faoliyati litsenziyasi:</td><td class="v small">{{ d.license_text|linebreaksbr }}</td></tr>{% endif %}
+    <tr><td class="k">Sertifikat egasi:</td><td class="v holder">{{ d.holder_last_name }} {{ d.holder_first_name }} {{ d.holder_middle_name }}</td></tr>
+    <tr><td class="k">Faoliyat joyi (yoki tashkilot) nomi:</td><td class="v">{{ d.organization }}</td></tr>
+    <tr><td class="k">Kasbi (lavozimi):</td><td class="v">{{ d.position }}</td></tr>
+    <tr><td class="k">O´quv dasturi</td><td class="v">{{ d.program|linebreaksbr }}</td></tr>
+    <tr><td class="k">O´quv rejasi</td><td class="v">{{ d.curriculum_text|default:d.hours }}</td></tr>
+  </table>
+
+  <table class="signers">
+    {% if d.chairman_name or d.chairman_position %}<tr><td class="pos">{{ d.chairman_position }}</td><td class="name">{{ d.chairman_name }}</td></tr>{% endif %}
+    {% if d.head_name or d.head_position %}<tr><td class="pos">{{ d.head_position }}</td><td class="name">{{ d.head_name }}</td></tr>{% endif %}
+    {% if d.inspector_name or d.inspector_position %}<tr><td class="pos">{{ d.inspector_position|linebreaksbr }}</td><td class="name">{{ d.inspector_name }}</td></tr>{% endif %}
+  </table>
+
+  <table class="dates">
+    <tr>
+      <td class="lbl center c1">Berilgan sanasi:</td>
+      <td class="val c2">{{ issued_at|date:"d.m.Y"|default:"—" }} yil</td>
+      <td class="lbl c3">Amal qilish muddati:</td>
+      <td class="val-sans">{% if d.validity_text %}{{ d.validity_text }}{% else %}{{ valid_until|date:"d.m.Y"|default:"—" }} yilgacha{% endif %}</td>
+    </tr>
+    <tr><td class="lbl center">Reestr raqami</td><td class="val">{{ number }}</td><td></td><td></td></tr>
+  </table>
+  <div class="check">Sertifikat haqiqiyligini tekshirish:</div>
+  <table class="qrrow"><tr>
+    <td class="qr">{{ qr }}</td>
+    <td class="legal">{{ d.legal_text|linebreaksbr }}</td>
+  </tr></table>
+  {% if d.footer_text %}<div class="footer">{{ d.footer_text }}</div>{% endif %}
+{% endblock %}

@@ -5,6 +5,7 @@ from django.contrib import admin
 from django.urls import include, path
 from django.utils.translation import pgettext_lazy
 
+from apps.certificates import views as certificate_views
 from apps.core import views as core_views
 
 # Tilsiz manzillar: admin, til almashtirish, ichki panel, texnik endpointlar.
@@ -13,6 +14,8 @@ urlpatterns = [
     path("i18n/", include("django.conf.urls.i18n")),
     path("panel/", include("apps.panel.urls")),
     path("healthz/", core_views.healthz, name="healthz"),
+    # QR ichidagi manzil (tilsiz): tegishli tildagi sahifaga yo'naltiradi
+    path("verify/<str:token>/", certificate_views.verify_redirect, name="verify_redirect"),
 ]
 
 # Ommaviy sahifalar: /uz/, /oz/, /ru/
@@ -20,6 +23,7 @@ urlpatterns += i18n_patterns(
     path("", include("apps.core.urls")),
     path(pgettext_lazy("url", "xizmatlar/"), include("apps.services.urls")),
     path(pgettext_lazy("url", "sohalar/"), include("apps.industries.urls")),
+    path("verify/", include("apps.certificates.urls")),
     prefix_default_language=True,
 )
 

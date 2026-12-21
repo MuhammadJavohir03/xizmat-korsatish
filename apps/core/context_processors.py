@@ -5,7 +5,7 @@ from .models import SiteSettings
 
 
 def _verify_url() -> str:
-    # S bosqichigacha /verify/ yo'q: bosh sahifadagi tekshirish blokiga olib boradi.
+    # certificates ilovasi o'chirilgan bo'lsa bosh sahifadagi tekshirish blokiga olib boradi.
     url = navigation.NavItem("", "certificates:verify").url
     return url if url != "#" else navigation.NavItem("", "core:home").url + "#verify"
 

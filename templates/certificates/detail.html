@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% translate "Sertifikat" %} № {{ certificate.number }} — {{ company.name }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container-page max-w-3xl">
+    <p class="kicker">{% translate "Sertifikat reyestri" %}</p>
+    <h1 class="mt-3 text-3xl sm:text-4xl">{{ certificate.get_kind_display }} <span class="readout whitespace-nowrap">№ {{ certificate.number }}</span></h1>
+
+    <div class="mt-6">{% include "components/status_badge.html" with status=state_tone label=state_label large=True %}</div>
+    {% if state == "revoked" %}
+      <div class="mt-4 rounded-lg border border-line bg-surface p-4 text-sm leading-6">
+        {% if successor %}
+          {% blocktranslate with number=successor.number %}Bu sertifikat bekor qilingan, uning o'rniga № {{ number }} berilgan.{% endblocktranslate %}
+          <a href="{{ successor.get_absolute_url }}" class="ml-1 font-semibold text-accent underline">{% translate "Yangi sertifikatni ko'rish" %}</a>
+        {% else %}{% translate "Bu sertifikat bekor qilingan va haqiqiy emas." %}{% endif %}
+      </div>
+    {% elif state == "suspended" %}
+      <p class="mt-4 text-sm leading-6 text-muted">{% translate "Sertifikat vaqtincha to'xtatilgan. Batafsil ma'lumot uchun biz bilan bog'laning." %}</p>
+    {% elif state == "expired" %}
+      <p class="mt-4 text-sm leading-6 text-muted">{% translate "Sertifikatning amal qilish muddati tugagan." %}</p>
+    {% endif %}
+
+    <dl class="card mt-8 divide-y divide-line-soft">
+      {% if certificate.kind == "training" %}
+        <div class="grid gap-1 p-5 sm:grid-cols-[14rem_1fr]"><dt class="text-sm text-muted">{% translate "Sertifikat egasi" %}</dt><dd class="text-lg font-semibold">{{ holder }}</dd></div>
+        {% if data.organization %}<div class="grid gap-1 p-5 sm:grid-cols-[14rem_1fr]"><dt class="text-sm text-muted">{% translate "Tashkilot" %}</dt><dd>{{ data.organization }}</dd></div>{% endif %}
+        {% if data.program %}<div class="grid gap-1 p-5 sm:grid-cols-[14rem_1fr]"><dt class="text-sm text-muted">{% translate "O'quv dasturi" %}</dt><dd>{{ data.program }}{% if data.hours %} <span class="text-muted">· {% blocktranslate with h=data.hours %}{{ h }} soat{% endblocktranslate %}</span>{% endif %}</dd></div>{% endif %}
+      {% else %}
+        <div class="grid gap-1 p-5 sm:grid-cols-[14rem_1fr]"><dt class="text-sm text-muted">{% translate "Uskuna" %}</dt><dd class="text-lg font-semibold">{{ data.equipment_name }}</dd></div>
+        <div class="grid gap-1 p-5 sm:grid-cols-[14rem_1fr]"><dt class="text-sm text-muted">{% translate "Zavod raqami" %}</dt><dd class="readout">{{ data.serial_number }}</dd></div>
+        {% if data.organization %}<div class="grid gap-1 p-5 sm:grid-cols-[14rem_1fr]"><dt class="text-sm text-muted">{% translate "Egasi" %}</dt><dd>{{ data.organization }}</dd></div>{% endif %}
+        {% if data.result %}<div class="grid gap-1 p-5 sm:grid-cols-[14rem_1fr]"><dt class="text-sm text-muted">{% translate "Tekshiruv natijasi" %}</dt><dd>{{ data.result }}</dd></div>{% endif %}
+      {% endif %}
+      <div class="grid gap-1 p-5 sm:grid-cols-[14rem_1fr]"><dt class="text-sm text-muted">{% translate "Berilgan sana" %}</dt><dd class="readout">{{ certificate.issued_at|date:"d.m.Y" }}</dd></div>
+      <div class="grid gap-1 p-5 sm:grid-cols-[14rem_1fr]"><dt class="text-sm text-muted">{% if certificate.kind == "training" %}{% translate "Amal qilish muddati" %}{% else %}{% translate "Keyingi tekshiruv" %}{% endif %}</dt><dd class="readout">{{ certificate.valid_until|date:"d.m.Y"|default:"—" }}</dd></div>
+      <div class="grid gap-1 p-5 sm:grid-cols-[14rem_1fr]"><dt class="text-sm text-muted">{% translate "Bergan tashkilot" %}</dt><dd>{{ company.legal_name|default:company.name }}</dd></div>
+    </dl>
+
+    {% if show_pdf %}<a href="{% url 'certificates:pdf' certificate.verify_token %}" class="btn btn-outline mt-6">{% icon "download" "size-5" %}{% translate "Asl nusxa (PDF)" %}</a>{% endif %}
+
+    <div class="mt-8">{% include "certificates/_domain_warning.html" %}</div>
+    <p class="mt-6 text-sm text-muted"><a href="{% url 'certificates:verify' %}" class="font-semibold text-accent">{% translate "Boshqa sertifikatni tekshirish" %}</a></p>
+  </div>
+</section>
+{% endblock %}

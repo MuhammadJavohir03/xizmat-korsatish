@@ -1,0 +1,43 @@
+{% extends "admin/base_site.html" %}{% load i18n %}
+{% block content %}
+{% include "admin/_tool_styles.html" %}
+<div class="tool-card">
+  <p>{% translate "1) Shablonni yuklab oling va to'ldiring. 2) Faylni yuklang: natija oldindan ko'rsatiladi. 3) Xato bo'lmasa «Import qilish»ni bosing. Bitta qatorda xato bo'lsa hech narsa saqlanmaydi." %}</p>
+  <div class="tool-row"><a class="tool-btn" href="{{ template_url }}">{% translate "Excel shablon" %}</a><a class="tool-btn" href="{{ back_url }}">← {{ group.code }}</a></div>
+</div>
+{% if not batch %}
+<form method="post" enctype="multipart/form-data" class="tool-card">{% csrf_token %}
+  <label class="tool-label" for="id_file">{{ form.file.label }}</label>
+  <input type="file" name="file" id="id_file" accept=".xlsx" required>
+  {% for e in form.file.errors %}<p class="tool-err-text">{{ e }}</p>{% endfor %}
+  <div class="tool-row"><button class="tool-btn primary" type="submit">{% translate "Tekshirish" %}</button></div>
+</form>
+{% else %}
+<div class="tool-card">
+  <p><strong>{{ batch.filename }}</strong> · {% blocktranslate count n=batch.rows|length %}{{ n }} qator{% plural %}{{ n }} qator{% endblocktranslate %}</p>
+  <table class="tool-table" style="margin-top:12px">
+    <thead><tr><th>#</th><th>{% translate "F.I.Sh." %}</th><th>{% translate "Tug'ilgan sana" %}</th><th>{% translate "Korxona" %}</th><th>{% translate "Lavozimi" %}</th><th>JShShIR</th><th>{% translate "Ball" %}</th><th>{% translate "O'tdi" %}</th><th>{% translate "Holat" %}</th></tr></thead>
+    <tbody>
+    {% for r in batch.rows %}
+      <tr class="{% if r.errors %}tool-err{% endif %}">
+        <td>{{ r.line }}</td><td>{{ r.last_name }} {{ r.first_name }} {{ r.middle_name }}</td><td>{{ r.birth_date }}</td>
+        <td>{{ r.organization }}{% if r.inn %}<br><span class="tool-muted">{{ r.inn }}</span>{% endif %}</td><td>{{ r.position }}</td>
+        <td>{{ r.pinfl_masked }}</td><td>{{ r.exam_score|default_if_none:"" }}</td><td>{% if r.passed %}✔{% else %}—{% endif %}</td>
+        <td>{% if r.errors %}{% for e in r.errors %}<div class="tool-err-text">{{ e }}</div>{% endfor %}
+            {% elif r.in_group %}<span class="tool-badge warn">{% translate "guruhda bor: yangilanadi" %}</span>
+            {% elif r.existing %}<span class="tool-badge info">{% translate "mavjud xodim" %}</span>
+            {% else %}<span class="tool-badge ok">{% translate "yangi" %}</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if batch.has_errors %}
+    <p class="tool-err-text" style="margin-top:12px">{% translate "Faylda xatolar bor. Tuzatib qayta yuklang." %}</p>
+    <div class="tool-row"><a class="tool-btn" href="">{% translate "Qayta yuklash" %}</a></div>
+  {% else %}
+    <form method="post" class="tool-row">{% csrf_token %}<input type="hidden" name="confirm" value="{{ batch.pk }}">
+      <button class="tool-btn primary" type="submit">{% translate "Import qilish" %}</button><a class="tool-btn" href="">{% translate "Bekor qilish" %}</a></form>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

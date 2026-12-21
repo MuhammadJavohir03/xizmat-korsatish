@@ -5,3 +5,4 @@ factory-boy~=3.3
 ruff~=0.17.8
 black~=26.12
 polib~=1.2
+zxing-cpp~=3.2  # QR kodni testda qayta o'qish

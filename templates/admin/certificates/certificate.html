@@ -1,0 +1,139 @@
+{% extends "admin/base_site.html" %}{% load i18n %}
+{% block breadcrumbs %}{% endblock %}
+{% block content %}
+{% include "admin/_tool_styles.html" %}
+<style>
+  .cert-grid { display: grid; grid-template-columns: minmax(320px, 440px) 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 1100px) { .cert-grid { grid-template-columns: 1fr; } }
+  .cert-frame-wrap { position: sticky; top: 12px; }
+  .cert-frame-box { width: 100%; overflow: hidden; border: 1px solid rgba(127,127,127,.25); border-radius: 8px; background: #e5e5e5; }
+  .cert-frame-box iframe { width: 794px; height: 1123px; border: 0; transform-origin: 0 0; background: #fff; display: block; }
+  .cert-dl { display: grid; grid-template-columns: 180px 1fr; gap: 6px 12px; font-size: 13px; }
+  .cert-dl dt { opacity: .7; }
+  .cert-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .cert-head h2 { font-size: 18px; font-weight: 700; margin: 0; }
+  .tool-badge.danger { background: rgba(220,38,38,.12); color: #b91c1c; }
+</style>
+
+<div class="cert-head">
+  <a class="tool-btn" href="{% url 'admin:certificates_certificate_changelist' %}">← {% translate "Sertifikatlar" %}</a>
+  <h2>{% if cert.number %}№ {{ cert.number }}{% else %}{% translate "Qoralama" %}{% endif %} · {{ cert.get_kind_display }}</h2>
+  {% if cert.is_draft %}<span class="tool-badge info">{% translate "Qoralama" %}</span>
+  {% elif cert.public_state == "valid" %}<span class="tool-badge ok">{% translate "Amal qiladi" %}</span>
+  {% elif cert.public_state == "revoked" %}<span class="tool-badge danger">{% translate "Bekor qilingan" %}</span>
+  {% else %}<span class="tool-badge warn">{{ cert.get_status_display }}{% if cert.public_state == "expired" %} · {% translate "muddati o'tgan" %}{% endif %}</span>{% endif %}
+</div>
+
+<div class="cert-grid">
+  <div>
+    {% if cert.is_draft %}
+      <form method="post" id="cert-editor" class="tool-card" data-preview="{{ preview_url }}">
+        {% csrf_token %}
+        <p class="tool-muted">{% translate "Maydonlarni o'zgartiring: o'ngdagi ko'rinish darhol yangilanadi. «Saqlash va berish» bosilganda raqam, QR va PDF yaratiladi; shundan keyin matnni o'zgartirib bo'lmaydi (faqat «Tuzatib qayta berish»)." %}</p>
+        {% if cert.replaces %}<p class="tool-badge warn" style="margin-top:8px">{% blocktranslate with n=cert.replaces.number %}№ {{ n }} o'rniga beriladi{% endblocktranslate %}</p>{% endif %}
+        {% for field in form %}
+          <label class="tool-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field.errors }}
+          {% if field.field.widget.input_type == "date" %}<input class="tool-input" type="date" name="{{ field.html_name }}" id="{{ field.id_for_label }}" value="{{ field.value|default_if_none:''|stringformat:'s' }}" {% if not can_issue %}disabled{% endif %}>
+          {% elif field.field.widget.attrs.rows %}<textarea class="tool-input" name="{{ field.html_name }}" id="{{ field.id_for_label }}" rows="3" {% if not can_issue %}disabled{% endif %}>{{ field.value|default_if_none:'' }}</textarea>
+          {% else %}<input class="tool-input" type="{% if field.field.widget.input_type == 'number' %}number{% else %}text{% endif %}" name="{{ field.html_name }}" id="{{ field.id_for_label }}" value="{{ field.value|default_if_none:'' }}" {% if not can_issue %}disabled{% endif %}>{% endif %}
+        {% endfor %}
+        {% if can_issue %}
+        <div class="tool-row">
+          <button class="tool-btn" type="submit" name="_save">{% translate "Saqlash" %}</button>
+          <button class="tool-btn primary" type="submit" name="_issue" data-confirm="{% translate 'Sertifikat beriladi: raqam va QR yaratiladi. Davom etasizmi?' %}">{% translate "Saqlash va berish" %}</button>
+          <button class="tool-btn danger" type="submit" name="_delete" formnovalidate data-confirm="{% translate 'Qoralama o‘chirilsinmi?' %}">{% translate "O'chirish" %}</button>
+        </div>
+        {% else %}<p class="tool-muted" style="margin-top:12px">{% translate "Sertifikat berish huquqi faqat «Sertifikat beruvchi» rolida." %}</p>{% endif %}
+      </form>
+    {% else %}
+      <div class="tool-card">
+        <dl class="cert-dl">
+          <dt>{% translate "Reestr raqami" %}</dt><dd><strong>{{ cert.number }}</strong></dd>
+          <dt>{% translate "Egasi" %}</dt><dd>{{ cert.holder_display }}</dd>
+          <dt>{% translate "Berilgan sana" %}</dt><dd>{{ cert.issued_at|date:"d.m.Y" }}</dd>
+          <dt>{% translate "Amal qilish muddati" %}</dt><dd>{{ cert.valid_until|date:"d.m.Y"|default:"—" }}</dd>
+          <dt>{% translate "Tekshirishlar soni" %}</dt><dd>{{ cert.verification_count }}</dd>
+          {% if cert.status_reason %}<dt>{% translate "Sabab" %}</dt><dd>{{ cert.status_reason }}</dd>{% endif %}
+          {% if cert.replaces %}<dt>{% translate "O'rniga berilgan" %}</dt><dd><a href="{% url 'admin:certificates_certificate_change' cert.replaces.pk %}">№ {{ cert.replaces.number }}</a></dd>{% endif %}
+          {% if successor %}<dt>{% translate "Keyingi nusxa" %}</dt><dd><a href="{% url 'admin:certificates_certificate_change' successor.pk %}">{% if successor.number %}№ {{ successor.number }}{% else %}{% translate "qoralama" %}{% endif %}</a></dd>{% endif %}
+          <dt>{% translate "Tekshirish sahifasi" %}</dt><dd><a href="{{ public_url }}" target="_blank" rel="noopener">{{ public_url }}</a></dd>
+          {% if cert.pdf_sha256 %}<dt>SHA-256</dt><dd style="word-break:break-all;font-family:monospace;font-size:11px">{{ cert.pdf_sha256 }}</dd>{% endif %}
+        </dl>
+        <div class="tool-row">
+          {% if pdf_url %}<a class="tool-btn primary" href="{{ pdf_url }}?download=1">{% translate "PDF yuklab olish" %}</a>{% endif %}
+          {% if can_issue and cert.status != statuses.REVOKED %}
+          <form method="post" action="{{ reissue_url }}">{% csrf_token %}<button class="tool-btn" type="submit" data-confirm="{% translate 'Ma’lumotlari ko‘chirilgan yangi qoralama ochiladi. Yangisi berilganda bu sertifikat bekor bo‘ladi.' %}">{% translate "Tuzatib qayta berish" %}</button></form>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if can_revoke and cert.status != statuses.REVOKED %}
+      <form method="post" action="{{ status_url }}" class="tool-card">
+        {% csrf_token %}
+        <strong>{% translate "Holatni o'zgartirish" %}</strong>
+        <label class="tool-label" for="to_status">{% translate "Yangi holat" %}</label>
+        <select class="tool-input" name="to_status" id="to_status">
+          {% if cert.status == statuses.ACTIVE %}<option value="suspended">{% translate "To'xtatish" %}</option>{% endif %}
+          {% if cert.status == statuses.SUSPENDED %}<option value="active">{% translate "Qayta faollashtirish" %}</option>{% endif %}
+          <option value="revoked">{% translate "Bekor qilish" %}</option>
+        </select>
+        <label class="tool-label" for="reason">{% translate "Sabab (to'xtatish va bekor qilishda majburiy)" %}</label>
+        <input class="tool-input" name="reason" id="reason" maxlength="300">
+        <div class="tool-row"><button class="tool-btn danger" type="submit">{% translate "Qo'llash" %}</button></div>
+      </form>
+      {% endif %}
+
+      <div class="tool-card">
+        <strong>{% translate "Holat tarixi" %}</strong>
+        <table class="tool-table" style="margin-top:8px">
+          {% for log in logs %}<tr><td>{{ log.changed_at|date:"d.m.Y H:i" }}</td><td>{{ log.from_status|default:"—" }} → {{ log.to_status }}</td><td>{{ log.reason }}</td><td>{{ log.changed_by|default:"" }}</td></tr>
+          {% empty %}<tr><td class="tool-muted">—</td></tr>{% endfor %}
+        </table>
+      </div>
+      <div class="tool-card">
+        <strong>{% translate "Oxirgi tekshirishlar" %}</strong>
+        <table class="tool-table" style="margin-top:8px">
+          {% for v in verifications %}<tr><td>{{ v.created_at|date:"d.m.Y H:i" }}</td><td>{{ v.get_method_display }}</td><td>{{ v.get_device_type_display }}</td></tr>
+          {% empty %}<tr><td class="tool-muted">{% translate "Hali tekshirilmagan" %}</td></tr>{% endfor %}
+        </table>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="cert-frame-wrap">
+    <div class="cert-frame-box" id="cert-frame-box">
+      <iframe id="cert-frame" title="{% translate 'Sertifikat ko‘rinishi' %}" sandbox="allow-same-origin" srcdoc="{{ preview_html }}"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var box = document.getElementById("cert-frame-box");
+  var frame = document.getElementById("cert-frame");
+  function fit() {
+    var scale = box.clientWidth / 794;
+    frame.style.transform = "scale(" + scale + ")";
+    box.style.height = Math.ceil(1123 * scale) + "px";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+
+  document.querySelectorAll("[data-confirm]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) { if (!window.confirm(btn.dataset.confirm)) e.preventDefault(); });
+  });
+
+  var form = document.getElementById("cert-editor");
+  if (!form) return;
+  var timer = null;
+  function refresh() {
+    var body = new FormData(form);
+    fetch(form.dataset.preview, { method: "POST", body: body, credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.text() : null; })
+      .then(function (html) { if (html) frame.srcdoc = html; });
+  }
+  form.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(refresh, 400); });
+})();
+</script>
+{% endblock %}

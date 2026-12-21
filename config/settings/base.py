@@ -57,6 +57,9 @@ LOCAL_APPS = [
     "apps.core",
     "apps.services",
     "apps.industries",
+    "apps.training",
+    "apps.registry",
+    "apps.certificates",
     "apps.panel",
     # Kelajakdagi ichki tizim: apps.staff, apps.payroll, apps.projects, apps.attendance
 ]
@@ -74,6 +77,7 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django_htmx.middleware.HtmxMiddleware",
     "csp.middleware.CSPMiddleware",
+    "django_ratelimit.middleware.RatelimitMiddleware",  # blokda RATELIMIT_VIEW (429)
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -252,3 +256,12 @@ JQUERY_UI_URL = "js/vendor/jquery-ui.min.js"
 
 # Django 6.0 xatti-harakati oldindan: sxemasiz URL "https://" deb qabul qilinadi.
 FORMS_URLFIELD_ASSUME_HTTPS = True
+
+# --- Sertifikat PDF ------------------------------------------------------------------------
+# weasyprint: Docker va server (Pango kerak). chrome: Windows'da lokal ishlash uchun (o'rnatilgan Chrome).
+PDF_ENGINE = env("PDF_ENGINE", default="weasyprint")
+CHROME_PATH = env("CHROME_PATH", default=r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+
+# Ommaga ochiq bo'lmagan fayllar: sertifikat PDF'lari, imzo/muhr rasmlari (apps/core/storage.py).
+# Veb-server bu papkani bermasligi kerak. Zaxira nusxaga media bilan birga kiritiladi.
+PRIVATE_MEDIA_ROOT = env.path("PRIVATE_MEDIA_ROOT", default=BASE_DIR / "private")

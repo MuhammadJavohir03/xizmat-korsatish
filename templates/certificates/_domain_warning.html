@@ -1,0 +1,5 @@
+{% load i18n ui %}
+<div class="flex items-start gap-3 rounded-lg border border-line bg-surface p-4 text-sm leading-6">
+  {% icon "shield-check" "mt-0.5 size-5 shrink-0 text-accent" %}
+  <p>{% blocktranslate with domain=SITE_DOMAIN %}Haqiqiy tekshirish faqat <strong class="readout">{{ domain }}</strong> saytida. Brauzerning manzil satrini tekshiring: boshqa sayt bo'lsa, ma'lumotga ishonmang.{% endblocktranslate %}</p>
+</div>

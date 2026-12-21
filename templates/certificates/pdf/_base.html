@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>{{ number }}</title>
+<style>
+  {{ font_css }}
+  @page { size: {{ page_width }}mm {{ page_height }}mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "CertSerif", "Times New Roman", serif; color: #000; font-size: 10pt; line-height: 1.2;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: relative; width: {{ page_width }}mm; height: {{ page_height }}mm; overflow: hidden; background: #fff; }
+  .frame, .bg { position: absolute; left: 0; top: 0; width: {{ page_width }}mm; height: {{ page_height }}mm; }
+  .content { position: absolute; left: 30mm; right: 26mm; top: 28mm; bottom: 33mm; }
+  .sans { font-family: "CertSans", Calibri, sans-serif; font-weight: 400; }
+  .b { font-weight: 700; }
+  .center { text-align: center; }
+  .country { text-align: center; font-weight: 700; font-size: 12pt; }
+  .emblem { display: block; height: 27mm; margin: 2mm auto 2mm; }
+  .emblem-gap { height: 31mm; }
+  .title { color: #BF0000; font-weight: 700; font-size: 13.5pt; text-align: center; text-transform: uppercase; line-height: 1.15; margin: 0 -6mm; }
+  .big { color: #7F5F00; font-weight: 700; font-size: 31pt; letter-spacing: 6.5pt; text-align: center; margin: 1.5mm 0 4mm; }
+  table.rows { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.rows td { vertical-align: middle; padding: 1.6mm 0; }
+  table.rows td.k { width: 34mm; padding-right: 3mm; font-family: "CertSans", Calibri, sans-serif; font-size: 9.5pt; line-height: 1.15; }
+  table.rows td.v { text-align: center; font-weight: 700; font-size: 11.5pt; line-height: 1.15; }
+  table.rows td.v.small { font-size: 9.5pt; }
+  table.rows td.v.holder { font-size: 15pt; }
+  table.rows td.v.upper { text-transform: uppercase; font-size: 12pt; }
+  table.signers { width: 100%; border-collapse: collapse; margin-top: 5mm; table-layout: fixed; }
+  table.signers td { font-weight: 700; font-size: 11.5pt; padding: 2.6mm 0; vertical-align: middle; }
+  table.signers td.pos { width: 68%; text-align: center; padding-right: 14mm; }
+  table.signers td.name { text-align: left; }
+  table.dates { width: 100%; border-collapse: collapse; margin-top: 4mm; table-layout: fixed; }
+  table.dates td.c1 { width: 30mm; } table.dates td.c2 { width: 42mm; } table.dates td.c3 { width: 34mm; }
+  table.dates td { padding: 0.4mm 0; vertical-align: baseline; }
+  .lbl { font-family: "CertSans", Calibri, sans-serif; font-size: 9.5pt; }
+  .val { font-weight: 700; font-size: 11.5pt; }
+  .val-sans { font-family: "CertSans", Calibri, sans-serif; font-weight: 700; font-size: 10.5pt; }
+  .check { font-family: "CertSans", Calibri, sans-serif; font-size: 9.5pt; margin-top: 0.8mm; }
+  table.qrrow { width: 100%; border-collapse: collapse; margin-top: 0; }
+  table.qrrow td { vertical-align: top; }
+  table.qrrow td.qr { width: 66mm; padding: 6mm 0 0 14mm; }
+  .legal { font-family: "CertSans", Calibri, sans-serif; font-size: 9pt; text-align: justify; line-height: 1.22; padding-top: 2mm; }
+  .footer { position: absolute; left: -8mm; right: -8mm; bottom: -6mm; text-align: center; font-family: "CertSans", Calibri, sans-serif; font-weight: 700; font-size: 7.5pt; }
+  .draft { position: absolute; left: 0; top: 42%; width: 100%; text-align: center; font-size: 62pt; font-weight: 700;
+           color: rgba(191, 0, 0, .12); transform: rotate(-32deg); letter-spacing: 6pt; }
+  .big-top { margin-top: 5mm; }
+  {% block extra_style %}{% endblock %}
+</style>
+</head>
+<body>
+<div class="page">
+  {% if background %}<img class="bg" src="{{ background }}" alt="">{% else %}{{ frame }}{% endif %}
+  {% if is_draft %}<div class="draft">QORALAMA</div>{% endif %}
+  <div class="content">{% block content %}{% endblock %}</div>
+</div>
+</body>
+</html>

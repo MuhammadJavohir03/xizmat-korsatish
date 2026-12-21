@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% translate "Sertifikatni tekshirish" %} — {{ company.name }}{% endblock %}
+{% block description %}{% translate "Sertifikat raqami va egasining familiyasi yoki uskunaning zavod raqami bo'yicha tekshirish." %}{% endblock %}
+{% block content %}
+{% translate "Sertifikatni tekshirish" as t %}{% translate "Sertifikatdagi QR kodni telefon kamerasi bilan skanerlang yoki quyidagi ma'lumotlarni kiriting." as l %}
+{% include "components/page_hero.html" with title=t lead=l breadcrumbs=crumbs illustration="certificate-qr" %}
+<section class="section">
+  <div class="container-page grid gap-10 lg:grid-cols-[1.1fr_1fr]">
+    <div>
+      {% if not_found %}
+        <div class="mb-6 flex items-start gap-3 rounded-lg border-2 border-danger bg-danger-soft p-5 text-danger" role="alert">
+          {% icon "circle-x" "mt-0.5 size-6 shrink-0" stroke="2" %}
+          <div><p class="font-bold">{% translate "Sertifikat topilmadi" %}</p>
+          <p class="mt-1 text-sm text-ink">{% translate "Kiritilgan ma'lumotlarga mos sertifikat reyestrda yo'q. Raqam va familiyani (yoki zavod raqamini) sertifikatdagidek kiriting. Topilmasa, hujjat soxta bo'lishi mumkin." %}</p></div>
+        </div>
+      {% endif %}
+      <form method="post" class="card space-y-5 p-6" novalidate>
+        {% csrf_token %}
+        {% for field in form.visible_fields %}{% include "components/form_field.html" with field=field %}{% endfor %}
+        {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+        <button type="submit" class="btn btn-primary btn-lg w-full sm:w-auto">{% icon "search" "size-5" %}{% translate "Tekshirish" %}</button>
+      </form>
+    </div>
+    <aside class="space-y-4">
+      <div class="card p-6">
+        <h2 class="text-lg">{% translate "QR kod bilan tekshirish" %}</h2>
+        <ol class="mt-4 space-y-3 text-sm leading-6">
+          <li class="flex gap-3"><span class="readout grid size-6 shrink-0 place-items-center rounded-md bg-paper text-xs">1</span>{% translate "Telefon kamerasini sertifikatdagi QR kodga qarating." %}</li>
+          <li class="flex gap-3"><span class="readout grid size-6 shrink-0 place-items-center rounded-md bg-paper text-xs">2</span>{% translate "Ochilgan sahifa manzili shu sayt ekanini tekshiring." %}</li>
+          <li class="flex gap-3"><span class="readout grid size-6 shrink-0 place-items-center rounded-md bg-paper text-xs">3</span>{% translate "Holatni ko'ring: amal qiladi, muddati o'tgan, to'xtatilgan yoki bekor qilingan." %}</li>
+        </ol>
+      </div>
+      {% include "certificates/_domain_warning.html" %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

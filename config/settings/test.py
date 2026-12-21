@@ -17,3 +17,9 @@ IP_HASH_KEY = "test-ip-hash-key"
 
 TELEGRAM_BOT_TOKEN = ""
 TELEGRAM_CHAT_ID = ""
+
+import tempfile  # noqa: E402
+
+PRIVATE_MEDIA_ROOT = Path(tempfile.mkdtemp(prefix="barkamol-private-"))
+MEDIA_ROOT = Path(tempfile.mkdtemp(prefix="barkamol-media-"))
+PDF_ENGINE = "dummy"

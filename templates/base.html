@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ company.name }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ company.tagline }}{% endblock %}">
+  {% if robots_noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   {% block meta %}{% endblock %}
   <meta name="theme-color" content="#F6F5F1">
   <meta name="csrf-token" content="{{ csrf_token }}">

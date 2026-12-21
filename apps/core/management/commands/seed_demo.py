@@ -12,6 +12,7 @@ import datetime as dt
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
+from apps.certificates.models import CertificateSettings
 from apps.core.models import Feature, Permit, SiteSettings, StaticPage
 from apps.industries.models import Industry
 from apps.services.models import MeasuredFactor, Service, ServiceDocument, ServiceStep
@@ -633,5 +634,12 @@ class Command(BaseCommand):
             self.save(
                 StaticPage, {"kind": kind}, merge(tr("title", uz, ru), tr("body", LEGAL_DRAFT))
             )
+
+        # Sertifikat blankasi: faqat kompaniya nomi va manzil. Imzolovchilar, litsenziya va rasmlar admin'da kiritiladi.
+        cert = CertificateSettings.load()
+        if force or not cert.institution_name:
+            cert.institution_name = '"MAGRUR TEX NAZORAT" MChJ'
+            cert.footer_text = cert.footer_text or settings.address
+            cert.save()
 
         self.stdout.write(self.style.SUCCESS("Boshlang'ich kontent tayyor."))

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% translate "Sertifikat topilmadi" %} — {{ company.name }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container-page max-w-3xl">
+    {% translate "Sertifikat topilmadi" as label %}
+    {% include "components/status_badge.html" with status="danger" label=label large=True %}
+    <p class="mt-6 text-lg leading-8">{% translate "Bu havola bo'yicha reyestrda sertifikat yo'q. Hujjat soxta bo'lishi mumkin." %}</p>
+    <p class="mt-3 leading-7 text-muted">{% translate "QR kodni qayta skanerlang yoki sertifikat raqamini qo'lda kiriting. Shubha bo'lsa, biz bilan bog'laning." %}</p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href="{% url 'certificates:verify' %}" class="btn btn-primary">{% icon "search" "size-5" %}{% translate "Raqam bo'yicha tekshirish" %}</a>
+      {% if company.phone %}<a href="tel:{{ company.phone_href }}" class="btn btn-outline">{% icon "phone" "size-5" %}{{ company.phone }}</a>{% endif %}
+    </div>
+    <div class="mt-8">{% include "certificates/_domain_warning.html" %}</div>
+  </div>
+</section>
+{% endblock %}

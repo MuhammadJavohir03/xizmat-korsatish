@@ -1,0 +1,15 @@
+{% extends "admin/base_site.html" %}{% load i18n %}
+{% block content %}
+{% include "admin/_tool_styles.html" %}
+<div class="tool-card">
+  {% if pending %}
+    <p>{% blocktranslate count n=pending|length %}Imtihondan o'tgan {{ n }} ta tinglovchiga sertifikat beriladi:{% plural %}Imtihondan o'tgan {{ n }} ta tinglovchiga sertifikat beriladi:{% endblocktranslate %}</p>
+    <ol style="margin:10px 0 0 20px;list-style:decimal">{% for p in pending %}<li>{{ p.person.full_name }}</li>{% endfor %}</ol>
+    <p class="tool-muted" style="margin-top:10px">{% translate "Imzolar va sana guruh sozlamasidan (bo'lmasa umumiy sozlamadan) olinadi. Har biriga raqam, QR va PDF yaratiladi." %}</p>
+    <form method="post" class="tool-row">{% csrf_token %}<button class="tool-btn primary" type="submit">{% translate "Sertifikatlarni berish" %}</button><a class="tool-btn" href="{{ back_url }}">{% translate "Orqaga" %}</a></form>
+  {% else %}
+    <p>{% translate "Sertifikat beriladigan tinglovchi yo'q: hammasida faol sertifikat bor yoki imtihondan o'tmagan." %}</p>
+    <div class="tool-row"><a class="tool-btn" href="{{ back_url }}">{% translate "Orqaga" %}</a></div>
+  {% endif %}
+</div>
+{% endblock %}

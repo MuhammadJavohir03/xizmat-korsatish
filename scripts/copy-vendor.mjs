@@ -25,6 +25,20 @@ for (const subset of ["latin", "latin-ext", "cyrillic", "cyrillic-ext"]) {
 }
 copy(nm("@fontsource-variable/inter/LICENSE"), out("static/fonts/LICENSE-Inter.txt"));
 
+// Sertifikat PDF shriftlari (WOFF: WeasyPrint va Chrome ikkalasi o'qiydi):
+// Tinos = Times New Roman bilan bir xil o'lchamli (Apache 2.0), Carlito = Calibri bilan bir xil o'lchamli (OFL).
+for (const family of ["tinos", "carlito"]) {
+  for (const subset of ["latin", "latin-ext", "cyrillic", "cyrillic-ext"]) {
+    for (const weight of ["400", "700"]) {
+      copy(
+        nm(`@fontsource/${family}/files/${family}-${subset}-${weight}-normal.woff`),
+        out(`static/fonts/pdf/${family}-${subset}-${weight}.woff`),
+      );
+    }
+  }
+  copy(nm(`@fontsource/${family}/LICENSE`), out(`static/fonts/pdf/LICENSE-${family}.txt`));
+}
+
 // Ikonkalar: Lucide (ISC). Faqat ishlatiladiganlari, templates/icons/ ga ({% icon %} tegi o'qiydi).
 const icons = readFileSync(out("templates/icons/_list.txt"), "utf8")
   .split(/\s+/)

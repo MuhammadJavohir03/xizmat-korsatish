@@ -91,6 +91,89 @@ Prod sozlamalari (`config.settings.prod`) bu kalitlarsiz ishga tushmaydi.
 
 ---
 
+## Sertifikatlar
+
+### Ish tartibi (admin)
+
+1. **O'qitish:** "Kurslar" → "O'quv guruhlari" → guruhni oching.
+   - "Excel shablon"ni yuklab oling, to'ldiring, "Excel import" orqali yuklang.
+   - Ko'rib chiqish jadvalida xatolar qizil bilan ko'rinadi; bitta xato bo'lsa ham hech narsa yozilmaydi.
+   - JShShIR yoki F.I.Sh. + tug'ilgan sana + korxona bo'yicha topilgan odam "mavjud xodim" deb belgilanadi.
+   - "Sertifikat berish" imtihondan o'tganlarning hammasiga raqam, QR va PDF yaratadi. "ZIP" esa hammasini bitta arxivda beradi.
+2. **Uskuna:** "Tekshiruvlar" → natijasi "yaroqli" yoki "shartli yaroqli" bo'lgan tekshiruvda "Sertifikat berish" tugmasi qoralama ochadi.
+3. **Muharrir:** qoralamada hamma matn (F.I.Sh., komissiya a'zolari, soat, sanalar, sarlavhalar) chapdagi formada o'zgaradi.
+   - O'ngdagi ko'rinish darhol yangilanadi.
+   - "Saqlash va berish" bosilgach matn muzlatiladi, PDF va uning SHA-256 xeshi saqlanadi.
+4. **Xato topilsa:** "Tuzatib qayta berish" yangi qoralama ochadi.
+   - Yangisi berilganda eskisi "qayta berildi" sababi bilan bekor bo'ladi.
+   - Eski QR sahifasi yangi raqamga havola beradi.
+5. **Holat:** to'xtatish, qayta faollashtirish va bekor qilish. Sabab majburiy; PDF qayta yaratilmaydi.
+   - Berish va bekor qilish faqat "Sertifikat beruvchi" rolida.
+6. **Blanka sozlamalari:** "Sertifikat sozlamalari" sahifasi.
+   - Raqam formati, standart imzolovchilar va matnlar shu yerda.
+   - Gerb, fon, imzo va muhr rasmlari ham shu yerdan yuklanadi.
+7. **Hisobot:** "Korxonalar" → korxona → "Hisobot (Excel/CSV)".
+
+Ro'yxatdagi "muddat" filtri 30 kun ichida tugaydigan va muddati o'tgan sertifikatlarni ko'rsatadi.
+
+### Ommaviy tekshirish
+
+- QR ichida `https://{SITE_DOMAIN}/verify/<token>/` turadi.
+- Qo'lda tekshirish `/uz/verify/` sahifasida: raqam va familiya (uskunada zavod raqami) birga mos kelishi kerak.
+- IP bo'yicha cheklov 10/daqiqa, sahifalar `noindex`.
+- Sahifada tug'ilgan sana va hujjat raqamlari hech qachon ko'rsatilmaydi.
+
+### PDF
+
+PDF bitta HTML shablondan (`templates/certificates/pdf/`) chiziladi. Shriftlar (Tinos, Carlito) PDF ichiga joylanadi. Dvigatel `.env`dagi `PDF_ENGINE` bilan tanlanadi:
+
+| Muhit | Sozlama |
+|---|---|
+| Docker / Linux server (asosiy) | `PDF_ENGINE=weasyprint` (Pango konteynerda bor) |
+| Windows, WSL2 | WSL2 ichida loyiha Linux'dagidek ishlaydi: `weasyprint` |
+| Windows, venv | `PDF_ENGINE=chrome`, `CHROME_PATH=C:\Program Files\Google\Chrome\Application\chrome.exe` (Edge ham bo'ladi) |
+| Windows, MSYS2 | `pacman -S mingw-w64-x86_64-pango`, so'ng `WEASYPRINT_DLL_DIRECTORIES=C:\msys64\mingw64\bin` |
+
+### Yopiq fayllar
+
+PDF'lar va blanka rasmlari `PRIVATE_MEDIA_ROOT` (default `private/`) papkasida turadi.
+
+- Ular URL orqali ochilmaydi.
+- Admin ularni login ortida beradi. Ommaviy PDF yuklab olish "Sertifikat sozlamalari"da alohida yoqiladi.
+- Bu papka zaxira nusxaga albatta kirishi kerak.
+
+---
+
+## Shaxsiy ma'lumotlar, zaxira va muntazam vazifalar
+
+- **Joylashuv:** shaxsiy ma'lumotlar (F.I.Sh., pasport, JShShIR) O'zbekiston hududidagi serverda saqlanishi shart. Bu "Shaxsga doir ma'lumotlar to'g'risida"gi qonun talabi. Bazani va `private/` papkasini xorijiy hostingga qo'ymang.
+- **IP xeshlar:** 12 oydan eski jurnallardagi IP xeshlar o'chiriladi:
+
+```bash
+# crontab -e (har kuni 03:30)
+30 3 * * * cd /srv/barkamol && .venv/bin/python manage.py purge_ip_hashes --settings=config.settings.prod
+```
+
+Windows Task Scheduler'da: `python manage.py purge_ip_hashes` har kuni.
+
+- **Kunlik zaxira nusxa** (namuna, Linux):
+
+```bash
+#!/bin/sh
+# /etc/cron.daily/barkamol-backup
+set -e
+DAY=$(date +%F)
+DEST=/var/backups/barkamol
+mkdir -p "$DEST"
+pg_dump "$DATABASE_URL" | gzip > "$DEST/db-$DAY.sql.gz"
+tar -czf "$DEST/files-$DAY.tar.gz" -C /srv/barkamol media private
+find "$DEST" -type f -mtime +30 -delete   # 30 kundan eskisini o'chirish
+```
+
+Zaxira nusxani boshqa serverga ham ko'chiring (u ham O'zbekistonda bo'lsin). Kalitlarni (`FIELD_ENCRYPTION_KEY`, `PII_HMAC_KEY`) zaxira bilan bir joyda saqlamang.
+
+---
+
 ## Tarjimalar
 
 Interfeys matnlari kodda o'zbek lotinida yoziladi (`{% translate "..." %}`, `gettext`).
@@ -153,10 +236,13 @@ config/settings/   base · dev · prod · test
 apps/accounts/     custom User, rollar
 apps/core/         sozlamalar, bosh sahifa, admin sayti (unfold + ratelimit)
 apps/panel/        /panel/ rezervi
+apps/training/     kurslar, o'quv guruhlari, Excel import
+apps/registry/     korxonalar, xodimlar (shifrlangan hujjatlar), uskunalar, tekshiruvlar
+apps/certificates/ sertifikat, muharrir, PDF, QR, /verify/
 templates/         shablonlar, components/
 locale/            uz · oz · ru
 scripts/           translit_oz.py
-docs/              PLAN.md (ROADMAP.md: S bosqichi)
+docs/              PLAN.md, ROADMAP.md
 ```
 
 Deploy (gunicorn, nginx, zaxira nusxa skriptlari, server joylashuvi talablari) g) bosqichida qo'shiladi.
