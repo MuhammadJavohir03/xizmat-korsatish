@@ -1,0 +1,28 @@
+{% load i18n static %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{% if LANGUAGE_CODE == 'oz' %}uz-Cyrl{% elif LANGUAGE_CODE == 'uz' %}uz-Latn{% else %}{{ LANGUAGE_CODE }}{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% translate "Mehnat muhofazasi va sanoat xavfsizligi" %}{% endblock %}</title>
+  {% block meta %}{% endblock %}
+  {# Dizayn tizimi (Tailwind) b) bosqichida ulanadi. #}
+</head>
+<body>
+  {% block header %}
+  <header>
+    <a href="{% url 'core:home' %}">{% translate "Bosh sahifa" %}</a>
+    {% include "components/language_switcher.html" %}
+  </header>
+  {% endblock %}
+
+  <main id="content">{% block content %}{% endblock %}</main>
+
+  {% block footer %}
+  <footer>
+    {# "Kirish" faqat xodimlar uchun, footer'da. #}
+    <a href="{% url 'admin:index' %}" rel="nofollow">{% translate "Kirish" %}</a>
+  </footer>
+  {% endblock %}
+</body>
+</html>

@@ -1,0 +1,41 @@
+# Lokal ishlab chiqish: docker compose up --build
+# Sayt: http://localhost:8000/uz/   Admin: http://localhost:8000/<ADMIN_URL>
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: barkamol
+      POSTGRES_USER: barkamol
+      POSTGRES_PASSWORD: barkamol
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U barkamol -d barkamol"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+
+  web:
+    build:
+      context: .
+      target: dev
+    env_file: .env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      DATABASE_URL: postgres://barkamol:barkamol@db:5432/barkamol
+      CACHE_URL: redis://redis:6379/1
+    command: sh -c "python manage.py migrate && python manage.py compilemessages --ignore=.venv -v0 && python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+volumes:
+  pgdata:

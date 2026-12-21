@@ -1,0 +1,12 @@
+# Bosqich sayin to'ldirib boriladi (openpyxl, segno, weasyprint, cryptography, httpx: S va e bosqichlarida).
+Django~=5.2.20
+django-environ~=0.14.0
+django-unfold~=0.112.0
+django-modeltranslation~=0.20.6
+django-htmx~=1.29.0
+django-ratelimit~=4.1.0
+django-csp~=4.0
+django-redis~=7.0.0
+whitenoise~=6.12.0
+Pillow~=13.0
+psycopg[binary]~=3.3.10

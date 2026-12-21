@@ -1,0 +1,124 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 12:22+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: .\apps\accounts\admin.py:27
+msgid "Shaxsiy ma'lumotlar"
+msgstr "Личные данные"
+
+#: .\apps\accounts\admin.py:31
+msgid "Rollar va huquqlar"
+msgstr "Роли и права"
+
+#: .\apps\accounts\admin.py:43
+msgid "Muhim sanalar"
+msgstr "Важные даты"
+
+#: .\apps\accounts\admin.py:46
+msgid "F.I.Sh."
+msgstr "Ф.И.О."
+
+#: .\apps\accounts\apps.py:17
+msgid "Foydalanuvchilar va rollar"
+msgstr "Пользователи и роли"
+
+#: .\apps\accounts\models.py:13
+msgid "otasining ismi"
+msgstr "отчество"
+
+#: .\apps\accounts\models.py:14
+msgid "telefon"
+msgstr "телефон"
+
+#: .\apps\accounts\models.py:15
+msgid "lavozim"
+msgstr "должность"
+
+#: .\apps\accounts\models.py:17
+msgid "inspektor"
+msgstr "инспектор"
+
+#: .\apps\accounts\models.py:19
+msgid ""
+"Belgilangan xodimlar uskuna tekshiruvlarida inspektor sifatida tanlanadi."
+msgstr ""
+"Отмеченные сотрудники выбираются инспекторами при проверках оборудования."
+
+#: .\apps\accounts\models.py:23
+msgid "foydalanuvchi"
+msgstr "пользователь"
+
+#: .\apps\accounts\models.py:24
+msgid "foydalanuvchilar"
+msgstr "пользователи"
+
+#: .\apps\core\apps.py:8
+msgid "Sayt sozlamalari"
+msgstr "Настройки сайта"
+
+#: .\apps\panel\apps.py:8 .\templates\panel\index.html:2
+#: .\templates\panel\index.html:5
+msgid "Ichki panel"
+msgstr "Внутренняя панель"
+
+#: .\config\settings\base.py:200 .\config\settings\base.py:201
+msgid "Boshqaruv paneli"
+msgstr "Панель управления"
+
+#: .\templates\404.html:2 .\templates\404.html:4
+msgid "Sahifa topilmadi"
+msgstr "Страница не найдена"
+
+#: .\templates\404.html:5
+msgid "Bosh sahifaga qaytish"
+msgstr "Вернуться на главную"
+
+#: .\templates\429.html:2 .\templates\429.html:4
+msgid "Juda ko'p urinish"
+msgstr "Слишком много попыток"
+
+#: .\templates\429.html:5
+msgid "Bir daqiqadan keyin qayta urinib ko'ring."
+msgstr "Попробуйте снова через минуту."
+
+#: .\templates\base.html:7
+msgid "Mehnat muhofazasi va sanoat xavfsizligi"
+msgstr "Охрана труда и промышленная безопасность"
+
+#: .\templates\base.html:14
+msgid "Bosh sahifa"
+msgstr "Главная"
+
+#: .\templates\base.html:24
+msgid "Kirish"
+msgstr "Вход"
+
+#: .\templates\core\home.html:3
+msgid "Uskunalarni texnik tekshirish, xodimlarni o'qitish va sertifikatlash"
+msgstr ""
+"Техническое освидетельствование оборудования, обучение персонала и "
+"сертификация"
+
+#: .\templates\core\home.html:4
+msgid "Sayt ishlab chiqilmoqda."
+msgstr "Сайт находится в разработке."
+
+#: .\templates\panel\index.html:6
+msgid "Xodimlar, loyihalar va hisobotlar bo'limi tez orada ishga tushadi."
+msgstr "Раздел сотрудников, проектов и отчётов скоро заработает."

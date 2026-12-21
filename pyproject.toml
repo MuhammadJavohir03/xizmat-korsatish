@@ -1,0 +1,39 @@
+[project]
+name = "barkamol"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+extend-exclude = "migrations"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["migrations", "node_modules", "staticfiles", "media"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "DJ", "SIM", "S"]
+ignore = [
+    "E501",   # satr uzunligini black boshqaradi
+    "S101",   # testlarda assert
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S105", "S106", "S603"]
+"conftest.py" = ["S106"]
+"config/settings/*.py" = ["F405", "S105", "S104"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["tests.py", "test_*.py"]
+testpaths = ["apps", "tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = [
+    "ignore::DeprecationWarning:environ.*",
+    "ignore:No directory at:UserWarning",
+]

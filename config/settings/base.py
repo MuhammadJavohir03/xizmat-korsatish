@@ -1,0 +1,246 @@
+"""Umumiy sozlamalar. Muhitga bog'liq qiymatlar .env dan o'qiladi (qarang: .env.example)."""
+
+from pathlib import Path
+
+import django.conf.locale
+import environ
+from csp.constants import NONE, SELF
+from django.urls import reverse_lazy
+from django.utils.translation import gettext_lazy as _
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+
+env = environ.Env()
+if (BASE_DIR / ".env").exists():
+    environ.Env.read_env(BASE_DIR / ".env")
+
+# --- Asosiy ---------------------------------------------------------------
+SECRET_KEY = env("SECRET_KEY", default="")
+DEBUG = env.bool("DEBUG", default=False)
+ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=[])
+CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
+
+# Sayt domeni: QR kodlar, emaillar va "faqat shu saytda tekshiring" ogohlantirishi uchun.
+SITE_DOMAIN = env("SITE_DOMAIN", default="localhost:8000")
+SITE_SCHEME = env("SITE_SCHEME", default="https")
+
+# Admin manzili (taxmin qilinishi qiyin bo'lsin). Doim "xxx/" ko'rinishiga keltiriladi.
+ADMIN_URL = env("ADMIN_URL", default="boshqaruv/").strip("/") + "/"
+ADMIN_LOGIN_RATELIMIT = env("ADMIN_LOGIN_RATELIMIT", default="5/m")
+
+# --- Shaxsiy ma'lumotlar uchun kalitlar ------------------------------------
+# Yo'qolsa shifrlangan ma'lumotlarni tiklab bo'lmaydi: README'dagi "Kalitlar" bo'limiga qarang.
+FIELD_ENCRYPTION_KEY = env("FIELD_ENCRYPTION_KEY", default="")  # Fernet: pasport, JShShIR
+PII_HMAC_KEY = env("PII_HMAC_KEY", default="")  # pinfl_hash / passport_hash
+IP_HASH_KEY = env("IP_HASH_KEY", default="")  # ip_hash (arizalar, tekshirish jurnali)
+
+# --- Ilovalar -------------------------------------------------------------
+DJANGO_APPS = [
+    "modeltranslation",  # django.contrib.admin dan oldin bo'lishi shart
+    "unfold.apps.BasicAppConfig",  # o'zimizning admin sayti bilan ishlatiladi
+    "unfold.contrib.filters",
+    "unfold.contrib.forms",
+    "unfold.contrib.inlines",
+    "apps.core.admin_config.SiteAdminConfig",  # django.contrib.admin o'rniga
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+]
+THIRD_PARTY_APPS = [
+    "django_htmx",
+    "csp",
+]
+LOCAL_APPS = [
+    "apps.accounts",
+    "apps.core",
+    "apps.panel",
+    # Kelajakdagi ichki tizim: apps.staff, apps.payroll, apps.projects, apps.attendance
+]
+INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
+
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "django_htmx.middleware.HtmxMiddleware",
+    "csp.middleware.CSPMiddleware",
+]
+
+ROOT_URLCONF = "config.urls"
+WSGI_APPLICATION = "config.wsgi.application"
+ASGI_APPLICATION = "config.asgi.application"
+
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [BASE_DIR / "templates"],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.template.context_processors.i18n",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+                "apps.core.context_processors.site",
+            ],
+        },
+    },
+]
+
+# --- Ma'lumotlar bazasi va kesh ------------------------------------------
+if env("DATABASE_URL", default=""):
+    DATABASES = {"default": env.db("DATABASE_URL")}
+else:
+    DATABASES = {
+        "default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}
+    }
+DATABASES["default"]["CONN_MAX_AGE"] = env.int("CONN_MAX_AGE", default=0)
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Ratelimit hisoblagichlari shu keshda turadi: prod'da hamma workerlar uchun umumiy (Redis) bo'lishi shart.
+CACHES = {"default": env.cache_url_config(env("CACHE_URL", default="") or "locmemcache://")}
+
+# --- Autentifikatsiya -----------------------------------------------------
+AUTH_USER_MODEL = "accounts.User"
+LOGIN_URL = reverse_lazy("admin:login")
+AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "OPTIONS": {"min_length": 10},
+    },
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+]
+
+# --- Tillar ---------------------------------------------------------------
+# "oz" (o'zbek kirill) Django'da standart kod emas, shuning uchun LANG_INFO ga qo'shamiz.
+django.conf.locale.LANG_INFO["oz"] = {
+    "bidi": False,
+    "code": "oz",
+    "name": "Uzbek (Cyrillic)",
+    "name_local": "Ўзбекча",
+}
+LANGUAGE_CODE = "uz"
+LANGUAGES = [
+    ("uz", "O‘zbekcha"),
+    ("oz", "Ўзбекча"),
+    ("ru", "Русский"),
+]
+# hreflang qiymatlari (SEO, f bosqichi)
+HREFLANG = {"uz": "uz-Latn", "oz": "uz-Cyrl", "ru": "ru"}
+LOCALE_PATHS = [BASE_DIR / "locale"]
+USE_I18N = True
+
+MODELTRANSLATION_DEFAULT_LANGUAGE = "uz"
+MODELTRANSLATION_FALLBACK_LANGUAGES = {"default": ("uz",)}
+
+TIME_ZONE = "Asia/Tashkent"
+USE_TZ = True
+
+# --- Statik va media ------------------------------------------------------
+STATIC_URL = "/static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]
+STATIC_ROOT = BASE_DIR / "staticfiles"
+MEDIA_URL = "/media/"
+MEDIA_ROOT = env.path("MEDIA_ROOT", default=BASE_DIR / "media")
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}
+FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
+DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
+
+# --- Email va Telegram (e bosqichi) ----------------------------------------
+EMAIL_CONFIG = env.email_url_config(env("EMAIL_URL", default="") or "consolemail://")
+globals().update(EMAIL_CONFIG)
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@localhost")
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+LEAD_NOTIFY_EMAILS = env.list("LEAD_NOTIFY_EMAILS", default=[])
+TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN", default="")
+TELEGRAM_CHAT_ID = env("TELEGRAM_CHAT_ID", default="")
+
+# --- Ratelimit ------------------------------------------------------------
+# nginx ortida REMOTE_ADDR proksi manzili bo'ladi: prod'da HTTP_X_REAL_IP qo'yiladi.
+RATELIMIT_IP_META_KEY = env("RATELIMIT_IP_META_KEY", default="REMOTE_ADDR")
+RATELIMIT_VIEW = "apps.core.views.ratelimited"
+
+# --- Content Security Policy ---------------------------------------------
+# Inline skript yo'q: JS faqat /static/ dan. Admin (unfold) inline skript ishlatadi, u login ortida
+# va CSP'dan chiqarilgan.
+MAP_FRAME_SOURCES = env.list(
+    "CSP_FRAME_SRC",
+    default=["https://yandex.uz", "https://yandex.ru", "https://www.google.com"],
+)
+CONTENT_SECURITY_POLICY = {
+    "EXCLUDE_URL_PREFIXES": [f"/{ADMIN_URL}"],
+    "DIRECTIVES": {
+        "default-src": [SELF],
+        "script-src": [SELF],
+        "style-src": [SELF],
+        "img-src": [SELF, "data:"],
+        "font-src": [SELF],
+        "connect-src": [SELF],
+        "frame-src": MAP_FRAME_SOURCES or [NONE],
+        "frame-ancestors": [NONE],
+        "form-action": [SELF],
+        "base-uri": [SELF],
+        "object-src": [NONE],
+    },
+}
+
+# --- Admin (unfold) -------------------------------------------------------
+UNFOLD = {
+    "SITE_TITLE": _("Boshqaruv paneli"),
+    "SITE_HEADER": _("Boshqaruv paneli"),
+    "SITE_URL": "/",
+    "SHOW_LANGUAGES": True,
+    "SIDEBAR": {"show_search": True, "show_all_applications": True},
+    # Palitra: asosiy aksent #2F6F6A (to'q yashil-ko'k), fon iliq kulrang.
+    "COLORS": {
+        "base": {
+            "50": "oklch(97.6% .004 95)",
+            "100": "oklch(95.4% .006 95)",
+            "200": "oklch(88.9% .010 90)",
+            "300": "oklch(80% .012 90)",
+            "400": "oklch(66% .014 220)",
+            "500": "oklch(54% .016 225)",
+            "600": "oklch(44% .018 230)",
+            "700": "oklch(36% .020 230)",
+            "800": "oklch(28.5% .020 230)",
+            "900": "oklch(22% .018 230)",
+            "950": "oklch(15% .014 230)",
+        },
+        "primary": {
+            "50": "oklch(97% .015 185)",
+            "100": "oklch(93% .03 185)",
+            "200": "oklch(86% .05 185)",
+            "300": "oklch(76% .07 185)",
+            "400": "oklch(64% .08 185)",
+            "500": "oklch(54% .08 185)",
+            "600": "oklch(48.5% .072 185)",
+            "700": "oklch(42% .062 185)",
+            "800": "oklch(36% .052 185)",
+            "900": "oklch(30% .042 185)",
+            "950": "oklch(22% .032 185)",
+        },
+    },
+}
+
+# --- Loglar ---------------------------------------------------------------
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"simple": {"format": "{asctime} {levelname} {name}: {message}", "style": "{"}},
+    "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "simple"}},
+    "root": {"handlers": ["console"], "level": env("LOG_LEVEL", default="INFO")},
+    "loggers": {"django.db.backends": {"level": "WARNING"}},
+}
