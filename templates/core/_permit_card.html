@@ -1,0 +1,31 @@
+{% load i18n ui %}{# Ruxsat hujjati: with permit full #}
+<article class="card flex h-full flex-col p-6">
+  <div class="flex items-start justify-between gap-4">
+    <span class="grid size-11 shrink-0 place-items-center rounded-md bg-accent-soft text-accent">{% if permit.kind == "notice" %}{% icon "graduation-cap" "size-5" %}{% else %}{% icon "award" "size-5" %}{% endif %}</span>
+    {% if permit.is_valid %}
+      {% if permit.expires_soon %}{% translate "Yangilanmoqda" as l %}{% include "components/status_badge.html" with status="warn" label=l %}{% else %}{% translate "Amal qiladi" as l %}{% include "components/status_badge.html" with status="ok" label=l %}{% endif %}
+    {% else %}{% translate "Muddati tugagan" as l %}{% include "components/status_badge.html" with status="danger" label=l %}{% endif %}
+  </div>
+  <p class="mt-5 text-sm font-semibold text-muted">{{ permit.get_kind_display }} <span class="readout text-ink">{{ permit.number }}</span></p>
+  <h3 class="mt-1 text-lg leading-snug">{{ permit.title }}</h3>
+  <dl class="mt-4 space-y-2 text-sm">
+    <div><dt class="text-muted">{% translate "Bergan organ" %}</dt><dd class="font-medium">{{ permit.issuer }}</dd></div>
+    {% if permit.registry_number %}<div><dt class="text-muted">{% translate "Reyestr raqami" %}</dt><dd class="readout">{{ permit.registry_number }}</dd></div>{% endif %}
+    <div><dt class="text-muted">{% translate "Amal qilish muddati" %}</dt><dd class="readout">{% if permit.valid_until %}{% if permit.valid_from %}{{ permit.valid_from|date:"d.m.Y" }} – {% endif %}{{ permit.valid_until|date:"d.m.Y" }}{% else %}{% translate "muddatsiz" %}{% endif %}</dd></div>
+  </dl>
+  {% if full and permit.activity %}<p class="mt-4 text-sm leading-6 text-muted">{{ permit.activity|linebreaksbr }}</p>{% endif %}
+  {% if full and permit.items.all %}
+    <details class="group mt-4 rounded-md border border-line">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">{% blocktranslate count n=permit.items.all|length %}{{ n }} ta yo'nalish{% plural %}{{ n }} ta yo'nalish{% endblocktranslate %}{% icon "chevron-down" "size-4 transition-transform group-open:rotate-180" %}</summary>
+      <ol class="list-decimal space-y-1.5 border-t border-line py-3 pr-4 pl-9 text-sm leading-6">
+        {% for item in permit.items.all %}{% if item.is_active %}<li>{{ item.title }}</li>{% endif %}{% endfor %}
+      </ol>
+    </details>
+  {% endif %}
+  {% if permit.file or permit.official_url %}
+    <div class="mt-auto flex flex-wrap gap-2 pt-5">
+      {% if permit.file %}<a href="{{ permit.file.url }}" class="btn btn-outline btn-sm" target="_blank" rel="noopener">{% icon "file-text" "size-4" %}PDF</a>{% endif %}
+      {% if permit.official_url %}<a href="{{ permit.official_url }}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">{% icon "external-link" "size-4" %}{% translate "Reyestrda tekshirish" %}</a>{% endif %}
+    </div>
+  {% endif %}
+</article>

@@ -55,6 +55,8 @@ THIRD_PARTY_APPS = [
 LOCAL_APPS = [
     "apps.accounts",
     "apps.core",
+    "apps.services",
+    "apps.industries",
     "apps.panel",
     # Kelajakdagi ichki tizim: apps.staff, apps.payroll, apps.projects, apps.attendance
 ]
@@ -244,3 +246,9 @@ LOGGING = {
     "root": {"handlers": ["console"], "level": env("LOG_LEVEL", default="INFO")},
     "loggers": {"django.db.backends": {"level": "WARNING"}},
 }
+
+# modeltranslation tablari: jQuery UI CDN o'rniga o'zimizdagi nusxa (CSP va oflayn ishlash uchun).
+JQUERY_UI_URL = "js/vendor/jquery-ui.min.js"
+
+# Django 6.0 xatti-harakati oldindan: sxemasiz URL "https://" deb qabul qilinadi.
+FORMS_URLFIELD_ASSUME_HTTPS = True

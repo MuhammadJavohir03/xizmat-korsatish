@@ -1,0 +1,131 @@
+{% extends "base.html" %}{% load i18n ui content %}
+{% block title %}{% firstof service.meta_title service.title %} — {{ company.name }}{% endblock %}
+{% block description %}{% firstof service.meta_description service.short_description %}{% endblock %}
+{% block content %}
+{% include "components/page_hero.html" with title=service.title lead=service.short_description breadcrumbs=crumbs illustration=service.illustration|default:"gauge-dial" image=service.image %}
+
+<section class="section">
+  <div class="container-page grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+    <div class="min-w-0 space-y-12">
+      {% if service.description %}<article class="prose-content leading-8">{{ service.description|rich }}</article>{% endif %}
+
+      {% if service.object_lines %}
+        <div>
+          <h2 class="text-2xl">{% translate "Nimalar tekshiriladi" %}</h2>
+          <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+            {% for line in service.object_lines %}<li class="flex items-start gap-3 rounded-md border border-line bg-surface p-4">{% icon "circle-check" "mt-0.5 size-5 text-accent" %}<span>{{ line }}</span></li>{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if factors %}
+        <div>
+          <h2 class="text-2xl">{% translate "O'lchanadigan omillar" %}</h2>
+          <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+            {% for f in factors %}<li class="flex items-start gap-3 rounded-md border border-line bg-surface p-4">{% icon f.icon|default:"activity" "mt-0.5 size-5 text-accent" %}<span><span class="block font-semibold">{{ f.name }}</span>{% if f.description %}<span class="block text-sm text-muted">{{ f.description }}</span>{% endif %}</span></li>{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if steps %}
+        <div>
+          <h2 class="text-2xl">{% translate "Ish bosqichlari" %}</h2>
+          <ol class="mt-6 space-y-0">
+            {% for step in steps %}
+              <li class="relative flex gap-5 pb-8 last:pb-0">
+                {% if not forloop.last %}<span class="absolute top-10 bottom-0 left-5 w-px bg-line" aria-hidden="true"></span>{% endif %}
+                <span class="readout relative grid size-10 shrink-0 place-items-center rounded-md bg-ink text-white">{{ forloop.counter|stringformat:"02d" }}</span>
+                <div class="pt-1.5"><h3 class="text-lg">{{ step.title }}</h3>{% if step.text %}<p class="mt-1.5 leading-7 text-muted">{{ step.text }}</p>{% endif %}</div>
+              </li>
+            {% endfor %}
+          </ol>
+        </div>
+      {% endif %}
+
+      {% if service.deliverable_lines %}
+        <div>
+          <h2 class="text-2xl">{% translate "Siz nima olasiz" %}</h2>
+          <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+            {% for line in service.deliverable_lines %}<li class="flex items-start gap-3 rounded-md border border-line bg-surface p-4">{% icon "file-check" "mt-0.5 size-5 text-ok" %}<span>{{ line }}</span></li>{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if documents %}
+        <div>
+          <h2 class="text-2xl">{% translate "Kerakli hujjatlar" %}</h2>
+          <ul class="mt-5 divide-y divide-line rounded-lg border border-line bg-surface">
+            {% for d in documents %}<li class="flex items-start gap-3 px-5 py-4">{% icon "file-text" "mt-0.5 size-5 text-muted" %}<span>{{ d.title }}</span></li>{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if legal_refs %}
+        <div>
+          <h2 class="text-2xl">{% translate "Qonunchilik asosi" %}</h2>
+          <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+            {% for ref in legal_refs %}
+              <li>{% if ref.url %}<a href="{{ ref.url }}" class="card-link flex h-full items-start gap-3 p-4" target="_blank" rel="noopener noreferrer">{% else %}<div class="card flex h-full items-start gap-3 p-4">{% endif %}
+                {% icon "scale" "mt-0.5 size-5 text-accent" %}
+                <span class="min-w-0"><span class="block font-semibold">{{ ref.title }}</span>{% if ref.note %}<span class="mt-1 block text-sm text-muted">{{ ref.note }}</span>{% endif %}</span>
+                {% if ref.url %}{% icon "external-link" "ml-auto mt-0.5 size-4 text-muted" %}</a>{% else %}</div>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if service.risk_lines %}
+        <div class="rounded-lg border border-danger/25 bg-danger-soft p-6">
+          <h2 class="flex items-center gap-2 text-2xl">{% icon "triangle-alert" "size-6 text-danger" %}{% translate "Talab bajarilmasa" %}</h2>
+          <ul class="mt-4 space-y-2">
+            {% for line in service.risk_lines %}<li class="flex items-start gap-2">{% icon "circle-x" "mt-0.5 size-4 shrink-0 text-danger" %}<span>{{ line }}</span></li>{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if faq_items %}
+        <div>
+          <h2 class="text-2xl">{% translate "Savol-javob" %}</h2>
+          <div class="mt-5">{% include "components/accordion.html" with items=faq_items %}</div>
+        </div>
+      {% endif %}
+    </div>
+
+    <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
+      <div class="card p-6">
+        <dl class="space-y-4 text-sm">
+          {% if service.audience %}<div><dt class="text-muted">{% translate "Kimlar uchun" %}</dt><dd class="mt-0.5 font-semibold">{{ service.audience }}</dd></div>{% endif %}
+          {% if service.frequency %}<div><dt class="text-muted">{% translate "Davriylik" %}</dt><dd class="mt-0.5 font-semibold">{{ service.frequency }}</dd></div>{% endif %}
+          {% if service.duration %}<div><dt class="text-muted">{% translate "Muddat" %}</dt><dd class="mt-0.5 font-semibold">{{ service.duration }}</dd></div>{% endif %}
+          {% if service.result %}<div><dt class="text-muted">{% translate "Natija" %}</dt><dd class="mt-0.5 font-semibold">{{ service.result }}</dd></div>{% endif %}
+          <div><dt class="text-muted">{% translate "Narxi" %}</dt><dd class="readout mt-0.5 text-xl">{% if service.price_from %}{% blocktranslate with price=service.price_from|floatformat:"0g" %}{{ price }} so'mdan{% endblocktranslate %}{% if service.price_unit %} <span class="text-sm font-normal text-muted">/ {{ service.price_unit }}</span>{% endif %}{% else %}{% translate "Kelishiladi" %}{% endif %}</dd></div>
+        </dl>
+        <a href="#ariza" class="btn btn-signal mt-6 w-full">{% translate "Ariza qoldirish" %}{% icon "arrow-right" "size-4" %}</a>
+        {% if company.phone %}<a href="tel:{{ company.phone_href }}" class="btn btn-outline mt-3 w-full">{% icon "phone" "size-4" %}<span class="tabular">{{ company.phone }}</span></a>{% endif %}
+      </div>
+      {% for permit in permits %}{% include "core/_permit_card.html" %}{% endfor %}
+      {% if industries %}
+        <div class="card p-6">
+          <h2 class="text-base">{% translate "Sohalar" %}</h2>
+          <ul class="mt-3 flex flex-wrap gap-2 text-sm">
+            {% for i in industries %}<li><a href="{{ i.get_absolute_url }}" class="inline-block rounded-full border border-line px-3 py-1 hover:border-accent hover:text-accent">{{ i.name }}</a></li>{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+
+{% if related %}
+<section class="section border-t border-line bg-surface">
+  <div class="container-page">
+    {% translate "Boshqa yo'nalishlar" as h %}
+    {% include "components/section_header.html" with title=h %}
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {% for service in related %}{% include "services/_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -581,6 +581,150 @@ def gauge_dial():
     return svg("".join(b), "O'lchov asbobi shkalasi")
 
 
+def boiler():
+    """Gorizontal qozon: o'txona, mo'ri, manometr, suv sathi shishasi va inspektor."""
+    b = [grid(), ground()]
+    # poydevor
+    b.append(
+        f'<rect x="60" y="296" width="280" height="22" fill="{LINE}" stroke="{INK}" stroke-width="1.5"/>'
+    )
+    # qozon korpusi
+    b.append(
+        f'<rect x="72" y="170" width="256" height="126" rx="20" fill="{ASOFT}" stroke="{INK}" stroke-width="1.5"/>'
+        f'<path d="M124 170v126M276 170v126" stroke="{INK}" stroke-opacity=".3" stroke-width="1.5"/>'
+        f'<path d="M86 186v40" stroke="{WHITE}" stroke-width="3" stroke-opacity=".8"/>'
+    )
+    # o'txona eshigi va olov
+    b.append(f'<circle cx="98" cy="252" r="22" fill="{WHITE}" stroke="{INK}" stroke-width="1.5"/>')
+    b.append(
+        f'<path d="M98 268c-10 0-14-8-10-16 2 4 5 5 6 2-1-6 2-12 8-15-1 6 3 8 5 12 3 7-1 17-9 17z" '
+        f'fill="{SIGNAL}" stroke="{INK}" stroke-width="1.5"/>'
+    )
+    # gorelka quvuri
+    b.append(pipe("M30 252H74", width=6))
+    # mo'ri
+    b.append(
+        f'<rect x="282" y="58" width="26" height="112" fill="{LINE}" stroke="{INK}" stroke-width="1.5"/>'
+    )
+    b.append(
+        f'<rect x="278" y="52" width="34" height="8" rx="1" fill="{WHITE}" stroke="{INK}" stroke-width="1.5"/>'
+    )
+    b.append(
+        f'<path d="M290 42c-6-6 4-10-2-16M300 40c-6-6 4-10-2-16" stroke="{INK}" stroke-opacity=".35" stroke-width="1.5"/>'
+    )
+    # suv sathi shishasi
+    b.append(
+        f'<rect x="196" y="190" width="14" height="60" rx="3" fill="{WHITE}" stroke="{INK}" stroke-width="1.5"/>'
+    )
+    b.append(f'<rect x="199" y="218" width="8" height="29" fill="{ABRIGHT}"/>')
+    b.append(f'<path d="M192 210h22M192 234h22" stroke="{DANGER}" stroke-width="1.5"/>')
+    # manometr va saqlash klapani
+    b.append(pipe("M160 170V132", width=5))
+    b.append(gauge(160, 104, 28, value=0.5))
+    b.append(f'<path d="M236 170v-22h14v22" fill="{LINE}" stroke="{INK}" stroke-width="1.5"/>')
+    b.append(
+        f'<path d="M230 148h26M234 140h18v8h-18z" fill="{SIGNAL}" stroke="{INK}" stroke-width="1.5"/>'
+    )
+    # inspektor planshet bilan
+    b.append(
+        person(
+            400,
+            GROUND,
+            arm_l=f"M384 {GROUND - 116} L366 {GROUND - 92} L376 {GROUND - 78}",
+            arm_r=f"M416 {GROUND - 116} L426 {GROUND - 76}",
+        )
+    )
+    b.append(
+        f'<rect x="352" y="{GROUND - 108}" width="30" height="40" rx="2" fill="{WHITE}" stroke="{INK}" stroke-width="1.5" '
+        f'transform="rotate(-12 367 {GROUND - 88})"/>'
+    )
+    b.append(
+        f'<path d="M360 {GROUND - 96}l5 5 9-11" stroke="{OK}" stroke-width="2.5" transform="rotate(-12 367 {GROUND - 88})"/>'
+    )
+    return svg("".join(b), "Bug' qozoni, mo'ri, manometr va inspektor")
+
+
+def crane():
+    """Minorali kran: panjarali ustun, strela, qarshi yuk, ilmoqda sinov yuki va inspektor."""
+    b = [grid(), ground()]
+    mast_x, mast_w, top = 150, 28, 70
+    # poydevor
+    b.append(
+        f'<rect x="{mast_x - 24}" y="{GROUND - 16}" width="{mast_w + 48}" height="16" fill="{LINE}" stroke="{INK}" stroke-width="1.5"/>'
+    )
+    # ustun (panjara)
+    b.append(
+        f'<rect x="{mast_x}" y="{top}" width="{mast_w}" height="{GROUND - 16 - top}" fill="none" stroke="{INK}" stroke-width="1.5"/>'
+    )
+    zig = []
+    y, left = top, True
+    while y < GROUND - 16:
+        ny = min(y + 22, GROUND - 16)
+        x0, x1 = (mast_x, mast_x + mast_w) if left else (mast_x + mast_w, mast_x)
+        zig.append(f"M{x0} {y}L{x1} {ny}")
+        y, left = ny, not left
+    b.append(f'<path d="{"".join(zig)}" stroke="{SIGNAL}" stroke-width="2"/>')
+    # kabina
+    b.append(
+        f'<rect x="{mast_x + mast_w}" y="{top + 8}" width="24" height="22" rx="2" fill="{ASOFT}" stroke="{INK}" stroke-width="1.5"/>'
+    )
+    b.append(
+        f'<rect x="{mast_x + mast_w + 6}" y="{top + 13}" width="12" height="9" fill="{WHITE}" stroke="{INK}" stroke-width="1"/>'
+    )
+    # strela va qarshi strela
+    jib_y = top - 14
+    b.append(
+        f'<rect x="60" y="{jib_y}" width="380" height="14" fill="none" stroke="{INK}" stroke-width="1.5"/>'
+    )
+    jz = "".join(
+        f"M{x} {jib_y + 14}L{x + 10} {jib_y}L{x + 20} {jib_y + 14}" for x in range(60, 440, 20)
+    )
+    b.append(f'<path d="{jz}" stroke="{SIGNAL}" stroke-width="1.5"/>')
+    # cho'qqi va arqonlar
+    b.append(
+        f'<path d="M{mast_x} {jib_y}L{mast_x + mast_w / 2} {jib_y - 36}L{mast_x + mast_w} {jib_y}" fill="none" stroke="{INK}" stroke-width="1.5"/>'
+    )
+    b.append(
+        f'<path d="M{mast_x + mast_w / 2} {jib_y - 36}L430 {jib_y}M{mast_x + mast_w / 2} {jib_y - 36}L70 {jib_y}" stroke="{INK}" stroke-opacity=".5"/>'
+    )
+    # qarshi yuk
+    b.append(
+        f'<rect x="64" y="{jib_y + 14}" width="40" height="26" fill="{INK2}" stroke="{INK}" stroke-width="1.5"/>'
+    )
+    # aravacha, tros, ilmoq
+    hx = 350
+    b.append(
+        f'<rect x="{hx - 10}" y="{jib_y + 14}" width="20" height="8" fill="{WHITE}" stroke="{INK}" stroke-width="1.5"/>'
+    )
+    load_top = 214
+    b.append(
+        f'<path d="M{hx - 3} {jib_y + 22}V{load_top - 30}M{hx + 3} {jib_y + 22}V{load_top - 30}" stroke="{INK}" stroke-width="1.2"/>'
+    )
+    b.append(
+        f'<rect x="{hx - 9}" y="{load_top - 32}" width="18" height="12" rx="2" fill="{SIGNAL}" stroke="{INK}" stroke-width="1.5"/>'
+    )
+    b.append(f'<path d="M{hx} {load_top - 20}v6a6 6 0 1 1-6 6" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(
+        f'<path d="M{hx} {load_top - 8}L{hx - 30} {load_top}M{hx} {load_top - 8}L{hx + 30} {load_top}" stroke="{INK}" stroke-width="1.2"/>'
+    )
+    # sinov yuki
+    b.append(
+        f'<rect x="{hx - 36}" y="{load_top}" width="72" height="44" rx="3" fill="{ACCENT}" stroke="{INK}" stroke-width="1.5"/>'
+    )
+    b.append(f'<path d="M{hx - 36} {load_top + 14}h72" stroke="{ACCENT_D}" stroke-width="1.5"/>')
+    b.append(
+        f'<rect x="{hx - 16}" y="{load_top + 20}" width="32" height="16" rx="2" fill="{WHITE}" stroke="{INK}" stroke-width="1"/>'
+    )
+    b.append(text_lines(hx - 11, load_top + 25, [22, 14], gap=6, color=INK, width=1.5))
+    # balandlik o'lchovi
+    b.append(
+        f'<path d="M{hx + 52} {load_top + 44}V{GROUND}M{hx + 46} {load_top + 44}h12M{hx + 46} {GROUND}h12" stroke="{ACCENT}" stroke-width="1.5" stroke-dasharray="3 3"/>'
+    )
+    # inspektor
+    b.append(person(250, GROUND, arm_r=f"M266 {GROUND - 116} L292 {GROUND - 148}"))
+    return svg("".join(b), "Minorali kran, sinov yuki va inspektor")
+
+
 LOGO = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36">
 <rect width="36" height="36" rx="7" fill="{ACCENT}"/>
 <path d="M8 23a10 10 0 0 1 20 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
@@ -599,6 +743,8 @@ DRAWINGS = {
     "factory": factory,
     "team": team,
     "gauge-dial": gauge_dial,
+    "boiler": boiler,
+    "crane": crane,
 }
 
 

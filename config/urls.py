@@ -3,6 +3,7 @@ from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
+from django.utils.translation import pgettext_lazy
 
 from apps.core import views as core_views
 
@@ -17,6 +18,8 @@ urlpatterns = [
 # Ommaviy sahifalar: /uz/, /oz/, /ru/
 urlpatterns += i18n_patterns(
     path("", include("apps.core.urls")),
+    path(pgettext_lazy("url", "xizmatlar/"), include("apps.services.urls")),
+    path(pgettext_lazy("url", "sohalar/"), include("apps.industries.urls")),
     prefix_default_language=True,
 )
 

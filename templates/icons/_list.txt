@@ -6,3 +6,4 @@ cog check circle-check circle-alert triangle-alert circle-x download calendar
 calculator info plus minus external-link award clipboard-check ruler activity
 thermometer wind zap sun volume-2 waves lock log-in layers star quote landmark
 briefcase cylinder container smartphone printer history timer
+construction wrench clipboard-list list-checks heater user-check forklift weight fuel droplets building pickaxe truck tractor warehouse boxes scroll-text stamp

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% translate "Litsenziya va ruxsatnomalar" %} — {{ company.name }}{% endblock %}
+{% block description %}{% translate "Kompaniyaning amaldagi ruxsatnomalari, tasdiqnomasi va ularning amal qilish muddatlari." %}{% endblock %}
+{% block content %}
+{% translate "Litsenziya va ruxsatnomalar" as t %}{% translate "Faoliyatimiz davlat ruxsat hujjatlari asosida olib boriladi. Har bir hujjatni rasmiy reyestrda raqami orqali tekshirish mumkin." as l %}
+{% include "components/page_hero.html" with title=t lead=l breadcrumbs=crumbs illustration="certificate-qr" %}
+<section class="section">
+  <div class="container-page">
+    {% if permits %}
+      <div class="grid gap-6 md:grid-cols-2">
+        {% for permit in permits %}{% include "core/_permit_card.html" with full=True %}{% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted">{% translate "Hujjatlar tez orada joylanadi." %}</p>
+    {% endif %}
+    <p class="mt-10 flex max-w-3xl items-start gap-2 text-sm text-muted">{% icon "info" "mt-0.5 size-4 shrink-0" %}{% translate "Ruxsatnoma muddati tugashidan oldin yangilanadi. Savollar bo'lsa, biz bilan bog'laning." %}</p>
+  </div>
+</section>
+{% endblock %}

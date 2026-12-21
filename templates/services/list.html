@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% translate "Xizmatlar" %} — {{ company.name }}{% endblock %}
+{% block description %}{% translate "Uskunalarni ko'rik va sinovdan o'tkazish, kadrlar malakasini oshirish va boshqa xizmatlar." %}{% endblock %}
+{% block content %}
+{% translate "Xizmatlar" as t %}{% translate "Bosim ostida ishlovchi qurilmalar, qozonlar va yuk ko'tarish inshootlarini ko'rik va sinovdan o'tkazamiz, xodimlarni o'qitamiz." as l %}
+{% include "components/page_hero.html" with title=t lead=l breadcrumbs=crumbs illustration="pressure-vessel" %}
+
+<section class="section">
+  <div class="container-page">
+    {% if primary_services %}
+      {% translate "Asosiy yo'nalishlar" as k %}{% translate "Ruxsatnoma asosida bajariladigan ishlar" as h %}
+      {% include "components/section_header.html" with kicker=k title=h %}
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {% for service in primary_services %}{% include "services/_card.html" with number=forloop.counter %}{% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted">{% translate "Xizmatlar ro'yxati tez orada to'ldiriladi." %}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% if other_services %}
+<section class="section border-t border-line bg-surface">
+  <div class="container-page">
+    {% translate "Qo'shimcha" as k %}{% translate "Boshqa xizmatlar" as h %}
+    {% include "components/section_header.html" with kicker=k title=h %}
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {% for s in other_services %}{% include "components/card.html" with icon=s.icon|default:"clipboard-check" title=s.title text=s.short_description href=s.get_absolute_url %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

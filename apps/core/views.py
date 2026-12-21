@@ -1,3 +1,5 @@
+from dataclasses import dataclass
+
 from django.conf import settings
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
@@ -6,47 +8,91 @@ from django.shortcuts import render
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 
+from apps.industries.models import Industry
+from apps.services.models import Service
+
 from . import forms
+from .models import Feature, HomeSection, Permit, SiteSettings, StaticPage
+
+
+@dataclass
+class Block:
+    """Bosh sahifa bloki: admin'dagi HomeSection yoki standart matn."""
+
+    kicker: str = ""
+    title: str = ""
+    subtitle: str = ""
+    illustration: str = ""
+    image: object = None
+
+
+def _blocks(defaults: dict[str, Block]) -> dict[str, Block | None]:
+    rows = {row.key: row for row in HomeSection.objects.all()}
+    result: dict[str, Block | None] = {}
+    for key, default in defaults.items():
+        row = rows.get(key)
+        if row is None:
+            result[key] = default
+        elif not row.is_active:
+            result[key] = None  # admin'da o'chirilgan blok chiqmaydi
+        else:
+            result[key] = Block(
+                kicker=row.kicker or default.kicker,
+                title=row.title or default.title,
+                subtitle=row.subtitle or default.subtitle,
+                illustration=row.illustration or default.illustration,
+                image=row.image or None,
+            )
+    return result
 
 
 def home(request):
-    # b) bosqichi: dizayn namunasi. To'liq bosh sahifa (bloklar admin'dan) c) bosqichida.
+    blocks = _blocks(
+        {
+            "hero": Block(
+                title=_("Uskunalarni ko'rik va sinovdan o'tkazish, xodimlarni o'qitish"),
+                subtitle=_(
+                    "Bosim ostida ishlovchi qurilmalar, qozonlar va yuk ko'tarish inshootlarini ruxsatnoma asosida "
+                    "tekshiramiz, kadrlar malakasini oshiramiz va QR kod bilan tekshiriladigan sertifikat beramiz."
+                ),
+                illustration="inspector-column",
+            ),
+            "directions": Block(
+                _("Yo'nalishlar"),
+                _("To'rtta asosiy yo'nalish"),
+                _("Har bir yo'nalish bo'yicha davlat ruxsatnomasi yoki tasdiqnomasi bor."),
+            ),
+            "permits": Block(
+                _("Ruxsat hujjatlari"),
+                _("Faoliyatimiz rasmiy hujjatlar asosida"),
+                _(
+                    "Hujjatlar raqami va amal qilish muddati ochiq. Asl nusxasini rasmiy reyestrda tekshirish mumkin."
+                ),
+            ),
+            "process": Block(_("Ish tartibi"), _("Ariza qoldirgandan sertifikatgacha")),
+            "verify": Block(
+                _("Sertifikat reyestri"),
+                _("Sertifikatning haqiqiyligini tekshiring"),
+                _(
+                    "Sertifikatdagi QR kodni telefon kamerasi bilan skanerlang yoki raqamini kiriting. "
+                    "Natija shu saytda ko'rsatiladi."
+                ),
+                "certificate-qr",
+            ),
+            "industries": Block(_("Sohalar"), _("Qaysi korxonalar bilan ishlaymiz")),
+            "advantages": Block(_("Nega biz"), _("Ishonchli va tez")),
+        }
+    )
+    services = list(Service.objects.active().prefetch_related("permits"))
+    features = list(Feature.objects.filter(is_active=True, group__in=["process", "advantage"]))
     context = {
-        "hero_points": [
-            _("Kolonna, bosim idishi, qozon va kompressorlar"),
-            _("Mehnat muhofazasi va sanoat xavfsizligi kurslari"),
-            _("Har bir sertifikat reyestrda va QR kod bilan"),
-            _("O'zbekistonning barcha hududlarida"),
-        ],
-        "stats": [
-            ("15", "+", _("yillik tajriba")),
-            ("2 400", "+", _("tekshirilgan uskuna")),
-            ("9 800", "+", _("o'qitilgan xodim")),
-            ("14", "", _("hududda ishlaymiz")),
-        ],
-        "directions": [
-            {
-                "title": _("Uskunalarni texnik tekshirish"),
-                "text": _(
-                    "Kolonnalar, bosim idishlari, qozonlar, kompressorlar va quvurlar: ko'rik, o'lchovlar, sinovlar va dalolatnoma."
-                ),
-                "illustration": "pressure-vessel",
-            },
-            {
-                "title": _("Xodimlarni o'qitish"),
-                "text": _(
-                    "Mehnat muhofazasi, sanoat va yong'in xavfsizligi kurslari: oflayn va onlayn guruhlar, imtihon bilan."
-                ),
-                "illustration": "classroom",
-            },
-            {
-                "title": _("Sertifikat berish"),
-                "text": _(
-                    "O'qishni tugatgan xodimga va tekshiruvdan o'tgan uskunaga: reyestr raqami va QR kod bilan."
-                ),
-                "illustration": "certificate-qr",
-            },
-        ],
+        "blocks": blocks,
+        "primary_services": [s for s in services if s.is_primary],
+        "other_services": [s for s in services if not s.is_primary],
+        "permits": Permit.objects.filter(is_active=True)[:6],
+        "process_steps": [f for f in features if f.group == "process"],
+        "advantages": [f for f in features if f.group == "advantage"],
+        "industries": Industry.objects.filter(is_active=True)[:12],
         "verify_steps": [
             _("Sertifikatdagi QR kodni skanerlang"),
             _("Ochilgan sahifa manzili shu sayt ekanini tekshiring"),
@@ -54,6 +100,52 @@ def home(request):
         ],
     }
     return render(request, "core/home.html", context)
+
+
+def _static_page(kind: str) -> StaticPage:
+    """Admin'da sahifa hali yaratilmagan bo'lsa bo'sh qoralama qaytaradi (404 emas)."""
+    page = StaticPage.objects.filter(kind=kind).first()
+    return page or StaticPage(kind=kind, title=StaticPage.Kind(kind).label)
+
+
+def about(request):
+    page = _static_page("about")
+    context = {
+        "page": page,
+        "crumbs": [(page.title, "")],
+        "advantages": Feature.objects.filter(is_active=True, group="advantage"),
+        "team": Feature.objects.filter(is_active=True, group="team"),
+        "guarantees": Feature.objects.filter(is_active=True, group="guarantee"),
+        "permits": Permit.objects.filter(is_active=True),
+        "primary_services": Service.objects.active().filter(is_primary=True),
+    }
+    return render(request, "core/about.html", context)
+
+
+def contacts(request):
+    company = SiteSettings.load()
+    # Xarita faqat CSP'da ruxsat etilgan manbadan bo'lsa iframe bilan chiqadi, aks holda havola.
+    embed = company.map_embed_url
+    map_embed = (
+        embed if embed and any(embed.startswith(src) for src in settings.MAP_FRAME_SOURCES) else ""
+    )
+    return render(
+        request, "core/contacts.html", {"map_embed": map_embed, "crumbs": [(_("Kontaktlar"), "")]}
+    )
+
+
+def licenses(request):
+    permits = (
+        Permit.objects.filter(is_active=True).select_related("service").prefetch_related("items")
+    )
+    return render(
+        request, "core/licenses.html", {"permits": permits, "crumbs": [(_("Litsenziyalar"), "")]}
+    )
+
+
+def legal_page(request, kind):
+    page = _static_page(kind)
+    return render(request, "core/legal.html", {"page": page, "crumbs": [(page.title, "")]})
 
 
 def styleguide(request):
@@ -78,6 +170,8 @@ def styleguide(request):
             "factory",
             "team",
             "gauge-dial",
+            "boiler",
+            "crane",
         ],
         "faq_demo": [
             (

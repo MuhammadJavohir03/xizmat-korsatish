@@ -13,6 +13,8 @@ const copy = (from, to) => {
 // JS
 copy(nm("htmx.org/dist/htmx.min.js"), out("static/js/vendor/htmx.min.js"));
 copy(nm("@alpinejs/csp/dist/cdn.min.js"), out("static/js/vendor/alpine-csp.min.js"));
+// Admin: modeltranslation tablari uchun jQuery UI (CDN o'rniga)
+copy(nm("jquery-ui-dist/jquery-ui.min.js"), out("static/js/vendor/jquery-ui.min.js"));
 
 // Shrift: Inter (o'zbek lotin ʻ va kirill қ ғ ҳ ў bor). OFL litsenziyasi bilan.
 for (const subset of ["latin", "latin-ext", "cyrillic", "cyrillic-ext"]) {

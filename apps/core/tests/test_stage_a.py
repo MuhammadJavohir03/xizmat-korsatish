@@ -101,6 +101,6 @@ def test_admin_excluded_from_csp(client):
 
 @pytest.mark.django_db
 def test_interface_translated_per_language(client):
-    assert "Ускуналарни техник текшириш" in client.get("/oz/").content.decode()
-    assert "Техническое освидетельствование" in client.get("/ru/").content.decode()
-    assert "Uskunalarni texnik tekshirish" in client.get("/uz/").content.decode()
+    assert "Сертификатни текшириш" in client.get("/oz/").content.decode()
+    assert "Проверить сертификат" in client.get("/ru/").content.decode()
+    assert "Sertifikatni tekshirish" in client.get("/uz/").content.decode()

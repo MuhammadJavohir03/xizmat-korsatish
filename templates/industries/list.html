@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% translate "Sohalar" %} — {{ company.name }}{% endblock %}
+{% block content %}
+{% translate "Sohalar" as t %}{% translate "Bosim ostidagi uskunalar, qozon va kranlardan foydalanadigan korxonalar bilan ishlaymiz." as l %}
+{% include "components/page_hero.html" with title=t lead=l breadcrumbs=crumbs illustration="factory" %}
+<section class="section">
+  <div class="container-page">
+    {% if industries %}
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {% for i in industries %}{% include "components/card.html" with icon=i.icon|default:"factory" title=i.name text=i.short_description href=i.get_absolute_url %}{% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted">{% translate "Ro'yxat tez orada to'ldiriladi." %}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

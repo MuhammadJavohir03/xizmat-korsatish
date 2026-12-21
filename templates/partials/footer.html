@@ -23,7 +23,8 @@
       <div>
         {% include "partials/logo.html" with dark=True %}
         <p class="mt-4 max-w-xs text-sm leading-6 text-white/65">{% translate "Sanoat uskunalarini texnik tekshirish, xodimlarni o'qitish va QR kodli sertifikatlar berish." %}</p>
-        <p class="mt-4 inline-flex items-center gap-2 rounded-md border border-white/15 px-3 py-1.5 text-xs">{% icon "badge-check" "size-4 text-accent-bright" %}{{ company.accreditation }}</p>
+        {% if company.accreditation %}<p class="mt-4 inline-flex items-center gap-2 rounded-md border border-white/15 px-3 py-1.5 text-xs">{% icon "badge-check" "size-4 text-accent-bright" %}{{ company.accreditation }}</p>{% endif %}
+        {% if company.legal_name %}<p class="mt-4 text-xs leading-5 text-white/55">{{ company.legal_name }}{% if company.inn %}<br>{% translate "STIR" %} <span class="tabular">{{ company.inn }}</span>{% endif %}</p>{% endif %}
       </div>
 
       {% for title, links in footer_columns %}
@@ -38,10 +39,11 @@
       <div>
         <h2 class="text-sm font-semibold text-white">{% translate "Kontaktlar" %}</h2>
         <ul class="mt-4 space-y-3 text-sm">
-          <li><a href="tel:{{ company.phone_href }}" class="flex items-center gap-2 font-semibold text-white tabular hover:text-signal">{% icon "phone" "size-4" %}{{ company.phone }}</a></li>
-          <li><a href="mailto:{{ company.email }}" class="flex items-center gap-2 hover:text-white">{% icon "mail" "size-4" %}{{ company.email }}</a></li>
-          <li class="flex items-start gap-2">{% icon "map-pin" "mt-0.5 size-4" %}<span>{{ company.address }}</span></li>
-          <li class="flex items-center gap-2">{% icon "clock" "size-4" %}{{ company.work_hours }}</li>
+          {% if company.phone %}<li><a href="tel:{{ company.phone_href }}" class="flex items-center gap-2 font-semibold text-white tabular hover:text-signal">{% icon "phone" "size-4" %}{{ company.phone }}</a></li>{% endif %}
+          {% if company.email %}<li><a href="mailto:{{ company.email }}" class="flex items-center gap-2 hover:text-white">{% icon "mail" "size-4" %}{{ company.email }}</a></li>{% endif %}
+          {% if company.address %}<li class="flex items-start gap-2">{% icon "map-pin" "mt-0.5 size-4" %}<span>{{ company.address }}</span></li>{% endif %}
+          {% if company.work_hours %}<li class="flex items-center gap-2">{% icon "clock" "size-4" %}{{ company.work_hours }}</li>{% endif %}
+          <li><a href="{% url 'core:contacts' %}" class="inline-flex items-center gap-1 text-white hover:text-signal">{% translate "Barcha kontaktlar" %}{% icon "arrow-right" "size-4" %}</a></li>
         </ul>
       </div>
     </div>

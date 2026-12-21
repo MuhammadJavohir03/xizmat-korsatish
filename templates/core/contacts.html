@@ -1,0 +1,58 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% translate "Kontaktlar" %} — {{ company.name }}{% endblock %}
+{% block description %}{% translate "Telefon, manzil va ish vaqti." %} {{ company.address }}{% endblock %}
+{% block content %}
+{% translate "Kontaktlar" as t %}{% translate "Qo'ng'iroq qiling, yozing yoki ofisimizga keling. Ariza qoldirsangiz, mutaxassis o'zi bog'lanadi." as l %}
+{% include "components/page_hero.html" with title=t lead=l breadcrumbs=crumbs %}
+<section class="section">
+  <div class="container-page grid gap-8 lg:grid-cols-[1fr_1.3fr]">
+    <div class="space-y-4">
+      {% if company.phone %}
+        <a href="tel:{{ company.phone_href }}" class="card-link flex items-center gap-4 p-5">
+          <span class="grid size-12 place-items-center rounded-md bg-signal-soft text-signal-dark">{% icon "phone" "size-6" %}</span>
+          <span><span class="block text-sm text-muted">{% translate "Telefon" %}</span><span class="readout block text-xl">{{ company.phone }}</span>{% if company.phone_secondary %}<span class="readout block text-sm text-muted">{{ company.phone_secondary }}</span>{% endif %}</span>
+        </a>
+      {% endif %}
+      {% if company.email %}
+        <a href="mailto:{{ company.email }}" class="card-link flex items-center gap-4 p-5">
+          <span class="grid size-12 place-items-center rounded-md bg-accent-soft text-accent">{% icon "mail" "size-6" %}</span>
+          <span><span class="block text-sm text-muted">{% translate "Email" %}</span><span class="block font-semibold">{{ company.email }}</span></span>
+        </a>
+      {% endif %}
+      {% if company.address %}
+        <div class="card flex items-start gap-4 p-5">
+          <span class="grid size-12 shrink-0 place-items-center rounded-md bg-accent-soft text-accent">{% icon "map-pin" "size-6" %}</span>
+          <span><span class="block text-sm text-muted">{% translate "Manzil" %}</span><span class="block font-semibold">{{ company.address }}</span>
+          {% if company.map_link %}<a href="{{ company.map_link }}" class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-accent" target="_blank" rel="noopener noreferrer">{% translate "Xaritada ochish" %}{% icon "arrow-up-right" "size-4" %}</a>{% endif %}</span>
+        </div>
+      {% endif %}
+      {% if company.work_hours %}
+        <div class="card flex items-center gap-4 p-5">
+          <span class="grid size-12 place-items-center rounded-md bg-accent-soft text-accent">{% icon "clock" "size-6" %}</span>
+          <span><span class="block text-sm text-muted">{% translate "Ish vaqti" %}</span><span class="block font-semibold">{{ company.work_hours }}</span></span>
+        </div>
+      {% endif %}
+      {% if company.telegram or company.whatsapp %}
+        <div class="flex flex-wrap gap-3 pt-2">
+          {% if company.telegram %}<a href="{{ company.telegram }}" class="btn btn-outline" target="_blank" rel="noopener">{% icon "send" "size-5" %}Telegram</a>{% endif %}
+          {% if company.whatsapp %}<a href="{{ company.whatsapp }}" class="btn btn-outline" target="_blank" rel="noopener">{% icon "message-circle" "size-5" %}WhatsApp</a>{% endif %}
+        </div>
+      {% endif %}
+    </div>
+    <div class="card overflow-hidden">
+      {% if map_embed %}
+        <iframe src="{{ map_embed }}" title="{% translate 'Ofis joylashuvi xaritada' %}" class="block h-[420px] w-full lg:h-full lg:min-h-[480px]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      {% else %}
+        <div class="relative grid h-full min-h-[320px] place-items-center bg-paper p-8 text-center">
+          <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+          <div class="relative">
+            <span class="mx-auto grid size-14 place-items-center rounded-full bg-accent text-white">{% icon "map-pin" "size-7" %}</span>
+            <p class="mt-4 font-semibold">{{ company.address }}</p>
+            {% if company.map_link %}<a href="{{ company.map_link }}" class="btn btn-outline mt-4" target="_blank" rel="noopener noreferrer">{% translate "Xaritada ochish" %}</a>{% endif %}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

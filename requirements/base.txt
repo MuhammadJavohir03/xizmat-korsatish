@@ -10,3 +10,4 @@ django-redis~=7.0.0
 whitenoise~=6.12.0
 Pillow~=13.0
 psycopg[binary]~=3.3.10
+nh3~=0.3

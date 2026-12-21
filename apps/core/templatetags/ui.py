@@ -26,6 +26,8 @@ ILLUSTRATIONS = {
     "factory": (480, 360),
     "team": (480, 360),
     "gauge-dial": (480, 360),
+    "boiler": (480, 360),
+    "crane": (480, 360),
 }
 
 
@@ -42,7 +44,10 @@ def icon(name, cls="size-5", label="", stroke="1.75"):
     """Lucide ikonkasi, inline SVG. label bo'lsa role="img", aks holda dekor (aria-hidden)."""
     if not _ICON_NAME.match(name):
         raise template.TemplateSyntaxError(f"Noto'g'ri ikonka nomi: {name!r}")
-    body = _icon_body(name)
+    try:
+        body = _icon_body(name)
+    except FileNotFoundError:
+        return ""  # admin'da noto'g'ri nom kiritilsa sahifa yiqilmasin
     a11y = (
         format_html('role="img" aria-label="{}"', label)
         if label

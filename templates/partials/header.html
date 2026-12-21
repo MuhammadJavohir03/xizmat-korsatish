@@ -2,10 +2,10 @@
 {# Yuqori ingichka panel: faqat katta ekranda. #}
 <div class="hidden lg:block bg-ink text-white/75 text-xs">
   <div class="container-page flex h-9 items-center justify-between gap-6">
-    <p class="flex items-center gap-2">{% icon "badge-check" "size-4 text-accent-bright" %}<span>{{ company.accreditation }}</span></p>
+    <p class="flex items-center gap-2">{% if company.accreditation %}{% icon "badge-check" "size-4 text-accent-bright" %}<span>{{ company.accreditation }}</span>{% endif %}</p>
     <div class="flex items-center gap-6">
-      <span class="flex items-center gap-1.5">{% icon "clock" "size-3.5" %}{{ company.work_hours }}</span>
-      <a href="mailto:{{ company.email }}" class="flex items-center gap-1.5 hover:text-white">{% icon "mail" "size-3.5" %}{{ company.email }}</a>
+      {% if company.work_hours %}<span class="flex items-center gap-1.5">{% icon "clock" "size-3.5" %}{{ company.work_hours }}</span>{% endif %}
+      {% if company.email %}<a href="mailto:{{ company.email }}" class="flex items-center gap-1.5 hover:text-white">{% icon "mail" "size-3.5" %}{{ company.email }}</a>{% endif %}
     </div>
   </div>
 </div>

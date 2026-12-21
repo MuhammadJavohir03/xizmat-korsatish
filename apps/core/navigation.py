@@ -6,7 +6,9 @@ belgilanadi. Xizmatlar dropdown'i c) bosqichidan boshlab bazadan (Service) to'ld
 
 from dataclasses import dataclass, field
 
+from django.core.cache import cache
 from django.urls import NoReverseMatch, reverse
+from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
 
 
@@ -17,9 +19,12 @@ class NavItem:
     hint: str = ""
     icon: str = ""
     children: list["NavItem"] = field(default_factory=list)
+    href: str = ""
 
     @property
     def url(self) -> str:
+        if self.href:
+            return self.href
         if not self.url_name:
             return "#"
         try:
@@ -32,38 +37,33 @@ class NavItem:
         return self.url == "#"
 
 
+def primary_services() -> list[tuple[str, str, str, str]]:
+    """Asosiy yo'nalishlar (Service.is_primary): (nomi, url, izoh, ikonka). Til bo'yicha keshlanadi."""
+    key = f"core:menu:{get_language()}"
+    items = cache.get(key)
+    if items is None:
+        from apps.services.models import Service
+
+        items = [
+            (s.menu_title, s.get_absolute_url(), s.audience, s.icon or "gauge")
+            for s in Service.objects.active().filter(is_primary=True)
+        ]
+        cache.set(key, items, 60 * 60)
+    return items
+
+
 def main_menu() -> list[NavItem]:
-    return [
+    services = [
+        NavItem(title, hint=hint, icon=icon, href=url)
+        for title, url, hint, icon in primary_services()
+    ]
+    services.append(
         NavItem(
-            _("Xizmatlar"),
-            "services:list",
-            children=[
-                NavItem(
-                    _("Uskunalarni texnik tekshirish"),
-                    "services:list",
-                    _("Kolonnalar, bosim idishlari, qozonlar"),
-                    "gauge",
-                ),
-                NavItem(
-                    _("Xodimlarni o'qitish"),
-                    "training:list",
-                    _("Mehnat muhofazasi va sanoat xavfsizligi"),
-                    "graduation-cap",
-                ),
-                NavItem(
-                    _("Sertifikatlash"),
-                    "certificates:verify",
-                    _("QR kodli sertifikatlar reyestri"),
-                    "badge-check",
-                ),
-                NavItem(
-                    _("Ish joylarini attestatsiya"),
-                    "services:list",
-                    _("Mehnat sharoitlarini baholash"),
-                    "clipboard-check",
-                ),
-            ],
-        ),
+            _("Barcha xizmatlar"), "services:list", _("Attestatsiya va boshqa xizmatlar"), "layers"
+        )
+    )
+    return [
+        NavItem(_("Xizmatlar"), "services:list", children=services),
         NavItem(_("O'quv kurslari"), "training:list"),
         NavItem(_("Qonunchilik"), "legislation:list"),
         NavItem(_("Blog"), "blog:list"),
@@ -73,6 +73,7 @@ def main_menu() -> list[NavItem]:
             children=[
                 NavItem(_("Biz haqimizda"), "core:about", icon="building-2"),
                 NavItem(_("Litsenziyalar"), "core:licenses", icon="award"),
+                NavItem(_("Sohalar"), "industries:list", icon="factory"),
                 NavItem(_("Mijozlar"), "clients:list", icon="briefcase"),
                 NavItem(_("Hududlar"), "regions:list", icon="map-pin"),
                 NavItem(_("Savol-javob"), "faq:list", icon="info"),
@@ -87,10 +88,8 @@ def footer_columns() -> list[tuple[str, list[NavItem]]]:
         (
             _("Xizmatlar"),
             [
-                NavItem(_("Uskunalarni texnik tekshirish"), "services:list"),
-                NavItem(_("Xodimlarni o'qitish"), "training:list"),
-                NavItem(_("Sertifikatlash"), "certificates:verify"),
-                NavItem(_("Ish joylarini attestatsiya"), "services:list"),
+                *[NavItem(title, href=url) for title, url, _hint, _icon in primary_services()],
+                NavItem(_("Barcha xizmatlar"), "services:list"),
                 NavItem(_("Narx kalkulyatori"), "leads:calculator"),
             ],
         ),

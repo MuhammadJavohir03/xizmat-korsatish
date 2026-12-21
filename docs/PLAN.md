@@ -372,6 +372,75 @@ Dizayn o'zimizniki ("muhandislik laboratoriyasi", zamonaviy).
 
 ---
 
+## 7c. Kompaniya hujjatlari va yo'nalishlar aniqlashtirildi (2026-12-21)
+
+Kompaniya: **"MAGRUR TEX NAZORAT" MChJ** (STIR 312083018, Farg'ona viloyati). Ma'lumotlar admin'dan (SiteSettings) kiritiladi.
+
+**To'rtta faoliyat yo'nalishi.** Xizmatlar menyusi, bosh sahifa va kalkulyator shu yo'nalishlar atrofida quriladi:
+1. Bosim ostida ishlovchi qurilmalarni ko'rik va sinovdan o'tkazish.
+2. Qozonlarni ko'rik va sinovdan o'tkazish.
+3. Yuk ko'tarish inshootlarini ko'rik va sinovdan o'tkazish.
+4. Kadrlar malakasini oshirish va qayta tayyorlash (o'qitish).
+
+Sertifikat va QR orqali tekshirish yo'nalish emas, umumiy funksiya. Attestatsiya va boshqa xizmatlar ikkinchi darajali.
+Illyustratsiyalarga **qozon** (`boiler.svg`) va **yuk ko'tarish krani** (`crane.svg`) qo'shiladi.
+
+**Ruxsat hujjatlari (o'zgarmaydi, saytda ko'rsatiladi).** Bu hujjatlar `/litsenziyalar/` sahifasida, bosh sahifada ishonch bloki sifatida va footer'da chiqadi.
+Ular `Permit` (yoki `License`) modelida saqlanadi:
+
+| Maydon | Izoh |
+|---|---|
+| turi | tasdiqnoma / ruxsatnoma |
+| nomi[T] | |
+| raqami | №956664, №1924330... |
+| reyestr raqami | X-1772534, R-8111442413240... |
+| beruvchi organ[T] | |
+| faoliyat turi[T] | |
+| amal qilish muddati | bo'sh bo'lsa muddatsiz |
+| PDF fayl | |
+| rasmiy reyestrdagi havola | hujjatdagi QR olib boradigan manzil |
+| tartib | |
+
+- Holat ("Faol" / "Muddati tugagan") sanadan hisoblanadi.
+- **Tasdiqnoma** (Oliy ta'lim, fan va innovatsiyalar vazirligi): kadrlar malakasini oshirish va qayta tayyorlash.
+  U o'quv yo'nalishlari ro'yxati bilan keladi. Ro'yxatni `PermitItem` qatorlari sifatida saqlash yoki kurslarga bog'lash mumkin.
+  Demo kurslar shu ro'yxat asosida yaratiladi.
+- **Ruxsatnomalar** (Sanoat, radiatsiya va yadro xavfsizligi qo'mitasi): uchtasi bir xil shaklda.
+  Ular bosim ostida ishlovchi qurilmalar, qozonlar va yuk ko'tarish inshootlari uchun. Har birining amal qilish muddati bor (1 yil), shuning uchun
+  admin'da "30 kun ichida muddati tugaydi" ogohlantirishi bo'ladi.
+- PDF fayllar repoga qo'shilmaydi, admin'dan yuklanadi.
+
+**O'zgaradigan hujjat: o'quv sertifikati** (7a bo'lim). Muharrirda asosan quyidagilar o'zgaradi:
+F.I.Sh., korxona, soat, komissiya a'zolarining familiyalari va sanalar.
+Ta'lim muassasasi nomi va litsenziya matni: kompaniyaning o'z tasdiqnomasi ma'lumotlari, CertificateSettings'da.
+
+---
+
+## 7d. Reference saytning xizmat sahifalaridan xulosalar (2026-12-21)
+
+Faqat tuzilma olinadi; matn, raqam va dizayn ko'chirilmaydi. Jarima va muddatlar faqat rasmiy manbadan (lex.uz) tekshirilib kiritiladi.
+
+**c) bosqichida qo'shildi (xizmat sahifasi):**
+- "Siz nima olasiz" ro'yxati (`deliverables_text`);
+- "Qonunchilik asosi" kartochkalari, lex.uz havolasi bilan (`ServiceLegalBasis` inline);
+- "Talab bajarilmasa" bloki (`risks_text`): bo'sh bo'lsa chiqmaydi.
+
+**d) bosqichida (o'qitish):**
+- Kurs darajalari kartochkalari: soat, davomiylik, kimlar uchun, beriladigan hujjat.
+- Yo'nalish kartochkalari: ishchilar va rahbarlar uchun soat alohida, sertifikat amal qilish muddati (oy).
+- O'qish formati: o'quv markazida, onlayn, korxonaga chiqib.
+- Ikki yo'l: tashkilotlar (ariza va shartnoma) va jismoniy shaxslar.
+- "Qanday hujjat olasiz" bloki: sertifikat, bayonnoma, bayonnomadan ko'chirma.
+
+**e) bosqichida (ariza formasi):**
+- Maydonlar: ism, telefon (+998 oldindan yozilgan), qiziqish (yo'nalishlar ro'yxati), tashkilot, xabar.
+- Shaxsiy ma'lumotlarga rozilik belgisi majburiy.
+- Xizmat sahifasidan ochilsa, qiziqish maydoni avtomatik tanlanadi.
+
+**Keyinroq (ixtiyoriy):** davriylik jadvali, ikki xizmatni solishtirish jadvali, PDF taqdimot yuklab olish.
+
+---
+
 ## 8. Bosqichlar (har biri alohida commit, har biridan keyin to'xtayman)
 
 | # | Bosqich |

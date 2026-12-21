@@ -17,6 +17,7 @@ Copy-Item .env.example .env
 # .env ichida SECRET_KEY, FIELD_ENCRYPTION_KEY, PII_HMAC_KEY, IP_HASH_KEY ni to'ldiring ("Kalitlar" bo'limiga qarang)
 docker compose up --build
 docker compose exec web python manage.py createsuperuser
+docker compose exec web python manage.py seed_demo      # boshlang'ich kontent (qoralama)
 ```
 
 - Sayt: http://localhost:8000/uz/
@@ -38,6 +39,7 @@ Copy-Item .env.example .env          # kalitlarni to'ldiring
 python manage.py migrate
 python manage.py compilemessages --ignore=.venv
 python manage.py createsuperuser
+python manage.py seed_demo      # boshlang'ich kontent: kompaniya, 4 yo'nalish, ruxsatnomalar
 python manage.py runserver
 ```
 

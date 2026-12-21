@@ -1,0 +1,16 @@
+{% load i18n ui %}{# Asosiy yo'nalish kartochkasi: with service number #}
+<article class="card-link group relative flex flex-col overflow-hidden">
+  <div class="border-b border-line bg-paper">{% illustration service.illustration|default:"gauge-dial" image=service.image alt="" cls="h-auto w-full" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" %}</div>
+  <div class="flex flex-1 flex-col p-6">
+    {% if number %}<p class="readout text-sm text-accent">{{ number|stringformat:"02d" }}</p>{% endif %}
+    <h3 class="mt-2 text-xl"><a href="{{ service.get_absolute_url }}" class="after:absolute after:inset-0">{{ service.menu_title }}</a></h3>
+    {% if service.short_description %}<p class="mt-2 leading-7 text-muted">{{ service.short_description|truncatewords:28 }}</p>{% endif %}
+    {% if service.frequency or service.duration %}
+      <dl class="mt-5 grid grid-cols-2 gap-3 rounded-md bg-paper p-3 text-sm">
+        {% if service.frequency %}<div><dt class="text-muted">{% translate "Davriylik" %}</dt><dd class="mt-0.5 font-semibold">{{ service.frequency }}</dd></div>{% endif %}
+        {% if service.duration %}<div><dt class="text-muted">{% translate "Muddat" %}</dt><dd class="mt-0.5 font-semibold">{{ service.duration }}</dd></div>{% endif %}
+      </dl>
+    {% endif %}
+    <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-accent">{% translate "Batafsil" %}{% icon "arrow-right" "size-4 transition-transform group-hover:translate-x-0.5" %}</span>
+  </div>
+</article>

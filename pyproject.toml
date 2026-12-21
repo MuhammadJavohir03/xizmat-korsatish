@@ -36,4 +36,5 @@ addopts = "-ra --strict-markers"
 filterwarnings = [
     "ignore::DeprecationWarning:environ.*",
     "ignore:No directory at:UserWarning",
+    "ignore:The FORMS_URLFIELD_ASSUME_HTTPS transitional setting:DeprecationWarning",
 ]

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n content %}
+{% block title %}{% firstof page.meta_title page.title %} — {{ company.name }}{% endblock %}
+{% block description %}{% firstof page.meta_description page.lead company.tagline %}{% endblock %}
+{% block content %}
+{% include "components/page_hero.html" with title=page.title lead=page.lead breadcrumbs=crumbs %}
+<section class="section">
+  <div class="container-page">
+    <article class="prose-content mx-auto max-w-3xl leading-8">
+      {% if page.body %}{{ page.body|rich }}{% else %}<p class="text-muted">{% translate "Sahifa matni tayyorlanmoqda." %}</p>{% endif %}
+    </article>
+    {% if page.updated_at %}<p class="mx-auto mt-10 max-w-3xl text-sm text-muted">{% translate "Oxirgi o'zgarish:" %} <span class="readout">{{ page.updated_at|date:"d.m.Y" }}</span></p>{% endif %}
+  </div>
+</section>
+{% endblock %}
