@@ -1,0 +1,31 @@
+{% load i18n ui %}
+<div id="mobile-menu" x-show="open" x-cloak x-ref="panel" tabindex="-1"
+     class="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-line bg-paper xl:hidden">
+  <nav class="container-page py-4" aria-label="{% translate 'Mobil menyu' %}">
+    <ul class="divide-y divide-line-soft">
+      {% for item in main_menu %}
+        <li class="py-1">
+          {% if item.children %}
+            <details class="group">
+              <summary class="flex cursor-pointer list-none items-center justify-between py-3 text-base font-semibold [&::-webkit-details-marker]:hidden">
+                {{ item.label }}{% icon "chevron-down" "size-5 text-muted transition-transform group-open:rotate-180" %}
+              </summary>
+              <ul class="mb-2 space-y-1 pl-1">
+                {% for child in item.children %}
+                  <li><a href="{{ child.url }}" class="flex items-center gap-3 rounded-md px-2 py-2.5 text-ink/85 hover:bg-ink/5">{% if child.icon %}{% icon child.icon "size-4 text-accent" %}{% endif %}{{ child.label }}</a></li>
+                {% endfor %}
+              </ul>
+            </details>
+          {% else %}
+            <a href="{{ item.url }}" class="block py-3 text-base font-semibold">{{ item.label }}</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="mt-6 grid gap-3">
+      <a href="{{ verify_url }}" class="btn btn-outline btn-lg">{% icon "qr-code" "size-5" %}{% translate "Sertifikatni tekshirish" %}</a>
+      <a href="tel:{{ company.phone_href }}" class="btn btn-primary btn-lg">{% icon "phone" "size-5" %}{{ company.phone }}</a>
+    </div>
+    <div class="mt-6">{% include "components/language_switcher.html" with inline=True %}</div>
+  </nav>
+</div>

@@ -1,8 +1,25 @@
-{% load i18n %}{% get_current_language as LANGUAGE_CODE %}{% get_available_languages as LANGUAGES %}
-<form action="{% url 'set_language' %}" method="post">
-  {% csrf_token %}
-  <input type="hidden" name="next" value="{{ request.get_full_path }}">
-  {% for code, name in LANGUAGES %}
-    <button type="submit" name="language" value="{{ code }}"{% if code == LANGUAGE_CODE %} aria-current="true"{% endif %} lang="{% if code == 'oz' %}uz-Cyrl{% elif code == 'uz' %}uz-Latn{% else %}{{ code }}{% endif %}">{{ name }}</button>
-  {% endfor %}
-</form>
+{% load i18n ui %}{% get_current_language as LANGUAGE_CODE %}{% get_available_languages as LANGUAGES %}{% get_language_info_list for LANGUAGES as languages %}
+{# Til almashtirish: POST /i18n/setlang/ (Django), joriy sahifa boshqa tilda ochiladi. #}
+{% if inline %}
+  <form action="{% url 'set_language' %}" method="post" class="flex gap-2">
+    {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    {% for lang in languages %}
+      <button type="submit" name="language" value="{{ lang.code }}" lang="{{ lang.code|html_lang }}" class="btn btn-sm {% if lang.code == LANGUAGE_CODE %}btn-primary{% else %}btn-outline{% endif %}"{% if lang.code == LANGUAGE_CODE %} aria-current="true"{% endif %}>{{ lang.name_local }}</button>
+    {% endfor %}
+  </form>
+{% else %}
+  <div class="relative" x-data="disclosure" @click.outside="close" @keydown.escape="closeAndFocus">
+    <button type="button" x-ref="button" class="btn btn-ghost px-2.5 text-sm" @click="toggle" :aria-expanded="open" aria-haspopup="true">
+      {% icon "globe" "size-4" %}<span class="uppercase">{% if LANGUAGE_CODE == "oz" %}ЎЗ{% else %}{{ LANGUAGE_CODE }}{% endif %}</span>
+      <span class="sr-only">{% translate "Tilni tanlash" %}</span>
+    </button>
+    <form x-show="open" x-cloak x-transition.opacity.duration.150ms action="{% url 'set_language' %}" method="post" class="absolute right-0 top-full z-50 mt-2 w-44 rounded-lg border border-line bg-surface p-1.5 shadow-pop">
+      {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+      {% for lang in languages %}
+        <button type="submit" name="language" value="{{ lang.code }}" lang="{{ lang.code|html_lang }}" class="flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm hover:bg-paper{% if lang.code == LANGUAGE_CODE %} font-semibold text-accent{% endif %}"{% if lang.code == LANGUAGE_CODE %} aria-current="true"{% endif %}>
+          {{ lang.name_local }}{% if lang.code == LANGUAGE_CODE %}{% icon "check" "size-4" %}{% endif %}
+        </button>
+      {% endfor %}
+    </form>
+  </div>
+{% endif %}

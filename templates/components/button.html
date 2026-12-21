@@ -1,0 +1,4 @@
+{% load ui %}{# Ishlatish: {% include "components/button.html" with label="..." href="..." variant="signal|primary|outline|ghost|on-dark" size="lg|sm" icon="..." icon_right="arrow-right" %} #}
+{% if href %}<a href="{{ href }}"{% else %}<button type="{{ type|default:'button' }}"{% endif %} class="btn btn-{{ variant|default:'primary' }}{% if size %} btn-{{ size }}{% endif %} {{ class|default:'' }}"{% if external %} rel="noopener" target="_blank"{% endif %}>
+  {% if icon %}{% icon icon "size-4" %}{% endif %}<span>{{ label }}</span>{% if icon_right %}{% icon icon_right "size-4" %}{% endif %}
+{% if href %}</a>{% else %}</button>{% endif %}

@@ -2,7 +2,7 @@
 
 Django 5.2 · Tailwind CSS · HTMX/Alpine.js · django-unfold admin · uz / oz / ru tillari.
 
-Reja va qarorlar: [docs/PLAN.md](docs/PLAN.md). Holat: **a) bosqichi** (skelet, sozlamalar, custom User, rollar, i18n, admin).
+Reja va qarorlar: [docs/PLAN.md](docs/PLAN.md). Holat: **b) bosqichi** (dizayn tizimi, komponentlar, header/footer).
 
 ---
 
@@ -96,6 +96,7 @@ Interfeys matnlari kodda o'zbek lotinida yoziladi (`{% translate "..." %}`, `get
 ```powershell
 python manage.py makemessages -l uz -l oz -l ru --ignore=.venv --ignore=node_modules
 python scripts\translit_oz.py          # oz: lotindan kirillga avtomatik (bo'sh qatorlarni to'ldiradi)
+# QR, PDF, ISO kabi qisqartmalar o'zgarmaydi; -tsiya → -ция
 # locale\ru\LC_MESSAGES\django.po: ruscha tarjimani qo'lda yozing
 python manage.py compilemessages --ignore=.venv
 ```
@@ -105,6 +106,31 @@ Windows'da gettext: `scoop install gettext` yoki `winget install mlocati.GetText
 
 Kontent (xizmatlar, kurslar...) tarjimasi django-modeltranslation orqali admin'da kiritiladi.
 `oz` maydoni bo'sh bo'lsa `uz` qiymati ko'rsatiladi.
+
+---
+
+## Frontend (Tailwind, ikonkalar, illyustratsiyalar)
+
+Tayyor CSS (`static/css/main.css`), vendor JS va shriftlar repoda saqlanadi. Saytni ishga tushirish uchun Node shart emas.
+Shablon yoki CSS o'zgartirilsa, CSS'ni qayta build qiling:
+
+```powershell
+npm install
+npm run watch     # ishlab chiqish paytida: o'zgarishlarni kuzatadi
+npm run build     # yakuniy minify build va vendor fayllarni ko'chirish
+```
+
+- **Dizayn tokenlari:** `static/src/main.css` (`@theme`). Ranglar: paper, ink, accent, signal, line. Holat ranglari: ok, warn, danger.
+- **Shrift:** Inter. Manrope'da o'zbek kirill harflari (қ ғ ҳ) va ʻ belgisi yo'q, shuning uchun Inter tanlandi.
+- **JS:** htmx va Alpine.js'ning **CSP build**i. Komponentlar `static/js/app.js` da ro'yxatdan o'tadi, shablonlarda inline JS yozilmaydi.
+- **Ikonkalar:** Lucide. Kerakli nomlarni `templates/icons/_list.txt` ga yozing, `npm run build` ularni ko'chiradi.
+  Shablonda: `{% load ui %}{% icon "phone" "size-5" %}`.
+- **Illyustratsiyalar:** `static/illustrations/*.svg`. Ular `scripts/draw_illustrations.py` skripti bilan yaratiladi:
+  `python scripts\draw_illustrations.py`.
+  Shablonda: `{% illustration "classroom" image=obj.image %}`. Rasm yuklangan bo'lsa WebP thumbnail chiqadi, bo'lmasa SVG.
+- **Komponentlar:** `templates/components/`. Ular: button, card, section_header, stat, form_field, breadcrumb, pagination,
+  status_badge, accordion, page_hero, language_switcher.
+- **Ko'rgazma sahifasi:** `/uz/ui/` (DEBUG rejimida yoki xodimlar uchun).
 
 ---
 

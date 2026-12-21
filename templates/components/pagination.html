@@ -1,0 +1,15 @@
+{% load i18n ui %}{# with page_obj; joriy GET parametrlari (filtr, qidiruv) saqlanadi #}
+{% if page_obj.has_other_pages %}
+<nav class="mt-10 flex items-center justify-between gap-4 border-t border-line pt-6" aria-label="{% translate 'Sahifalar' %}">
+  {% if page_obj.has_previous %}<a href="{% querystring page=page_obj.previous_page_number %}" class="btn btn-outline" rel="prev">{% icon "chevron-left" "size-4" %}{% translate "Oldingi" %}</a>{% else %}<span></span>{% endif %}
+  <ul class="hidden items-center gap-1 sm:flex">
+    {% for num in page_obj.paginator.get_elided_page_range %}
+      {% if num == page_obj.number %}<li><span aria-current="page" class="grid size-10 place-items-center rounded-md bg-ink text-sm font-semibold text-white tabular">{{ num }}</span></li>
+      {% elif num == page_obj.paginator.ELLIPSIS %}<li><span class="grid size-10 place-items-center text-muted">…</span></li>
+      {% else %}<li><a href="{% querystring page=num %}" class="grid size-10 place-items-center rounded-md text-sm font-medium tabular hover:bg-ink/5">{{ num }}</a></li>{% endif %}
+    {% endfor %}
+  </ul>
+  <p class="text-sm text-muted sm:hidden tabular">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</p>
+  {% if page_obj.has_next %}<a href="{% querystring page=page_obj.next_page_number %}" class="btn btn-outline" rel="next">{% translate "Keyingi" %}{% icon "chevron-right" "size-4" %}</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endif %}

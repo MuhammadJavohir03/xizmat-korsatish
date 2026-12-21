@@ -47,7 +47,7 @@ Attestatsiya va boshqa xizmatlar ikkinchi darajali.
 | **dev:** pytest, pytest-django, factory-boy, ruff, black, zxing-cpp | testlar; `zxing-cpp`: testda QR rasmini qayta o'qish uchun (Windows'da tizim kutubxonasisiz ishlaydi) |
 | **frontend (npm):** tailwindcss v4 CLI, htmx.org, alpinejs | build qilinib `static/`ga yoziladi, CDN yo'q |
 
-Shriftlar: **Manrope** (lotin va kirill, variable woff2), `static/fonts/`da saqlanadi.
+Shrift: **Inter** (variable woff2, `static/fonts/`). Manrope'da o'zbek kirill harflari қ ғ ҳ va ʻ belgisi yo'qligi aniqlandi, shuning uchun Inter tanlandi.
 Ikonkalar: **Lucide** (ISC/MIT), kerakli SVG'lar `templates/icons/` ga ko'chiriladi va `{% icon "gauge" %}` tegi bilan inline chiqadi.
 
 ---
@@ -338,6 +338,37 @@ eng pastda manzil. Atrofida naqshli ramka.
   Yangi raqam va token beriladi, eskisi "qayta berildi" sababi bilan bekor qilinadi. Shunday qilib QR doim haqiqiy yozuvga olib boradi.
 - **PDF faqat bazadagi sertifikatdan yaratiladi:** reestrda yozuvi va QR'i bo'lmagan PDF chiqarib bo'lmaydi.
 - Demo ma'lumotlarida namunadagi tashkilot nomi, litsenziya raqamlari va shaxslar ismlari ishlatilmaydi. Ularning o'rniga neytral qiymatlar qo'yiladi.
+
+---
+
+## 7b. Namuna sayt tuzilishidan olinganlar (2026-12-21, foydalanuvchi so'rovi bilan)
+
+Namuna saytdan faqat **tuzilish va funksiyalar** olinadi. Matn, logo, mijozlar va fotosuratlar ko'chirilmaydi.
+Dizayn o'zimizniki ("muhandislik laboratoriyasi", zamonaviy).
+
+- **Header:** logo, menyu, til tanlash, "Sertifikatni tekshirish", CTA "Ariza qoldirish".
+  - "Xizmatlar ▾" dropdown: xizmat nomi va bir qatorli izoh, oxirida "Barcha xizmatlar".
+  - "Kompaniya ▾" dropdown: Biz haqimizda, Litsenziyalar, Mijozlar, Hududlar, Savol-javob.
+- **Footer (4 ustun):**
+  - brend va akkreditatsiya, ijtimoiy tarmoqlar;
+  - Xizmatlar va kurslar;
+  - Ma'lumot: biz haqimizda, litsenziyalar, mijozlar, sertifikatni tekshirish, qonunchilik, blog, FAQ;
+  - Kontaktlar va ish vaqti.
+  - Ostida 14 hudud havolalari, eng pastda huquqiy sahifalar, © va "Kirish".
+- **Biz haqimizda:** hero, tarix, statistika, ish jarayoni (qadamlar va har birining davomiyligi), raqamli afzalliklar, jamoa guruhlari,
+  sharhlar, litsenziya va guvohnomalar, kafolatlar, CTA. Hammasi admin'dan boshqariladi.
+- **Xizmatlar ro'yxati:** kartochkada "Kim uchun" va "Davriylik" maydonlari bor (Service'ga `audience[T]`, `frequency[T]` qo'shiladi).
+  Pastda qo'shimcha xizmatlar, jarayon, sohalar va CTA.
+- **Qonunchilik:** hujjat kartochkasida raqam, sana, izoh, hajm ("N modda") va ichki sahifa bor.
+  Qo'shimcha bloklar: jarimalar jadvali (`FineRule`: buzilish, BHM, so'm), "so'nggi o'zgarishlar" xronologiyasi, rasmiy manbalar.
+  **Bizda qo'shimcha:** qidiruv, tur, kategoriya va yil bo'yicha filtr, sahifalash.
+- **Blog:** kategoriya filtri, sahifalash, muqova va o'qish vaqti.
+- **FAQ:** guruhlar bo'yicha akkordeon. **Bizda qo'shimcha:** qidiruv va guruhlar bo'yicha tez havolalar.
+- **Kontaktlar:**
+  - kontakt kartochkalari (telefon, email, Telegram, WhatsApp, manzil), ish vaqti jadvali, xarita (embed), qisqa FAQ;
+  - ariza formasi: ism, telefon, "Sizni nima qiziqtiradi?", tashkilot, xabar, rozilik;
+  - hamkorlik bloki.
+- **Qo'shimcha sahifalar:** `/litsenziyalar/`, `/mijozlar/`, sohalar ro'yxati va soha sahifalari.
 
 ---
 

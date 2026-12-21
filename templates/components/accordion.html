@@ -1,0 +1,12 @@
+{% load ui %}{# with items=[(savol, javob)] — JS'siz, <details> asosida #}
+<div class="divide-y divide-line rounded-lg border border-line bg-surface">
+  {% for question, answer in items %}
+    <details class="group px-5 py-1 open:pb-5">
+      <summary class="flex cursor-pointer list-none items-start justify-between gap-4 py-4 text-base font-semibold [&::-webkit-details-marker]:hidden">
+        <span>{{ question }}</span>
+        <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-sm border border-line text-muted group-open:rotate-45 transition-transform">{% icon "plus" "size-4" %}</span>
+      </summary>
+      <div class="prose-content text-muted">{{ answer|linebreaks }}</div>
+    </details>
+  {% endfor %}
+</div>

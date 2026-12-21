@@ -1,0 +1,8 @@
+menu x chevron-down chevron-right chevron-left arrow-right arrow-up-right
+phone mail map-pin clock send message-circle globe
+qr-code scan-line shield-check badge-check graduation-cap gauge search
+file-text file-check scale book-open users building-2 factory flame hard-hat
+cog check circle-check circle-alert triangle-alert circle-x download calendar
+calculator info plus minus external-link award clipboard-check ruler activity
+thermometer wind zap sun volume-2 waves lock log-in layers star quote landmark
+briefcase cylinder container smartphone printer history timer

@@ -1,0 +1,45 @@
+// npm run build: vendor fayllarni node_modules'dan loyiha ichiga ko'chiradi (CDN ishlatilmaydi).
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+
+const root = join(dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
+const nm = (p) => join(root, "node_modules", p);
+const out = (p) => join(root, p);
+const copy = (from, to) => {
+  mkdirSync(dirname(to), { recursive: true });
+  copyFileSync(from, to);
+};
+
+// JS
+copy(nm("htmx.org/dist/htmx.min.js"), out("static/js/vendor/htmx.min.js"));
+copy(nm("@alpinejs/csp/dist/cdn.min.js"), out("static/js/vendor/alpine-csp.min.js"));
+
+// Shrift: Inter (o'zbek lotin ʻ va kirill қ ғ ҳ ў bor). OFL litsenziyasi bilan.
+for (const subset of ["latin", "latin-ext", "cyrillic", "cyrillic-ext"]) {
+  copy(
+    nm(`@fontsource-variable/inter/files/inter-${subset}-wght-normal.woff2`),
+    out(`static/fonts/inter-${subset}.woff2`),
+  );
+}
+copy(nm("@fontsource-variable/inter/LICENSE"), out("static/fonts/LICENSE-Inter.txt"));
+
+// Ikonkalar: Lucide (ISC). Faqat ishlatiladiganlari, templates/icons/ ga ({% icon %} tegi o'qiydi).
+const icons = readFileSync(out("templates/icons/_list.txt"), "utf8")
+  .split(/\s+/)
+  .filter(Boolean);
+const missing = [];
+for (const name of icons) {
+  const src = nm(`lucide-static/icons/${name}.svg`);
+  if (!existsSync(src)) {
+    missing.push(name);
+    continue;
+  }
+  copy(src, out(`templates/icons/${name}.svg`));
+}
+copy(nm("lucide-static/LICENSE"), out("templates/icons/LICENSE-lucide.txt"));
+if (missing.length) {
+  console.error("Topilmagan ikonkalar:", missing.join(", "));
+  process.exit(1);
+}
+writeFileSync(out("static/js/vendor/.built"), new Date().toISOString());
+console.log(`vendor: ${icons.length} ikonka, htmx, alpine-csp, Inter`);

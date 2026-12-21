@@ -1,0 +1,11 @@
+{% load i18n ui %}{# with items=[(label, url), ...]; oxirgisi joriy sahifa (url bo'sh). dark #}
+<nav aria-label="{% translate 'Navigatsiya zanjiri' %}">
+  <ol class="flex flex-wrap items-center gap-1.5 text-sm {% if dark %}text-white/65{% else %}text-muted{% endif %}">
+    <li><a href="{% url 'core:home' %}" class="{% if dark %}hover:text-white{% else %}hover:text-ink{% endif %}">{% translate "Bosh sahifa" %}</a></li>
+    {% for label, url in items %}
+      <li class="flex items-center gap-1.5">{% icon "chevron-right" "size-3.5 opacity-60" %}
+        {% if url and not forloop.last %}<a href="{{ url }}" class="{% if dark %}hover:text-white{% else %}hover:text-ink{% endif %}">{{ label }}</a>{% else %}<span aria-current="page" class="{% if dark %}text-white{% else %}text-ink{% endif %} font-medium">{{ label }}</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</nav>

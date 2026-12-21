@@ -1,8 +1,19 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Server xatosi</title></head>
-<body>
-  <h1>Server xatosi / Сервер хатоси / Ошибка сервера</h1>
-  <p>Iltimos, birozdan keyin qayta urinib ko'ring. <a href="/">Bosh sahifa</a></p>
+{% load static %}<!DOCTYPE html>
+<html lang="uz-Latn">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><title>Server xatosi</title>
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+{# Kontekstsiz: server xatosida context processorlar ishlamasligi mumkin. #}
+<body class="grid min-h-dvh place-items-center p-6">
+  <main class="max-w-lg">
+    <p class="readout text-6xl text-danger">500</p>
+    <h1 class="mt-4 text-3xl">Server xatosi</h1>
+    <p class="mt-2 text-muted" lang="uz-Cyrl">Сервер хатоси</p>
+    <p class="text-muted" lang="ru">Ошибка сервера</p>
+    <p class="mt-6">Iltimos, birozdan keyin qayta urinib ko'ring.</p>
+    <a href="/" class="btn btn-primary btn-lg mt-8">Bosh sahifa</a>
+  </main>
 </body>
 </html>

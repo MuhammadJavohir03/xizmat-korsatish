@@ -1,0 +1,296 @@
+/* Dizayn tizimi: "muhandislik laboratoriyasi".
+   Toza, aniq, ishonchli: ingichka chegaralar, setka va shkala motivlari, raqamlar tabular.
+   Build: npm run build (yoki npm run watch). Natija: static/css/main.css */
+
+@import "tailwindcss";
+
+@source "../../templates";
+@source "../../apps";
+@source "../js";
+
+/* --- Shrift: Inter (o'zimizda saqlanadi). O'zbek lotin ʻ va kirill қ ғ ҳ ў qo'llanadi. --- */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/inter-latin.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/inter-latin-ext.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/inter-cyrillic.woff2") format("woff2-variations");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/inter-cyrillic-ext.woff2") format("woff2-variations");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* --- Tokenlar --- */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Asosiy palitra */
+  --color-paper: #f6f5f1; /* fon: iliq oq */
+  --color-surface: #ffffff; /* kartochkalar */
+  --color-ink: #1f2a30; /* matn: grafit */
+  --color-ink-soft: #2a3840; /* to'q bo'limlar foni */
+  --color-muted: #56626a; /* ikkinchi darajali matn (paper ustida 5.6:1) */
+  --color-line: #d9d6ce; /* chegaralar */
+  --color-line-soft: #e8e5de;
+
+  --color-accent: #2f6f6a; /* to'q yashil-ko'k */
+  --color-accent-dark: #245853;
+  --color-accent-soft: #e4eeec;
+  --color-accent-bright: #7fc4bb; /* to'q fonda aksent matn */
+
+  --color-signal: #e8a317; /* sariq: faqat CTA va muhim belgilar */
+  --color-signal-dark: #c98a0c;
+  --color-signal-soft: #fbf0d6;
+
+  /* Holatlar (sertifikat tekshirish va h.k.) */
+  --color-ok: #2e7d4f;
+  --color-ok-soft: #e3f1e8;
+  --color-warn: #9a6408;
+  --color-warn-soft: #fbf0d6;
+  --color-danger: #b3261e;
+  --color-danger-soft: #f8e3e1;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --shadow-card: 0 1px 0 rgb(31 42 48 / 0.04), 0 1px 3px rgb(31 42 48 / 0.06);
+  --shadow-pop: 0 12px 32px -8px rgb(31 42 48 / 0.18), 0 2px 6px rgb(31 42 48 / 0.06);
+
+  --breakpoint-xs: 26rem;
+}
+
+/* --- Asos --- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold tracking-tight text-ink;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+  [x-cloak] {
+    display: none !important;
+  }
+  ::selection {
+    @apply bg-signal-soft text-ink;
+  }
+}
+
+/* --- Komponentlar --- */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-14 sm:py-20;
+  }
+
+  /* Tugmalar */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold
+      whitespace-nowrap transition-colors duration-150 select-none
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-lg {
+    @apply px-5 py-3 text-base;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+  .btn-signal {
+    @apply bg-signal text-ink hover:bg-signal-dark;
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-accent-dark;
+  }
+  .btn-outline {
+    @apply border border-line bg-surface text-ink hover:border-ink/40;
+  }
+  .btn-ghost {
+    @apply text-ink hover:bg-ink/5;
+  }
+  .btn-on-dark {
+    @apply border border-white/25 text-white hover:bg-white/10;
+  }
+
+  /* Kartochka */
+  .card {
+    @apply rounded-lg border border-line bg-surface shadow-card;
+  }
+  .card-link {
+    @apply block rounded-lg border border-line bg-surface shadow-card transition-colors duration-150 hover:border-accent/60;
+  }
+
+  /* Bo'lim sarlavhasi: ustida "o'lchov belgisi" bilan kicker */
+  .kicker {
+    @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-accent uppercase;
+  }
+  .kicker::before {
+    content: "";
+    @apply inline-block h-px w-6 bg-current;
+  }
+
+  /* Raqamli ko'rsatkich: o'lchov asbobi displeyi */
+  .readout {
+    @apply font-semibold tabular-nums tracking-tight;
+    font-feature-settings: "tnum", "zero";
+  }
+
+  /* Belgilar (badge) */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 text-xs font-semibold;
+  }
+  .badge-accent {
+    @apply bg-accent-soft text-accent-dark;
+  }
+  .badge-signal {
+    @apply bg-signal-soft text-warn;
+  }
+  .badge-ok {
+    @apply bg-ok-soft text-ok;
+  }
+  .badge-warn {
+    @apply bg-warn-soft text-warn;
+  }
+  .badge-danger {
+    @apply bg-danger-soft text-danger;
+  }
+
+  /* Forma */
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .field-input {
+    @apply block w-full rounded-md border border-line bg-surface px-3 py-2.5 text-base text-ink
+      placeholder:text-muted/70 transition-colors
+      focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none
+      aria-invalid:border-danger aria-invalid:ring-danger/15;
+  }
+  .field-help {
+    @apply mt-1.5 text-sm text-muted;
+  }
+  .field-error {
+    @apply mt-1.5 text-sm font-medium text-danger;
+  }
+
+  /* Matnli kontent (sahifa, maqola, xizmat tavsifi) */
+  .prose-content {
+    @apply max-w-none text-base leading-7 text-ink;
+  }
+  .prose-content > * + * {
+    @apply mt-4;
+  }
+  .prose-content h2 {
+    @apply mt-10 text-2xl;
+  }
+  .prose-content h3 {
+    @apply mt-8 text-xl;
+  }
+  .prose-content a {
+    @apply font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent;
+  }
+  .prose-content ul {
+    @apply list-disc pl-6;
+  }
+  .prose-content ol {
+    @apply list-decimal pl-6;
+  }
+  .prose-content li + li {
+    @apply mt-1.5;
+  }
+  .prose-content blockquote {
+    @apply border-l-2 border-accent pl-4 text-muted;
+  }
+  .prose-content table {
+    @apply w-full border-collapse text-sm;
+  }
+  .prose-content th,
+  .prose-content td {
+    @apply border border-line px-3 py-2 text-left align-top;
+  }
+  .prose-content th {
+    @apply bg-paper font-semibold;
+  }
+}
+
+/* --- Motivlar: setka va shkala (yengil, faqat CSS/SVG) --- */
+@layer utilities {
+  /* Mayda setka: millimetrovka */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(31 42 48 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(31 42 48 / 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  /* Shkala: o'lchov chizg'ichi (har 8px kichik, har 40px katta belgi) */
+  .scale-ticks {
+    background-image:
+      repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 8px),
+      repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 40px);
+    background-size:
+      100% 6px,
+      100% 12px;
+    background-repeat: no-repeat;
+    background-position:
+      left bottom,
+      left bottom;
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 60%, transparent);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}

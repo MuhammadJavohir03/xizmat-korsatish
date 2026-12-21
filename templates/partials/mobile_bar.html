@@ -1,0 +1,7 @@
+{% load i18n ui %}
+{# Mobil: pastda doimiy panel. #}
+<nav class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-line bg-surface/95 backdrop-blur lg:hidden" aria-label="{% translate 'Tezkor amallar' %}">
+  <a href="tel:{{ company.phone_href }}" class="flex flex-col items-center gap-0.5 py-2 text-xs font-medium text-ink/80">{% icon "phone" "size-5" %}{% translate "Qo‘ng‘iroq" %}</a>
+  <a href="{{ verify_url }}" class="flex flex-col items-center gap-0.5 py-2 text-xs font-medium text-ink/80">{% icon "qr-code" "size-5" %}{% translate "Tekshirish" %}</a>
+  <a href="#ariza" class="m-1.5 flex flex-col items-center justify-center gap-0.5 rounded-md bg-signal py-1.5 text-xs font-semibold text-ink">{% icon "send" "size-5" %}{% translate "Ariza" %}</a>
+</nav>

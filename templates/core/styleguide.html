@@ -1,0 +1,114 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% translate "Dizayn tizimi" %}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block content %}
+{% translate "Dizayn tizimi" as t %}{% translate "Komponentlar, ranglar, ikonkalar va illyustratsiyalar. Faqat xodimlar uchun." as l %}
+{% include "components/page_hero.html" with title=t lead=l breadcrumbs=styleguide_crumbs illustration="gauge-dial" %}
+
+<div class="container-page space-y-16 py-14">
+  <section>
+    <h2 class="text-2xl">{% translate "Ranglar" %}</h2>
+    <ul class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
+      {% for name, hex in palette %}
+        <li class="card overflow-hidden">
+          <div class="h-16 border-b border-line {% cycle 'bg-paper' 'bg-surface' 'bg-ink' 'bg-muted' 'bg-line' 'bg-accent' 'bg-accent-soft' 'bg-signal' 'bg-ok' 'bg-warn' 'bg-danger' %}"></div>
+          <p class="px-3 pt-2 text-sm font-semibold">{{ name }}</p><p class="px-3 pb-2 text-xs text-muted tabular">{{ hex }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="text-2xl">{% translate "Tipografiya" %}</h2>
+    <div class="mt-6 space-y-3">
+      <p class="text-5xl font-semibold tracking-tight">Aa Бб Ўў Ққ Ғғ Ҳҳ — O‘zbekiston</p>
+      <p class="text-lg text-muted">{% translate "Tez qo'ng'ir tulki dangasa it ustidan sakradi." %} Тез қўнғир тулки. Быстрая бурая лиса.</p>
+      <p class="readout text-4xl">1 234 567 · 0123456789</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-2xl">{% translate "Tugmalar va belgilar" %}</h2>
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <a href="#" class="btn btn-signal btn-lg">{% translate "Ariza qoldirish" %}{% icon "arrow-right" "size-5" %}</a>
+      <a href="#" class="btn btn-primary">{% icon "download" "size-4" %}{% translate "Yuklab olish" %}</a>
+      <a href="#" class="btn btn-outline">{% icon "qr-code" "size-4" %}{% translate "Sertifikatni tekshirish" %}</a>
+      <a href="#" class="btn btn-ghost">{% translate "Batafsil" %}</a>
+      <button type="button" class="btn btn-primary" disabled>{% translate "Faol emas" %}</button>
+    </div>
+    <div class="mt-6 flex flex-wrap gap-3">
+      {% translate "Amal qiladi" as ok %}{% translate "Muddati o'tgan" as warn %}{% translate "Bekor qilingan" as no %}{% translate "Yangi" as new %}
+      {% include "components/status_badge.html" with status="ok" label=ok %}
+      {% include "components/status_badge.html" with status="warn" label=warn %}
+      {% include "components/status_badge.html" with status="danger" label=no %}
+      {% include "components/status_badge.html" with status="accent" label=new %}
+    </div>
+    <div class="mt-6 grid gap-4 lg:grid-cols-3">
+      {% translate "Haqiqiy — amal qiladi" as l1 %}{% translate "Muddati o'tgan" as l2 %}{% translate "Bekor qilingan" as l3 %}
+      {% include "components/status_badge.html" with status="ok" label=l1 large=True %}
+      {% include "components/status_badge.html" with status="warn" label=l2 large=True %}
+      {% include "components/status_badge.html" with status="danger" label=l3 large=True %}
+    </div>
+  </section>
+
+  <section>
+    {% translate "Kicker" as k %}{% translate "Bo'lim sarlavhasi" as t %}{% translate "Bo'lim izohi bir-ikki qatordan iborat bo'ladi." as s %}{% translate "Barchasi" as a %}
+    {% include "components/section_header.html" with kicker=k title=t subtitle=s action_href="#" action_label=a %}
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {% translate "Uskunalarni tekshirish" as c1 %}{% translate "Ko'rik, o'lchovlar, sinovlar va dalolatnoma." as d1 %}
+      {% translate "Kim uchun" as m1 %}{% translate "Davriylik" as m2 %}{% translate "Sanoat korxonalari" as v1 %}{% translate "Yiliga 1 marta" as v2 %}
+      {% include "components/card.html" with icon="gauge" title=c1 text=d1 href="#" %}
+      {% include "components/card.html" with icon="graduation-cap" title=c1 text=d1 %}
+      <div class="card flex h-full flex-col p-6">
+        <span class="grid size-11 place-items-center rounded-md bg-accent-soft text-accent">{% icon "badge-check" "size-5" %}</span>
+        <h3 class="mt-5 text-lg">{{ c1 }}</h3>
+        <dl class="mt-5 grid grid-cols-2 gap-4 rounded-md bg-paper p-4 text-sm">
+          <div><dt class="text-muted">{{ m1 }}</dt><dd class="mt-0.5 font-semibold">{{ v1 }}</dd></div>
+          <div><dt class="text-muted">{{ m2 }}</dt><dd class="mt-0.5 font-semibold">{{ v2 }}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="rounded-lg bg-ink p-8">
+    <div class="grid grid-cols-2 gap-8 lg:grid-cols-4">
+      {% translate "yillik tajriba" as s1 %}{% translate "tekshirilgan uskuna" as s2 %}
+      {% include "components/stat.html" with value="15" suffix="+" label=s1 dark=True %}
+      {% include "components/stat.html" with value="2 400" suffix="+" label=s2 dark=True %}
+      {% include "components/stat.html" with value="98" suffix="%" label=s1 dark=True %}
+      {% include "components/stat.html" with value="14" label=s2 dark=True %}
+    </div>
+  </section>
+
+  <section class="grid gap-10 lg:grid-cols-2">
+    <div>
+      <h2 class="text-2xl">{% translate "Forma" %}</h2>
+      <form method="post" class="card mt-6 space-y-5 p-6" novalidate>
+        {% csrf_token %}
+        {% for field in form %}<div>{% include "components/form_field.html" with field=field %}</div>{% endfor %}
+        <button type="submit" class="btn btn-signal btn-lg w-full">{% translate "Yuborish" %}</button>
+      </form>
+    </div>
+    <div>
+      <h2 class="text-2xl">{% translate "Savol-javob" %}</h2>
+      <div class="mt-6">{% include "components/accordion.html" with items=faq_demo %}</div>
+      <h2 class="mt-10 text-2xl">{% translate "Sahifalash" %}</h2>
+      {% include "components/pagination.html" with page_obj=page_obj %}
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-2xl">{% translate "Illyustratsiyalar" %}</h2>
+    <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {% for name in illustrations %}<li class="card overflow-hidden"><div class="bg-paper">{% illustration name cls="h-auto w-full" %}</div><p class="border-t border-line px-4 py-2 text-sm text-muted">{{ name }}.svg</p></li>{% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="text-2xl">{% translate "Ikonkalar" %} <span class="text-base font-normal text-muted">Lucide</span></h2>
+    <ul class="mt-6 grid grid-cols-4 gap-3 sm:grid-cols-8 lg:grid-cols-12">
+      {% for name in icons %}<li class="card flex flex-col items-center gap-2 p-3 text-center">{% icon name "size-6 text-ink" %}<span class="text-[10px] leading-tight text-muted break-all">{{ name }}</span></li>{% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

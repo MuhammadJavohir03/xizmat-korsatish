@@ -23,6 +23,9 @@ APOSTROPHES = "'ʻʼ‘’`´"
 
 # Uzun birikmalar oldin.
 MULTI = [
+    # Ruschadan o'zlashgan so'zlar: -tsiya → -ция (attestatsiya → аттестация)
+    ("tsiya", "ция"),
+    ("tsion", "цион"),
     ("o'", "ў"),
     ("g'", "ғ"),
     ("sh", "ш"),
@@ -63,7 +66,11 @@ SINGLE = {
 VOWELS_CYR = set("аеёиоуўэюя")
 
 # O'zgarmaydigan bo'laklar: o'rinbosarlar, HTML teglar, HTML entity'lar, URL'lar.
-PROTECTED = re.compile(r"(%\([^)]+\)[sdif]|%[sdif]|\{[^}]*\}|<[^>]+>|&[a-z#0-9]+;|https?://\S+)")
+PROTECTED = re.compile(
+    r"(%\([^)]+\)[sdif]|%[sdif]|\{[^}]*\}|<[^>]+>|&[a-z#0-9]+;|https?://\S+"
+    # Lotin qisqartmalari va o'lchov birliklari o'zgarmaydi: QR, PDF, ISO, SHA-256, mm
+    r"|\b[A-Z][A-Z0-9-]*[A-Z0-9]\b|\bmm\b|\bkm\b)"
+)
 
 
 def _match_case(src: str, dst: str) -> str:

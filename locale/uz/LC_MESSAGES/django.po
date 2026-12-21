@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 12:22+0500\n"
+"POT-Creation-Date: 2026-12-21 12:47+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,19 +18,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: .\apps\accounts\admin.py:27
+#: .\apps\accounts\admin.py:34
 msgid "Shaxsiy ma'lumotlar"
 msgstr ""
 
-#: .\apps\accounts\admin.py:31
+#: .\apps\accounts\admin.py:38
 msgid "Rollar va huquqlar"
 msgstr ""
 
-#: .\apps\accounts\admin.py:43
+#: .\apps\accounts\admin.py:50
 msgid "Muhim sanalar"
 msgstr ""
 
-#: .\apps\accounts\admin.py:46
+#: .\apps\accounts\admin.py:53
 msgid "F.I.Sh."
 msgstr ""
 
@@ -71,51 +71,551 @@ msgstr ""
 msgid "Sayt sozlamalari"
 msgstr ""
 
+#: .\apps\core\context_processors.py:8
+msgid "Kompaniya nomi"
+msgstr ""
+
+#: .\apps\core\context_processors.py:9
+msgid "Texnik tekshiruv, o'qitish va sertifikatlash"
+msgstr ""
+
+#: .\apps\core\context_processors.py:14
+msgid "Toshkent shahri"
+msgstr ""
+
+#: .\apps\core\context_processors.py:15
+msgid "Du–Ju 9:00–18:00"
+msgstr ""
+
+#: .\apps\core\context_processors.py:16
+msgid "Akkreditatsiya guvohnomasi № ——"
+msgstr ""
+
+#: .\apps\core\forms.py:8
+msgid "Ismingiz"
+msgstr ""
+
+#: .\apps\core\forms.py:10
+msgid "Telefon"
+msgstr ""
+
+#: .\apps\core\forms.py:10
+msgid "Masalan: +998 90 123-45-67"
+msgstr ""
+
+#: .\apps\core\forms.py:13
+msgid "Sizni nima qiziqtiradi?"
+msgstr ""
+
+#: .\apps\core\forms.py:15
+msgid "Tanlang"
+msgstr ""
+
+#: .\apps\core\forms.py:16 .\templates\core\styleguide.html:58
+msgid "Uskunalarni tekshirish"
+msgstr ""
+
+#: .\apps\core\forms.py:17
+msgid "O'qitish"
+msgstr ""
+
+#: .\apps\core\forms.py:18
+msgid "Sertifikat"
+msgstr ""
+
+#: .\apps\core\forms.py:21
+msgid "Xabar"
+msgstr ""
+
+#: .\apps\core\forms.py:22
+msgid "Shaxsiy ma'lumotlarimni qayta ishlashga roziman"
+msgstr ""
+
+#: .\apps\core\navigation.py:38 .\apps\core\navigation.py:72
+msgid "Xizmatlar"
+msgstr ""
+
+#: .\apps\core\navigation.py:41 .\apps\core\navigation.py:74
+#: .\apps\core\views.py:29
+msgid "Uskunalarni texnik tekshirish"
+msgstr ""
+
+#: .\apps\core\navigation.py:42
+msgid "Kolonnalar, bosim idishlari, qozonlar"
+msgstr ""
+
+#: .\apps\core\navigation.py:43 .\apps\core\navigation.py:75
+#: .\apps\core\views.py:34
+msgid "Xodimlarni o'qitish"
+msgstr ""
+
+#: .\apps\core\navigation.py:44
+msgid "Mehnat muhofazasi va sanoat xavfsizligi"
+msgstr ""
+
+#: .\apps\core\navigation.py:45 .\apps\core\navigation.py:76
+msgid "Sertifikatlash"
+msgstr ""
+
+#: .\apps\core\navigation.py:46
+msgid "QR kodli sertifikatlar reyestri"
+msgstr ""
+
+#: .\apps\core\navigation.py:47 .\apps\core\navigation.py:77
+msgid "Ish joylarini attestatsiya"
+msgstr ""
+
+#: .\apps\core\navigation.py:48
+msgid "Mehnat sharoitlarini baholash"
+msgstr ""
+
+#: .\apps\core\navigation.py:51
+msgid "O'quv kurslari"
+msgstr ""
+
+#: .\apps\core\navigation.py:52 .\apps\core\navigation.py:88
+msgid "Qonunchilik"
+msgstr ""
+
+#: .\apps\core\navigation.py:53 .\apps\core\navigation.py:89
+msgid "Blog"
+msgstr ""
+
+#: .\apps\core\navigation.py:55
+msgid "Kompaniya"
+msgstr ""
+
+#: .\apps\core\navigation.py:58 .\apps\core\navigation.py:84
+msgid "Biz haqimizda"
+msgstr ""
+
+#: .\apps\core\navigation.py:59 .\apps\core\navigation.py:85
+msgid "Litsenziyalar"
+msgstr ""
+
+#: .\apps\core\navigation.py:60 .\apps\core\navigation.py:86
+msgid "Mijozlar"
+msgstr ""
+
+#: .\apps\core\navigation.py:61 .\templates\partials\footer.html:51
+msgid "Hududlar"
+msgstr ""
+
+#: .\apps\core\navigation.py:62 .\apps\core\navigation.py:90
+#: .\templates\core\styleguide.html:93
+msgid "Savol-javob"
+msgstr ""
+
+#: .\apps\core\navigation.py:65 .\templates\partials\footer.html:39
+msgid "Kontaktlar"
+msgstr ""
+
+#: .\apps\core\navigation.py:78
+msgid "Narx kalkulyatori"
+msgstr ""
+
+#: .\apps\core\navigation.py:82
+msgid "Ma'lumot"
+msgstr ""
+
+#: .\apps\core\navigation.py:87 .\templates\404.html:12
+#: .\templates\core\home.html:21 .\templates\core\styleguide.html:35
+#: .\templates\partials\header.html:56 .\templates\partials\mobile_menu.html:26
+msgid "Sertifikatni tekshirish"
+msgstr ""
+
+#: .\apps\core\navigation.py:98
+msgid "Maxfiylik siyosati"
+msgstr ""
+
+#: .\apps\core\navigation.py:99
+msgid "Foydalanish shartlari"
+msgstr ""
+
+#: .\apps\core\navigation.py:100
+msgid "Ommaviy oferta"
+msgstr ""
+
+#: .\apps\core\views.py:16
+msgid "Kolonna, bosim idishi, qozon va kompressorlar"
+msgstr ""
+
+#: .\apps\core\views.py:17
+msgid "Mehnat muhofazasi va sanoat xavfsizligi kurslari"
+msgstr ""
+
+#: .\apps\core\views.py:18
+msgid "Har bir sertifikat reyestrda va QR kod bilan"
+msgstr ""
+
+#: .\apps\core\views.py:19
+msgid "O'zbekistonning barcha hududlarida"
+msgstr ""
+
+#: .\apps\core\views.py:22 .\templates\core\styleguide.html:75
+msgid "yillik tajriba"
+msgstr ""
+
+#: .\apps\core\views.py:23 .\templates\core\styleguide.html:75
+msgid "tekshirilgan uskuna"
+msgstr ""
+
+#: .\apps\core\views.py:24
+msgid "o'qitilgan xodim"
+msgstr ""
+
+#: .\apps\core\views.py:25
+msgid "hududda ishlaymiz"
+msgstr ""
+
+#: .\apps\core\views.py:30
+msgid ""
+"Kolonnalar, bosim idishlari, qozonlar, kompressorlar va quvurlar: ko'rik, "
+"o'lchovlar, sinovlar va dalolatnoma."
+msgstr ""
+
+#: .\apps\core\views.py:35
+msgid ""
+"Mehnat muhofazasi, sanoat va yong'in xavfsizligi kurslari: oflayn va onlayn "
+"guruhlar, imtihon bilan."
+msgstr ""
+
+#: .\apps\core\views.py:39
+msgid "Sertifikat berish"
+msgstr ""
+
+#: .\apps\core\views.py:40
+msgid ""
+"O'qishni tugatgan xodimga va tekshiruvdan o'tgan uskunaga: reyestr raqami va "
+"QR kod bilan."
+msgstr ""
+
+#: .\apps\core\views.py:45
+msgid "Sertifikatdagi QR kodni skanerlang"
+msgstr ""
+
+#: .\apps\core\views.py:46
+msgid "Ochilgan sahifa manzili shu sayt ekanini tekshiring"
+msgstr ""
+
+#: .\apps\core\views.py:47
+msgid "Holatni ko'ring: amal qiladi, muddati o'tgan yoki bekor qilingan"
+msgstr ""
+
+#: .\apps\core\views.py:63 .\templates\core\styleguide.html:2
+#: .\templates\core\styleguide.html:5
+msgid "Dizayn tizimi"
+msgstr ""
+
+#: .\apps\core\views.py:72
+msgid "Uskuna qancha vaqtda tekshiriladi?"
+msgstr ""
+
+#: .\apps\core\views.py:72
+msgid "Odatda 1–3 ish kuni. Muddat uskuna turi va hajmiga bog'liq."
+msgstr ""
+
+#: .\apps\core\views.py:73
+msgid "Sertifikat qancha muddat amal qiladi?"
+msgstr ""
+
+#: .\apps\core\views.py:73
+msgid "Kurs yoki tekshiruv turiga qarab: 12 oydan 36 oygacha."
+msgstr ""
+
 #: .\apps\panel\apps.py:8 .\templates\panel\index.html:2
 #: .\templates\panel\index.html:5
 msgid "Ichki panel"
 msgstr ""
 
-#: .\config\settings\base.py:200 .\config\settings\base.py:201
+#: .\config\settings\base.py:202 .\config\settings\base.py:203
 msgid "Boshqaruv paneli"
 msgstr ""
 
-#: .\templates\404.html:2 .\templates\404.html:4
+#: .\templates\404.html:2 .\templates\404.html:8
 msgid "Sahifa topilmadi"
 msgstr ""
 
-#: .\templates\404.html:5
+#: .\templates\404.html:9
+msgid "Manzil noto'g'ri yoki sahifa o'chirilgan bo'lishi mumkin."
+msgstr ""
+
+#: .\templates\404.html:11 .\templates\429.html:9
 msgid "Bosh sahifaga qaytish"
 msgstr ""
 
-#: .\templates\429.html:2 .\templates\429.html:4
+#: .\templates\429.html:2 .\templates\429.html:7
 msgid "Juda ko'p urinish"
 msgstr ""
 
-#: .\templates\429.html:5
+#: .\templates\429.html:8
 msgid "Bir daqiqadan keyin qayta urinib ko'ring."
 msgstr ""
 
-#: .\templates\base.html:7
-msgid "Mehnat muhofazasi va sanoat xavfsizligi"
+#: .\templates\base.html:21
+msgid "Asosiy mazmunga o'tish"
 msgstr ""
 
-#: .\templates\base.html:14
+#: .\templates\components\breadcrumb.html:2
+msgid "Navigatsiya zanjiri"
+msgstr ""
+
+#: .\templates\components\breadcrumb.html:4 .\templates\partials\logo.html:2
 msgid "Bosh sahifa"
 msgstr ""
 
-#: .\templates\base.html:24
-msgid "Kirish"
+#: .\templates\components\card.html:11 .\templates\core\styleguide.html:36
+msgid "Batafsil"
 msgstr ""
 
-#: .\templates\core\home.html:3
+#: .\templates\components\language_switcher.html:14
+msgid "Tilni tanlash"
+msgstr ""
+
+#: .\templates\components\pagination.html:3
+msgid "Sahifalar"
+msgstr ""
+
+#: .\templates\components\pagination.html:4
+msgid "Oldingi"
+msgstr ""
+
+#: .\templates\components\pagination.html:13
+msgid "Keyingi"
+msgstr ""
+
+#: .\templates\core\home.html:2
 msgid "Uskunalarni texnik tekshirish, xodimlarni o'qitish va sertifikatlash"
 msgstr ""
 
-#: .\templates\core\home.html:4
-msgid "Sayt ishlab chiqilmoqda."
+#: .\templates\core\home.html:14
+msgid "Uskunalarni tekshirish,"
+msgstr ""
+
+#: .\templates\core\home.html:15
+msgid "xodimlarni o'qitish"
+msgstr ""
+
+#: .\templates\core\home.html:16
+msgid "va sertifikatlash"
+msgstr ""
+
+#: .\templates\core\home.html:18
+msgid ""
+"Kolonnalar, bosim idishlari va boshqa sanoat uskunalarini texnik "
+"tekshiramiz, xodimlarni o'qitamiz va QR kod bilan tekshiriladigan sertifikat "
+"beramiz."
+msgstr ""
+
+#: .\templates\core\home.html:20 .\templates\core\styleguide.html:33
+#: .\templates\partials\header.html:57
+msgid "Ariza qoldirish"
+msgstr ""
+
+#: .\templates\core\home.html:33
+msgid "Yaroqli"
+msgstr ""
+
+#: .\templates\core\home.html:33
+msgid "Keyingi tekshiruv: 2027"
+msgstr ""
+
+#: .\templates\core\home.html:39
+msgid "Raqamlarda"
+msgstr ""
+
+#: .\templates\core\home.html:48
+msgid "Yo'nalishlar"
+msgstr ""
+
+#: .\templates\core\home.html:48
+msgid "Uchta asosiy yo'nalish"
+msgstr ""
+
+#: .\templates\core\home.html:48
+msgid ""
+"Tekshiruvdan sertifikatgacha: hammasi bitta tashkilotda va bitta reyestrda."
+msgstr ""
+
+#: .\templates\core\home.html:68
+msgid "Sertifikat reyestri"
+msgstr ""
+
+#: .\templates\core\home.html:69
+msgid "Sertifikatning haqiqiyligini tekshiring"
+msgstr ""
+
+#: .\templates\core\home.html:70
+msgid ""
+"Sertifikatdagi QR kodni telefon kamerasi bilan skanerlang yoki raqamini "
+"kiriting. Natija shu saytda ko'rsatiladi."
+msgstr ""
+
+#: .\templates\core\home.html:76
+msgid "Tekshirish sahifasi S bosqichida ishga tushadi."
+msgstr ""
+
+#: .\templates\core\styleguide.html:5
+msgid ""
+"Komponentlar, ranglar, ikonkalar va illyustratsiyalar. Faqat xodimlar uchun."
+msgstr ""
+
+#: .\templates\core\styleguide.html:10
+msgid "Ranglar"
+msgstr ""
+
+#: .\templates\core\styleguide.html:22
+msgid "Tipografiya"
+msgstr ""
+
+#: .\templates\core\styleguide.html:25
+msgid "Tez qo'ng'ir tulki dangasa it ustidan sakradi."
+msgstr ""
+
+#: .\templates\core\styleguide.html:31
+msgid "Tugmalar va belgilar"
+msgstr ""
+
+#: .\templates\core\styleguide.html:34
+msgid "Yuklab olish"
+msgstr ""
+
+#: .\templates\core\styleguide.html:37
+msgid "Faol emas"
+msgstr ""
+
+#: .\templates\core\styleguide.html:40
+msgid "Amal qiladi"
+msgstr ""
+
+#: .\templates\core\styleguide.html:40 .\templates\core\styleguide.html:47
+msgid "Muddati o'tgan"
+msgstr ""
+
+#: .\templates\core\styleguide.html:40 .\templates\core\styleguide.html:47
+msgid "Bekor qilingan"
+msgstr ""
+
+#: .\templates\core\styleguide.html:40
+msgid "Yangi"
+msgstr ""
+
+#: .\templates\core\styleguide.html:47
+msgid "Haqiqiy — amal qiladi"
+msgstr ""
+
+#: .\templates\core\styleguide.html:55
+msgid "Kicker"
+msgstr ""
+
+#: .\templates\core\styleguide.html:55
+msgid "Bo'lim sarlavhasi"
+msgstr ""
+
+#: .\templates\core\styleguide.html:55
+msgid "Bo'lim izohi bir-ikki qatordan iborat bo'ladi."
+msgstr ""
+
+#: .\templates\core\styleguide.html:55 .\templates\partials\header.html:42
+msgid "Barchasi"
+msgstr ""
+
+#: .\templates\core\styleguide.html:58
+msgid "Ko'rik, o'lchovlar, sinovlar va dalolatnoma."
+msgstr ""
+
+#: .\templates\core\styleguide.html:59
+msgid "Kim uchun"
+msgstr ""
+
+#: .\templates\core\styleguide.html:59
+msgid "Davriylik"
+msgstr ""
+
+#: .\templates\core\styleguide.html:59
+msgid "Sanoat korxonalari"
+msgstr ""
+
+#: .\templates\core\styleguide.html:59
+msgid "Yiliga 1 marta"
+msgstr ""
+
+#: .\templates\core\styleguide.html:85
+msgid "Forma"
+msgstr ""
+
+#: .\templates\core\styleguide.html:89
+msgid "Yuborish"
+msgstr ""
+
+#: .\templates\core\styleguide.html:95
+msgid "Sahifalash"
+msgstr ""
+
+#: .\templates\core\styleguide.html:101
+msgid "Illyustratsiyalar"
+msgstr ""
+
+#: .\templates\core\styleguide.html:108
+msgid "Ikonkalar"
 msgstr ""
 
 #: .\templates\panel\index.html:6
 msgid "Xodimlar, loyihalar va hisobotlar bo'limi tez orada ishga tushadi."
+msgstr ""
+
+#: .\templates\partials\footer.html:7 .\templates\partials\mobile_bar.html:6
+msgid "Ariza"
+msgstr ""
+
+#: .\templates\partials\footer.html:8
+msgid "Tekshiruv yoki o'qitish kerakmi?"
+msgstr ""
+
+#: .\templates\partials\footer.html:9
+msgid ""
+"Ariza qoldiring: mutaxassis ish kuni davomida bog'lanib, muddat va narxni "
+"aniqlashtiradi."
+msgstr ""
+
+#: .\templates\partials\footer.html:25
+msgid ""
+"Sanoat uskunalarini texnik tekshirish, xodimlarni o'qitish va QR kodli "
+"sertifikatlar berish."
+msgstr ""
+
+#: .\templates\partials\footer.html:59
+msgid "Barcha huquqlar himoyalangan."
+msgstr ""
+
+#: .\templates\partials\footer.html:62
+msgid "Kirish"
+msgstr ""
+
+#: .\templates\partials\header.html:18
+msgid "Asosiy menyu"
+msgstr ""
+
+#: .\templates\partials\header.html:58
+msgid "Qo‘ng‘iroq qilish"
+msgstr ""
+
+#: .\templates\partials\header.html:60
+msgid "Menyu"
+msgstr ""
+
+#: .\templates\partials\mobile_bar.html:3
+msgid "Tezkor amallar"
+msgstr ""
+
+#: .\templates\partials\mobile_bar.html:4
+msgid "Qo‘ng‘iroq"
+msgstr ""
+
+#: .\templates\partials\mobile_bar.html:5
+msgid "Tekshirish"
+msgstr ""
+
+#: .\templates\partials\mobile_menu.html:4
+msgid "Mobil menyu"
 msgstr ""

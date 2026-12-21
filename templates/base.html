@@ -1,28 +1,32 @@
-{% load i18n static %}<!DOCTYPE html>
+{% load i18n static ui %}<!DOCTYPE html>
 {% get_current_language as LANGUAGE_CODE %}
-<html lang="{% if LANGUAGE_CODE == 'oz' %}uz-Cyrl{% elif LANGUAGE_CODE == 'uz' %}uz-Latn{% else %}{{ LANGUAGE_CODE }}{% endif %}">
+<html lang="{{ LANGUAGE_CODE|html_lang }}" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{% translate "Mehnat muhofazasi va sanoat xavfsizligi" %}{% endblock %}</title>
+  <title>{% block title %}{{ company.name }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ company.tagline }}{% endblock %}">
   {% block meta %}{% endblock %}
-  {# Dizayn tizimi (Tailwind) b) bosqichida ulanadi. #}
+  <meta name="theme-color" content="#F6F5F1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false,"allowScriptTags":false,"historyCacheSize":0}'>
+  <link rel="preload" href="{% static 'fonts/inter-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <link rel="icon" href="{% static 'img/logo-mark.svg' %}" type="image/svg+xml">
+  <script src="{% static 'js/app.js' %}" defer></script>
+  <script src="{% static 'js/vendor/alpine-csp.min.js' %}" defer></script>
+  <script src="{% static 'js/vendor/htmx.min.js' %}" defer></script>
 </head>
-<body>
-  {% block header %}
-  <header>
-    <a href="{% url 'core:home' %}">{% translate "Bosh sahifa" %}</a>
-    {% include "components/language_switcher.html" %}
-  </header>
-  {% endblock %}
+<body class="min-h-dvh flex flex-col pb-16 lg:pb-0 {% block body_class %}{% endblock %}">
+  <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] btn btn-primary">{% translate "Asosiy mazmunga o'tish" %}</a>
 
-  <main id="content">{% block content %}{% endblock %}</main>
+  {% block header %}{% include "partials/header.html" %}{% endblock %}
 
-  {% block footer %}
-  <footer>
-    {# "Kirish" faqat xodimlar uchun, footer'da. #}
-    <a href="{% url 'admin:index' %}" rel="nofollow">{% translate "Kirish" %}</a>
-  </footer>
-  {% endblock %}
+  <main id="content" class="flex-1" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}{% include "partials/footer.html" %}{% endblock %}
+  {% block mobile_bar %}{% include "partials/mobile_bar.html" %}{% endblock %}
 </body>
 </html>

@@ -1,0 +1,11 @@
+{% load ui %}{# with kicker title subtitle action_href action_label center dark id #}
+<div class="flex flex-col gap-6 {% if center %}items-center text-center{% else %}md:flex-row md:items-end md:justify-between{% endif %}">
+  <div class="max-w-2xl">
+    {% if kicker %}<p class="kicker{% if dark %} text-accent-bright{% endif %}">{{ kicker }}</p>{% endif %}
+    <h2{% if id %} id="{{ id }}"{% endif %} class="mt-3 text-3xl sm:text-4xl{% if dark %} text-white{% endif %}">{{ title }}</h2>
+    {% if subtitle %}<p class="mt-4 text-lg leading-8 {% if dark %}text-white/70{% else %}text-muted{% endif %}">{{ subtitle }}</p>{% endif %}
+  </div>
+  {% if action_href %}
+    <a href="{{ action_href }}" class="btn {% if dark %}btn-on-dark{% else %}btn-outline{% endif %} shrink-0">{{ action_label }}{% icon "arrow-right" "size-4" %}</a>
+  {% endif %}
+</div>

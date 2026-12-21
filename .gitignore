@@ -18,7 +18,6 @@ db.sqlite3-journal
 
 # Frontend
 node_modules/
-static/css/main.css
 
 # Zaxira nusxalar
 /backups/
@@ -28,3 +27,4 @@ static/css/main.css
 .idea/
 Thumbs.db
 .DS_Store
+static/js/vendor/.built

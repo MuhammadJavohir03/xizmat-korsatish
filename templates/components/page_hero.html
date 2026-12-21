@@ -1,0 +1,12 @@
+{% load ui %}{# Ichki sahifa sarlavhasi: with title lead breadcrumbs illustration image #}
+<section class="relative overflow-hidden border-b border-line">
+  <div class="bg-grid pointer-events-none absolute inset-0 mask-fade-b" aria-hidden="true"></div>
+  <div class="container-page relative grid gap-8 py-10 sm:py-14 {% if illustration %}lg:grid-cols-[1.3fr_1fr] lg:items-center{% endif %}">
+    <div>
+      {% include "components/breadcrumb.html" with items=breadcrumbs %}
+      <h1 class="mt-5 text-4xl sm:text-5xl">{{ title }}</h1>
+      {% if lead %}<p class="mt-5 max-w-2xl text-lg leading-8 text-muted">{{ lead }}</p>{% endif %}
+    </div>
+    {% if illustration %}<div class="hidden lg:block">{% illustration illustration image=image cls="w-full h-auto" eager=True %}</div>{% endif %}
+  </div>
+</section>

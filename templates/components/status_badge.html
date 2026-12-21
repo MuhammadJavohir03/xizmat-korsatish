@@ -1,0 +1,9 @@
+{% load ui %}{# with status="ok|warn|danger|accent" label large #}
+{% if large %}
+  <div class="flex items-center gap-4 rounded-lg border-2 p-5 {% if status == 'ok' %}border-ok bg-ok-soft text-ok{% elif status == 'warn' %}border-warn bg-warn-soft text-warn{% else %}border-danger bg-danger-soft text-danger{% endif %}" role="status">
+    {% if status == "ok" %}{% icon "circle-check" "size-10" stroke="2" %}{% elif status == "warn" %}{% icon "triangle-alert" "size-10" stroke="2" %}{% else %}{% icon "circle-x" "size-10" stroke="2" %}{% endif %}
+    <p class="text-xl font-bold tracking-tight uppercase sm:text-2xl">{{ label }}</p>
+  </div>
+{% else %}
+  <span class="badge badge-{{ status|default:'accent' }}">{{ label }}</span>
+{% endif %}

@@ -1,0 +1,12 @@
+{% load ui %}{# Xususiyat kartochkasi: with icon title text href meta (ro'yxat: [(label, qiymat)]) #}
+{% if href %}<a href="{{ href }}" class="card-link group flex h-full flex-col p-6">{% else %}<div class="card flex h-full flex-col p-6">{% endif %}
+  {% if icon %}<span class="grid size-11 place-items-center rounded-md bg-accent-soft text-accent">{% icon icon "size-5" %}</span>{% endif %}
+  <h3 class="{% if icon %}mt-5 {% endif %}text-lg">{{ title }}</h3>
+  {% if text %}<p class="mt-2 leading-7 text-muted">{{ text }}</p>{% endif %}
+  {% if meta %}
+    <dl class="mt-5 grid grid-cols-2 gap-4 rounded-md bg-paper p-4 text-sm">
+      {% for label, value in meta %}<div><dt class="text-muted">{{ label }}</dt><dd class="mt-0.5 font-semibold">{{ value }}</dd></div>{% endfor %}
+    </dl>
+  {% endif %}
+  {% if href %}<span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-accent">{{ link_label|default:_("Batafsil") }}{% icon "arrow-right" "size-4 transition-transform group-hover:translate-x-0.5" %}</span>{% endif %}
+{% if href %}</a>{% else %}</div>{% endif %}

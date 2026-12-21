@@ -24,8 +24,8 @@ def test_root_redirects_to_language_prefix(client):
 
 @pytest.mark.django_db
 def test_html_lang_attribute_for_cyrillic(client):
-    assert b'<html lang="uz-Cyrl">' in client.get("/oz/").content
-    assert b'<html lang="uz-Latn">' in client.get("/uz/").content
+    assert b'<html lang="uz-Cyrl"' in client.get("/oz/").content
+    assert b'<html lang="uz-Latn"' in client.get("/uz/").content
 
 
 def test_oz_language_info_registered():
@@ -78,9 +78,9 @@ def test_staff_can_log_into_admin(client, staff_user):
 @pytest.mark.django_db
 def test_login_link_is_in_footer(client):
     html = client.get("/uz/").content.decode()
-    footer = html.split("<footer>")[1]
+    before, footer = html.split("<footer", 1)
     assert reverse("admin:index") in footer
-    assert reverse("admin:index") not in html.split("<footer>")[0]
+    assert reverse("admin:index") not in before
 
 
 # --- Xavfsizlik sarlavhalari ----------------------------------------------------

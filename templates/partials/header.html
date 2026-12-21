@@ -1,0 +1,68 @@
+{% load i18n ui %}
+{# Yuqori ingichka panel: faqat katta ekranda. #}
+<div class="hidden lg:block bg-ink text-white/75 text-xs">
+  <div class="container-page flex h-9 items-center justify-between gap-6">
+    <p class="flex items-center gap-2">{% icon "badge-check" "size-4 text-accent-bright" %}<span>{{ company.accreditation }}</span></p>
+    <div class="flex items-center gap-6">
+      <span class="flex items-center gap-1.5">{% icon "clock" "size-3.5" %}{{ company.work_hours }}</span>
+      <a href="mailto:{{ company.email }}" class="flex items-center gap-1.5 hover:text-white">{% icon "mail" "size-3.5" %}{{ company.email }}</a>
+    </div>
+  </div>
+</div>
+
+<header class="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/80" x-data="mobileMenu" @keydown.escape.window="close">
+  <div class="container-page flex h-16 items-center gap-4 lg:h-[4.5rem]">
+    {% include "partials/logo.html" %}
+
+    {# Asosiy menyu: katta ekran #}
+    <nav class="ml-6 hidden xl:block" aria-label="{% translate 'Asosiy menyu' %}">
+      <ul class="flex items-center gap-1">
+        {% for item in main_menu %}
+          {% if item.children %}
+            <li class="relative" x-data="disclosure" @click.outside="close" @keydown.escape="closeAndFocus">
+              <button type="button" x-ref="button" class="flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-ink/80 hover:bg-ink/5 hover:text-ink" @click="toggle" :aria-expanded="open" aria-haspopup="true">
+                {{ item.label }}{% icon "chevron-down" "size-4 transition-transform" %}
+              </button>
+              <div x-show="open" x-cloak x-transition.opacity.duration.150ms class="absolute left-0 top-full mt-2 w-80 rounded-lg border border-line bg-surface p-2 shadow-pop">
+                <ul>
+                  {% for child in item.children %}
+                    <li>
+                      <a href="{{ child.url }}" class="flex gap-3 rounded-md p-3 hover:bg-paper">
+                        {% if child.icon %}<span class="mt-0.5 grid size-8 place-items-center rounded-md bg-accent-soft text-accent">{% icon child.icon "size-4" %}</span>{% endif %}
+                        <span>
+                          <span class="block text-sm font-semibold text-ink">{{ child.label }}</span>
+                          {% if child.hint %}<span class="mt-0.5 block text-xs leading-5 text-muted">{{ child.hint }}</span>{% endif %}
+                        </span>
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+                {% if item.url_name and not item.pending %}
+                  <a href="{{ item.url }}" class="mt-1 flex items-center justify-between border-t border-line-soft px-3 pt-3 pb-1 text-sm font-semibold text-accent hover:text-accent-dark">
+                    {% translate "Barchasi" %}{% icon "arrow-right" "size-4" %}
+                  </a>
+                {% endif %}
+              </div>
+            </li>
+          {% else %}
+            <li><a href="{{ item.url }}" class="block whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-ink/80 hover:bg-ink/5 hover:text-ink{% if request.path == item.url %} text-ink{% endif %}"{% if request.path == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2">
+      {% include "components/language_switcher.html" with compact=True %}
+      <a href="{{ verify_url }}" class="btn btn-outline hidden px-2.5 md:inline-flex 2xl:px-4" title="{% translate 'Sertifikatni tekshirish' %}">{% icon "qr-code" "size-4" %}<span class="xl:sr-only 2xl:not-sr-only">{% translate "Sertifikatni tekshirish" %}</span></a>
+      <a href="#ariza" class="btn btn-signal hidden sm:inline-flex">{% translate "Ariza qoldirish" %}</a>
+      <a href="tel:{{ company.phone_href }}" class="btn btn-ghost px-2.5 xl:hidden" aria-label="{% translate 'Qo‘ng‘iroq qilish' %}">{% icon "phone" "size-5" %}</a>
+      <button type="button" x-ref="button" class="btn btn-ghost px-2.5 xl:hidden" @click="toggle" :aria-expanded="open" aria-controls="mobile-menu">
+        <span class="sr-only">{% translate "Menyu" %}</span>
+        <span x-show="!open">{% icon "menu" "size-6" %}</span>
+        <span x-show="open" x-cloak>{% icon "x" "size-6" %}</span>
+      </button>
+    </div>
+  </div>
+
+  {% include "partials/mobile_menu.html" %}
+</header>
