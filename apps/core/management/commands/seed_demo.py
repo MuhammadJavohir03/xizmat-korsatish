@@ -48,6 +48,7 @@ SERVICES = [
                 "Осмотр и испытание оборудования, работающего под давлением",
             ),
             tr("short_title", "Bosim ostidagi qurilmalar", "Оборудование под давлением"),
+            tr("menu_hint", "Idishlar, resiverlar, kolonnalar", "Сосуды, ресиверы, колонны"),
             tr(
                 "short_description",
                 "Bosim idishlari, resiverlar, kolonna apparatlari va quvurlarni tashqi va ichki ko'rikdan, "
@@ -107,6 +108,7 @@ SERVICES = [
         "fields": merge(
             tr("title", "Qozonlarni ko'rik va sinovdan o'tkazish", "Осмотр и испытание котлов"),
             tr("short_title", "Qozonlar", "Котлы"),
+            tr("menu_hint", "Bug' va suv isitish qozonlari", "Паровые и водогрейные котлы"),
             tr(
                 "short_description",
                 "Bug' va suv isitish qozonlari, ularning armaturasi va xavfsizlik asboblarini ko'rik va sinovdan "
@@ -168,6 +170,7 @@ SERVICES = [
                 "Осмотр и испытание грузоподъёмных сооружений",
             ),
             tr("short_title", "Yuk ko'tarish inshootlari", "Грузоподъёмные сооружения"),
+            tr("menu_hint", "Kranlar, ko'targichlar, tallar", "Краны, подъёмники, тали"),
             tr(
                 "short_description",
                 "Kranlar, ko'targichlar va yuk ilish moslamalarini to'liq texnik ko'rikdan, statik va dinamik "
@@ -227,6 +230,7 @@ SERVICES = [
                 "Повышение квалификации и переподготовка кадров",
             ),
             tr("short_title", "Xodimlarni o'qitish", "Обучение персонала"),
+            tr("menu_hint", "Malaka oshirish va sertifikat", "Повышение квалификации и сертификат"),
             tr(
                 "short_description",
                 "Xavfli ishlab chiqarish obyektlari xodimlarini o'qitamiz, imtihon olamiz va QR kod bilan "

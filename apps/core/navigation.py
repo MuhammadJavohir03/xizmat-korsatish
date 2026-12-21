@@ -38,15 +38,18 @@ class NavItem:
 
 
 def primary_services() -> list[tuple[str, str, str, str]]:
-    """Asosiy yo'nalishlar (Service.is_primary): (nomi, url, izoh, ikonka). Til bo'yicha keshlanadi."""
+    """Menyudagi xizmatlar: avval asosiy yo'nalishlar, keyin qolganlari. (nomi, url, izoh, ikonka).
+
+    Til bo'yicha keshlanadi; xizmat saqlanganda kesh tozalanadi (core.signals).
+    """
     key = f"core:menu:{get_language()}"
     items = cache.get(key)
     if items is None:
         from apps.services.models import Service
 
         items = [
-            (s.menu_title, s.get_absolute_url(), s.audience, s.icon or "gauge")
-            for s in Service.objects.active().filter(is_primary=True)
+            (s.menu_title, s.get_absolute_url(), s.menu_hint, s.icon or "gauge")
+            for s in Service.objects.active().order_by("-is_primary", "order", "pk")
         ]
         cache.set(key, items, 60 * 60)
     return items
@@ -57,13 +60,8 @@ def main_menu() -> list[NavItem]:
         NavItem(title, hint=hint, icon=icon, href=url)
         for title, url, hint, icon in primary_services()
     ]
-    services.append(
-        NavItem(
-            _("Barcha xizmatlar"), "services:list", _("Attestatsiya va boshqa xizmatlar"), "layers"
-        )
-    )
     return [
-        NavItem(_("Xizmatlar"), "services:list", children=services),
+        NavItem(_("Xizmatlar"), "services:list", hint=_("Xizmatlarimiz"), children=services),
         NavItem(_("O'quv kurslari"), "training:list"),
         NavItem(_("Qonunchilik"), "legislation:list"),
         NavItem(_("Blog"), "blog:list"),

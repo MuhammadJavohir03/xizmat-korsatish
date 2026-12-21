@@ -57,6 +57,7 @@ class ServiceAdmin(TranslatedAdmin):
                 "fields": [
                     "title",
                     "short_title",
+                    "menu_hint",
                     "slug",
                     "category",
                     "is_primary",

@@ -49,6 +49,12 @@ class Service(SeoMixin, OrderedModel, TimeStampedModel):
     short_title = models.CharField(
         _("qisqa nomi"), max_length=80, blank=True, help_text=_("Menyu va kartochkalar uchun.")
     )  # [T]
+    menu_hint = models.CharField(
+        _("menyu izohi"),
+        max_length=60,
+        blank=True,
+        help_text=_("Menyuda nom ostidagi qisqa izoh. Masalan: Idishlar, resiverlar, kolonnalar"),
+    )  # [T]
     short_description = models.TextField(_("qisqa tavsif"), blank=True)  # [T]
     description = models.TextField(_("batafsil tavsif"), blank=True)  # [T] HTML
     objects_text = models.TextField(

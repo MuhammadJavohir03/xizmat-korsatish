@@ -24,6 +24,7 @@ class ServiceTR(TranslationOptions):
         "title",
         "slug",
         "short_title",
+        "menu_hint",
         "short_description",
         "description",
         "objects_text",

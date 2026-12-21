@@ -14,6 +14,7 @@
                 {% for child in item.children %}
                   <li><a href="{{ child.url }}" class="flex items-center gap-3 rounded-md px-2 py-2.5 text-ink/85 hover:bg-ink/5">{% if child.icon %}{% icon child.icon "size-4 text-accent" %}{% endif %}{{ child.label }}</a></li>
                 {% endfor %}
+                {% if item.url_name == "services:list" %}<li><a href="{{ item.url }}" class="flex items-center gap-2 px-2 py-2.5 text-sm font-semibold text-accent">{% translate "Barcha xizmatlar" %}{% icon "arrow-right" "size-4" %}</a></li>{% endif %}
               </ul>
             </details>
           {% else %}

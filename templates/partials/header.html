@@ -23,23 +23,24 @@
               <button type="button" x-ref="button" class="flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-ink/80 hover:bg-ink/5 hover:text-ink" @click="toggle" :aria-expanded="open" aria-haspopup="true">
                 {{ item.label }}{% icon "chevron-down" "size-4 transition-transform" %}
               </button>
-              <div x-show="open" x-cloak x-transition.opacity.duration.150ms class="absolute left-0 top-full mt-2 w-80 rounded-lg border border-line bg-surface p-2 shadow-pop">
-                <ul>
+              <div x-show="open" x-cloak x-transition.opacity.duration.150ms class="absolute left-0 top-full mt-2 w-[22rem] rounded-lg border border-line bg-surface py-2 shadow-pop">
+                {% if item.hint %}<p class="border-b border-line-soft px-4 pt-1 pb-2.5 text-[11px] font-semibold tracking-wider text-muted uppercase">{{ item.hint }}</p>{% endif %}
+                <ul class="p-1.5">
                   {% for child in item.children %}
                     <li>
-                      <a href="{{ child.url }}" class="flex gap-3 rounded-md p-3 hover:bg-paper">
-                        {% if child.icon %}<span class="mt-0.5 grid size-8 place-items-center rounded-md bg-accent-soft text-accent">{% icon child.icon "size-4" %}</span>{% endif %}
-                        <span>
+                      <a href="{{ child.url }}" class="flex items-center gap-3 rounded-md px-2.5 py-2 hover:bg-paper{% if request.path == child.url %} bg-paper{% endif %}"{% if request.path == child.url %} aria-current="page"{% endif %}>
+                        {% if child.icon %}<span class="grid size-8 shrink-0 place-items-center rounded-md bg-accent-soft text-accent">{% icon child.icon "size-4" %}</span>{% endif %}
+                        <span class="min-w-0">
                           <span class="block text-sm font-semibold text-ink">{{ child.label }}</span>
-                          {% if child.hint %}<span class="mt-0.5 block text-xs leading-5 text-muted">{{ child.hint }}</span>{% endif %}
+                          {% if child.hint %}<span class="block truncate text-xs text-muted">{{ child.hint }}</span>{% endif %}
                         </span>
                       </a>
                     </li>
                   {% endfor %}
                 </ul>
                 {% if item.url_name and not item.pending %}
-                  <a href="{{ item.url }}" class="mt-1 flex items-center justify-between border-t border-line-soft px-3 pt-3 pb-1 text-sm font-semibold text-accent hover:text-accent-dark">
-                    {% translate "Barchasi" %}{% icon "arrow-right" "size-4" %}
+                  <a href="{{ item.url }}" class="flex items-center justify-between border-t border-line-soft px-4 pt-2.5 pb-0.5 text-sm font-semibold text-accent hover:text-accent-dark">
+                    {% if item.url_name == "services:list" %}{% translate "Barcha xizmatlar" %}{% else %}{% translate "Batafsil" %}{% endif %}{% icon "arrow-right" "size-4" %}
                   </a>
                 {% endif %}
               </div>
