@@ -81,6 +81,16 @@
 </section>
 {% endif %}
 
+{% if testimonials %}
+<section class="section">
+  <div class="container-page">
+    {% translate "Fikrlar" as k %}{% translate "Mijozlarimiz nima deydi" as t %}{% url "clients:list" as u %}{% translate "Mijozlar" as l %}
+    {% include "components/section_header.html" with kicker=k title=t action_href=u action_label=l %}
+    <div class="mt-10">{% include "clients/_testimonials.html" %}</div>
+  </div>
+</section>
+{% endif %}
+
 {% if guarantees %}
 <section class="section border-t border-line bg-surface">
   <div class="container-page">

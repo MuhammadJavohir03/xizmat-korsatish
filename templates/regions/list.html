@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% translate "Hududlar" %} — {{ company.name }}{% endblock %}
+{% block description %}{% translate "Uskunalarni ko'rik va sinovdan o'tkazish hamda xodimlarni o'qitish O'zbekistonning barcha hududlarida." %}{% endblock %}
+{% block content %}
+{% translate "Hududlar" as t %}{% translate "Mutaxassislarimiz korxonangizga chiqib ishlaydi. Hududni tanlang: shu hudud bo'yicha aloqa ma'lumotlari va shartlar." as l %}
+{% include "components/page_hero.html" with title=t lead=l breadcrumbs=crumbs illustration="factory" %}
+<section class="section">
+  <div class="container-page">
+    {% if regions %}
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {% for r in regions %}
+          <li><a href="{{ r.get_absolute_url }}" class="card-link group flex h-full items-start gap-4 p-5">
+            <span class="grid size-10 shrink-0 place-items-center rounded-md {% if r.is_office %}bg-signal-soft text-signal-dark{% else %}bg-accent-soft text-accent{% endif %}">{% icon "map-pin" "size-5" %}</span>
+            <span class="min-w-0"><span class="block font-semibold">{{ r.name }}</span>
+              {% if r.is_office %}<span class="badge badge-signal mt-1">{% translate "Ofis" %}</span>{% endif %}
+              {% if r.intro %}<span class="mt-1 block text-sm leading-6 text-muted">{{ r.intro }}</span>{% endif %}</span>
+          </a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-muted">{% translate "Ro'yxat tez orada to'ldiriladi." %}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -2,6 +2,7 @@
 
     python manage.py seed_demo
     python manage.py seed_demo --prices   # + kalkulyator uchun NAMUNA narxlar (haqiqiy narx emas)
+    python manage.py seed_demo --demo-courses   # + kurslar sahifasi uchun NAMUNA kurslar va guruhlar
 
 Qayta ishga tushirsa ham takrorlanmaydi (update_or_create). Admin'da o'zgartirilgan matnlar
 ustidan yozmaslik uchun mavjud yozuvlar faqat --force bilan yangilanadi.
@@ -15,9 +16,13 @@ from django.db import transaction
 
 from apps.certificates.models import CertificateSettings
 from apps.core.models import Feature, Permit, SiteSettings, StaticPage
+from apps.faq.models import FAQCategory, FAQItem
 from apps.industries.models import Industry
 from apps.leads.models import PriceModifier, PriceRule, PriceTier
+from apps.legislation.models import DocumentType, LegalCategory, OfficialSource
+from apps.regions.models import Region
 from apps.services.models import Service, ServiceDocument, ServiceStep
+from apps.training.models import Course, CourseCategory, TrainingGroup
 
 COMMITTEE = "O'zbekiston Respublikasi Vazirlar Mahkamasi huzuridagi Sanoat, radiatsiya va yadro xavfsizligi qo'mitasi"
 COMMITTEE_RU = "Комитет промышленной, радиационной и ядерной безопасности при Кабинете Министров Республики Узбекистан"
@@ -636,6 +641,187 @@ DEMO_MODIFIERS = {
 }
 
 
+# --- d) bosqichi: hududlar, savol-javob, qonunchilik bo'limlari, namuna kurslar -------------
+
+REGIONS = [  # (uz, ru, ofis)
+    ("Toshkent shahri", "город Ташкент", False),
+    ("Qoraqalpog'iston Respublikasi", "Республика Каракалпакстан", False),
+    ("Andijon viloyati", "Андижанская область", False),
+    ("Buxoro viloyati", "Бухарская область", False),
+    ("Farg'ona viloyati", "Ферганская область", True),
+    ("Jizzax viloyati", "Джизакская область", False),
+    ("Namangan viloyati", "Наманганская область", False),
+    ("Navoiy viloyati", "Навоийская область", False),
+    ("Qashqadaryo viloyati", "Кашкадарьинская область", False),
+    ("Samarqand viloyati", "Самаркандская область", False),
+    ("Sirdaryo viloyati", "Сырдарьинская область", False),
+    ("Surxondaryo viloyati", "Сурхандарьинская область", False),
+    ("Toshkent viloyati", "Ташкентская область", False),
+    ("Xorazm viloyati", "Хорезмская область", False),
+]
+
+FAQ = [  # (guruh uz, guruh ru, [(savol uz, savol ru, javob uz, javob ru, bosh sahifada)])
+    (
+        "Ko'rik va sinov",
+        "Осмотр и испытания",
+        [
+            (
+                "Ko'rik va sinovdan keyin qanday hujjat beriladi?",
+                "Какой документ выдаётся после осмотра и испытаний?",
+                "Har bir uskunaga dalolatnoma rasmiylashtiriladi va QR kodli sertifikat beriladi. "
+                "Sertifikatning haqiqiyligini shu saytda tekshirish mumkin.",
+                "На каждую единицу оборудования оформляется акт и выдаётся сертификат с QR-кодом. "
+                "Подлинность сертификата можно проверить на этом сайте.",
+                True,
+            ),
+            (
+                "Korxonaga chiqib ishlaysizmi?",
+                "Вы выезжаете на предприятие?",
+                "Ha. Mutaxassislarimiz uskuna o'rnatilgan joyga chiqib ko'rik va sinov o'tkazadi.",
+                "Да. Наши специалисты проводят осмотр и испытания на месте установки оборудования.",
+                True,
+            ),
+            (
+                "Tekshiruvga nimalarni tayyorlash kerak?",
+                "Что подготовить к проверке?",
+                "Odatda uskuna pasporti va oldingi tekshiruv hujjatlari kerak bo'ladi. Aniq ro'yxat har bir "
+                'xizmat sahifasidagi "Kerakli hujjatlar" bo\'limida.',
+                "Обычно нужны паспорт оборудования и документы предыдущих проверок. Точный список указан "
+                "в разделе «Необходимые документы» на странице каждой услуги.",
+                False,
+            ),
+        ],
+    ),
+    (
+        "O'qitish",
+        "Обучение",
+        [
+            (
+                "Xodimlarni korxonaning o'zida o'qitsa bo'ladimi?",
+                "Можно ли обучить сотрудников на самом предприятии?",
+                "Ha. Guruh to'lsa, o'qituvchilar korxonangizga chiqib o'qitadi. Shartlarni ariza orqali kelishamiz.",
+                "Да. При наборе группы преподаватели проводят обучение на вашем предприятии. Условия обсуждаем "
+                "после заявки.",
+                False,
+            ),
+            (
+                "O'qishdan keyin qanday hujjat olinadi?",
+                "Какой документ выдаётся после обучения?",
+                "Imtihondan o'tgan har bir tinglovchiga reyestr raqami va QR kodi bor sertifikat beriladi. "
+                "Korxonaga imtihon bayonnomasi topshiriladi.",
+                "Каждому слушателю, сдавшему экзамен, выдаётся сертификат с номером реестра и QR-кодом. "
+                "Предприятию передаётся протокол экзамена.",
+                True,
+            ),
+        ],
+    ),
+    (
+        "Sertifikatlar",
+        "Сертификаты",
+        [
+            (
+                "Sertifikat haqiqiyligini qanday tekshiraman?",
+                "Как проверить подлинность сертификата?",
+                'Sertifikatdagi QR kodni telefon kamerasi bilan skanerlang yoki "Sertifikatni tekshirish" '
+                "sahifasida raqam va familiyani kiriting. Natija shu saytda chiqadi.",
+                "Отсканируйте QR-код на сертификате камерой телефона или введите номер и фамилию на странице "
+                "«Проверить сертификат». Результат показывается на этом сайте.",
+                True,
+            ),
+            (
+                "Sertifikatda xato bo'lsa nima qilish kerak?",
+                "Что делать, если в сертификате ошибка?",
+                "Bizga murojaat qiling. Xato tuzatilgan sertifikat yangi raqam bilan qayta beriladi, eskisi esa "
+                "reyestrda bekor qilingan deb belgilanadi.",
+                "Обратитесь к нам. Исправленный сертификат выдаётся заново с новым номером, а старый "
+                "отмечается в реестре как аннулированный.",
+                False,
+            ),
+        ],
+    ),
+    (
+        "Ariza va narx",
+        "Заявка и стоимость",
+        [
+            (
+                "Ariza qoldirgandan keyin nima bo'ladi?",
+                "Что происходит после заявки?",
+                "Mutaxassis ish kuni davomida bog'lanib, uskunalar yoki xodimlar soni, muddat va narxni aniqlashtiradi. "
+                "Keyin shartnoma tuziladi.",
+                "Специалист связывается в течение рабочего дня и уточняет количество оборудования или "
+                "сотрудников, сроки и стоимость. Затем заключается договор.",
+                True,
+            ),
+            (
+                "Narxni oldindan bilsa bo'ladimi?",
+                "Можно ли узнать стоимость заранее?",
+                "Taxminiy narxni narx kalkulyatorida hisoblang. Aniq narx uskunalar soni va turiga qarab "
+                "shartnomada belgilanadi.",
+                "Ориентировочную стоимость можно рассчитать в калькуляторе. Точная цена зависит от количества "
+                "и вида оборудования и фиксируется в договоре.",
+                False,
+            ),
+        ],
+    ),
+]
+
+DOCUMENT_TYPES = [
+    ("Qonun", "Закон"),
+    ("Prezident farmoni", "Указ Президента"),
+    ("Prezident qarori", "Постановление Президента"),
+    ("Vazirlar Mahkamasi qarori", "Постановление Кабинета Министров"),
+    ("Qoidalar", "Правила"),
+    ("Nizom", "Положение"),
+    ("Davlat standarti", "Государственный стандарт"),
+]
+
+LEGAL_CATEGORIES = [
+    ("Sanoat xavfsizligi", "Промышленная безопасность"),
+    ("Bosim ostida ishlovchi qurilmalar", "Оборудование, работающее под давлением"),
+    ("Qozonlar", "Котлы"),
+    ("Yuk ko'tarish inshootlari", "Грузоподъёмные сооружения"),
+    ("Mehnat muhofazasi", "Охрана труда"),
+]
+
+OFFICIAL_SOURCES = [
+    (
+        "Lex.uz",
+        "Lex.uz",
+        "O'zbekiston Respublikasi qonunchilik ma'lumotlari milliy bazasi",
+        "Национальная база данных законодательства Республики Узбекистан",
+        "https://lex.uz/",
+    ),
+]
+
+# --demo-courses: kurslar sahifasini ko'rish uchun NAMUNA. Haqiqiy dastur va soatlar admin'da kiritiladi.
+DEMO_COURSES = [
+    (
+        "Korxona rahbarlari uchun mehnat muhofazasi",
+        "Охрана труда для руководителей предприятий",
+        "Rahbarlarning mehnat muhofazasi bo'yicha majburiyatlari, xavfni baholash va hujjatlar.",
+        "Обязанности руководителей по охране труда, оценка рисков и документация.",
+        "Korxona va bo'linma rahbarlari",
+        "Руководители предприятий и подразделений",
+    ),
+    (
+        "Mehnat muhofazasi xizmati mutaxassislari",
+        "Специалисты службы охраны труда",
+        "Mehnat muhofazasi xizmatini tashkil etish, ichki nazorat va baxtsiz hodisalarni tekshirish.",
+        "Организация службы охраны труда, внутренний контроль и расследование несчастных случаев.",
+        "Mehnat muhofazasi bo'yicha mutaxassislar",
+        "Специалисты по охране труда",
+    ),
+    (
+        "Bosim ostidagi idishlarga xizmat ko'rsatuvchi xodimlar",
+        "Персонал, обслуживающий сосуды под давлением",
+        "Bosim idishlari va ballonlardan xavfsiz foydalanish, nosozliklarda harakat tartibi.",
+        "Безопасная эксплуатация сосудов и баллонов, действия при неисправностях.",
+        "Operatorlar va xizmat ko'rsatuvchi xodimlar",
+        "Операторы и обслуживающий персонал",
+    ),
+]
+
+
 class Command(BaseCommand):
     help = "Boshlang'ich kontentni yaratadi (kompaniya, xizmatlar, ruxsat hujjatlari, sohalar)."
 
@@ -647,6 +833,11 @@ class Command(BaseCommand):
             "--prices",
             action="store_true",
             help="Kalkulyator uchun namuna narxlar (faqat narx qoidasi yo'q xizmatlarga)",
+        )
+        parser.add_argument(
+            "--demo-courses",
+            action="store_true",
+            help="Kurslar sahifasi uchun namuna kurslar va guruhlar (DEMO- kodli)",
         )
 
     def save(self, model, lookup: dict, values: dict):
@@ -662,7 +853,7 @@ class Command(BaseCommand):
         return obj
 
     @transaction.atomic
-    def handle(self, *args, force=False, prices=False, **options):
+    def handle(self, *args, force=False, prices=False, demo_courses=False, **options):
         self.force = force
         settings = SiteSettings.load()
         if force or settings.inn == "":
@@ -799,9 +990,86 @@ class Command(BaseCommand):
             cert.footer_text = cert.footer_text or settings.address
             cert.save()
 
+        self.seed_stage_d(settings)
+        if demo_courses:
+            self.seed_demo_courses()
         if prices:
             self.seed_prices(services)
         self.stdout.write(self.style.SUCCESS("Boshlang'ich kontent tayyor."))
+
+    def seed_stage_d(self, settings):
+        for order, (uz, ru, office) in enumerate(REGIONS, 1):
+            values = merge(tr("name", uz, ru), order=order, is_office=office, is_active=True)
+            if office:
+                values.update(tr("address", settings.address_uz or "", settings.address_ru or ""))
+            self.save(Region, {"name_uz": uz}, values)
+
+        for order, (group_uz, group_ru, items) in enumerate(FAQ, 1):
+            group = self.save(
+                FAQCategory,
+                {"name_uz": group_uz},
+                merge(tr("name", group_uz, group_ru), order=order),
+            )
+            for i, (q_uz, q_ru, a_uz, a_ru, home) in enumerate(items, 1):
+                self.save(
+                    FAQItem,
+                    {"category": group, "question_uz": q_uz},
+                    merge(
+                        tr("question", q_uz, q_ru),
+                        tr("answer", a_uz, a_ru),
+                        show_on_home=home,
+                        order=i,
+                    ),
+                )
+
+        for order, (uz, ru) in enumerate(DOCUMENT_TYPES, 1):
+            self.save(DocumentType, {"name_uz": uz}, merge(tr("name", uz, ru), order=order))
+        for order, (uz, ru) in enumerate(LEGAL_CATEGORIES, 1):
+            self.save(LegalCategory, {"name_uz": uz}, merge(tr("name", uz, ru), order=order))
+        for order, (uz, ru, d_uz, d_ru, url) in enumerate(OFFICIAL_SOURCES, 1):
+            self.save(
+                OfficialSource,
+                {"url": url},
+                merge(tr("name", uz, ru), tr("description", d_uz, d_ru), order=order),
+            )
+
+    def seed_demo_courses(self):
+        category = self.save(
+            CourseCategory,
+            {"name_uz": "Mehnat muhofazasi"},
+            merge(tr("name", "Mehnat muhofazasi", "Охрана труда"), order=1),
+        )
+        today = dt.date.today()
+        for order, (t_uz, t_ru, d_uz, d_ru, a_uz, a_ru) in enumerate(DEMO_COURSES, 1):
+            course = self.save(
+                Course,
+                {"title_uz": t_uz},
+                merge(
+                    tr("title", t_uz, t_ru),
+                    tr("short_description", d_uz, d_ru),
+                    tr("audience", a_uz, a_ru),
+                    category=category,
+                    certificate_validity_months=12,
+                    order=order,
+                    is_active=True,
+                ),
+            )
+            code = f"DEMO-{today.year}-{order:02d}"
+            if not TrainingGroup.objects.filter(code=code).exists():
+                start = today + dt.timedelta(days=7 * order)
+                TrainingGroup.objects.create(
+                    course=course,
+                    code=code,
+                    start_date=start,
+                    end_date=start + dt.timedelta(days=4),
+                    seats_total=20,
+                    seats_taken=5 * order,
+                )
+        self.stdout.write(
+            self.style.WARNING(
+                "NAMUNA kurslar va DEMO- guruhlar qo'shildi: soat, dastur va sanalarni admin'da to'g'rilang."
+            )
+        )
 
     def seed_prices(self, services):
         for key, unit, price, minimum, group in DEMO_PRICES:

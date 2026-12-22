@@ -5,7 +5,14 @@
         hx-disabled-elt="find button[type='submit']" class="space-y-4">
     {% csrf_token %}
     <input type="hidden" name="variant" value="{{ variant }}">
-    {{ form.source_url }}{{ form.calc }}
+    {{ form.source_url }}{{ form.calc }}{{ form.course }}{{ form.training_group }}
+    {% with enrollment=form.enrollment %}{% if enrollment.0 %}
+      <div class="flex items-start gap-3 rounded-md border border-accent/30 bg-accent-soft p-4 text-sm">
+        {% icon "graduation-cap" "mt-0.5 size-5 shrink-0 text-accent" %}
+        <p><span class="block text-muted">{% translate "Kursga yozilish" %}</span><span class="font-semibold">{{ enrollment.0.title }}</span>
+          {% if enrollment.1 %}<span class="readout block text-muted">{{ enrollment.1.code }} · {{ enrollment.1.start_date|date:"d.m.Y" }} – {{ enrollment.1.end_date|date:"d.m.Y" }}</span>{% endif %}</p>
+      </div>
+    {% endif %}{% endwith %}
     {% if form.non_field_errors %}<p class="field-error" role="alert">{{ form.non_field_errors|join:" " }}</p>{% endif %}
     {% if form.errors %}<p class="sr-only" role="alert">{% translate "Formada xatolar bor, tekshirib qayta yuboring." %}</p>{% endif %}
 

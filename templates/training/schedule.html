@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% translate "Guruhlar jadvali" %} — {{ company.name }}{% endblock %}
+{% block description %}{% translate "Yaqin o'quv guruhlari: sanalar, format va bo'sh o'rinlar." %}{% endblock %}
+{% block content %}
+{% translate "Guruhlar jadvali" as t %}{% translate "Yaqin o'quv guruhlari va bo'sh o'rinlar. Kerakli sana bo'lmasa, ariza qoldiring: korxona uchun alohida guruh ochamiz." as l %}
+{% include "components/page_hero.html" with title=t lead=l breadcrumbs=crumbs %}
+<section class="section">
+  <div class="container-page">
+    {% if courses|length > 1 %}
+      <form method="get" class="mb-6 flex flex-wrap items-end gap-3">
+        <div><label for="sch-course" class="field-label">{% translate "Kurs" %}</label>
+          <select id="sch-course" name="kurs" class="field-input">
+            <option value="">{% translate "Hamma kurslar" %}</option>
+            {% for c in courses %}<option value="{{ c.slug }}"{% if current_course == c.slug %} selected{% endif %}>{{ c.title }}</option>{% endfor %}
+          </select></div>
+        <button type="submit" class="btn btn-outline">{% translate "Ko'rsatish" %}</button>
+      </form>
+    {% endif %}
+    {% if groups %}
+      {% include "training/_groups_table.html" with show_course=True %}
+    {% else %}
+      <div class="rounded-lg border border-dashed border-line p-10 text-center text-muted">
+        <p>{% translate "Hozircha ochiq guruh yo'q." %}</p>
+        <a href="{% url 'leads:submit' %}" class="btn btn-signal mt-5">{% translate "Ariza qoldirish" %}</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

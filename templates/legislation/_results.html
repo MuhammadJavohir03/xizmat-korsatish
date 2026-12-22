@@ -1,0 +1,16 @@
+{% load i18n ui %}
+<div id="legal-results" class="min-w-0" aria-live="polite">
+  <p class="text-sm text-muted">{% blocktranslate count n=page_obj.paginator.count %}{{ n }} ta hujjat{% plural %}{{ n }} ta hujjat{% endblocktranslate %}</p>
+  {% if documents %}
+    <ul class="mt-4 space-y-4">
+      {% for d in documents %}
+        <li>{% include "legislation/_card.html" %}</li>
+      {% endfor %}
+    </ul>
+    {% include "components/pagination.html" %}
+  {% else %}
+    <div class="mt-4 rounded-lg border border-dashed border-line p-10 text-center text-muted">
+      {% if is_filtered %}{% translate "Bu shartlar bo'yicha hujjat topilmadi." %}{% else %}{% translate "Hujjatlar ro'yxati tez orada to'ldiriladi." %}{% endif %}
+    </div>
+  {% endif %}
+</div>

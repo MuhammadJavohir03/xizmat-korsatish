@@ -2,6 +2,7 @@
 
 from django.db import models
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from apps.core.dates import add_months
@@ -53,6 +54,18 @@ class Course(SeoMixin, OrderedModel, TimeStampedModel):
     )  # [T]
     audience = models.CharField(_("kimlar uchun"), max_length=200, blank=True)  # [T]
     hours = models.PositiveIntegerField(_("hajmi (soat)"), default=0)
+    hours_managers = models.PositiveIntegerField(
+        _("rahbarlar uchun (soat)"),
+        null=True,
+        blank=True,
+        help_text=_("Rahbarlar uchun hajm boshqacha bo'lsa. Bo'sh bo'lsa bitta hajm ko'rsatiladi."),
+    )
+    issued_document = models.CharField(
+        _("beriladigan hujjat"),
+        max_length=200,
+        blank=True,
+        help_text=_("Masalan: sertifikat va bayonnomadan ko'chirma"),
+    )  # [T]
     duration = models.CharField(
         _("davomiyligi"), max_length=60, blank=True, help_text=_("Masalan: 4–5 kun")
     )  # [T]
@@ -82,11 +95,29 @@ class Course(SeoMixin, OrderedModel, TimeStampedModel):
     def get_absolute_url(self):
         return reverse("training:detail", kwargs={"slug": self.slug})
 
+    def public_groups(self):
+        return TrainingGroup.objects.upcoming().filter(course=self)
+
     def valid_until_from(self, issued):
         return (
             add_months(issued, self.certificate_validity_months)
             if self.certificate_validity_months
             else None
+        )
+
+
+class TrainingGroupQuerySet(models.QuerySet):
+    def upcoming(self):
+        """Saytdagi "yaqin guruhlar": ochiq, tugamagan, faol kurs bo'yicha."""
+        return (
+            self.filter(
+                is_public=True,
+                course__is_active=True,
+                status__in=["planned", "running"],
+                end_date__gte=timezone.localdate(),
+            )
+            .select_related("course")
+            .order_by("start_date", "code")
         )
 
 
@@ -131,6 +162,8 @@ class TrainingGroup(TimeStampedModel):
         help_text=_("Bo'sh bo'lsa guruh tugagan sana."),
     )
 
+    objects = TrainingGroupQuerySet.as_manager()
+
     class Meta:
         verbose_name = _("o'quv guruhi")
         verbose_name_plural = _("o'quv guruhlari")
@@ -142,3 +175,7 @@ class TrainingGroup(TimeStampedModel):
     @property
     def seats_free(self) -> int:
         return max(self.seats_total - self.seats_taken, 0)
+
+    @property
+    def is_full(self) -> bool:
+        return self.seats_total > 0 and self.seats_free == 0

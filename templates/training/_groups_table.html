@@ -1,0 +1,25 @@
+{% load i18n ui %}{# with groups show_course #}
+<div class="overflow-x-auto rounded-lg border border-line bg-surface">
+  <table class="w-full min-w-[640px] text-left text-sm">
+    <thead class="border-b border-line bg-paper text-muted">
+      <tr>
+        {% if show_course %}<th scope="col" class="px-4 py-3 font-medium">{% translate "Kurs" %}</th>{% endif %}
+        <th scope="col" class="px-4 py-3 font-medium">{% translate "Sanalar" %}</th>
+        <th scope="col" class="px-4 py-3 font-medium">{% translate "Format va joy" %}</th>
+        <th scope="col" class="px-4 py-3 font-medium">{% translate "Bo'sh o'rin" %}</th>
+        <th scope="col" class="px-4 py-3"><span class="sr-only">{% translate "Yozilish" %}</span></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-line">
+      {% for g in groups %}
+        <tr>
+          {% if show_course %}<td class="px-4 py-3"><a href="{{ g.course.get_absolute_url }}" class="font-semibold hover:text-accent">{{ g.course.title }}</a><span class="readout block text-xs text-muted">{{ g.code }}</span></td>{% endif %}
+          <td class="readout whitespace-nowrap px-4 py-3">{{ g.start_date|date:"d.m.Y" }} – {{ g.end_date|date:"d.m.Y" }}{% if g.status == "running" %}<span class="badge badge-ok ml-2">{% translate "boshlangan" %}</span>{% endif %}</td>
+          <td class="px-4 py-3">{{ g.get_format_display }}{% if g.location %}<span class="block text-muted">{{ g.location }}</span>{% endif %}</td>
+          <td class="px-4 py-3">{% if g.is_full %}<span class="badge badge-warn">{% translate "o'rin yo'q" %}</span>{% else %}<span class="readout">{{ g.seats_free }}</span><span class="text-muted"> / {{ g.seats_total }}</span>{% endif %}</td>
+          <td class="px-4 py-3 text-right">{% if not g.is_full %}<a href="{% url 'leads:submit' %}?kurs={{ g.course.slug }}&amp;guruh={{ g.code|urlencode }}" class="btn btn-sm btn-signal">{% translate "Yozilish" %}</a>{% endif %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

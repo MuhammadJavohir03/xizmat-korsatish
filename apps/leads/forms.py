@@ -6,6 +6,7 @@ from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from apps.services.models import Service
+from apps.training.models import Course, TrainingGroup
 
 from .models import Lead, PriceModifier, PriceRule
 from .phone import normalize_phone
@@ -58,10 +59,26 @@ class LeadForm(forms.ModelForm):
     )
     source_url = forms.CharField(required=False, max_length=500, widget=forms.HiddenInput)
     calc = forms.CharField(required=False, widget=forms.HiddenInput)
+    # "Kursga yozilish": kurs va guruh sahifadan keladi, foydalanuvchiga matn sifatida ko'rsatiladi.
+    course = forms.ModelChoiceField(
+        queryset=Course.objects.none(), required=False, widget=forms.HiddenInput
+    )
+    training_group = forms.ModelChoiceField(
+        queryset=TrainingGroup.objects.none(), required=False, widget=forms.HiddenInput
+    )
 
     class Meta:
         model = Lead
-        fields = ["name", "phone", "service", "organization_name", "message", "consent"]
+        fields = [
+            "name",
+            "phone",
+            "service",
+            "organization_name",
+            "message",
+            "consent",
+            "course",
+            "training_group",
+        ]
         labels = {
             "name": _("Ismingiz"),
             "organization_name": _("Tashkilot"),
@@ -78,6 +95,8 @@ class LeadForm(forms.ModelForm):
         self.fields["service"].queryset = Service.objects.active().order_by(
             "-is_primary", "order", "pk"
         )
+        self.fields["course"].queryset = Course.objects.filter(is_active=True)
+        self.fields["training_group"].queryset = TrainingGroup.objects.upcoming()
         self.fields["name"].max_length = 120
         self.fields["organization_name"].required = False
         self.fields["message"].validators.append(MaxLengthValidator(2000))
@@ -115,6 +134,22 @@ class LeadForm(forms.ModelForm):
         # Faqat shu saytdagi nisbiy manzil (tashqi havola yoki "//domen" emas)
         return url if url.startswith("/") and not url.startswith("//") else ""
 
+    def clean(self):
+        data = super().clean()
+        group = data.get("training_group")
+        if group is not None:
+            data["course"] = group.course
+        return data
+
+    def enrollment(self):
+        """Tanlangan kurs va guruh (forma ustida ko'rsatish uchun)."""
+        field_course, field_group = self["course"], self["training_group"]
+        course = _pick(self.fields["course"].queryset, field_course.value())
+        group = _pick(self.fields["training_group"].queryset, field_group.value())
+        if group is not None:
+            course = group.course
+        return course, group
+
     def clean_calc(self):
         raw = self.cleaned_data.get("calc")
         if not raw:
@@ -139,6 +174,17 @@ class LeadForm(forms.ModelForm):
         if commit:
             lead.save()
         return lead
+
+
+def _pick(queryset, value):
+    if value in (None, ""):
+        return None
+    if hasattr(value, "pk"):
+        return value
+    try:
+        return queryset.filter(pk=int(value)).first()
+    except (TypeError, ValueError):
+        return None
 
 
 def sign_quote(quote: dict) -> str:

@@ -10,6 +10,12 @@ def _verify_url() -> str:
     return url if url != "#" else navigation.NavItem("", "core:home").url + "#verify"
 
 
+def _footer_regions():
+    from apps.regions.views import footer_regions
+
+    return footer_regions()
+
+
 def site(request):
     """Hamma shablonlarga umumiy qiymatlar. Kompaniya ma'lumotlari admin'dagi "Sayt sozlamalari"dan."""
     return {
@@ -19,4 +25,5 @@ def site(request):
         "main_menu": navigation.main_menu(),
         "footer_columns": navigation.footer_columns(),
         "legal_links": navigation.legal_links(),
+        "footer_regions": _footer_regions(),
     }

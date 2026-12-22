@@ -1,0 +1,83 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% translate "O'quv kurslari" %} — {{ company.name }}{% endblock %}
+{% block description %}{% translate "Mehnat muhofazasi bo'yicha malaka oshirish va qayta tayyorlash kurslari: dastur, soatlar, yaqin guruhlar va QR kodli sertifikat." %}{% endblock %}
+{% block content %}
+{% translate "O'quv kurslari" as t %}{% translate "Mehnat muhofazasi bo'yicha rahbar, mutaxassis va ishchilarni o'qitamiz. Imtihondan o'tganlarga reyestrda tekshiriladigan QR kodli sertifikat beriladi." as l %}
+{% include "components/page_hero.html" with title=t lead=l breadcrumbs=crumbs illustration="classroom" %}
+
+<section class="section">
+  <div class="container-page space-y-14">
+    {% for category, items in categories %}
+      <div>
+        {% if categories|length > 1 %}<h2 class="mb-6 text-2xl">{% if category %}{{ category.name }}{% else %}{% translate "Boshqa kurslar" %}{% endif %}</h2>{% endif %}
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{% for course in items %}{% include "training/_course_card.html" %}{% endfor %}</div>
+      </div>
+    {% empty %}
+      <div class="rounded-lg border border-dashed border-line p-10 text-center text-muted">{% translate "Kurslar ro'yxati tez orada qo'shiladi. Hozir ariza qoldirsangiz, mutaxassis dastur bo'yicha maslahat beradi." %}</div>
+    {% endfor %}
+  </div>
+</section>
+
+{% if groups %}
+<section class="section border-t border-line bg-paper" aria-labelledby="groups-title">
+  <div class="container-page">
+    {% translate "Jadval" as k %}{% translate "Yaqin o'quv guruhlari" as t %}{% url "training:schedule" as u %}{% translate "To'liq jadval" as a %}
+    {% include "components/section_header.html" with kicker=k title=t action_href=u action_label=a id="groups-title" %}
+    <div class="mt-8">{% include "training/_groups_table.html" with show_course=True %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container-page">
+    {% translate "Format" as k %}{% translate "Qanday o'qitamiz" as t %}
+    {% include "components/section_header.html" with kicker=k title=t %}
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {% for icon, title, text in formats %}{% include "components/card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section border-t border-line bg-surface">
+  <div class="container-page grid gap-6 lg:grid-cols-2">
+    <div class="rounded-lg border border-line bg-paper p-7">
+      <span class="grid size-11 place-items-center rounded-md bg-accent text-white">{% icon "building-2" "size-5" %}</span>
+      <h2 class="mt-5 text-2xl">{% translate "Tashkilotlar uchun" %}</h2>
+      <ol class="mt-4 space-y-2 leading-7 text-muted">
+        <li>1. {% translate "Ariza qoldirasiz: xodimlar soni va kerakli kurslar." %}</li>
+        <li>2. {% translate "Shartnoma va hisob-faktura rasmiylashtiriladi." %}</li>
+        <li>3. {% translate "Xodimlar guruhga yoziladi yoki korxonada o'qitiladi." %}</li>
+        <li>4. {% translate "Imtihondan keyin har biriga sertifikat, korxonaga bayonnoma." %}</li>
+      </ol>
+      <a href="{% url 'leads:submit' %}" class="btn btn-signal mt-6">{% translate "Ariza qoldirish" %}</a>
+    </div>
+    <div class="rounded-lg border border-line bg-paper p-7">
+      <span class="grid size-11 place-items-center rounded-md bg-ink text-white">{% icon "user-check" "size-5" %}</span>
+      <h2 class="mt-5 text-2xl">{% translate "Jismoniy shaxslar uchun" %}</h2>
+      <ol class="mt-4 space-y-2 leading-7 text-muted">
+        <li>1. {% translate "Jadvaldan qulay guruhni tanlaysiz." %}</li>
+        <li>2. {% translate "«Yozilish» tugmasi orqali ariza qoldirasiz." %}</li>
+        <li>3. {% translate "To'lov va hujjatlar bo'yicha mutaxassis bog'lanadi." %}</li>
+        <li>4. {% translate "O'qish va imtihondan so'ng sertifikat olasiz." %}</li>
+      </ol>
+      <a href="{% url 'training:schedule' %}" class="btn btn-outline mt-6">{% translate "Guruhlar jadvali" %}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-page">
+    {% translate "Natija" as k %}{% translate "Qanday hujjat olasiz" as t %}
+    {% include "components/section_header.html" with kicker=k title=t %}
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {% translate "Sertifikat" as h1 %}{% translate "Har bir tinglovchiga reyestr raqami va QR kodi bilan. Haqiqiyligini istalgan kishi shu saytda tekshira oladi." as p1 %}
+      {% include "components/card.html" with icon="award" title=h1 text=p1 %}
+      {% translate "Imtihon bayonnomasi" as h2 %}{% translate "Imtihon komissiyasi qarori: kim, qachon va qaysi dastur bo'yicha imtihon topshirgani." as p2 %}
+      {% include "components/card.html" with icon="clipboard-check" title=h2 text=p2 %}
+      {% translate "Bayonnomadan ko'chirma" as h3 %}{% translate "Korxonaning shaxsiy ishlar va tekshiruvlar uchun hujjati." as p3 %}
+      {% include "components/card.html" with icon="file-check" title=h3 text=p3 %}
+    </div>
+    <a href="{{ verify_url }}" class="mt-8 inline-flex items-center gap-2 font-semibold text-accent">{% icon "qr-code" "size-5" %}{% translate "Sertifikatni tekshirish" %}</a>
+  </div>
+</section>
+{% endblock %}

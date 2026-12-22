@@ -18,6 +18,7 @@ class CourseTR(TranslationOptions):
         "program",
         "audience",
         "duration",
+        "issued_document",
         "meta_title",
         "meta_description",
     )

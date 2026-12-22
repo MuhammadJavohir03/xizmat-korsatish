@@ -158,7 +158,7 @@ def parse(file, group) -> list[dict]:
 
         key = (
             row["pinfl_hash"]
-            or f'{row["last_name"].casefold()}|{row["first_name"].casefold()}|{row["birth_date"]}'
+            or f"{row['last_name'].casefold()}|{row['first_name'].casefold()}|{row['birth_date']}"
         )
         if key in seen:
             errors.append(_("{line}-qator bilan takrorlangan").format(line=seen[key]))

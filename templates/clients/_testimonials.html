@@ -1,0 +1,13 @@
+{% load i18n ui %}{# with testimonials #}
+<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+  {% for t in testimonials %}
+    <figure class="card flex h-full flex-col p-6">
+      <div class="flex items-center justify-between">
+        {% icon "quote" "size-7 text-accent/40" %}
+        <span class="flex gap-0.5 text-signal" role="img" aria-label="{% blocktranslate with n=t.rating %}Baho: {{ n }} / 5{% endblocktranslate %}">{% for s in t.stars %}{% icon "star" "size-4 fill-current" %}{% endfor %}</span>
+      </div>
+      <blockquote class="mt-4 flex-1 leading-7 text-ink/85">{{ t.text|linebreaksbr }}</blockquote>
+      <figcaption class="mt-5 border-t border-line pt-4 text-sm"><span class="block font-semibold">{{ t.author_name }}</span>{% if t.author_position or t.company %}<span class="text-muted">{{ t.author_position }}{% if t.author_position and t.company %}, {% endif %}{{ t.company }}</span>{% endif %}</figcaption>
+    </figure>
+  {% endfor %}
+</div>

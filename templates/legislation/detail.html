@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% load i18n ui content %}
+{% block title %}{% firstof document.meta_title document.title %} — {{ company.name }}{% endblock %}
+{% block description %}{% firstof document.meta_description document.summary document.title %}{% endblock %}
+{% block content %}
+{% include "components/page_hero.html" with title=document.title lead=document.summary breadcrumbs=crumbs %}
+<section class="section">
+  <div class="container-page grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+    <div class="min-w-0">
+      {% if document.body %}<article class="prose-content leading-8">{{ document.body|rich }}</article>
+      {% else %}<p class="text-muted">{% translate "Hujjatning to'liq matni rasmiy manbada." %}</p>{% endif %}
+      {% if document.fines.all %}
+        <h2 class="mt-10 text-2xl">{% translate "Javobgarlik" %}</h2>
+        <ul class="mt-5 space-y-3">
+          {% for fine in document.fines.all %}{% if fine.is_active %}
+            <li class="flex items-start justify-between gap-4 rounded-md border border-line bg-surface p-4">
+              <span>{{ fine.violation }}{% if fine.subject %}<span class="block text-sm text-muted">{{ fine.subject }}</span>{% endif %}</span>
+              <span class="readout shrink-0">{{ fine.bhm_min|floatformat:"-1" }}{% if fine.bhm_max %}–{{ fine.bhm_max|floatformat:"-1" }}{% endif %} {% translate "BHM" %}</span>
+            </li>
+          {% endif %}{% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+    <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
+      <div class="card p-6">
+        <dl class="space-y-3 text-sm">
+          <div><dt class="text-muted">{% translate "Hujjat turi" %}</dt><dd class="font-semibold">{{ document.doc_type.name }}</dd></div>
+          {% if document.number %}<div><dt class="text-muted">{% translate "Raqami" %}</dt><dd class="readout">{{ document.number }}</dd></div>{% endif %}
+          {% if document.date %}<div><dt class="text-muted">{% translate "Qabul qilingan" %}</dt><dd class="readout">{{ document.date|date:"d.m.Y" }}</dd></div>{% endif %}
+          {% if document.changed_at %}<div><dt class="text-muted">{% translate "Oxirgi o'zgartirish" %}</dt><dd class="readout">{{ document.changed_at|date:"d.m.Y" }}</dd></div>{% endif %}
+          {% if document.articles_count %}<div><dt class="text-muted">{% translate "Hajmi" %}</dt><dd>{% blocktranslate count n=document.articles_count %}{{ n }} modda{% plural %}{{ n }} modda{% endblocktranslate %}</dd></div>{% endif %}
+          {% if document.category %}<div><dt class="text-muted">{% translate "Bo'lim" %}</dt><dd><a href="{% url 'legislation:list' %}?bolim={{ document.category.slug }}" class="hover:text-accent">{{ document.category.name }}</a></dd></div>{% endif %}
+        </dl>
+        <div class="mt-6 flex flex-col gap-3">
+          {% if document.official_url %}<a href="{{ document.official_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">{% icon "external-link" "size-4" %}{% translate "Rasmiy matn (lex.uz)" %}</a>{% endif %}
+          {% if document.file %}<a href="{{ document.file.url }}" class="btn btn-outline" download>{% icon "download" "size-4" %}{% translate "PDF yuklab olish" %}</a>{% endif %}
+        </div>
+      </div>
+      {% if related %}
+        <div class="card p-6">
+          <h2 class="text-base">{% translate "Shu bo'limdagi boshqa hujjatlar" %}</h2>
+          <ul class="mt-3 space-y-3 text-sm">{% for r in related %}<li><a href="{{ r.get_absolute_url }}" class="hover:text-accent">{{ r.title }}</a></li>{% endfor %}</ul>
+        </div>
+      {% endif %}
+      <a href="{% url 'legislation:list' %}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent">{% icon "chevron-left" "size-4" %}{% translate "Barcha hujjatlar" %}</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

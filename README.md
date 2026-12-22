@@ -39,8 +39,9 @@ Copy-Item .env.example .env          # kalitlarni to'ldiring
 python manage.py migrate
 python manage.py compilemessages --ignore=.venv
 python manage.py createsuperuser
-python manage.py seed_demo      # boshlang'ich kontent: kompaniya, 4 yo'nalish, ruxsatnomalar
+python manage.py seed_demo      # boshlang'ich kontent: kompaniya, 4 yo'nalish, ruxsatnomalar, 14 hudud, FAQ
 # python manage.py seed_demo --prices   # + kalkulyator uchun NAMUNA narxlar (faqat ko'rish uchun)
+# python manage.py seed_demo --demo-courses   # + NAMUNA kurslar va DEMO- guruhlar (kurslar sahifasini ko'rish uchun)
 python manage.py runserver
 ```
 

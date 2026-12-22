@@ -100,6 +100,16 @@
 </section>
 {% endif %}{% endwith %}
 
+{% with b=blocks.groups %}{% if b and groups %}
+<section class="section border-t border-line bg-paper" aria-labelledby="groups-title">
+  <div class="container-page">
+    {% url "training:schedule" as sch_url %}{% translate "Guruhlar jadvali" as sch_label %}
+    {% include "components/section_header.html" with kicker=b.kicker title=b.title subtitle=b.subtitle id="groups-title" action_href=sch_url action_label=sch_label %}
+    <div class="mt-10">{% include "training/_groups_table.html" with show_course=True %}</div>
+  </div>
+</section>
+{% endif %}{% endwith %}
+
 {% with b=blocks.verify %}{% if b %}
 <section id="verify" class="section border-t border-line bg-surface" aria-labelledby="verify-title">
   <div class="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
@@ -152,6 +162,28 @@
         </div>
       {% endfor %}
     </div>
+  </div>
+</section>
+{% endif %}{% endwith %}
+{% with b=blocks.testimonials %}{% if b and testimonials %}
+<section class="section" aria-labelledby="testimonials-title">
+  <div class="container-page">
+    {% url "clients:list" as cl_url %}{% translate "Mijozlar" as cl_label %}
+    {% include "components/section_header.html" with kicker=b.kicker title=b.title subtitle=b.subtitle id="testimonials-title" action_href=cl_url action_label=cl_label %}
+    <div class="mt-10">{% include "clients/_testimonials.html" %}</div>
+  </div>
+</section>
+{% endif %}{% endwith %}
+
+{% with b=blocks.faq %}{% if b and faq_items %}
+<section class="section border-t border-line bg-surface" aria-labelledby="faq-title">
+  <div class="container-page grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+    <div>
+      {% url "faq:list" as faq_url %}{% translate "Barcha savollar" as faq_label %}
+      {% include "components/section_header.html" with kicker=b.kicker title=b.title subtitle=b.subtitle id="faq-title" %}
+      <a href="{{ faq_url }}" class="btn btn-outline mt-6">{{ faq_label }}{% icon "arrow-right" "size-4" %}</a>
+    </div>
+    {% include "components/accordion.html" with items=faq_items %}
   </div>
 </section>
 {% endif %}{% endwith %}

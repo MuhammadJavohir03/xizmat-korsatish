@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 
 from django.conf import settings
 from django.db import transaction
+from django.db.models import Q
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.translation import get_language
@@ -19,7 +20,9 @@ from django_ratelimit.decorators import ratelimit
 
 from apps.certificates.views import client_ip
 from apps.core.crypto import ip_hash
+from apps.core.i18n import LANGS
 from apps.services.models import Service
+from apps.training.models import Course, TrainingGroup
 
 from . import notify, pricing
 from .forms import CalculatorForm, LeadForm, default_calculator_form, sign_quote
@@ -44,6 +47,7 @@ def submit(request):
         service = Service.objects.active().filter(slug=slug).first() if slug else None
         if service is not None:
             initial["service"] = service.pk
+        initial.update(_enrollment_initial(request))
         form = LeadForm(initial=initial)
         return render(request, "leads/page.html", {"form": form, **_page_context()})
 
@@ -68,6 +72,25 @@ def submit(request):
     if request.htmx:
         return render(request, "leads/_success.html", {"variant": variant})
     return redirect("leads:thanks")
+
+
+def _enrollment_initial(request) -> dict:
+    """?kurs=<slug>&guruh=<kod>: kurs sahifasidagi "Yozilish" tugmasidan."""
+    result = {}
+    code = request.GET.get("guruh", "")[:40]
+    group = TrainingGroup.objects.upcoming().filter(code=code).first() if code else None
+    if group is not None:
+        result.update(training_group=group.pk, course=group.course_id)
+        return result
+    slug = request.GET.get("kurs", "")[:100]
+    if slug:
+        query = Q()
+        for lang in LANGS:
+            query |= Q(**{f"slug_{lang}": slug})
+        course = Course.objects.filter(query, is_active=True).first()
+        if course is not None:
+            result["course"] = course.pk
+    return result
 
 
 def _referer_path(request) -> str:

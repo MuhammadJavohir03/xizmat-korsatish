@@ -47,6 +47,13 @@ class SiteSettingsAdmin(TranslatedAdmin):
                 "description": _("0 bo'lgan ko'rsatkich saytda chiqmaydi."),
             },
         ),
+        (
+            _("Qonunchilik"),
+            {
+                "fields": ["bhm_amount"],
+                "description": _("Jarimalar jadvalida so'mdagi miqdor shu qiymatdan hisoblanadi."),
+            },
+        ),
         (_("SEO"), {"fields": ["seo_title", "seo_description", "og_image"]}),
     ]
 

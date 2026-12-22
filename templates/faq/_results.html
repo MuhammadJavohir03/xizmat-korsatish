@@ -1,0 +1,13 @@
+{% load i18n %}
+<div id="faq-results" class="min-w-0 space-y-10" aria-live="polite">
+  {% for group, items in groups %}
+    <div id="{{ group.slug }}" class="scroll-mt-24">
+      <h2 class="text-2xl">{{ group.name }}</h2>
+      <div class="mt-5">{% include "components/accordion.html" %}</div>
+    </div>
+  {% empty %}
+    <div class="rounded-lg border border-dashed border-line p-10 text-center text-muted">
+      {% if q %}{% blocktranslate %}«{{ q }}» bo'yicha savol topilmadi.{% endblocktranslate %}{% else %}{% translate "Savollar tez orada qo'shiladi." %}{% endif %}
+    </div>
+  {% endfor %}
+</div>

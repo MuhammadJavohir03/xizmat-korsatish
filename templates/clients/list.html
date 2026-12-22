@@ -1,0 +1,46 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% translate "Mijozlar" %} — {{ company.name }}{% endblock %}
+{% block description %}{% translate "Biz bilan ishlaydigan korxonalar va ularning fikrlari." %}{% endblock %}
+{% block content %}
+{% translate "Mijozlar" as t %}{% translate "Bosim ostidagi uskunalar, qozon va kranlardan foydalanadigan korxonalar bilan ishlaymiz." as l %}
+{% include "components/page_hero.html" with title=t lead=l breadcrumbs=crumbs illustration="team" %}
+{% if logos %}
+<section class="section">
+  <div class="container-page">
+    <h2 class="text-2xl">{% translate "Biz bilan ishlaydigan korxonalar" %}</h2>
+    <ul class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      {% for c in logos %}
+        <li>{% if c.url %}<a href="{{ c.url }}" target="_blank" rel="noopener noreferrer nofollow" class="card-link grid h-28 place-items-center p-5">{% else %}<div class="card grid h-28 place-items-center p-5">{% endif %}
+          {% if c.logo %}<img src="{{ c.logo.url }}" alt="{{ c.name }}" class="max-h-14 w-auto object-contain" loading="lazy" decoding="async">{% else %}<span class="text-center text-sm font-semibold text-muted">{{ c.name }}</span>{% endif %}
+        {% if c.url %}</a>{% else %}</div>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+{% if testimonials %}
+<section class="section {% if logos %}border-t border-line bg-surface{% endif %}">
+  <div class="container-page">
+    {% translate "Fikrlar" as k %}{% translate "Mijozlarimiz nima deydi" as t %}
+    {% include "components/section_header.html" with kicker=k title=t %}
+    <div class="mt-10">{% include "clients/_testimonials.html" %}</div>
+  </div>
+</section>
+{% endif %}
+{% if not logos and not testimonials %}
+<section class="section">
+  <div class="container-page">
+    <div class="rounded-lg border border-dashed border-line p-10 text-center text-muted">{% translate "Mijozlar ro'yxati tez orada qo'shiladi." %}</div>
+  </div>
+</section>
+{% endif %}
+{% if industries %}
+<section class="section border-t border-line">
+  <div class="container-page">
+    {% translate "Sohalar" as k %}{% translate "Qaysi korxonalar bilan ishlaymiz" as t %}{% url "industries:list" as u %}{% translate "Barcha sohalar" as l %}
+    {% include "components/section_header.html" with kicker=k title=t action_href=u action_label=l %}
+    <ul class="mt-8 flex flex-wrap gap-3">{% for i in industries %}<li><a href="{{ i.get_absolute_url }}" class="btn btn-outline">{% icon i.icon|default:"factory" "size-4" %}{{ i.name }}</a></li>{% endfor %}</ul>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

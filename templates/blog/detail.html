@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load i18n ui content %}
+{% block title %}{% firstof post.meta_title post.title %} — {{ company.name }}{% endblock %}
+{% block description %}{% firstof post.meta_description post.excerpt %}{% endblock %}
+{% block content %}
+<article>
+  <header class="relative overflow-hidden border-b border-line">
+    <div class="bg-grid pointer-events-none absolute inset-0 mask-fade-b" aria-hidden="true"></div>
+    <div class="container-page relative max-w-4xl py-10 sm:py-14">
+      {% include "components/breadcrumb.html" with items=crumbs %}
+      <h1 class="mt-5 text-4xl leading-tight sm:text-5xl">{{ post.title }}</h1>
+      <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
+        <time class="readout" datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"d.m.Y" }}</time>
+        <span class="inline-flex items-center gap-1">{% icon "clock" "size-4" %}{% blocktranslate count n=post.reading_minutes %}{{ n }} daqiqa o'qiladi{% plural %}{{ n }} daqiqa o'qiladi{% endblocktranslate %}</span>
+        {% if post.author_name %}<span>{{ post.author_name }}</span>{% endif %}
+      </div>
+    </div>
+  </header>
+  <div class="container-page max-w-4xl py-10 sm:py-14">
+    {% if post.cover %}<figure class="mb-10 overflow-hidden rounded-lg border border-line">{% picture post.cover alt=post.title cls="w-full h-auto" sizes="(min-width: 1024px) 896px, 100vw" eager=True %}</figure>{% endif %}
+    {% if post.excerpt %}<p class="text-xl leading-9 text-ink/80">{{ post.excerpt }}</p>{% endif %}
+    <div class="prose-content mt-8 text-lg leading-8">{{ post.body|rich }}</div>
+    {% if post.tags.all %}
+      <ul class="mt-10 flex flex-wrap gap-2 border-t border-line pt-6">
+        {% for tag in post.tags.all %}<li><a href="{{ tag.get_absolute_url }}" class="badge hover:bg-ink/10">#{{ tag.name }}</a></li>{% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</article>
+{% if related %}
+<section class="section border-t border-line bg-surface">
+  <div class="container-page">
+    {% translate "O'xshash maqolalar" as t %}{% url "blog:list" as u %}{% translate "Barcha maqolalar" as l %}
+    {% include "components/section_header.html" with title=t action_href=u action_label=l %}
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{% for post in related %}{% include "blog/_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

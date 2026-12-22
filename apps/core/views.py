@@ -8,8 +8,11 @@ from django.shortcuts import render
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 
+from apps.clients.models import Testimonial
+from apps.faq.views import home_items as faq_home_items
 from apps.industries.models import Industry
 from apps.services.models import Service
+from apps.training.models import TrainingGroup
 
 from . import forms
 from .models import Feature, HomeSection, Permit, SiteSettings, StaticPage
@@ -82,6 +85,13 @@ def home(request):
             ),
             "industries": Block(_("Sohalar"), _("Qaysi korxonalar bilan ishlaymiz")),
             "advantages": Block(_("Nega biz"), _("Ishonchli va tez")),
+            "groups": Block(
+                _("O'qitish"),
+                _("Yaqin o'quv guruhlari"),
+                _("Bo'sh o'rin bor guruhga yoziling yoki korxonangiz uchun alohida guruh oching."),
+            ),
+            "testimonials": Block(_("Fikrlar"), _("Mijozlarimiz nima deydi")),
+            "faq": Block(_("Savol-javob"), _("Ko'p beriladigan savollar")),
         }
     )
     services = list(Service.objects.active().prefetch_related("permits"))
@@ -94,6 +104,9 @@ def home(request):
         "process_steps": [f for f in features if f.group == "process"],
         "advantages": [f for f in features if f.group == "advantage"],
         "industries": Industry.objects.filter(is_active=True)[:12],
+        "groups": TrainingGroup.objects.upcoming()[:4],
+        "testimonials": Testimonial.objects.filter(is_active=True)[:3],
+        "faq_items": faq_home_items(),
         "verify_steps": [
             _("Sertifikatdagi QR kodni skanerlang"),
             _("Ochilgan sahifa manzili shu sayt ekanini tekshiring"),
@@ -119,6 +132,7 @@ def about(request):
         "guarantees": Feature.objects.filter(is_active=True, group="guarantee"),
         "permits": Permit.objects.filter(is_active=True),
         "primary_services": Service.objects.active().filter(is_primary=True),
+        "testimonials": Testimonial.objects.filter(is_active=True)[:6],
     }
     return render(request, "core/about.html", context)
 
@@ -130,9 +144,12 @@ def contacts(request):
     map_embed = (
         embed if embed and any(embed.startswith(src) for src in settings.MAP_FRAME_SOURCES) else ""
     )
-    return render(
-        request, "core/contacts.html", {"map_embed": map_embed, "crumbs": [(_("Kontaktlar"), "")]}
-    )
+    context = {
+        "map_embed": map_embed,
+        "faq_items": faq_home_items(4),
+        "crumbs": [(_("Kontaktlar"), "")],
+    }
+    return render(request, "core/contacts.html", context)
 
 
 def licenses(request):

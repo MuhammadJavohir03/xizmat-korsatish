@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% if current_category %}{{ current_category.name }} — {% elif current_tag %}#{{ current_tag.name }} — {% endif %}{% translate "Blog" %} — {{ company.name }}{% endblock %}
+{% block description %}{% translate "Uskunalar xavfsizligi, ko'rik va sinov, mehnat muhofazasi bo'yicha maqolalar va yangiliklar." %}{% endblock %}
+{% block content %}
+{% if current_category %}{% with t=current_category.name %}{% include "components/page_hero.html" with title=t breadcrumbs=crumbs %}{% endwith %}
+{% elif current_tag %}{% with t="#"|add:current_tag.name %}{% include "components/page_hero.html" with title=t breadcrumbs=crumbs %}{% endwith %}
+{% else %}{% translate "Blog" as t %}{% translate "Uskunalar xavfsizligi, ko'rik va sinov, mehnat muhofazasi bo'yicha amaliy maqolalar." as l %}{% include "components/page_hero.html" with title=t lead=l breadcrumbs=crumbs %}{% endif %}
+<section class="section">
+  <div class="container-page">
+    {% if categories %}
+      {% translate "Bo'limlar" as nav_label %}<nav aria-label="{{ nav_label }}" class="-mx-1 flex flex-wrap gap-2">
+        <a href="{% url 'blog:list' %}" class="btn btn-sm {% if not current_category and not current_tag %}btn-primary{% else %}btn-outline{% endif %}"{% if not current_category and not current_tag %} aria-current="page"{% endif %}>{% translate "Hammasi" %}</a>
+        {% for c in categories %}<a href="{{ c.get_absolute_url }}" class="btn btn-sm {% if current_category == c %}btn-primary{% else %}btn-outline{% endif %}"{% if current_category == c %} aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}
+      </nav>
+    {% endif %}
+    {% if posts %}
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {% for post in posts %}{% include "blog/_card.html" %}{% endfor %}
+      </div>
+      {% include "components/pagination.html" %}
+    {% else %}
+      <div class="mt-8 rounded-lg border border-dashed border-line p-10 text-center text-muted">{% translate "Maqolalar tez orada chiqadi." %}</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

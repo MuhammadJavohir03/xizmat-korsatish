@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% load i18n ui content %}
+{% block title %}{% firstof course.meta_title course.title %} — {{ company.name }}{% endblock %}
+{% block description %}{% firstof course.meta_description course.short_description %}{% endblock %}
+{% block content %}
+{% include "components/page_hero.html" with title=course.title lead=course.short_description breadcrumbs=crumbs illustration=course.illustration|default:"classroom" image=course.image %}
+<section class="section">
+  <div class="container-page grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+    <div class="min-w-0 space-y-12">
+      {% if course.description %}<article class="prose-content leading-8">{{ course.description|rich }}</article>{% endif %}
+      {% if program %}
+        <div>
+          <h2 class="text-2xl">{% translate "O'quv dasturi" %}</h2>
+          <ol class="mt-5 space-y-3">
+            {% for module in program %}<li class="flex items-start gap-4 rounded-md border border-line bg-surface p-4"><span class="readout grid size-8 shrink-0 place-items-center rounded-sm bg-accent-soft text-sm text-accent">{{ forloop.counter }}</span><span class="pt-1">{{ module }}</span></li>{% endfor %}
+          </ol>
+        </div>
+      {% endif %}
+      <div id="groups">
+        <h2 class="text-2xl">{% translate "Yaqin guruhlar" %}</h2>
+        {% if groups %}<div class="mt-5">{% include "training/_groups_table.html" %}</div>
+        {% else %}<p class="mt-3 leading-7 text-muted">{% translate "Hozircha ochiq guruh yo'q. Ariza qoldiring: guruh ochilganda xabar beramiz yoki korxona uchun alohida guruh tashkil qilamiz." %}</p>{% endif %}
+      </div>
+    </div>
+    <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
+      <div class="card p-6">
+        <dl class="space-y-3 text-sm">
+          {% if course.hours %}<div class="flex justify-between gap-4"><dt class="text-muted">{% if course.hours_managers %}{% translate "Ishchilar uchun" %}{% else %}{% translate "Hajmi" %}{% endif %}</dt><dd class="readout">{% blocktranslate count n=course.hours %}{{ n }} soat{% plural %}{{ n }} soat{% endblocktranslate %}</dd></div>{% endif %}
+          {% if course.hours_managers %}<div class="flex justify-between gap-4"><dt class="text-muted">{% translate "Rahbarlar uchun" %}</dt><dd class="readout">{% blocktranslate count n=course.hours_managers %}{{ n }} soat{% plural %}{{ n }} soat{% endblocktranslate %}</dd></div>{% endif %}
+          {% if course.duration %}<div class="flex justify-between gap-4"><dt class="text-muted">{% translate "Davomiyligi" %}</dt><dd class="font-semibold">{{ course.duration }}</dd></div>{% endif %}
+          <div class="flex justify-between gap-4"><dt class="text-muted">{% translate "Format" %}</dt><dd class="font-semibold">{{ course.get_format_display }}</dd></div>
+          {% if course.audience %}<div><dt class="text-muted">{% translate "Kimlar uchun" %}</dt><dd class="mt-0.5 font-semibold">{{ course.audience }}</dd></div>{% endif %}
+          {% if course.issued_document %}<div><dt class="text-muted">{% translate "Beriladigan hujjat" %}</dt><dd class="mt-0.5 font-semibold">{{ course.issued_document }}</dd></div>{% endif %}
+          {% if course.certificate_validity_months %}<div class="flex justify-between gap-4"><dt class="text-muted">{% translate "Sertifikat muddati" %}</dt><dd class="font-semibold">{% blocktranslate count n=course.certificate_validity_months %}{{ n }} oy{% plural %}{{ n }} oy{% endblocktranslate %}</dd></div>{% endif %}
+          {% if course.price %}<div class="flex justify-between gap-4 border-t border-line pt-3"><dt class="text-muted">{% translate "Narxi" %}</dt><dd class="readout text-lg">{{ course.price|floatformat:"0g" }} {% translate "so'm" %}</dd></div>{% endif %}
+        </dl>
+        <a href="{% url 'leads:submit' %}?kurs={{ course.slug }}" class="btn btn-signal mt-6 w-full">{% translate "Kursga yozilish" %}</a>
+      </div>
+      {% if related %}
+        <div class="card p-6">
+          <h2 class="text-base">{% translate "Boshqa kurslar" %}</h2>
+          <ul class="mt-3 space-y-2 text-sm">{% for r in related %}<li><a href="{{ r.get_absolute_url }}" class="hover:text-accent">{{ r.title }}</a></li>{% endfor %}</ul>
+        </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

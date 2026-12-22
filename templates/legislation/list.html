@@ -1,0 +1,114 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% translate "Qonunchilik" %} — {{ company.name }}{% endblock %}
+{% block description %}{% translate "Sanoat xavfsizligi, bosim ostidagi uskunalar, qozonlar, yuk ko'tarish inshootlari va mehnat muhofazasi bo'yicha me'yoriy hujjatlar." %}{% endblock %}
+{% block content %}
+{% translate "Qonunchilik" as t %}{% translate "Ko'rik, sinov va o'qitish talablarini belgilovchi me'yoriy hujjatlar. Har bir hujjatning rasmiy matni lex.uz saytida." as l %}
+{% include "components/page_hero.html" with title=t lead=l breadcrumbs=crumbs illustration="gauge-dial" %}
+
+<section class="section">
+  <div class="container-page grid gap-10 lg:grid-cols-[280px_1fr]">
+    <aside class="lg:sticky lg:top-24 lg:self-start">
+      <form method="get" action="{% url 'legislation:list' %}" role="search" class="card space-y-4 p-5"
+            hx-get="{% url 'legislation:list' %}" hx-target="#legal-results" hx-swap="outerHTML" hx-push-url="true"
+            hx-trigger="change, input changed delay:400ms from:find input[name='q']">
+        <div>
+          <label for="legal-q" class="field-label">{% translate "Qidiruv" %}</label>
+          <input id="legal-q" type="search" name="q" value="{{ filters.q }}" maxlength="100" class="field-input" placeholder="{% translate 'Nomi yoki raqami' %}">
+        </div>
+        {% if doc_types %}
+          <div>
+            <label for="legal-type" class="field-label">{% translate "Hujjat turi" %}</label>
+            <select id="legal-type" name="tur" class="field-input">
+              <option value="">{% translate "Hammasi" %}</option>
+              {% for t in doc_types %}<option value="{{ t.pk }}"{% if filters.tur == t.pk %} selected{% endif %}>{{ t.name }}</option>{% endfor %}
+            </select>
+          </div>
+        {% endif %}
+        {% if categories %}
+          <div>
+            <label for="legal-cat" class="field-label">{% translate "Bo'lim" %}</label>
+            <select id="legal-cat" name="bolim" class="field-input">
+              <option value="">{% translate "Hammasi" %}</option>
+              {% for c in categories %}<option value="{{ c.slug }}"{% if filters.bolim == c.slug %} selected{% endif %}>{{ c.name }}</option>{% endfor %}
+            </select>
+          </div>
+        {% endif %}
+        {% if years %}
+          <div>
+            <label for="legal-year" class="field-label">{% translate "Yil" %}</label>
+            <select id="legal-year" name="yil" class="field-input">
+              <option value="">{% translate "Hammasi" %}</option>
+              {% for y in years %}<option value="{{ y }}"{% if filters.yil == y %} selected{% endif %}>{{ y }}</option>{% endfor %}
+            </select>
+          </div>
+        {% endif %}
+        <noscript><button type="submit" class="btn btn-primary w-full">{% translate "Qidirish" %}</button></noscript>
+        {% if is_filtered %}<a href="{% url 'legislation:list' %}" class="btn btn-ghost w-full">{% icon "x" "size-4" %}{% translate "Filtrni tozalash" %}</a>{% endif %}
+      </form>
+    </aside>
+    {% include "legislation/_results.html" %}
+  </div>
+</section>
+
+{% if fines %}
+<section class="section border-t border-line bg-surface" aria-labelledby="fines-title">
+  <div class="container-page">
+    {% translate "Javobgarlik" as k %}{% translate "Talablar bajarilmasa: jarimalar" as t %}
+    {% if bhm %}{% blocktranslate asvar s with amount=bhm|floatformat:"0g" %}So'mdagi miqdor bazaviy hisoblash miqdori (BHM) {{ amount }} so'm bo'yicha hisoblangan.{% endblocktranslate %}{% endif %}
+    {% include "components/section_header.html" with kicker=k title=t subtitle=s id="fines-title" %}
+    <div class="mt-8 overflow-x-auto rounded-lg border border-line bg-paper">
+      <table class="w-full min-w-[640px] text-left text-sm">
+        <thead class="border-b border-line bg-surface text-muted">
+          <tr><th scope="col" class="px-4 py-3 font-medium">{% translate "Buzilish" %}</th><th scope="col" class="px-4 py-3 font-medium">{% translate "BHM" %}</th>{% if bhm %}<th scope="col" class="px-4 py-3 font-medium">{% translate "So'm" %}</th>{% endif %}<th scope="col" class="px-4 py-3 font-medium">{% translate "Asos" %}</th></tr>
+        </thead>
+        <tbody class="divide-y divide-line">
+          {% for fine, low, high in fines %}
+            <tr>
+              <td class="px-4 py-3"><span class="font-medium">{{ fine.violation }}</span>{% if fine.subject %}<span class="block text-muted">{{ fine.subject }}</span>{% endif %}</td>
+              <td class="readout whitespace-nowrap px-4 py-3">{{ fine.bhm_min|floatformat:"-1" }}{% if fine.bhm_max %}–{{ fine.bhm_max|floatformat:"-1" }}{% endif %}</td>
+              {% if bhm %}<td class="readout whitespace-nowrap px-4 py-3">{{ low|floatformat:"0g" }}{% if high %} – {{ high|floatformat:"0g" }}{% endif %}</td>{% endif %}
+              <td class="px-4 py-3 text-muted">{% if fine.document %}<a href="{{ fine.document.get_absolute_url }}" class="hover:text-accent">{{ fine.basis|default:fine.document.number }}</a>{% else %}{{ fine.basis }}{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if changes or sources %}
+<section class="section">
+  <div class="container-page grid gap-10 lg:grid-cols-2">
+    {% if changes %}
+      <div>
+        <h2 class="text-2xl">{% translate "So'nggi o'zgarishlar" %}</h2>
+        <ol class="mt-6 space-y-5 border-l border-line pl-6">
+          {% for d in changes %}
+            <li class="relative">
+              <span class="absolute -left-[29px] top-1.5 size-2.5 rounded-full bg-accent" aria-hidden="true"></span>
+              <time class="readout text-sm text-muted" datetime="{{ d.changed_at|date:'Y-m-d' }}">{{ d.changed_at|date:"d.m.Y" }}</time>
+              <a href="{{ d.get_absolute_url }}" class="mt-1 block font-semibold hover:text-accent">{{ d.title }}</a>
+              {% if d.change_note %}<p class="mt-1 text-sm leading-6 text-muted">{{ d.change_note }}</p>{% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    {% endif %}
+    {% if sources %}
+      <div>
+        <h2 class="text-2xl">{% translate "Rasmiy manbalar" %}</h2>
+        <ul class="mt-6 space-y-3">
+          {% for src in sources %}
+            <li><a href="{{ src.url }}" target="_blank" rel="noopener noreferrer" class="card-link flex items-start gap-4 p-5">
+              <span class="grid size-10 shrink-0 place-items-center rounded-md bg-accent-soft text-accent">{% icon "landmark" "size-5" %}</span>
+              <span class="min-w-0"><span class="flex items-center gap-1.5 font-semibold">{{ src.name }}{% icon "external-link" "size-4 text-muted" %}</span>{% if src.description %}<span class="mt-1 block text-sm text-muted">{{ src.description }}</span>{% endif %}</span>
+            </a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

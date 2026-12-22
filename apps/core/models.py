@@ -98,6 +98,11 @@ class SiteSettings(TimeStampedModel):
     stat_people = models.PositiveIntegerField(_("o'qitilgan xodimlar"), default=0)
     stat_certificates = models.PositiveIntegerField(_("berilgan sertifikatlar"), default=0)
     stat_regions = models.PositiveIntegerField(_("hududlar"), default=0)
+    bhm_amount = models.PositiveIntegerField(
+        _("bazaviy hisoblash miqdori (BHM), so'm"),
+        default=0,
+        help_text=_("0 bo'lsa jarimalar faqat BHM'da ko'rsatiladi."),
+    )
 
     seo_title = models.CharField(_("SEO sarlavha (standart)"), max_length=160, blank=True)  # [T]
     seo_description = models.CharField(
@@ -167,6 +172,9 @@ class HomeSection(models.Model):
         VERIFY = "verify", _("Sertifikatni tekshirish")
         INDUSTRIES = "industries", _("Sohalar")
         ADVANTAGES = "advantages", _("Afzalliklar")
+        GROUPS = "groups", _("Yaqin o'quv guruhlari")
+        TESTIMONIALS = "testimonials", _("Mijozlar fikrlari")
+        FAQ = "faq", _("Savol-javob")
 
     key = models.CharField(_("blok"), max_length=20, choices=Key.choices, unique=True)
     kicker = models.CharField(_("ustki yozuv"), max_length=80, blank=True)  # [T]

@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% load i18n ui content %}
+{% block title %}{% firstof region.meta_title region.name %} — {{ company.name }}{% endblock %}
+{% block description %}{% firstof region.meta_description region.intro %}{% endblock %}
+{% block content %}
+{% blocktranslate asvar t with name=region.name %}{{ name }}: ko'rik, sinov va o'qitish{% endblocktranslate %}
+{% include "components/page_hero.html" with title=t lead=region.intro breadcrumbs=crumbs %}
+<section class="section">
+  <div class="container-page grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+    <div class="min-w-0 space-y-10">
+      {% if region.body %}<article class="prose-content leading-8">{{ region.body|rich }}</article>
+      {% else %}<p class="text-lg leading-8 text-muted">{% blocktranslate with name=region.name %}{{ name }}dagi korxonalarga mutaxassislarimiz chiqib ishlaydi: uskunalarni ko'rik va sinovdan o'tkazamiz, xodimlarni o'qitamiz.{% endblocktranslate %}</p>{% endif %}
+      {% if services %}
+        <div>
+          <h2 class="text-2xl">{% translate "Xizmatlar" %}</h2>
+          <div class="mt-5 grid gap-6 sm:grid-cols-2">
+            {% for s in services %}{% include "components/card.html" with icon=s.icon|default:"gauge" title=s.menu_title text=s.short_description href=s.get_absolute_url %}{% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+    <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
+      <div class="card p-6">
+        <h2 class="text-lg">{% translate "Aloqa" %}</h2>
+        <dl class="mt-4 space-y-3 text-sm">
+          {% if region.representative_name %}<div><dt class="text-muted">{% translate "Hududiy vakil" %}</dt><dd class="font-semibold">{{ region.representative_name }}</dd></div>{% endif %}
+          {% with phone=region.phone|default:company.phone %}{% if phone %}<div><dt class="text-muted">{% translate "Telefon" %}</dt><dd><a href="tel:{% if region.phone %}{{ region.phone_href }}{% else %}{{ company.phone_href }}{% endif %}" class="readout text-lg hover:text-accent">{{ phone }}</a></dd></div>{% endif %}{% endwith %}
+          {% if region.address %}<div><dt class="text-muted">{% if region.is_office %}{% translate "Ofis manzili" %}{% else %}{% translate "Manzil" %}{% endif %}</dt><dd>{{ region.address }}</dd></div>{% endif %}
+        </dl>
+        <a href="{% url 'leads:submit' %}" class="btn btn-signal mt-6 w-full">{% translate "Ariza qoldirish" %}</a>
+      </div>
+      {% if others %}
+        <div class="card p-6">
+          <h2 class="text-base">{% translate "Boshqa hududlar" %}</h2>
+          <ul class="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2 lg:grid-cols-1">{% for o in others %}<li><a href="{{ o.get_absolute_url }}" class="hover:text-accent">{{ o.name }}</a></li>{% endfor %}</ul>
+        </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

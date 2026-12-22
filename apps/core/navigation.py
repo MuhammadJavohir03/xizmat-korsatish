@@ -88,6 +88,8 @@ def footer_columns() -> list[tuple[str, list[NavItem]]]:
             [
                 *[NavItem(title, href=url) for title, url, _hint, _icon in primary_services()],
                 NavItem(_("Barcha xizmatlar"), "services:list"),
+                NavItem(_("O'quv kurslari"), "training:list"),
+                NavItem(_("Guruhlar jadvali"), "training:schedule"),
                 NavItem(_("Narx kalkulyatori"), "leads:calculator"),
             ],
         ),

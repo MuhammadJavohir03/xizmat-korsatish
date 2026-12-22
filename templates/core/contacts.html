@@ -55,4 +55,15 @@
     </div>
   </div>
 </section>
+{% if faq_items %}
+<section class="section border-t border-line bg-surface">
+  <div class="container-page grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+    <div>
+      <h2 class="text-3xl">{% translate "Ko'p beriladigan savollar" %}</h2>
+      <a href="{% url 'faq:list' %}" class="btn btn-outline mt-6">{% translate "Barcha savollar" %}{% icon "arrow-right" "size-4" %}</a>
+    </div>
+    {% include "components/accordion.html" with items=faq_items %}
+  </div>
+</section>
+{% endif %}
 {% endblock %}

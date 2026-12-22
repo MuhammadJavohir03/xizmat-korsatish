@@ -57,7 +57,14 @@ class CourseAdmin(TranslatedAdmin):
         ),
         (
             _("Sertifikat"),
-            {"fields": ["certificate_title", "hours", "certificate_validity_months"]},
+            {
+                "fields": [
+                    "certificate_title",
+                    ("hours", "hours_managers"),
+                    "certificate_validity_months",
+                    "issued_document",
+                ]
+            },
         ),
         (_("Narx va format"), {"fields": ["price", "duration", "format"]}),
         (_("Ko'rinish"), {"fields": ["image", "illustration", "order", "is_active"]}),

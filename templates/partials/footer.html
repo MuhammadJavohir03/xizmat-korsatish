@@ -53,7 +53,7 @@
       <div class="mt-12 border-t border-white/10 pt-8">
         <h2 class="text-sm font-semibold text-white">{% translate "Hududlar" %}</h2>
         <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          {% for region in footer_regions %}<li><a href="{{ region.get_absolute_url }}" class="hover:text-white">{{ region.name }}</a></li>{% endfor %}
+          {% for name, url in footer_regions %}<li><a href="{{ url }}" class="hover:text-white">{{ name }}</a></li>{% endfor %}
         </ul>
       </div>
     {% endif %}
