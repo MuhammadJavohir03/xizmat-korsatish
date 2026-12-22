@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Ariza qoldirish" %} — {{ company.name }}{% endblock %}
+{% block content %}
+{% translate "Ariza qoldirish" as t %}{% translate "Ma'lumotlaringizni qoldiring: mutaxassis bog'lanib, muddat va narxni aniqlashtiradi." as l %}
+{% include "components/page_hero.html" with title=t lead=l breadcrumbs=crumbs %}
+<section class="container-page pb-16 lg:pb-24">
+  <div class="card max-w-2xl p-6 sm:p-8">{% include "leads/_form.html" with variant="page" %}</div>
+</section>
+{% endblock %}

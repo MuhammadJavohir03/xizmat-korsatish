@@ -1,0 +1,119 @@
+"""Ariza yuborish va narx kalkulyatori.
+
+Ariza formasi har sahifaning pastida (#ariza), kalkulyator natijasi ostida va alohida /ariza/ sahifasida bor.
+HTMX bilan yuborilsa forma o'rnida natija (partial) chiqadi, JS bo'lmasa oddiy POST va redirect ishlaydi.
+"""
+
+from django.conf import settings
+from django.db import transaction
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.utils.translation import get_language
+from django.utils.translation import gettext as _
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_POST
+from django_ratelimit.decorators import ratelimit
+
+from apps.certificates.views import client_ip
+from apps.core.crypto import ip_hash
+
+from . import notify, pricing
+from .forms import CalculatorForm, LeadForm, default_calculator_form, sign_quote
+from .middleware import UTM_FIELDS, UTM_SESSION_KEY
+from .models import PriceRule
+
+VARIANTS = {"band", "page", "calc"}
+
+
+def _variant(request) -> str:
+    value = request.POST.get("variant") or request.GET.get("variant")
+    return value if value in VARIANTS else "page"
+
+
+@never_cache
+@ratelimit(key="ip", rate=settings.LEAD_RATELIMIT, method="POST", block=True)
+def submit(request):
+    variant = _variant(request)
+    if request.method != "POST":
+        form = LeadForm(initial={"source_url": request.GET.get("from", "")})
+        return render(request, "leads/page.html", {"form": form, **_page_context()})
+
+    form = LeadForm(request.POST)
+    if not form.is_valid():
+        context = {"form": form, "variant": variant, "quote": form.quote}
+        if request.htmx:
+            return render(request, "leads/_form.html", context, status=422)
+        return render(request, "leads/page.html", {**context, **_page_context()}, status=400)
+
+    if not form.is_bot:  # bot to'ldirgan bo'lsa saqlamaymiz, lekin javob bir xil
+        lead = form.save(commit=False)
+        lead.language = get_language() or ""
+        lead.ip_hash = ip_hash(client_ip(request))
+        lead.user_agent = request.META.get("HTTP_USER_AGENT", "")[:300]
+        for key, value in request.session.get(UTM_SESSION_KEY, {}).items():
+            if key in UTM_FIELDS:
+                setattr(lead, key, str(value)[:120])
+        lead.save()
+        transaction.on_commit(lambda: notify.notify(lead))
+
+    if request.htmx:
+        return render(request, "leads/_success.html", {"variant": variant})
+    return redirect("leads:thanks")
+
+
+def _page_context():
+    return {"crumbs": [(_("Ariza qoldirish"), "")], "hide_lead_band": True}
+
+
+def thanks(request):
+    context = {"crumbs": [(_("Ariza qabul qilindi"), "")], "hide_lead_band": True}
+    return render(request, "leads/thanks.html", context)
+
+
+def _calculator_context(form: CalculatorForm) -> dict:
+    quote = None
+    if form.is_bound and form.rule is not None and form.is_valid():
+        quote = pricing.calculate(
+            form.rule, form.cleaned_data["quantity"], form.selected_modifiers()
+        )
+    lead_form = None
+    if quote:
+        lead_form = LeadForm(
+            initial={
+                "calc": sign_quote(quote.as_dict()),
+                "service": form.rule.service_id,
+                "source_url": reverse("leads:calculator"),
+            }
+        )
+    return {"form": form, "quote": quote, "lead_form": lead_form}
+
+
+def calculator(request):
+    rule_pk = None
+    slug = request.GET.get("xizmat")
+    if slug:
+        rule = PriceRule.objects.filter(service__slug=slug, is_active=True).first()
+        rule_pk = rule.pk if rule else None
+    form = default_calculator_form(rule_pk)
+    context = {
+        **_calculator_context(form),
+        "crumbs": [(_("Narx kalkulyatori"), "")],
+        "hide_lead_band": True,
+    }
+    return render(request, "leads/calculator.html", context)
+
+
+@require_POST
+def calculate(request):
+    form = CalculatorForm(request.POST)
+    if request.htmx and request.htmx.trigger_name == "rule" and form.rule is not None:
+        # Xizmat almashtirildi: boshqa xizmatning ko'paytuvchilari eski tanlovlarga mos kelmaydi.
+        form = default_calculator_form(form.rule.pk, request.POST.get("quantity"))
+    context = _calculator_context(form)
+    if request.htmx:
+        return render(request, "leads/_calculator.html", context)
+    return render(
+        request,
+        "leads/calculator.html",
+        {**context, "crumbs": [(_("Narx kalkulyatori"), "")], "hide_lead_band": True},
+    )

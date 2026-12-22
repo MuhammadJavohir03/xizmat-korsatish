@@ -1,6 +1,7 @@
 """Saytning boshlang'ich (qoralama) kontenti: kompaniya rekvizitlari, 4 yo'nalish, ruxsat hujjatlari.
 
     python manage.py seed_demo
+    python manage.py seed_demo --prices   # + kalkulyator uchun NAMUNA narxlar (haqiqiy narx emas)
 
 Qayta ishga tushirsa ham takrorlanmaydi (update_or_create). Admin'da o'zgartirilgan matnlar
 ustidan yozmaslik uchun mavjud yozuvlar faqat --force bilan yangilanadi.
@@ -15,6 +16,7 @@ from django.db import transaction
 from apps.certificates.models import CertificateSettings
 from apps.core.models import Feature, Permit, SiteSettings, StaticPage
 from apps.industries.models import Industry
+from apps.leads.models import PriceModifier, PriceRule, PriceTier
 from apps.services.models import Service, ServiceDocument, ServiceStep
 
 COMMITTEE = "O'zbekiston Respublikasi Vazirlar Mahkamasi huzuridagi Sanoat, radiatsiya va yadro xavfsizligi qo'mitasi"
@@ -602,12 +604,49 @@ LEGAL_DRAFT = (
 )
 
 
+# Kalkulyator uchun NAMUNA narxlar: faqat ko'rinishni tekshirish uchun. Haqiqiy narxlar admin'da kiritiladi.
+# (xizmat kaliti, birlik, bir birlik narxi, eng kam summa, ko'paytuvchilar)
+DEMO_PRICES = [
+    ("bosim-ostidagi-qurilmalar", PriceRule.Unit.EQUIPMENT, 300_000, 600_000, "equipment"),
+    ("qozonlar", PriceRule.Unit.EQUIPMENT, 500_000, 1_000_000, "equipment"),
+    ("yuk-kotarish-inshootlari", PriceRule.Unit.EQUIPMENT, 400_000, 800_000, "equipment"),
+    ("kadrlar-malakasini-oshirish", PriceRule.Unit.PERSON, 250_000, 500_000, "training"),
+]
+DEMO_TIERS = [(5, 5), (10, 10), (30, 15)]
+DEMO_MODIFIERS = {
+    "equipment": [
+        (
+            PriceModifier.Kind.FACTOR,
+            "Shoshilinch (3 ish kuni ichida)",
+            "Срочно (в течение 3 рабочих дней)",
+            "1.3",
+        ),
+        (
+            PriceModifier.Kind.FACTOR,
+            "Viloyatdan tashqariga chiqish",
+            "Выезд за пределы области",
+            "1.15",
+        ),
+    ],
+    "training": [
+        (PriceModifier.Kind.FORMAT, "O'quv markazida", "В учебном центре", "1"),
+        (PriceModifier.Kind.FORMAT, "Onlayn", "Онлайн", "0.8"),
+        (PriceModifier.Kind.FORMAT, "Korxonaga chiqib", "С выездом на предприятие", "1.2"),
+    ],
+}
+
+
 class Command(BaseCommand):
     help = "Boshlang'ich kontentni yaratadi (kompaniya, xizmatlar, ruxsat hujjatlari, sohalar)."
 
     def add_arguments(self, parser):
         parser.add_argument(
             "--force", action="store_true", help="Mavjud yozuvlarni ham qayta yozish"
+        )
+        parser.add_argument(
+            "--prices",
+            action="store_true",
+            help="Kalkulyator uchun namuna narxlar (faqat narx qoidasi yo'q xizmatlarga)",
         )
 
     def save(self, model, lookup: dict, values: dict):
@@ -623,7 +662,7 @@ class Command(BaseCommand):
         return obj
 
     @transaction.atomic
-    def handle(self, *args, force=False, **options):
+    def handle(self, *args, force=False, prices=False, **options):
         self.force = force
         settings = SiteSettings.load()
         if force or settings.inn == "":
@@ -760,4 +799,26 @@ class Command(BaseCommand):
             cert.footer_text = cert.footer_text or settings.address
             cert.save()
 
+        if prices:
+            self.seed_prices(services)
         self.stdout.write(self.style.SUCCESS("Boshlang'ich kontent tayyor."))
+
+    def seed_prices(self, services):
+        for key, unit, price, minimum, group in DEMO_PRICES:
+            service = services.get(key)
+            if service is None or PriceRule.objects.filter(service=service).exists():
+                continue  # admin'da kiritilgan narxga tegilmaydi
+            rule = PriceRule.objects.create(
+                service=service, unit=unit, base_price_per_unit=price, min_total=minimum
+            )
+            for quantity, percent in DEMO_TIERS:
+                PriceTier.objects.create(rule=rule, min_quantity=quantity, discount_percent=percent)
+            for order, (kind, uz, ru, mult) in enumerate(DEMO_MODIFIERS[group], 1):
+                PriceModifier.objects.create(
+                    rule=rule, kind=kind, name_uz=uz, name_ru=ru, multiplier=mult, order=order
+                )
+        self.stdout.write(
+            self.style.WARNING(
+                "Kalkulyatorga NAMUNA narxlar qo'shildi: admin'da haqiqiysiga almashtiring."
+            )
+        )

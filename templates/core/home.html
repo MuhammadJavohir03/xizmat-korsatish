@@ -19,6 +19,7 @@
         <a href="#ariza" class="btn btn-signal btn-lg">{% translate "Ariza qoldirish" %}{% icon "arrow-right" "size-5" %}</a>
         <a href="{{ verify_url }}" class="btn btn-outline btn-lg">{% icon "qr-code" "size-5" %}{% translate "Sertifikatni tekshirish" %}</a>
       </div>
+      <a href="{% url 'leads:calculator' %}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-dark">{% icon "calculator" "size-4" %}{% translate "Narxni oldindan hisoblash" %}</a>
       {% if primary_services %}
         <ul class="mt-8 grid gap-3 text-sm text-ink/80 sm:grid-cols-2">
           {% for s in primary_services %}<li><a href="{{ s.get_absolute_url }}" class="flex items-start gap-2 hover:text-accent">{% icon "circle-check" "mt-0.5 size-4 text-accent" %}{{ s.menu_title }}</a></li>{% endfor %}

@@ -1,0 +1,60 @@
+{% load i18n ui leads %}
+<div id="calculator" class="grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+  {% if not form.rule %}
+    <div class="card p-6 lg:col-span-2">
+      <p class="text-muted">{% translate "Kalkulyator hali sozlanmagan. Narxni bilish uchun ariza qoldiring yoki qo'ng'iroq qiling." %}</p>
+    </div>
+  {% else %}
+  <form method="post" action="{% url 'leads:calculate' %}" class="card space-y-5 p-6 sm:p-7"
+        hx-post="{% url 'leads:calculate' %}" hx-target="#calculator" hx-swap="outerHTML"
+        hx-trigger="change, input delay:500ms from:input[name='quantity'], submit">
+    {% csrf_token %}
+    {% include "components/form_field.html" with field=form.rule %}
+    {% include "components/form_field.html" with field=form.quantity %}
+    {% for name in form.modifier_fields %}{% with field=form|getfield:name %}
+      {% if field|is_multiple %}
+        <fieldset>
+          <legend class="field-label">{{ field.label }}</legend>
+          <div class="mt-2 space-y-2.5">
+            {% for option in field %}<label for="{{ option.id_for_label }}" class="flex items-start gap-3 text-sm leading-6"><input type="checkbox" name="{{ field.html_name }}" value="{{ option.data.value }}" id="{{ option.id_for_label }}" class="mt-1 size-4 rounded-sm border-line text-accent focus:ring-accent"{% if option.data.selected %} checked{% endif %}><span>{{ option.choice_label }}</span></label>{% endfor %}
+          </div>
+        </fieldset>
+      {% else %}
+        {% include "components/form_field.html" with field=field %}
+      {% endif %}
+    {% endwith %}{% endfor %}
+    <noscript><button type="submit" class="btn btn-primary w-full">{% icon "calculator" "size-5" %}{% translate "Hisoblash" %}</button></noscript>
+  </form>
+
+  <div class="space-y-6" aria-live="polite">
+    <div class="card overflow-hidden">
+      <div class="bg-ink p-6 text-white sm:p-7">
+        <p class="text-sm text-white/70">{% translate "Taxminiy narx" %}</p>
+        {% if quote %}
+          <p class="readout mt-2 text-3xl sm:text-4xl">{{ quote.low|floatformat:"0g" }} – {{ quote.high|floatformat:"0g" }} <span class="text-lg font-normal text-white/70">{% translate "so'm" %}</span></p>
+        {% else %}
+          <p class="readout mt-2 text-3xl text-white/50">—</p>
+        {% endif %}
+      </div>
+      {% if quote %}
+        <dl class="divide-y divide-line text-sm">
+          <div class="flex justify-between gap-4 px-6 py-3"><dt class="text-muted">{% translate "Bir birlik narxi" %}</dt><dd class="readout">{{ quote.unit_price|floatformat:"0g" }} {% translate "so'm" %}</dd></div>
+          <div class="flex justify-between gap-4 px-6 py-3"><dt class="text-muted">{% translate "Soni" %}</dt><dd class="readout">{{ quote.quantity }}</dd></div>
+          {% if quote.discount_percent != "0" %}<div class="flex justify-between gap-4 px-6 py-3"><dt class="text-muted">{% translate "Hajm uchun chegirma" %}</dt><dd class="readout text-ok">−{{ quote.discount_percent }}%</dd></div>{% endif %}
+          {% for name, mult in quote.modifiers %}<div class="flex justify-between gap-4 px-6 py-3"><dt class="text-muted">{{ name }}</dt><dd class="readout">× {{ mult }}</dd></div>{% endfor %}
+          {% if quote.min_applied %}<div class="px-6 py-3 text-muted">{% translate "Buyurtmaning eng kam summasi qo'llandi." %}</div>{% endif %}
+        </dl>
+      {% endif %}
+      <p class="border-t border-line px-6 py-4 text-xs leading-5 text-muted">{% translate "Hisob taxminiy. Aniq narx uskunalar holati va hujjatlar ko'rib chiqilgandan keyin shartnomada belgilanadi." %}</p>
+    </div>
+
+    {% if lead_form %}
+      <div class="card p-6 sm:p-7">
+        <h2 class="text-xl">{% translate "Shu hisob bilan ariza qoldirish" %}</h2>
+        <p class="mt-1 text-sm text-muted">{% translate "Hisob arizaga biriktiriladi, mutaxassis aniq narxni aytadi." %}</p>
+        <div class="mt-5">{% include "leads/_form.html" with form=lead_form variant="calc" %}</div>
+      </div>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>

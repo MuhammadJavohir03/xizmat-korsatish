@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Narx kalkulyatori" %} — {{ company.name }}{% endblock %}
+{% block description %}{% translate "Uskunalarni tekshirish va xodimlarni o'qitish narxini oldindan hisoblang." %}{% endblock %}
+{% block content %}
+{% translate "Narx kalkulyatori" as t %}{% translate "Xizmat va hajmni tanlang: taxminiy narx darhol chiqadi." as l %}
+{% include "components/page_hero.html" with title=t lead=l breadcrumbs=crumbs illustration="gauge-dial" %}
+<section class="container-page pb-16 lg:pb-24">
+  {% include "leads/_calculator.html" %}
+</section>
+{% endblock %}

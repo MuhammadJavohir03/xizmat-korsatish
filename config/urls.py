@@ -24,6 +24,7 @@ urlpatterns += i18n_patterns(
     path(pgettext_lazy("url", "xizmatlar/"), include("apps.services.urls")),
     path(pgettext_lazy("url", "sohalar/"), include("apps.industries.urls")),
     path("verify/", include("apps.certificates.urls")),
+    path("", include("apps.leads.urls")),
     prefix_default_language=True,
 )
 

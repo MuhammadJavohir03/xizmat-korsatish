@@ -1,0 +1,38 @@
+{% load i18n ui %}{# Ariza formasi. variant: band (sahifa pastida), page (/ariza/), calc (kalkulyator natijasi ostida) #}
+<div id="lead-form-{{ variant }}" class="lead-form">
+  <form method="post" action="{% url 'leads:submit' %}" novalidate
+        hx-post="{% url 'leads:submit' %}" hx-target="#lead-form-{{ variant }}" hx-swap="outerHTML"
+        hx-disabled-elt="find button[type='submit']" class="space-y-4">
+    {% csrf_token %}
+    <input type="hidden" name="variant" value="{{ variant }}">
+    {{ form.source_url }}{{ form.calc }}
+    {% if form.non_field_errors %}<p class="field-error" role="alert">{{ form.non_field_errors|join:" " }}</p>{% endif %}
+    {% if form.errors %}<p class="sr-only" role="alert">{% translate "Formada xatolar bor, tekshirib qayta yuboring." %}</p>{% endif %}
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>{% include "components/form_field.html" with field=form.name %}</div>
+      <div>{% include "components/form_field.html" with field=form.phone %}</div>
+    </div>
+    {% if variant == "calc" %}
+      <input type="hidden" name="service" value="{{ form.service.value|default:'' }}">
+      {% include "components/form_field.html" with field=form.organization_name %}
+    {% else %}
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>{% include "components/form_field.html" with field=form.service %}</div>
+        <div>{% include "components/form_field.html" with field=form.organization_name %}</div>
+      </div>
+      {% include "components/form_field.html" with field=form.message %}
+    {% endif %}
+
+    {# Bot tuzog'i: ko'zga ko'rinmaydi, ekran o'quvchidan ham yashirin #}
+    <div class="hp-field" aria-hidden="true">
+      <label for="{{ form.website.id_for_label }}">{{ form.website.label }}</label>{{ form.website }}
+    </div>
+
+    {% include "components/form_field.html" with field=form.consent %}
+
+    <button type="submit" class="btn btn-signal btn-lg w-full sm:w-auto">
+      {% icon "send" "size-5" %}{% translate "Ariza yuborish" %}
+    </button>
+  </form>
+</div>

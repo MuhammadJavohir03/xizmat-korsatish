@@ -209,4 +209,7 @@ def healthz(request):
 
 def ratelimited(request, exception=None):
     """django-ratelimit bloklaganda (RATELIMIT_VIEW) va admin login cheklovida."""
+    if getattr(request, "htmx", False):
+        # HTMX formasi (ariza, kalkulyator): butun sahifa emas, forma o'rnida qisqa xabar.
+        return render(request, "partials/ratelimited.html", status=429)
     return render(request, "429.html", status=429)

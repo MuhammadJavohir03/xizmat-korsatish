@@ -1,0 +1,11 @@
+{% load i18n ui %}
+<div id="lead-form-{{ variant }}" class="lead-form" role="status" tabindex="-1" autofocus>
+  <div class="flex items-start gap-4 rounded-lg border border-ok/30 bg-ok-soft p-5">
+    <span class="grid size-10 shrink-0 place-items-center rounded-full bg-surface text-ok">{% icon "circle-check" "size-6" %}</span>
+    <div>
+      <p class="text-lg font-semibold text-ink">{% translate "Ariza qabul qilindi" %}</p>
+      <p class="mt-1 text-sm leading-6 text-ink/80">{% translate "Rahmat! Mutaxassisimiz ish vaqtida qisqa muddatda siz bilan bog'lanadi." %}</p>
+      {% if company.phone %}<p class="mt-2 text-sm text-muted">{% translate "Shoshilinch bo'lsa qo'ng'iroq qiling:" %} <a href="tel:{{ company.phone_href }}" class="tabular font-semibold text-ink hover:text-accent">{{ company.phone }}</a></p>{% endif %}
+    </div>
+  </div>
+</div>

@@ -40,6 +40,7 @@ python manage.py migrate
 python manage.py compilemessages --ignore=.venv
 python manage.py createsuperuser
 python manage.py seed_demo      # boshlang'ich kontent: kompaniya, 4 yo'nalish, ruxsatnomalar
+# python manage.py seed_demo --prices   # + kalkulyator uchun NAMUNA narxlar (faqat ko'rish uchun)
 python manage.py runserver
 ```
 
@@ -141,6 +142,33 @@ PDF'lar va blanka rasmlari `PRIVATE_MEDIA_ROOT` (default `private/`) papkasida t
 - Ular URL orqali ochilmaydi.
 - Admin ularni login ortida beradi. Ommaviy PDF yuklab olish "Sertifikat sozlamalari"da alohida yoqiladi.
 - Bu papka zaxira nusxaga albatta kirishi kerak.
+
+---
+
+## Arizalar va narx kalkulyatori
+
+**Ariza formasi** har sahifaning pastida (`#ariza`), `/uz/ariza/` sahifasida va kalkulyator natijasi ostida.
+Maydonlar: ism, telefon (`+998` oldindan yozilgan, `+998XXXXXXXXX` ko'rinishida saqlanadi), qiziqish (xizmatlar),
+tashkilot, xabar, shaxsiy ma'lumotlarga rozilik (majburiy). Xizmat sahifasida qiziqish oldindan tanlanadi.
+Himoya: bot tuzog'i (yashirin maydon), bitta IP'dan cheklov (`LEAD_RATELIMIT`, standart 10 daqiqada 5 ta).
+UTM belgilari (`utm_source`...) sessiyada eslab qolinadi va arizaga yoziladi.
+
+**Admin → Arizalar.** Yangi arizani birinchi ochgan xodim uni avtomatik "Ko'rildi" qiladi. Holat o'zgarishlari
+va izohlar (muallifi bilan) arizaning o'zida saqlanadi. "Menejer" roli arizalarni to'liq boshqaradi.
+
+**Xabarnoma.** Ariza bazaga saqlangandan keyin Telegram guruhiga va `LEAD_NOTIFY_EMAILS` manzillariga yuboriladi.
+Xato bo'lsa ariza baribir saqlanadi: ro'yxatdagi "Xabarnoma" ustuni qizil bo'ladi, sababi arizaning "Xabarnoma"
+tabida. Sozlamani tuzatgach: ro'yxatda belgilab → "Xabarnomani qayta yuborish".
+
+Telegram'ni ulash:
+1. @BotFather'da bot yarating, tokenni `.env` ga `TELEGRAM_BOT_TOKEN` qilib yozing.
+2. Botni xodimlar guruhiga qo'shing va guruhga istalgan xabar yozing.
+3. `https://api.telegram.org/bot<TOKEN>/getUpdates` ni oching, `"chat":{"id":-100...}` qiymatini `TELEGRAM_CHAT_ID` ga yozing.
+
+**Kalkulyator** (`/uz/narx-kalkulyatori/`): Admin → "Kalkulyator: narx qoidalari". Har xizmat uchun bitta qoida:
+hisob birligi (uskuna / xodim / ish joyi), bir birlik narxi, eng kam summa, natija oralig'i (±%),
+chegirma pog'onalari (masalan 10 tadan −10%) va ko'paytuvchilar (shoshilinch ×1.3, onlayn ×0.8...).
+Qoidasi bor xizmat sahifasida "Narxni hisoblash" tugmasi chiqadi. Natija arizaga biriktiriladi (imzolangan, o'zgartirib bo'lmaydi).
 
 ---
 

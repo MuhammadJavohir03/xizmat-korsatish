@@ -1,0 +1,5 @@
+{% load i18n ui %}
+<div class="flex items-start gap-3 rounded-lg border border-warn/30 bg-warn-soft p-4 text-sm" role="alert">
+  {% icon "timer" "size-5 shrink-0 text-warn" %}
+  <p>{% translate "Juda ko'p urinish. Bir necha daqiqadan keyin qayta urinib ko'ring yoki qo'ng'iroq qiling." %}{% if company.phone %} <a href="tel:{{ company.phone_href }}" class="tabular font-semibold">{{ company.phone }}</a>{% endif %}</p>
+</div>

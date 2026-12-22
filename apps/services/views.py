@@ -3,6 +3,7 @@ from django.urls import reverse
 from django.utils.translation import gettext as _
 
 from apps.core.i18n import get_by_any_slug
+from apps.leads.models import PriceRule
 
 from .models import MeasuredFactor, Service
 
@@ -26,6 +27,8 @@ def service_detail(request, slug):
         return redirect_response
     context = {
         "service": service,
+        "lead_service": service,  # sahifa pastidagi ariza formasida qiziqish oldindan tanlanadi
+        "has_calculator": PriceRule.objects.filter(service=service, is_active=True).exists(),
         "crumbs": [(_("Xizmatlar"), reverse("services:list")), (service.menu_title, "")],
         "steps": [s for s in service.steps.all() if s.is_active],
         "documents": [d for d in service.documents.all() if d.is_active],

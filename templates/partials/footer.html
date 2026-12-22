@@ -1,17 +1,19 @@
-{% load i18n ui %}
-{# Ariza bloki: har sahifada pastda (#ariza). Forma e) bosqichida shu yerga qo'shiladi. #}
+{% load i18n ui leads %}
+{# Ariza bloki: har sahifada pastda (#ariza). Xizmat sahifasida qiziqish oldindan tanlanadi (lead_service). #}
 {% if not hide_lead_band %}
-<section id="ariza" class="border-t border-line bg-surface" aria-labelledby="ariza-title">
-  <div class="container-page grid gap-8 py-12 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-16">
+<section id="ariza" class="scroll-mt-20 border-t border-line bg-surface" aria-labelledby="ariza-title">
+  <div class="container-page grid gap-10 py-12 lg:grid-cols-[1fr_1.3fr] lg:py-16">
     <div>
       <p class="kicker">{% translate "Ariza" %}</p>
       <h2 id="ariza-title" class="mt-3 text-2xl sm:text-3xl">{% translate "Tekshiruv yoki o'qitish kerakmi?" %}</h2>
-      <p class="mt-3 max-w-xl text-muted">{% translate "Ariza qoldiring: mutaxassis ish kuni davomida bog'lanib, muddat va narxni aniqlashtiradi." %}</p>
+      <p class="mt-3 max-w-md text-muted">{% translate "Ariza qoldiring: mutaxassis ish kuni davomida bog'lanib, muddat va narxni aniqlashtiradi." %}</p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+        {% if company.phone %}<a href="tel:{{ company.phone_href }}" class="btn btn-outline btn-lg">{% icon "phone" "size-5" %}<span class="tabular">{{ company.phone }}</span></a>{% endif %}
+        {% if company.telegram %}<a href="{{ company.telegram }}" class="btn btn-outline btn-lg" rel="noopener">{% icon "send" "size-5" %}Telegram</a>{% endif %}
+      </div>
+      <a href="{% url 'leads:calculator' %}" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-dark">{% icon "calculator" "size-4" %}{% translate "Narxni oldindan hisoblash" %}{% icon "arrow-right" "size-4" %}</a>
     </div>
-    <div class="flex flex-col gap-3 sm:flex-row lg:justify-end">
-      <a href="tel:{{ company.phone_href }}" class="btn btn-signal btn-lg">{% icon "phone" "size-5" %}<span class="tabular">{{ company.phone }}</span></a>
-      {% if company.telegram %}<a href="{{ company.telegram }}" class="btn btn-outline btn-lg" rel="noopener">{% icon "send" "size-5" %}Telegram</a>{% endif %}
-    </div>
+    <div class="card p-6 sm:p-7">{% lead_form "band" %}</div>
   </div>
 </section>
 {% endif %}

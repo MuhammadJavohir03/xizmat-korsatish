@@ -60,6 +60,7 @@ LOCAL_APPS = [
     "apps.training",
     "apps.registry",
     "apps.certificates",
+    "apps.leads",
     "apps.panel",
     # Kelajakdagi ichki tizim: apps.staff, apps.payroll, apps.projects, apps.attendance
 ]
@@ -78,6 +79,7 @@ MIDDLEWARE = [
     "django_htmx.middleware.HtmxMiddleware",
     "csp.middleware.CSPMiddleware",
     "django_ratelimit.middleware.RatelimitMiddleware",  # blokda RATELIMIT_VIEW (429)
+    "apps.leads.middleware.UTMMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -173,6 +175,8 @@ SERVER_EMAIL = DEFAULT_FROM_EMAIL
 LEAD_NOTIFY_EMAILS = env.list("LEAD_NOTIFY_EMAILS", default=[])
 TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN", default="")
 TELEGRAM_CHAT_ID = env("TELEGRAM_CHAT_ID", default="")
+# Bitta IP'dan ariza yuborish chegarasi (django-ratelimit formati: 5/10m = 10 daqiqada 5 ta)
+LEAD_RATELIMIT = env("LEAD_RATELIMIT", default="5/10m")
 
 # --- Ratelimit ------------------------------------------------------------
 # nginx ortida REMOTE_ADDR proksi manzili bo'ladi: prod'da HTTP_X_REAL_IP qo'yiladi.
