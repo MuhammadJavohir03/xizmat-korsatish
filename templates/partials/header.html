@@ -10,7 +10,10 @@
   </div>
 </div>
 
-<header class="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/80" x-data="mobileMenu" @keydown.escape.window="close">
+{% comment %}Mobil menyu header'dan tashqarida: header'dagi backdrop-blur "fixed" panelni o'z ichiga qamab qo'yadi.
+O'ram "contents": sahifa joylashuviga ta'sir qilmaydi, sticky header body bo'yicha ishlaydi.{% endcomment %}
+<div class="contents" x-data="mobileMenu" @keydown.escape.window="close">
+<header class="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/80" x-ref="header">
   <div class="container-page flex h-16 items-center gap-4 lg:h-[4.5rem]">
     {% include "partials/logo.html" %}
 
@@ -52,8 +55,9 @@
       </ul>
     </nav>
 
-    <div class="ml-auto flex items-center gap-2">
-      {% include "components/language_switcher.html" with compact=True %}
+    <div class="ml-auto flex items-center gap-1 sm:gap-2">
+      {# Telefonda til tanlash mobil menyu ichida: header qatori 360–390px ekranga sig'ishi uchun #}
+      <div class="hidden sm:block">{% include "components/language_switcher.html" with compact=True %}</div>
       <a href="{{ verify_url }}" class="btn btn-outline hidden px-2.5 md:inline-flex 2xl:px-4" title="{% translate 'Sertifikatni tekshirish' %}">{% icon "qr-code" "size-4" %}<span class="xl:sr-only 2xl:not-sr-only">{% translate "Sertifikatni tekshirish" %}</span></a>
       <a href="#ariza" class="btn btn-signal hidden sm:inline-flex">{% translate "Ariza qoldirish" %}</a>
       <a href="tel:{{ company.phone_href }}" class="btn btn-ghost px-2.5 xl:hidden" aria-label="{% translate 'Qo‘ng‘iroq qilish' %}">{% icon "phone" "size-5" %}</a>
@@ -64,6 +68,6 @@
       </button>
     </div>
   </div>
-
-  {% include "partials/mobile_menu.html" %}
 </header>
+{% include "partials/mobile_menu.html" %}
+</div>

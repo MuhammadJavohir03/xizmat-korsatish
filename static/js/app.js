@@ -24,8 +24,15 @@ document.addEventListener("alpine:init", () => {
     open: false,
     toggle() {
       this.open = !this.open;
+      if (this.open) this.placePanel();
       document.documentElement.classList.toggle("overflow-hidden", this.open);
       if (this.open) this.$nextTick(() => this.$refs.panel && this.$refs.panel.focus());
+    },
+    // Panel header'ning pastki chetidan boshlanadi (yuqori panel ko'rinib turgan-turmaganidan qat'i nazar).
+    placePanel() {
+      const header = this.$refs.header;
+      const panel = this.$refs.panel;
+      if (header && panel) panel.style.top = Math.max(0, header.getBoundingClientRect().bottom) + "px";
     },
     close() {
       if (!this.open) return;
