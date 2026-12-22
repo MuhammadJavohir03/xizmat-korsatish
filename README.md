@@ -2,7 +2,8 @@
 
 Django 5.2 · Tailwind CSS · HTMX/Alpine.js · django-unfold admin · uz / oz / ru tillari.
 
-Reja va qarorlar: [docs/PLAN.md](docs/PLAN.md). Holat: **b) bosqichi** (dizayn tizimi, komponentlar, header/footer).
+Reja va qarorlar: [docs/PLAN.md](docs/PLAN.md). Kelajak rejasi: [docs/ROADMAP.md](docs/ROADMAP.md).
+Holat: rejadagi hamma bosqichlar (a–g) bajarilgan.
 
 ---
 
@@ -17,17 +18,19 @@ Copy-Item .env.example .env
 # .env ichida SECRET_KEY, FIELD_ENCRYPTION_KEY, PII_HMAC_KEY, IP_HASH_KEY ni to'ldiring ("Kalitlar" bo'limiga qarang)
 docker compose up --build
 docker compose exec web python manage.py createsuperuser
-docker compose exec web python manage.py seed_demo      # boshlang'ich kontent (qoralama)
+docker compose exec web python manage.py seed_demo         # boshlang'ich kontent
+docker compose exec web python manage.py seed_demo --demo  # + namuna kurslar, narxlar, maqola, DEMO sertifikat
 ```
 
 - Sayt: http://localhost:8000/uz/
 - Admin: http://localhost:8000/boshqaruv/ (manzil `.env`dagi `ADMIN_URL`dan olinadi)
 
-Docker konteynerida PostgreSQL, Redis va gettext bor. S bosqichidan keyin WeasyPrint (PDF) ham konteyner ichida ishlaydi.
+Docker konteynerida PostgreSQL, Redis, gettext va WeasyPrint (Pango) bor: sertifikat PDF konteyner ichida yaratiladi.
+Dev konteyner kodni volume bilan ulaydi, CSS esa lokalda `npm run build` (yoki `npm run watch`) bilan yig'iladi.
 
 ### 2-yo'l (muqobil): venv (PowerShell)
 
-Kerak: Python 3.12 (3.14 ham ishlaydi), Node.js 20+ (b bosqichidan boshlab Tailwind uchun), gettext (tarjimalar uchun).
+Kerak: Python 3.12 (3.14 ham ishlaydi), Node.js 20+ (Tailwind uchun), gettext (tarjimalar uchun).
 
 ```powershell
 py -3.12 -m venv .venv
@@ -40,10 +43,23 @@ python manage.py migrate
 python manage.py compilemessages --ignore=.venv
 python manage.py createsuperuser
 python manage.py seed_demo      # boshlang'ich kontent: kompaniya, 4 yo'nalish, ruxsatnomalar, 14 hudud, FAQ
-# python manage.py seed_demo --prices   # + kalkulyator uchun NAMUNA narxlar (faqat ko'rish uchun)
-# python manage.py seed_demo --demo-courses   # + NAMUNA kurslar va DEMO- guruhlar (kurslar sahifasini ko'rish uchun)
+# python manage.py seed_demo --demo   # + hamma namuna ma'lumotlar (pastdagi jadval)
+npm ci; npm run build           # CSS va vendor fayllar
 python manage.py runserver
 ```
+
+**Demo ma'lumotlar.** `seed_demo` qayta ishga tushirilsa mavjud yozuvlarga tegmaydi (`--force` bilan qayta yozadi).
+
+| Buyruq | Nima qo'shiladi | Prod'da |
+|---|---|---|
+| `seed_demo` | Kompaniya, 4 yo'nalish, ruxsatnomalar, sohalar, 14 hudud, FAQ, statik sahifalar (qoralama matn) | Ha, bir marta |
+| `--prices` | Kalkulyator uchun NAMUNA narxlar (narx qoidasi yo'q xizmatlarga) | Yo'q: haqiqiy narxlar admin'da |
+| `--demo-courses` | NAMUNA kurslar va `DEMO-` kodli guruhlar | Yo'q |
+| `--demo` | Yuqoridagi ikkalasi + namuna maqola + `/verify/` ni ko'rish uchun bitta DEMO sertifikat ("Namunaviy Tinglovchi") | **Ishlamaydi** (faqat `DEBUG=True`) |
+
+Qonunchilik hujjatlari va jarimalar seed qilinmaydi: ular lex.uz dan admin orqali kiritiladi.
+Reja (PLAN.md) dagi `fixtures/demo.json` o'rniga `seed_demo` ishlatiladi: u modeltranslation maydonlari va kirill (oz)
+matnlarini to'g'ri yaratadi, JSON fixture esa model o'zgarganda buziladi.
 
 `Activate.ps1` bloklansa: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
@@ -201,6 +217,16 @@ tar -czf "$DEST/files-$DAY.tar.gz" -C /srv/barkamol media private
 find "$DEST" -type f -mtime +30 -delete   # 30 kundan eskisini o'chirish
 ```
 
+Docker bilan (`docker-compose.prod.yml`) xuddi shu skriptda `pg_dump` va `tar` qatorlari:
+
+```bash
+cd /srv/barkamol
+docker compose -f docker-compose.prod.yml exec -T db pg_dump -U barkamol barkamol | gzip > "$DEST/db-$DAY.sql.gz"
+docker compose -f docker-compose.prod.yml exec -T web tar -czf - -C /app media private > "$DEST/files-$DAY.tar.gz"
+```
+
+IP xeshlarni tozalash: `docker compose -f docker-compose.prod.yml exec -T web python manage.py purge_ip_hashes`.
+
 Zaxira nusxani boshqa serverga ham ko'chiring (u ham O'zbekistonda bo'lsin). Kalitlarni (`FIELD_ENCRYPTION_KEY`, `PII_HMAC_KEY`) zaxira bilan bir joyda saqlamang.
 
 ---
@@ -271,6 +297,10 @@ ruff check .
 black --check .
 ```
 
+- `tests/test_pages.py`: hamma ommaviy sahifa uchala tilda 200 qaytaradi (`seed_demo --demo` kontenti bilan), noma'lum sahifa 404.
+- `tests/test_deploy.py`: Dockerfile, compose, nginx va gunicorn fayllari bir-biriga mosligi.
+- Testlarda ratelimit oynasi qotiriladi (`conftest.py`), aks holda daqiqa chegarasida tasodifan yiqilardi.
+
 ---
 
 ## Loyiha tuzilishi
@@ -283,10 +313,54 @@ apps/panel/        /panel/ rezervi
 apps/training/     kurslar, o'quv guruhlari, Excel import
 apps/registry/     korxonalar, xodimlar (shifrlangan hujjatlar), uskunalar, tekshiruvlar
 apps/certificates/ sertifikat, muharrir, PDF, QR, /verify/
-templates/         shablonlar, components/
+apps/services/     xizmatlar      apps/industries/  sohalar        apps/regions/   hududlar
+apps/legislation/  qonunchilik    apps/blog/        blog           apps/faq/       savol-javob
+apps/clients/      mijozlar       apps/leads/       arizalar, kalkulyator, Telegram/email
+templates/         shablonlar, components/, seo/
 locale/            uz · oz · ru
-scripts/           translit_oz.py
+scripts/           translit_oz.py, copy-vendor.mjs, draw_illustrations.py
+deploy/            entrypoint.sh · gunicorn.conf.py · nginx.conf.example · healthcheck.py
 docs/              PLAN.md, ROADMAP.md
 ```
 
-Deploy (gunicorn, nginx, zaxira nusxa skriptlari, server joylashuvi talablari) g) bosqichida qo'shiladi.
+---
+
+## Serverga o'rnatish (Docker)
+
+Talablar: Linux VPS (2 CPU, 2–4 GB RAM yetadi), Docker va Docker Compose, domen va uning A yozuvi serverga qaratilgan.
+Shaxsiy ma'lumotlar (xodimlar, pasport/JShShIR) bor: server **O'zbekiston hududida** joylashgan bo'lishi kerak
+(shaxsga doir ma'lumotlar to'g'risidagi qonun, ma'lumotlarni mahalliylashtirish talabi).
+
+1. Kodni serverga oling va `.env` yarating:
+   ```bash
+   cp .env.example .env
+   ```
+   To'ldiring: `DEBUG=False`, `SECRET_KEY`, uchta kalit ("Kalitlar"), `ALLOWED_HOSTS=example.uz,www.example.uz`,
+   `CSRF_TRUSTED_ORIGINS=https://example.uz`, `SITE_DOMAIN=example.uz`, `SITE_SCHEME=https`, `POSTGRES_PASSWORD`,
+   `ADMIN_URL` (taxmin qilinmaydigan), `EMAIL_URL`, Telegram. `DATABASE_URL` va `CACHE_URL` compose faylida beriladi.
+2. nginx: `cp deploy/nginx.conf.example deploy/nginx.conf`, ichida `example.uz` ni domeningizga almashtiring.
+3. HTTPS sertifikati (certbot, birinchi marta):
+   ```bash
+   mkdir -p deploy/certs deploy/certbot
+   docker run --rm -p 80:80 -v "$PWD/deploy/certs-le:/etc/letsencrypt" certbot/certbot certonly --standalone -d example.uz -d www.example.uz
+   cp deploy/certs-le/live/example.uz/fullchain.pem deploy/certs-le/live/example.uz/privkey.pem deploy/certs/
+   ```
+   Yangilash (cron, oyiga bir marta): `certbot renew --webroot -w deploy/certbot`, keyin fayllarni nusxalab `nginx -s reload`.
+4. Ishga tushirish:
+   ```bash
+   docker compose -f docker-compose.prod.yml up -d --build
+   docker compose -f docker-compose.prod.yml exec web python manage.py createsuperuser
+   docker compose -f docker-compose.prod.yml exec web python manage.py seed_demo   # faqat birinchi marta
+   ```
+5. Tekshirish: `https://example.uz/healthz/` → `ok`, `https://example.uz/robots.txt`, `/sitemap.xml`,
+   admin'da bitta sinov sertifikati berib PDF va QR'ni ko'ring.
+
+Yangilash: `git pull && docker compose -f docker-compose.prod.yml up -d --build` (migratsiyalar konteyner ishga tushganda
+o'zi bajariladi; `RUN_MIGRATIONS=0` bilan o'chiriladi).
+
+Prod konteyner: gunicorn (`deploy/gunicorn.conf.py`, `GUNICORN_WORKERS` bilan sozlanadi), `app` foydalanuvchisi (root emas),
+statik fayllar whitenoise orqali (yig'ish paytida `collectstatic`), CSS Docker ichida Node bilan qayta yig'iladi.
+nginx ochiq `media/` ni o'zi beradi. `private/` (sertifikat PDF'lari, import fayllari) nginx'ga ulanmagan: ular faqat
+Django orqali, huquq tekshirilib beriladi. Zaxira nusxa: "Shaxsiy ma'lumotlar, zaxira va muntazam vazifalar" bo'limi.
+
+Staging (sinov) serverda `.env`ga `SEO_ALLOW_INDEXING=False` qo'ying: sayt qidiruv tizimlaridan yopiladi.

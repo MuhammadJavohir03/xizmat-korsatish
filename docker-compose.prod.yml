@@ -1,0 +1,66 @@
+# Prod: web (gunicorn) + PostgreSQL + Redis + nginx.
+#   1. .env ni to'ldiring (README: "Serverga o'rnatish"). DATABASE_URL va CACHE_URL shu faylda beriladi.
+#   2. deploy/nginx.conf.example → deploy/nginx.conf (domenni almashtiring), sertifikatlar deploy/certs/ ga.
+#   3. docker compose -f docker-compose.prod.yml up -d --build
+#   4. docker compose -f docker-compose.prod.yml exec web python manage.py createsuperuser
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-barkamol}
+      POSTGRES_USER: ${POSTGRES_USER:-barkamol}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env da berilmagan}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # Faqat kesh va ratelimit hisoblagichlari: diskka yozish shart emas
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+  web:
+    build:
+      context: .
+      target: prod
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.prod
+      DATABASE_URL: postgres://${POSTGRES_USER:-barkamol}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-barkamol}
+      CACHE_URL: redis://redis:6379/1
+      RATELIMIT_IP_META_KEY: HTTP_X_REAL_IP
+      MEDIA_ROOT: /app/media
+      PRIVATE_MEDIA_ROOT: /app/private
+    volumes:
+      - media:/app/media
+      - private:/app/private
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/certs:/etc/nginx/certs:ro
+      - ./deploy/certbot:/var/www/certbot:ro
+      - media:/srv/media:ro
+    depends_on:
+      - web
+
+volumes:
+  pgdata:
+  media:
+  private:

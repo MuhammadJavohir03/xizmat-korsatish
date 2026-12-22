@@ -11,7 +11,8 @@ Kirill ("oz") matnlar saqlashda lotinchadan avtomatik o'giriladi.
 
 import datetime as dt
 
-from django.core.management.base import BaseCommand
+from django.conf import settings as django_settings
+from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from apps.certificates.models import CertificateSettings
@@ -839,6 +840,14 @@ class Command(BaseCommand):
             action="store_true",
             help="Kurslar sahifasi uchun namuna kurslar va guruhlar (DEMO- kodli)",
         )
+        parser.add_argument(
+            "--demo",
+            action="store_true",
+            help=(
+                "Faqat lokal (DEBUG): --demo-courses, --prices, namuna maqola va /verify/ ni "
+                "ko'rish uchun DEMO sertifikat"
+            ),
+        )
 
     def save(self, model, lookup: dict, values: dict):
         obj = model.objects.filter(**lookup).first()
@@ -853,8 +862,13 @@ class Command(BaseCommand):
         return obj
 
     @transaction.atomic
-    def handle(self, *args, force=False, prices=False, demo_courses=False, **options):
+    def handle(self, *args, force=False, prices=False, demo_courses=False, demo=False, **options):
+        if demo and not django_settings.DEBUG:
+            # Prod bazada namuna sertifikat haqiqiydek tekshirilib qolmasin.
+            raise CommandError("--demo faqat DEBUG=True bo'lganda ishlaydi.")
         self.force = force
+        demo_courses = demo_courses or demo
+        prices = prices or demo
         settings = SiteSettings.load()
         if force or settings.inn == "":
             values = merge(
@@ -995,6 +1009,9 @@ class Command(BaseCommand):
             self.seed_demo_courses()
         if prices:
             self.seed_prices(services)
+        if demo:
+            self.seed_demo_post()
+            self.seed_demo_certificate()
         self.stdout.write(self.style.SUCCESS("Boshlang'ich kontent tayyor."))
 
     def seed_stage_d(self, settings):
@@ -1088,5 +1105,75 @@ class Command(BaseCommand):
         self.stdout.write(
             self.style.WARNING(
                 "Kalkulyatorga NAMUNA narxlar qo'shildi: admin'da haqiqiysiga almashtiring."
+            )
+        )
+
+    def seed_demo_post(self):
+        from django.utils import timezone
+
+        from apps.blog.models import BlogCategory, Post
+
+        category = self.save(
+            BlogCategory,
+            {"slug_uz": "namuna"},
+            merge(tr("name", "Namuna bo'lim", "Пример раздела"), is_active=True),
+        )
+        self.save(
+            Post,
+            {"slug_uz": "namuna-maqola"},
+            merge(
+                tr("title", "NAMUNA: maqola sahifasi", "ПРИМЕР: страница статьи"),
+                tr(
+                    "excerpt",
+                    "Blog sahifalarini ko'rish uchun namuna. Haqiqiy maqola bilan almashtiring.",
+                    "Пример для просмотра страниц блога. Замените настоящей статьёй.",
+                ),
+                tr(
+                    "body",
+                    "<p>Bu matn faqat sahifa ko'rinishini tekshirish uchun.</p>",
+                    "<p>Этот текст только для проверки вида страницы.</p>",
+                ),
+                category=category,
+                status=Post.Status.PUBLISHED,
+                published_at=timezone.now(),
+            ),
+        )
+
+    def seed_demo_certificate(self):
+        """Neytral ma'lumotli bitta o'qitish sertifikati: /verify/ va PDF ko'rinishini tekshirish uchun."""
+        from apps.certificates import services as cert_services
+        from apps.certificates.models import Certificate
+        from apps.registry.models import Organization, Person, TrainingParticipation
+
+        group = TrainingGroup.objects.filter(code__startswith="DEMO-").order_by("code").first()
+        if group is None:
+            return
+        organization, _created = Organization.objects.get_or_create(
+            inn="000000000", defaults={"name": '"Namuna korxona" MChJ'}
+        )
+        person, _created = Person.objects.get_or_create(
+            last_name="Namunaviy",
+            first_name="Tinglovchi",
+            organization=organization,
+            defaults={"birth_date": dt.date(1990, 1, 1)},
+        )
+        participation, _created = TrainingParticipation.objects.get_or_create(
+            group=group, person=person, defaults={"exam_score": 90, "passed": True}
+        )
+        cert = Certificate.objects.filter(participation=participation).first()
+        if cert is None:
+            cert = cert_services.issue(
+                cert_services.create_training_draft(participation), render=False
+            )
+            try:
+                cert_services.attach_pdf(cert)
+            except Exception as exc:  # noqa: BLE001 — PDF dvigateli lokalda bo'lmasligi mumkin
+                self.stdout.write(
+                    self.style.WARNING(f"PDF yaratilmadi ({exc}). Sertifikat PDFsiz.")
+                )
+        self.stdout.write(
+            self.style.WARNING(
+                f"DEMO sertifikat № {cert.number}: /verify/{cert.verify_token}/ "
+                "(prod bazaga qo'shmang)."
             )
         )

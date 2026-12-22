@@ -29,3 +29,9 @@ node_modules/
 Thumbs.db
 .DS_Store
 static/js/vendor/.built
+
+# Deploy: serverdagi nusxalar
+/deploy/nginx.conf
+/deploy/certs/
+/deploy/certbot/
+/deploy/certs-le/
