@@ -52,14 +52,15 @@ def home(request):
             "hero": Block(
                 title=_("Uskunalarni ko'rik va sinovdan o'tkazish, xodimlarni o'qitish"),
                 subtitle=_(
-                    "Bosim ostida ishlovchi qurilmalar, qozonlar va yuk ko'tarish inshootlarini ruxsatnoma asosida "
-                    "tekshiramiz, kadrlar malakasini oshiramiz va QR kod bilan tekshiriladigan sertifikat beramiz."
+                    "Kislorod ballonlari va bosim idishlari, qozonlar hamda yuk ko'tarish kranlarini ruxsatnoma "
+                    "asosida tekshiramiz, mehnat muhofazasi bo'yicha o'qitamiz va QR kod bilan tekshiriladigan "
+                    "sertifikat beramiz."
                 ),
                 illustration="inspector-column",
             ),
             "directions": Block(
                 _("Yo'nalishlar"),
-                _("To'rtta asosiy yo'nalish"),
+                _("Ko'rik, sinov va mehnat muhofazasi"),
                 _("Har bir yo'nalish bo'yicha davlat ruxsatnomasi yoki tasdiqnomasi bor."),
             ),
             "permits": Block(

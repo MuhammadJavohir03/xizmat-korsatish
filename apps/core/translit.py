@@ -16,6 +16,8 @@ APOSTROPHES = "'ʻʼ‘’`´"
 MULTI = [
     # Ruschadan o'zlashgan so'zlar: -tsiya → -ция (attestatsiya → аттестация)
     ("tsiya", "ция"),
+    # obyekt, subyekt → объект, субъект
+    ("byekt", "бъект"),
     ("tsion", "цион"),
     ("o'", "ў"),
     ("g'", "ғ"),

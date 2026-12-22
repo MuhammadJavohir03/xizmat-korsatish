@@ -15,7 +15,7 @@ from django.db import transaction
 from apps.certificates.models import CertificateSettings
 from apps.core.models import Feature, Permit, SiteSettings, StaticPage
 from apps.industries.models import Industry
-from apps.services.models import MeasuredFactor, Service, ServiceDocument, ServiceStep
+from apps.services.models import Service, ServiceDocument, ServiceStep
 
 COMMITTEE = "O'zbekiston Respublikasi Vazirlar Mahkamasi huzuridagi Sanoat, radiatsiya va yadro xavfsizligi qo'mitasi"
 COMMITTEE_RU = "Комитет промышленной, радиационной и ядерной безопасности при Кабинете Министров Республики Узбекистан"
@@ -45,29 +45,36 @@ SERVICES = [
         "fields": merge(
             tr(
                 "title",
-                "Bosim ostida ishlovchi qurilmalarni ko'rik va sinovdan o'tkazish",
-                "Осмотр и испытание оборудования, работающего под давлением",
+                "Xavfli ishlab chiqarish obyektida qo'llaniladigan kislorod ballonlarini, hamda bosim ostida "
+                "ishlovchi (avtoulovlarga o'rnatilgan gaz ballonlaridan tashqari) sig'imlarni sinovdan o'tkazish",
+                "Испытание кислородных баллонов и сосудов, работающих под давлением (кроме газовых баллонов, "
+                "установленных на автомобилях), применяемых на опасных производственных объектах",
             ),
-            tr("short_title", "Bosim ostidagi qurilmalar", "Оборудование под давлением"),
-            tr("menu_hint", "Idishlar, resiverlar, kolonnalar", "Сосуды, ресиверы, колонны"),
+            tr("short_title", "Ballon va bosim idishlari", "Баллоны и сосуды под давлением"),
+            tr(
+                "menu_hint",
+                "Kislorod ballonlari, bosim ostidagi sig'imlar",
+                "Кислородные баллоны, сосуды под давлением",
+            ),
             tr(
                 "short_description",
-                "Bosim idishlari, resiverlar, kolonna apparatlari va quvurlarni tashqi va ichki ko'rikdan, "
-                "gidravlik sinovdan o'tkazamiz va dalolatnoma rasmiylashtiramiz.",
-                "Наружный и внутренний осмотр, гидравлические испытания сосудов, ресиверов, колонн и "
-                "трубопроводов с оформлением акта.",
+                "Xavfli ishlab chiqarish obyektlaridagi kislorod ballonlari va bosim ostida ishlovchi sig'imlarni "
+                "ko'rik va sinovdan o'tkazamiz, dalolatnoma rasmiylashtiramiz. Avtoulovlarga o'rnatilgan gaz "
+                "ballonlari bu xizmatga kirmaydi.",
+                "Осматриваем и испытываем кислородные баллоны и сосуды под давлением на опасных производственных "
+                "объектах, оформляем акт. Газовые баллоны автомобилей в услугу не входят.",
             ),
             tr(
                 "objects_text",
-                "Bosim idishlari va resiverlar\nKolonna apparatlari\nIssiqlik almashtirgichlar\n"
-                "Bug' va issiq suv quvurlari\nAvtoklavlar\nGaz ballonlari",
-                "Сосуды и ресиверы\nКолонные аппараты\nТеплообменники\nТрубопроводы пара и горячей воды\n"
-                "Автоклавы\nГазовые баллоны",
+                "Kislorod ballonlari\nBosim ostida ishlovchi sig'imlar (idishlar, resiverlar)\n"
+                "Avtoulovlarga o'rnatilgan gaz ballonlari bundan mustasno",
+                "Кислородные баллоны\nСосуды, работающие под давлением (ёмкости, ресиверы)\n"
+                "Кроме газовых баллонов, установленных на автомобилях",
             ),
             tr(
                 "audience",
-                "Bosim ostidagi uskunadan foydalanadigan korxonalar",
-                "Предприятия с оборудованием под давлением",
+                "Kislorod ballonlari va bosim idishlaridan foydalanadigan korxonalar",
+                "Предприятия, использующие кислородные баллоны и сосуды под давлением",
             ),
             tr("frequency", "Texnik reglament muddatlarida", "В сроки по техническому регламенту"),
             tr("duration", "1–3 ish kuni", "1–3 рабочих дня"),
@@ -82,11 +89,11 @@ SERVICES = [
         "steps": [
             (
                 "Ariza va hujjatlar",
-                "Uskuna pasporti va oldingi dalolatnomalar bilan tanishamiz, muddatni kelishamiz.",
+                "Ballon yoki idish pasporti va oldingi dalolatnomalar bilan tanishamiz, muddatni kelishamiz.",
             ),
             (
                 "Tashqi va ichki ko'rik",
-                "Korpus, payvand choklari, armatura va nazorat-o'lchov asboblari tekshiriladi.",
+                "Korpus, payvand choklari, ventil va armatura, nazorat-o'lchov asboblari tekshiriladi.",
             ),
             ("Gidravlik sinov", "Sinov bosimi ostida mustahkamlik va zichlik tekshiriladi."),
             (
@@ -95,7 +102,7 @@ SERVICES = [
             ),
         ],
         "documents": [
-            "Uskuna pasporti",
+            "Ballon yoki idish pasporti",
             "Oldingi tekshiruv dalolatnomalari",
             "Ta'mirlash va o'zgartirish hujjatlari (bo'lsa)",
             "Mas'ul shaxs tayinlangani haqida buyruq",
@@ -107,21 +114,33 @@ SERVICES = [
         "icon": "flame",
         "illustration": "boiler",
         "fields": merge(
-            tr("title", "Qozonlarni ko'rik va sinovdan o'tkazish", "Осмотр и испытание котлов"),
+            tr(
+                "title",
+                "Xavfli ishlab chiqarish obyektida qo'llaniladigan qozonlarni ko'rik va sinovdan o'tkazish",
+                "Осмотр и испытание котлов, применяемых на опасных производственных объектах",
+            ),
             tr("short_title", "Qozonlar", "Котлы"),
-            tr("menu_hint", "Bug' va suv isitish qozonlari", "Паровые и водогрейные котлы"),
+            tr(
+                "menu_hint",
+                "Bug', suv isitish qozonlari, ekonomayzerlar",
+                "Паровые, водогрейные котлы, экономайзеры",
+            ),
             tr(
                 "short_description",
-                "Bug' va suv isitish qozonlari, ularning armaturasi va xavfsizlik asboblarini ko'rik va sinovdan "
-                "o'tkazamiz.",
-                "Осмотр и испытание паровых и водогрейных котлов, их арматуры и приборов безопасности.",
+                "Qozon-boylerlar, qozon-utilizatorlar, avtonom bug' qizdirgichlar va ekonomayzerlar, suv isitish "
+                "qozonlari hamda yuqori haroratli issiqlik tashuvchilar bilan ishlovchi qozonlarni ko'rik va "
+                "sinovdan o'tkazamiz.",
+                "Осмотр и испытание котлов-бойлеров, котлов-утилизаторов, автономных пароперегревателей и "
+                "экономайзеров, водогрейных котлов и котлов с высокотемпературными теплоносителями.",
             ),
             tr(
                 "objects_text",
-                "Bug' qozonlari\nSuv isitish qozonlari\nUtilizator qozonlar\nQozon armaturasi va saqlash klapanlari\n"
-                "Ta'minot nasoslari va suv sathi ko'rsatkichlari",
-                "Паровые котлы\nВодогрейные котлы\nКотлы-утилизаторы\nАрматура и предохранительные клапаны\n"
-                "Питательные насосы и указатели уровня",
+                "Qozon-boylerlar\nQozon-utilizatorlar\nAvtonom bug' qizdirgichlar va ekonomayzerlar\n"
+                "Suv isitish qozonlari\nAvtonom ekonomayzerlar\n"
+                "Yuqori haroratli organik va noorganik issiqlik tashuvchilar bilan ishlovchi bug' va suyuqlik qozonlari",
+                "Котлы-бойлеры\nКотлы-утилизаторы\nАвтономные пароперегреватели и экономайзеры\n"
+                "Водогрейные котлы\nАвтономные экономайзеры\n"
+                "Паровые и жидкостные котлы с высокотемпературными органическими и неорганическими теплоносителями",
             ),
             tr(
                 "audience",
@@ -167,28 +186,32 @@ SERVICES = [
         "fields": merge(
             tr(
                 "title",
-                "Yuk ko'tarish inshootlarini ko'rik va sinovdan o'tkazish",
-                "Осмотр и испытание грузоподъёмных сооружений",
+                "Xavfli ishlab chiqarish obyektida qo'llaniladigan texnik qurilmalar va inshootlarni "
+                "(yuk ko'tarish kranlari) ko'rik va sinovdan o'tkazish",
+                "Осмотр и испытание технических устройств и сооружений (грузоподъёмных кранов), применяемых "
+                "на опасных производственных объектах",
             ),
-            tr("short_title", "Yuk ko'tarish inshootlari", "Грузоподъёмные сооружения"),
-            tr("menu_hint", "Kranlar, ko'targichlar, tallar", "Краны, подъёмники, тали"),
+            tr("short_title", "Yuk ko'tarish kranlari", "Грузоподъёмные краны"),
+            tr(
+                "menu_hint",
+                "Minorali, ko'prikli kranlar, avtokranlar",
+                "Башенные, мостовые краны, автокраны",
+            ),
             tr(
                 "short_description",
-                "Kranlar, ko'targichlar va yuk ilish moslamalarini to'liq texnik ko'rikdan, statik va dinamik "
-                "sinovlardan o'tkazamiz.",
-                "Полное техническое освидетельствование, статические и динамические испытания кранов, "
-                "подъёмников и съёмных грузозахватных приспособлений.",
+                "Xavfli ishlab chiqarish obyektlaridagi yuk ko'tarish kranlarini texnik ko'rikdan, statik va "
+                "dinamik sinovlardan o'tkazamiz.",
+                "Техническое освидетельствование, статические и динамические испытания грузоподъёмных кранов "
+                "на опасных производственных объектах.",
             ),
             tr(
                 "objects_text",
-                "Minorali va ko'prikli kranlar\nAvtokranlar va kran-manipulyatorlar\nKo'targichlar (podyomniklar)\n"
-                "Tal va lebyodkalar\nYuk ilish moslamalari",
-                "Башенные и мостовые краны\nАвтокраны и краны-манипуляторы\nПодъёмники\nТали и лебёдки\n"
-                "Грузозахватные приспособления",
+                "Minorali kranlar\nKo'prikli va kozlovoy kranlar\nAvtokranlar\nKran-manipulyatorlar",
+                "Башенные краны\nМостовые и козловые краны\nАвтокраны\nКраны-манипуляторы",
             ),
             tr(
                 "audience",
-                "Kran va ko'targichlardan foydalanadigan korxonalar",
+                "Yuk ko'tarish kranlaridan foydalanadigan korxonalar",
                 "Предприятия, эксплуатирующие краны",
             ),
             tr("frequency", "Texnik reglament muddatlarida", "В сроки по техническому регламенту"),
@@ -205,7 +228,7 @@ SERVICES = [
             ("Ariza va hujjatlar", "Kran pasporti va vaxta jurnali ko'rib chiqiladi."),
             (
                 "Ko'rik",
-                "Metall konstruksiya, mexanizmlar, arqonlar va xavfsizlik asboblari tekshiriladi.",
+                "Metall konstruksiya, mexanizmlar, po'lat arqonlar va xavfsizlik asboblari tekshiriladi.",
             ),
             (
                 "Statik va dinamik sinov",
@@ -214,7 +237,7 @@ SERVICES = [
             ("Dalolatnoma", "Natijalar pasportga yoziladi va dalolatnoma rasmiylashtiriladi."),
         ],
         "documents": [
-            "Kran (ko'targich) pasporti",
+            "Kran pasporti",
             "Vaxta jurnali",
             "Oldingi texnik ko'rik dalolatnomasi",
         ],
@@ -227,24 +250,24 @@ SERVICES = [
         "fields": merge(
             tr(
                 "title",
-                "Kadrlar malakasini oshirish va qayta tayyorlash",
-                "Повышение квалификации и переподготовка кадров",
+                "Mehnatni muhofaza qilish sohasi mutaxassislarining malakasini oshirish va qayta tayyorlash",
+                "Повышение квалификации и переподготовка специалистов в области охраны труда",
             ),
-            tr("short_title", "Xodimlarni o'qitish", "Обучение персонала"),
+            tr("short_title", "Mehnat muhofazasi bo'yicha o'qitish", "Обучение по охране труда"),
             tr("menu_hint", "Malaka oshirish va sertifikat", "Повышение квалификации и сертификат"),
             tr(
                 "short_description",
-                "Xavfli ishlab chiqarish obyektlari xodimlarini o'qitamiz, imtihon olamiz va QR kod bilan "
-                "tekshiriladigan sertifikat beramiz.",
-                "Обучаем персонал опасных производственных объектов, принимаем экзамен и выдаём сертификат с "
-                "QR-кодом.",
+                "Mehnat muhofazasi bo'yicha rahbar va mutaxassislarni o'qitamiz, bilimini sinaymiz va QR kod "
+                "bilan tekshiriladigan sertifikat beramiz.",
+                "Обучаем руководителей и специалистов по охране труда, проверяем знания и выдаём сертификат "
+                "с QR-кодом.",
             ),
             tr(
                 "objects_text",
-                "Mehnat muhofazasi\nSanoat xavfsizligi\nBosim ostidagi idishlarga xizmat ko'rsatuvchi xodimlar\n"
-                "Qozon operatorlari\nKran mashinistlari va stropalchilar",
-                "Охрана труда\nПромышленная безопасность\nПерсонал, обслуживающий сосуды под давлением\n"
-                "Операторы котельных\nКрановщики и стропальщики",
+                "Korxona va tashkilot rahbarlari\nMehnat muhofazasi xizmati mutaxassislari\n"
+                "Bo'linma rahbarlari va mas'ul shaxslar\nMehnat muhofazasi bo'yicha vakillar",
+                "Руководители предприятий и организаций\nСпециалисты службы охраны труда\n"
+                "Руководители подразделений и ответственные лица\nУполномоченные по охране труда",
             ),
             tr(
                 "audience",
@@ -268,6 +291,123 @@ SERVICES = [
             ("Sertifikat", "Har bir xodimga reyestr raqami va QR kodli sertifikat beriladi."),
         ],
         "documents": ["Xodimlar ro'yxati (F.I.Sh., lavozimi)", "Korxona rekvizitlari", "Shartnoma"],
+        "industries": [],
+    },
+    {
+        "key": "mehnat-muhofazasi-xizmati",
+        "icon": "hard-hat",
+        "illustration": "inspector-column",
+        "fields": merge(
+            tr(
+                "title",
+                "Tashkilotlarda mehnatni muhofaza qilish sohasidagi xizmat vazifasini amalga oshirish",
+                "Выполнение функций службы охраны труда в организациях",
+            ),
+            tr("short_title", "Mehnat muhofazasi xizmati", "Служба охраны труда"),
+            tr("menu_hint", "Shartnoma asosida (autsorsing)", "По договору (аутсорсинг)"),
+            tr(
+                "short_description",
+                "O'z mehnat muhofazasi xizmati yo'q tashkilotlarda bu vazifani shartnoma asosida bajaramiz: "
+                "hujjatlar, yo'riqnomalar, nazorat va hisobotlar.",
+                "Выполняем функции службы охраны труда по договору в организациях без собственной службы: "
+                "документы, инструктажи, контроль и отчётность.",
+            ),
+            tr(
+                "objects_text",
+                "Mehnat muhofazasi bo'yicha buyruq va yo'riqnomalar\nYo'riqnomalar o'tkazish va jurnallarni yuritish\n"
+                "Ish joylarida xavfsizlik talablari nazorati\nBaxtsiz hodisalarni tekshirishda ishtirok\n"
+                "Hisobotlar tayyorlash",
+                "Приказы и инструкции по охране труда\nПроведение инструктажей и ведение журналов\n"
+                "Контроль требований безопасности на рабочих местах\nУчастие в расследовании несчастных случаев\n"
+                "Подготовка отчётности",
+            ),
+            tr(
+                "audience",
+                "O'z mehnat muhofazasi xizmati bo'lmagan korxona va tashkilotlar",
+                "Предприятия и организации без собственной службы охраны труда",
+            ),
+            tr("frequency", "Shartnoma muddati davomida", "В течение срока договора"),
+            tr("duration", "Shartnomaga ko'ra", "По договору"),
+            tr(
+                "result",
+                "Tartibga keltirilgan hujjatlar va doimiy nazorat",
+                "Упорядоченные документы и постоянный контроль",
+            ),
+            tr("price_unit", "oyiga", "в месяц"),
+            tr(
+                "deliverables_text",
+                "Mehnat muhofazasi hujjatlari to'plami\nYo'riqnoma jurnallari\nDavriy hisobotlar",
+                "Комплект документов по охране труда\nЖурналы инструктажей\nПериодические отчёты",
+            ),
+        ),
+        "steps": [
+            ("Tanishuv", "Korxonadagi mavjud hujjatlar va ish joylari ko'rib chiqiladi."),
+            ("Shartnoma", "Vazifalar ro'yxati, muddat va narx kelishiladi."),
+            ("Hujjatlar", "Yetishmayotgan buyruq, yo'riqnoma va jurnallar tayyorlanadi."),
+            ("Doimiy ish", "Yo'riqnomalar, nazorat va hisobotlar shartnoma bo'yicha bajariladi."),
+        ],
+        "documents": [
+            "Korxona rekvizitlari",
+            "Xodimlar va ish joylari ro'yxati",
+            "Mavjud mehnat muhofazasi hujjatlari",
+        ],
+        "industries": [],
+    },
+    {
+        "key": "mehnat-muhofazasi-auditi",
+        "icon": "clipboard-check",
+        "illustration": "gauge-dial",
+        "fields": merge(
+            tr(
+                "title",
+                "Tashkilotlarda mehnatni muhofaza qilish sohasida audit o'tkazish",
+                "Аудит в области охраны труда в организациях",
+            ),
+            tr("short_title", "Mehnat muhofazasi auditi", "Аудит охраны труда"),
+            tr(
+                "menu_hint",
+                "Talablarga muvofiqlikni tekshirish",
+                "Проверка соответствия требованиям",
+            ),
+            tr(
+                "short_description",
+                "Korxonada mehnat muhofazasi talablari qanchalik bajarilayotganini tekshiramiz va kamchiliklarni "
+                "bartaraf etish rejasini beramiz.",
+                "Проверяем, насколько на предприятии выполняются требования охраны труда, и даём план "
+                "устранения недостатков.",
+            ),
+            tr(
+                "objects_text",
+                "Mehnat muhofazasi hujjatlari\nYo'riqnoma va o'qitish tizimi\nIsh joylari va jihozlar holati\n"
+                "Shaxsiy himoya vositalari bilan ta'minlanganlik\nXavflarni baholash",
+                "Документы по охране труда\nСистема инструктажей и обучения\nСостояние рабочих мест и оборудования\n"
+                "Обеспеченность СИЗ\nОценка рисков",
+            ),
+            tr("audience", "Korxona va tashkilotlar", "Предприятия и организации"),
+            tr(
+                "frequency",
+                "Ehtiyojga ko'ra, odatda yiliga bir marta",
+                "По необходимости, обычно раз в год",
+            ),
+            tr("duration", "Korxona hajmiga ko'ra", "Зависит от размера предприятия"),
+            tr("result", "Audit hisoboti va tavsiyalar", "Отчёт об аудите и рекомендации"),
+            tr("price_unit", "korxona uchun", "за предприятие"),
+            tr(
+                "deliverables_text",
+                "Audit hisoboti\nAniqlangan kamchiliklar ro'yxati\nBartaraf etish rejasi va muddatlari",
+                "Отчёт об аудите\nПеречень выявленных недостатков\nПлан и сроки устранения",
+            ),
+        ),
+        "steps": [
+            ("Ariza", "Korxona hajmi va audit doirasi aniqlanadi."),
+            (
+                "Hujjatlar tahlili",
+                "Buyruqlar, yo'riqnomalar, jurnallar va o'qitish hujjatlari tekshiriladi.",
+            ),
+            ("Obyektda ko'rik", "Ish joylari, jihozlar va himoya vositalari ko'zdan kechiriladi."),
+            ("Hisobot", "Kamchiliklar va ularni bartaraf etish rejasi topshiriladi."),
+        ],
+        "documents": ["Korxona rekvizitlari", "Mehnat muhofazasi bo'yicha mavjud hujjatlar"],
         "industries": [],
     },
 ]
@@ -449,18 +589,10 @@ ADVANTAGES = [
     ),
 ]
 
-FACTORS = [
-    ("Shovqin", "Шум", "volume-2"),
-    ("Tebranish", "Вибрация", "activity"),
-    ("Yoritilganlik", "Освещённость", "sun"),
-    ("Mikroiqlim", "Микроклимат", "thermometer"),
-    ("Havodagi chang", "Пыль в воздухе", "wind"),
-    ("Elektromagnit maydon", "Электромагнитное поле", "zap"),
-]
-
 ABOUT_BODY = (
-    "<p>MAGRUR TEX NAZORAT — bosim ostida ishlovchi qurilmalar, qozonlar va yuk ko'tarish inshootlarini ko'rik "
-    "va sinovdan o'tkazadigan, shuningdek kadrlar malakasini oshirish bilan shug'ullanadigan tashkilot.</p>"
+    "<p>MAGRUR TEX NAZORAT — xavfli ishlab chiqarish obyektlaridagi kislorod ballonlari va bosim idishlari, "
+    "qozonlar hamda yuk ko'tarish kranlarini ko'rik va sinovdan o'tkazadigan, shuningdek mehnat muhofazasi "
+    "bo'yicha o'qitish, xizmat va audit bilan shug'ullanadigan tashkilot.</p>"
     "<p>Har bir yo'nalish bo'yicha davlat ruxsatnomasi yoki tasdiqnomasi bor. Tekshiruv natijalari dalolatnomada, "
     "o'qitish natijalari esa QR kod bilan tekshiriladigan sertifikatda rasmiylashtiriladi.</p>"
     "<p><em>Bu qoralama matn: kompaniya tarixi, jamoa va tajriba haqidagi ma'lumot keyin qo'shiladi.</em></p>"
@@ -471,7 +603,7 @@ LEGAL_DRAFT = (
 
 
 class Command(BaseCommand):
-    help = "Boshlang'ich kontentni yaratadi (kompaniya, 4 yo'nalish, ruxsat hujjatlari, sohalar)."
+    help = "Boshlang'ich kontentni yaratadi (kompaniya, xizmatlar, ruxsat hujjatlari, sohalar)."
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -485,6 +617,8 @@ class Command(BaseCommand):
         obj = obj or model(**lookup)
         for key, value in values.items():
             setattr(obj, key, value)
+            if key.endswith("_uz") and hasattr(obj, f"{key[:-3]}_oz"):
+                setattr(obj, f"{key[:-3]}_oz", "")  # lotinchadan qayta o'giriladi
         obj.save()
         return obj
 
@@ -544,6 +678,9 @@ class Command(BaseCommand):
                 ),
             )
             services[data["key"]] = service
+            if force:
+                service.steps.all().delete()
+                service.documents.all().delete()
             if not service.steps.exists():
                 for i, (title, text) in enumerate(data["steps"], 1):
                     ServiceStep.objects.create(
@@ -554,29 +691,10 @@ class Command(BaseCommand):
                     ServiceDocument.objects.create(service=service, title_uz=title, order=i)
             service.industries.add(*[industries[s] for s in data["industries"]])
 
-        # Ikkinchi darajali xizmat: admin'da yoqilmaguncha saytda ko'rinmaydi.
-        self.save(
-            Service,
-            {"slug_uz": "ish-joylarini-attestatsiyadan-otkazish"},
-            merge(
-                tr("title", "Ish joylarini attestatsiyadan o'tkazish", "Аттестация рабочих мест"),
-                tr(
-                    "short_description",
-                    "Ish joylaridagi mehnat sharoitlarini o'lchash va baholash.",
-                    "Измерение и оценка условий труда на рабочих местах.",
-                ),
-                icon="clipboard-check",
-                illustration="gauge-dial",
-                show_factors=True,
-                is_primary=False,
-                order=10,
-                is_active=False,
-            ),
-        )
-        for order, (uz, ru, icon) in enumerate(FACTORS, 1):
-            self.save(
-                MeasuredFactor, {"name_uz": uz}, merge(tr("name", uz, ru), icon=icon, order=order)
-            )
+        # Ro'yxatda yo'q eski qoralama xizmat (faqat faol bo'lmasa): avvalgi seed'dan qolgan.
+        Service.objects.filter(
+            slug_uz="ish-joylarini-attestatsiyadan-otkazish", is_active=False
+        ).delete()
 
         for order, data in enumerate(PERMITS, 1):
             self.save(

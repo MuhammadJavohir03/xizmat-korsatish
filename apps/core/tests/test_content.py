@@ -55,7 +55,7 @@ def test_all_seeded_pages_200(client, seeded, lang):
 
 def test_seed_is_idempotent(seeded):
     call_command("seed_demo", verbosity=0)
-    assert Service.objects.filter(is_primary=True).count() == 4
+    assert Service.objects.filter(is_primary=True).count() == 6
     assert Permit.objects.count() == 4
 
 
