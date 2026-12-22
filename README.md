@@ -147,9 +147,11 @@ PDF'lar va blanka rasmlari `PRIVATE_MEDIA_ROOT` (default `private/`) papkasida t
 
 ## Arizalar va narx kalkulyatori
 
-**Ariza formasi** har sahifaning pastida (`#ariza`), `/uz/ariza/` sahifasida va kalkulyator natijasi ostida.
+**Ariza formasi** alohida `/uz/ariza/` sahifasida: saytdagi hamma "Ariza qoldirish" tugmalari shu yerga olib keladi.
+Qisqa forma kalkulyator natijasi ostida ham bor. Sahifalar pastida formasiz chaqiriq bloki turadi.
 Maydonlar: ism, telefon (`+998` oldindan yozilgan, `+998XXXXXXXXX` ko'rinishida saqlanadi), qiziqish (xizmatlar),
-tashkilot, xabar, shaxsiy ma'lumotlarga rozilik (majburiy). Xizmat sahifasida qiziqish oldindan tanlanadi.
+tashkilot, xabar, shaxsiy ma'lumotlarga rozilik (majburiy). Xizmat sahifasidan kelinsa (`/uz/ariza/?xizmat=<slug>`)
+qiziqish oldindan tanlanadi; qaysi sahifadan kelgani arizada "Sahifa" maydonida saqlanadi.
 Himoya: bot tuzog'i (yashirin maydon), bitta IP'dan cheklov (`LEAD_RATELIMIT`, standart 10 daqiqada 5 ta).
 UTM belgilari (`utm_source`...) sessiyada eslab qolinadi va arizaga yoziladi.
 

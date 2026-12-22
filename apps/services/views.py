@@ -27,7 +27,7 @@ def service_detail(request, slug):
         return redirect_response
     context = {
         "service": service,
-        "lead_service": service,  # sahifa pastidagi ariza formasida qiziqish oldindan tanlanadi
+        "lead_service": service,  # pastdagi "Ariza qoldirish" tugmasi xizmatni /ariza/ ga uzatadi
         "has_calculator": PriceRule.objects.filter(service=service, is_active=True).exists(),
         "crumbs": [(_("Xizmatlar"), reverse("services:list")), (service.menu_title, "")],
         "steps": [s for s in service.steps.all() if s.is_active],

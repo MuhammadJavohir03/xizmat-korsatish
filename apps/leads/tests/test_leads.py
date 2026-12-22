@@ -169,10 +169,10 @@ def test_htmx_partials(client, db):
     bad = client.post(url("leads:submit"), valid_data(phone=""), **headers)
     assert bad.status_code == 422
     assert 'id="lead-form-page"' in bad.content.decode()
-    ok = client.post(url("leads:submit"), valid_data(variant="band"), **headers)
+    ok = client.post(url("leads:submit"), valid_data(variant="calc"), **headers)
     assert ok.status_code == 200
     body = ok.content.decode()
-    assert 'id="lead-form-band"' in body and 'role="status"' in body
+    assert 'id="lead-form-calc"' in body and 'role="status"' in body
     assert "<html" not in body
 
 
@@ -194,11 +194,29 @@ def test_utm_remembered(client, db):
     assert (lead.utm_source, lead.utm_campaign) == ("google", "qozon")
 
 
-def test_service_page_preselects_interest(client, service):
-    response = client.get(service.get_absolute_url())
+def test_service_page_links_to_lead_page(client, service):
+    body = client.get(service.get_absolute_url()).content.decode()
+    assert f'href="{url("leads:submit")}?xizmat={service.slug}"' in body
+    assert 'name="consent"' not in body  # forma faqat /ariza/ sahifasida
+
+
+def test_lead_page_preselects_service(client, service):
+    response = client.get(
+        url("leads:submit") + f"?xizmat={service.slug}",
+        HTTP_REFERER=f"http://testserver{service.get_absolute_url()}",
+    )
     form = response.context["form"]
     assert form.initial["service"] == service.pk
+    assert form.initial["source_url"] == service.get_absolute_url()
     assert f'<option value="{service.pk}" selected>' in response.content.decode()
+
+
+def test_lead_page_ignores_foreign_referer_and_bad_slug(client, service):
+    response = client.get(
+        url("leads:submit") + "?xizmat=yoq", HTTP_REFERER="https://boshqa.example/x"
+    )
+    assert "service" not in response.context["form"].initial
+    assert response.context["form"].initial["source_url"] == ""
 
 
 @pytest.mark.parametrize("lang", LANGS)
@@ -208,10 +226,17 @@ def test_pages_ok(client, rule, lang, name):
 
 
 @pytest.mark.parametrize("lang", LANGS)
-def test_footer_form_on_every_page(client, db, lang):
+def test_buttons_lead_to_lead_page(client, db, lang):
     body = client.get(url("core:home", lang)).content.decode()
-    assert 'id="lead-form-band"' in body
-    assert 'name="consent"' in body and 'name="website"' in body
+    assert "#ariza" not in body
+    assert f'href="{url("leads:submit", lang)}"' in body
+    assert 'name="consent"' not in body  # sahifa pastida endi forma yo'q, faqat chaqiriq
+
+
+def test_lead_page_has_no_bottom_band(client, db):
+    body = client.get(url("leads:submit")).content.decode()
+    assert body.count('name="consent"') == 1
+    assert 'id="cta-title"' not in body
 
 
 # --- kalkulyator ------------------------------------------------------------------------------

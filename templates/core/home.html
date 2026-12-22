@@ -16,7 +16,7 @@
       <h1 class="mt-6 text-4xl leading-[1.08] sm:text-5xl lg:text-[3.4rem]">{{ b.title }}</h1>
       {% if b.subtitle %}<p class="mt-6 max-w-xl text-lg leading-8 text-muted">{{ b.subtitle }}</p>{% endif %}
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href="#ariza" class="btn btn-signal btn-lg">{% translate "Ariza qoldirish" %}{% icon "arrow-right" "size-5" %}</a>
+        <a href="{% url 'leads:submit' %}" class="btn btn-signal btn-lg">{% translate "Ariza qoldirish" %}{% icon "arrow-right" "size-5" %}</a>
         <a href="{{ verify_url }}" class="btn btn-outline btn-lg">{% icon "qr-code" "size-5" %}{% translate "Sertifikatni tekshirish" %}</a>
       </div>
       <a href="{% url 'leads:calculator' %}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-dark">{% icon "calculator" "size-4" %}{% translate "Narxni oldindan hisoblash" %}</a>

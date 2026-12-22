@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 22:29+0500\n"
+"POT-Creation-Date: 2026-12-22 22:38+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -561,7 +561,7 @@ msgstr ""
 #: .\templates\certificates\verify.html:2
 #: .\templates\certificates\verify.html:5 .\templates\core\home.html:20
 #: .\templates\core\home.html:115 .\templates\core\styleguide.html:35
-#: .\templates\partials\header.html:57
+#: .\templates\partials\header.html:62
 #: .\templates\partials\mobile_menu.html:27
 msgid "Sertifikatni tekshirish"
 msgstr "Проверить сертификат"
@@ -742,7 +742,7 @@ msgid "qisqa shior"
 msgstr "короткий слоган"
 
 #: .\apps\core\models.py:64 .\apps\registry\models.py:23
-#: .\templates\core\about.html:17 .\templates\partials\footer.html:29
+#: .\templates\core\about.html:17 .\templates\partials\footer.html:28
 msgid "STIR"
 msgstr "ИНН"
 
@@ -1146,7 +1146,7 @@ msgstr "Лицензии"
 msgid "Mijozlar"
 msgstr "Клиенты"
 
-#: .\apps\core\navigation.py:76 .\templates\partials\footer.html:55
+#: .\apps\core\navigation.py:76 .\templates\partials\footer.html:54
 msgid "Hududlar"
 msgstr "Регионы"
 
@@ -1157,18 +1157,18 @@ msgstr "Вопросы и ответы"
 
 #: .\apps\core\navigation.py:80 .\apps\core\views.py:134
 #: .\templates\core\contacts.html:2 .\templates\core\contacts.html:5
-#: .\templates\partials\footer.html:42
+#: .\templates\partials\footer.html:41
 msgid "Kontaktlar"
 msgstr "Контакты"
 
 #: .\apps\core\navigation.py:90 .\templates\core\home.html:56
-#: .\templates\partials\header.html:43
+#: .\templates\partials\header.html:47
 #: .\templates\partials\mobile_menu.html:17
 msgid "Barcha xizmatlar"
 msgstr "Все услуги"
 
-#: .\apps\core\navigation.py:91 .\apps\leads\views.py:100
-#: .\apps\leads\views.py:118 .\templates\leads\calculator.html:2
+#: .\apps\core\navigation.py:91 .\apps\leads\views.py:117
+#: .\apps\leads\views.py:135 .\templates\leads\calculator.html:2
 #: .\templates\leads\calculator.html:5
 msgid "Narx kalkulyatori"
 msgstr "Калькулятор стоимости"
@@ -1728,14 +1728,15 @@ msgctxt "url"
 msgid "narx-kalkulyatori/hisoblash/"
 msgstr "kalkulyator/raschet/"
 
-#: .\apps\leads\views.py:65 .\templates\core\home.html:19
+#: .\apps\leads\views.py:82 .\templates\core\home.html:19
 #: .\templates\core\styleguide.html:33 .\templates\industries\detail.html:31
-#: .\templates\leads\page.html:2 .\templates\leads\page.html:4
-#: .\templates\partials\header.html:58 .\templates\services\detail.html:104
+#: .\templates\leads\page.html:2 .\templates\leads\page.html:5
+#: .\templates\partials\footer.html:13 .\templates\partials\header.html:63
+#: .\templates\services\detail.html:104
 msgid "Ariza qoldirish"
 msgstr "Оставить заявку"
 
-#: .\apps\leads\views.py:69 .\templates\leads\_success.html:6
+#: .\apps\leads\views.py:86 .\templates\leads\_success.html:6
 #: .\templates\leads\thanks.html:2 .\templates\leads\thanks.html:7
 msgid "Ariza qabul qilindi"
 msgstr "Заявка принята"
@@ -2877,7 +2878,7 @@ msgid "Bosh sahifa"
 msgstr "Главная"
 
 #: .\templates\components\card.html:11 .\templates\core\about.html:75
-#: .\templates\core\styleguide.html:36 .\templates\partials\header.html:43
+#: .\templates\core\styleguide.html:36 .\templates\partials\header.html:47
 #: .\templates\services\_card.html:14
 msgid "Batafsil"
 msgstr "Подробнее"
@@ -2995,7 +2996,8 @@ msgstr "Часы работы"
 msgid "Ofis joylashuvi xaritada"
 msgstr "Расположение офиса на карте"
 
-#: .\templates\core\home.html:22 .\templates\partials\footer.html:14
+#: .\templates\core\home.html:22 .\templates\leads\page.html:32
+#: .\templates\partials\footer.html:10
 msgid "Narxni oldindan hisoblash"
 msgstr "Рассчитать стоимость заранее"
 
@@ -3250,11 +3252,44 @@ msgstr ""
 msgid "Xizmat va hajmni tanlang: taxminiy narx darhol chiqadi."
 msgstr "Выберите услугу и объём: ориентировочная цена появится сразу."
 
-#: .\templates\leads\page.html:4
+#: .\templates\leads\page.html:3
+msgid ""
+"Uskunalarni tekshirish yoki xodimlarni o'qitish uchun ariza qoldiring: "
+"mutaxassis bog'lanib, muddat va narxni aniqlashtiradi."
+msgstr ""
+"Оставьте заявку на проверку оборудования или обучение сотрудников: "
+"специалист свяжется и уточнит сроки и стоимость."
+
+#: .\templates\leads\page.html:5
 msgid ""
 "Ma'lumotlaringizni qoldiring: mutaxassis bog'lanib, muddat va narxni "
 "aniqlashtiradi."
 msgstr "Оставьте контакты: специалист свяжется и уточнит сроки и стоимость."
+
+#: .\templates\leads\page.html:13
+msgid "Keyin nima bo'ladi?"
+msgstr "Что будет дальше?"
+
+#: .\templates\leads\page.html:15
+msgid "Mutaxassis ish vaqtida qisqa muddatda qo'ng'iroq qiladi."
+msgstr "Специалист перезвонит в ближайшее рабочее время."
+
+#: .\templates\leads\page.html:16
+msgid "Uskunalar yoki xodimlar soni, muddat va kerakli hujjatlar aniqlanadi."
+msgstr ""
+"Уточняем количество оборудования или сотрудников, сроки и нужные документы."
+
+#: .\templates\leads\page.html:17
+msgid "Narx taklifi va shartnoma loyihasi yuboriladi."
+msgstr "Отправляем коммерческое предложение и проект договора."
+
+#: .\templates\leads\page.html:22
+msgid "Tezroq bog'lanish"
+msgstr "Связаться быстрее"
+
+#: .\templates\leads\page.html:32
+msgid "Taxminiy narx bir daqiqada"
+msgstr "Ориентировочная цена за минуту"
 
 #: .\templates\panel\index.html:6
 msgid "Xodimlar, loyihalar va hisobotlar bo'limi tez orada ishga tushadi."
@@ -3272,7 +3307,7 @@ msgstr ""
 "Оставьте заявку: специалист свяжется с вами в течение рабочего дня и уточнит"
 " сроки и стоимость."
 
-#: .\templates\partials\footer.html:27
+#: .\templates\partials\footer.html:26
 msgid ""
 "Sanoat uskunalarini texnik tekshirish, xodimlarni o'qitish va QR kodli "
 "sertifikatlar berish."
@@ -3280,27 +3315,27 @@ msgstr ""
 "Техническое освидетельствование промышленного оборудования, обучение "
 "персонала и выдача сертификатов с QR-кодом."
 
-#: .\templates\partials\footer.html:48
+#: .\templates\partials\footer.html:47
 msgid "Barcha kontaktlar"
 msgstr "Все контакты"
 
-#: .\templates\partials\footer.html:63
+#: .\templates\partials\footer.html:62
 msgid "Barcha huquqlar himoyalangan."
 msgstr "Все права защищены."
 
-#: .\templates\partials\footer.html:66
+#: .\templates\partials\footer.html:65
 msgid "Kirish"
 msgstr "Вход"
 
-#: .\templates\partials\header.html:18
+#: .\templates\partials\header.html:22
 msgid "Asosiy menyu"
 msgstr "Главное меню"
 
-#: .\templates\partials\header.html:59
+#: .\templates\partials\header.html:64
 msgid "Qo‘ng‘iroq qilish"
 msgstr "Позвонить"
 
-#: .\templates\partials\header.html:61
+#: .\templates\partials\header.html:66
 msgid "Menyu"
 msgstr "Меню"
 

@@ -59,7 +59,7 @@ O'ram "contents": sahifa joylashuviga ta'sir qilmaydi, sticky header body bo'yic
       {# Telefonda til tanlash mobil menyu ichida: header qatori 360–390px ekranga sig'ishi uchun #}
       <div class="hidden sm:block">{% include "components/language_switcher.html" with compact=True %}</div>
       <a href="{{ verify_url }}" class="btn btn-outline hidden px-2.5 md:inline-flex 2xl:px-4" title="{% translate 'Sertifikatni tekshirish' %}">{% icon "qr-code" "size-4" %}<span class="xl:sr-only 2xl:not-sr-only">{% translate "Sertifikatni tekshirish" %}</span></a>
-      <a href="#ariza" class="btn btn-signal hidden sm:inline-flex">{% translate "Ariza qoldirish" %}</a>
+      <a href="{% url 'leads:submit' %}" class="btn btn-signal hidden sm:inline-flex">{% translate "Ariza qoldirish" %}</a>
       <a href="tel:{{ company.phone_href }}" class="btn btn-ghost px-2.5 xl:hidden" aria-label="{% translate 'Qo‘ng‘iroq qilish' %}">{% icon "phone" "size-5" %}</a>
       <button type="button" x-ref="button" class="btn btn-ghost px-2.5 xl:hidden" @click="toggle" :aria-expanded="open" aria-controls="mobile-menu">
         <span class="sr-only">{% translate "Menyu" %}</span>

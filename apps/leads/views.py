@@ -1,8 +1,11 @@
 """Ariza yuborish va narx kalkulyatori.
 
-Ariza formasi har sahifaning pastida (#ariza), kalkulyator natijasi ostida va alohida /ariza/ sahifasida bor.
+Ariza alohida /ariza/ sahifasida to'ldiriladi: saytdagi hamma "Ariza qoldirish" tugmalari shu yerga olib keladi.
+Xizmat sahifasidan kelinsa (?xizmat=<slug>) qiziqish oldindan tanlanadi. Qisqa forma kalkulyator natijasi ostida ham bor.
 HTMX bilan yuborilsa forma o'rnida natija (partial) chiqadi, JS bo'lmasa oddiy POST va redirect ishlaydi.
 """
+
+from urllib.parse import urlsplit
 
 from django.conf import settings
 from django.db import transaction
@@ -16,13 +19,14 @@ from django_ratelimit.decorators import ratelimit
 
 from apps.certificates.views import client_ip
 from apps.core.crypto import ip_hash
+from apps.services.models import Service
 
 from . import notify, pricing
 from .forms import CalculatorForm, LeadForm, default_calculator_form, sign_quote
 from .middleware import UTM_FIELDS, UTM_SESSION_KEY
 from .models import PriceRule
 
-VARIANTS = {"band", "page", "calc"}
+VARIANTS = {"page", "calc"}
 
 
 def _variant(request) -> str:
@@ -35,7 +39,12 @@ def _variant(request) -> str:
 def submit(request):
     variant = _variant(request)
     if request.method != "POST":
-        form = LeadForm(initial={"source_url": request.GET.get("from", "")})
+        initial = {"source_url": _referer_path(request)}
+        slug = request.GET.get("xizmat", "")
+        service = Service.objects.active().filter(slug=slug).first() if slug else None
+        if service is not None:
+            initial["service"] = service.pk
+        form = LeadForm(initial=initial)
         return render(request, "leads/page.html", {"form": form, **_page_context()})
 
     form = LeadForm(request.POST)
@@ -59,6 +68,14 @@ def submit(request):
     if request.htmx:
         return render(request, "leads/_success.html", {"variant": variant})
     return redirect("leads:thanks")
+
+
+def _referer_path(request) -> str:
+    """Qaysi sahifadan "Ariza qoldirish" bosilgani (faqat shu saytdan bo'lsa)."""
+    referer = urlsplit(request.META.get("HTTP_REFERER", ""))
+    if referer.netloc != request.get_host():
+        return ""
+    return (referer.path + (f"?{referer.query}" if referer.query else ""))[:500]
 
 
 def _page_context():

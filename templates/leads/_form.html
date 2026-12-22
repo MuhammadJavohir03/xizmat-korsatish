@@ -1,4 +1,4 @@
-{% load i18n ui %}{# Ariza formasi. variant: band (sahifa pastida), page (/ariza/), calc (kalkulyator natijasi ostida) #}
+{% load i18n ui %}{# Ariza formasi. variant: page (/ariza/), calc (kalkulyator natijasi ostida) #}
 <div id="lead-form-{{ variant }}" class="lead-form">
   <form method="post" action="{% url 'leads:submit' %}" novalidate
         hx-post="{% url 'leads:submit' %}" hx-target="#lead-form-{{ variant }}" hx-swap="outerHTML"

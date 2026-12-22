@@ -28,7 +28,7 @@
       <div class="card p-6">
         <h2 class="text-lg">{% translate "Tekshiruv yoki o'qitish kerakmi?" %}</h2>
         <p class="mt-2 text-sm leading-6 text-muted">{% translate "Ariza qoldiring: mutaxassis ish kuni davomida bog'lanadi." %}</p>
-        <a href="#ariza" class="btn btn-signal mt-5 w-full">{% translate "Ariza qoldirish" %}</a>
+        <a href="{% url 'leads:submit' %}" class="btn btn-signal mt-5 w-full">{% translate "Ariza qoldirish" %}</a>
       </div>
       {% if others %}
         <div class="card p-6">

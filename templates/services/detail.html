@@ -101,7 +101,7 @@
           {% if service.result %}<div><dt class="text-muted">{% translate "Natija" %}</dt><dd class="mt-0.5 font-semibold">{{ service.result }}</dd></div>{% endif %}
           <div><dt class="text-muted">{% translate "Narxi" %}</dt><dd class="readout mt-0.5 text-xl">{% if service.price_from %}{% blocktranslate with price=service.price_from|floatformat:"0g" %}{{ price }} so'mdan{% endblocktranslate %}{% if service.price_unit %} <span class="text-sm font-normal text-muted">/ {{ service.price_unit }}</span>{% endif %}{% else %}{% translate "Kelishiladi" %}{% endif %}</dd></div>
         </dl>
-        <a href="#ariza" class="btn btn-signal mt-6 w-full">{% translate "Ariza qoldirish" %}{% icon "arrow-right" "size-4" %}</a>
+        <a href="{% url 'leads:submit' %}?xizmat={{ service.slug|urlencode }}" class="btn btn-signal mt-6 w-full">{% translate "Ariza qoldirish" %}{% icon "arrow-right" "size-4" %}</a>
         {% if has_calculator %}<a href="{% url 'leads:calculator' %}?xizmat={{ service.slug|urlencode }}" class="btn btn-outline mt-3 w-full">{% icon "calculator" "size-4" %}{% translate "Narxni hisoblash" %}</a>{% endif %}
         {% if company.phone %}<a href="tel:{{ company.phone_href }}" class="btn btn-outline mt-3 w-full">{% icon "phone" "size-4" %}<span class="tabular">{{ company.phone }}</span></a>{% endif %}
       </div>

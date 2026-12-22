@@ -1,9 +1,37 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n ui %}
 {% block title %}{% translate "Ariza qoldirish" %} — {{ company.name }}{% endblock %}
+{% block description %}{% translate "Uskunalarni tekshirish yoki xodimlarni o'qitish uchun ariza qoldiring: mutaxassis bog'lanib, muddat va narxni aniqlashtiradi." %}{% endblock %}
 {% block content %}
 {% translate "Ariza qoldirish" as t %}{% translate "Ma'lumotlaringizni qoldiring: mutaxassis bog'lanib, muddat va narxni aniqlashtiradi." as l %}
 {% include "components/page_hero.html" with title=t lead=l breadcrumbs=crumbs %}
 <section class="container-page pb-16 lg:pb-24">
-  <div class="card max-w-2xl p-6 sm:p-8">{% include "leads/_form.html" with variant="page" %}</div>
+  <div class="grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-start">
+    <div class="card p-6 sm:p-8">{% include "leads/_form.html" with variant="page" %}</div>
+
+    <aside class="space-y-6 lg:sticky lg:top-24">
+      <div class="card p-6">
+        <h2 class="text-lg">{% translate "Keyin nima bo'ladi?" %}</h2>
+        <ol class="mt-4 space-y-4 text-sm">
+          <li class="flex gap-3"><span class="readout grid size-7 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-dark">1</span><span>{% translate "Mutaxassis ish vaqtida qisqa muddatda qo'ng'iroq qiladi." %}</span></li>
+          <li class="flex gap-3"><span class="readout grid size-7 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-dark">2</span><span>{% translate "Uskunalar yoki xodimlar soni, muddat va kerakli hujjatlar aniqlanadi." %}</span></li>
+          <li class="flex gap-3"><span class="readout grid size-7 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-dark">3</span><span>{% translate "Narx taklifi va shartnoma loyihasi yuboriladi." %}</span></li>
+        </ol>
+      </div>
+
+      <div class="card p-6">
+        <h2 class="text-lg">{% translate "Tezroq bog'lanish" %}</h2>
+        <div class="mt-4 grid gap-3">
+          {% if company.phone %}<a href="tel:{{ company.phone_href }}" class="btn btn-outline btn-lg justify-start">{% icon "phone" "size-5" %}<span class="tabular">{{ company.phone }}</span></a>{% endif %}
+          {% if company.telegram %}<a href="{{ company.telegram }}" class="btn btn-outline btn-lg justify-start" rel="noopener">{% icon "send" "size-5" %}Telegram</a>{% endif %}
+        </div>
+        {% if company.work_hours %}<p class="mt-4 flex items-center gap-2 text-sm text-muted">{% icon "clock" "size-4" %}{{ company.work_hours }}</p>{% endif %}
+      </div>
+
+      <a href="{% url 'leads:calculator' %}" class="card-link flex items-center gap-4 p-5">
+        <span class="grid size-10 shrink-0 place-items-center rounded-md bg-signal-soft text-warn">{% icon "calculator" "size-5" %}</span>
+        <span><span class="block font-semibold">{% translate "Narxni oldindan hisoblash" %}</span><span class="text-sm text-muted">{% translate "Taxminiy narx bir daqiqada" %}</span></span>
+      </a>
+    </aside>
+  </div>
 </section>
 {% endblock %}

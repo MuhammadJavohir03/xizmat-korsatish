@@ -120,7 +120,7 @@ def test_checkbox_field_renders_label_after_input():
 @pytest.mark.parametrize("lang", LANGS)
 def test_home_has_layout_parts(client, lang):
     html = client.get(f"/{lang}/").content.decode()
-    for marker in ('id="content"', 'id="ariza"', 'id="verify"', "<footer", 'id="mobile-menu"'):
+    for marker in ('id="content"', 'id="cta-title"', 'id="verify"', "<footer", 'id="mobile-menu"'):
         assert marker in html
     assert "css/main.css" in html and "alpine-csp.min.js" in html
 
