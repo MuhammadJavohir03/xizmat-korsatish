@@ -148,3 +148,18 @@ def is_checkbox(bound_field):
 def html_lang(code):
     """Til kodi → HTML/hreflang qiymati (oz → uz-Cyrl)."""
     return settings.HREFLANG.get(code, code)
+
+
+@register.simple_tag
+def asset(path):
+    """Statik fayl manzili. DEBUG'da ?v=<o'zgargan vaqti>: CSS/JS qayta yig'ilsa brauzer eski nusxani olmaydi.
+
+    Prod'da manifest storage fayl nomiga hash qo'shadi, shuning uchun qo'shimcha parametr kerak emas.
+    """
+    url = static(path)
+    if settings.DEBUG:
+        for directory in settings.STATICFILES_DIRS:
+            file = directory / path
+            if file.exists():
+                return f"{url}?v={int(file.stat().st_mtime)}"
+    return url
