@@ -5,8 +5,9 @@ from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.http import HttpResponse
 from django.shortcuts import render
+from django.urls import reverse
 from django.utils.translation import gettext as _
-from django.views.decorators.cache import never_cache
+from django.views.decorators.cache import cache_page, never_cache
 
 from apps.clients.models import Testimonial
 from apps.faq.views import home_items as faq_home_items
@@ -14,7 +15,7 @@ from apps.industries.models import Industry
 from apps.services.models import Service
 from apps.training.models import TrainingGroup
 
-from . import forms
+from . import forms, seo
 from .models import Feature, HomeSection, Permit, SiteSettings, StaticPage
 
 
@@ -222,6 +223,25 @@ def styleguide(request):
 def healthz(request):
     """Docker/nginx uchun sog'liq tekshiruvi."""
     return HttpResponse("ok", content_type="text/plain")
+
+
+@cache_page(60 * 60)
+def robots_txt(request):
+    """robots.txt: admin, panel va QR yo'naltirish manzillari yopiq, sitemap manzili ko'rsatiladi."""
+    if not settings.SEO_ALLOW_INDEXING:
+        lines = ["User-agent: *", "Disallow: /"]
+    else:
+        lines = [
+            "User-agent: *",
+            f"Disallow: /{settings.ADMIN_URL}",
+            "Disallow: /panel/",
+            "Disallow: /i18n/",
+            "Disallow: /verify/",
+            "Disallow: /*/verify/*/",
+            "",
+            f"Sitemap: {seo.base_url()}{reverse('sitemap')}",
+        ]
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
 
 
 def ratelimited(request, exception=None):

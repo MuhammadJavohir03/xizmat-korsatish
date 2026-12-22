@@ -23,6 +23,8 @@ CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
 # Sayt domeni: QR kodlar, emaillar va "faqat shu saytda tekshiring" ogohlantirishi uchun.
 SITE_DOMAIN = env("SITE_DOMAIN", default="localhost:8000")
 SITE_SCHEME = env("SITE_SCHEME", default="https")
+# False: robots.txt hammasini yopadi (test/staging serverlar qidiruvga tushmasin).
+SEO_ALLOW_INDEXING = env.bool("SEO_ALLOW_INDEXING", default=True)
 
 # Admin manzili (taxmin qilinishi qiyin bo'lsin). Doim "xxx/" ko'rinishiga keltiriladi.
 ADMIN_URL = env("ADMIN_URL", default="boshqaruv/").strip("/") + "/"
@@ -47,6 +49,7 @@ DJANGO_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.sitemaps",
 ]
 THIRD_PARTY_APPS = [
     "django_htmx",

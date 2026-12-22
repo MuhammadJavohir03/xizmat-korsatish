@@ -2,11 +2,14 @@ from django.conf import settings
 from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
 from django.contrib import admin
+from django.contrib.sitemaps import views as sitemap_views
 from django.urls import include, path
 from django.utils.translation import pgettext_lazy
+from django.views.decorators.cache import cache_page
 
 from apps.certificates import views as certificate_views
 from apps.core import views as core_views
+from apps.core.sitemaps import SITEMAPS
 
 # Tilsiz manzillar: admin, til almashtirish, ichki panel, texnik endpointlar.
 urlpatterns = [
@@ -14,6 +17,13 @@ urlpatterns = [
     path("i18n/", include("django.conf.urls.i18n")),
     path("panel/", include("apps.panel.urls")),
     path("healthz/", core_views.healthz, name="healthz"),
+    path("robots.txt", core_views.robots_txt, name="robots_txt"),
+    path(
+        "sitemap.xml",
+        cache_page(60 * 60)(sitemap_views.sitemap),
+        {"sitemaps": SITEMAPS, "template_name": "seo/sitemap.xml"},
+        name="sitemap",
+    ),
     # QR ichidagi manzil (tilsiz): tegishli tildagi sahifaga yo'naltiradi
     path("verify/<str:token>/", certificate_views.verify_redirect, name="verify_redirect"),
 ]

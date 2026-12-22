@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>{% load ui seo %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{% spaceless %}{# Django shablonidan farqi: hreflang uz-Latn/uz-Cyrl, x-default = asosiy til (uz) manzili #}
+{% for url in urlset %}
+  <url>
+    <loc>{{ url.location }}</loc>
+    {% if url.lastmod %}<lastmod>{{ url.lastmod|date:"Y-m-d" }}</lastmod>{% endif %}
+    {% if url.changefreq %}<changefreq>{{ url.changefreq }}</changefreq>{% endif %}
+    {% if url.priority %}<priority>{{ url.priority }}</priority>{% endif %}
+    {% for alternate in url.alternates %}
+    <xhtml:link rel="alternate" hreflang="{{ alternate.lang_code|html_lang }}" href="{{ alternate.location }}"/>
+    {% if alternate.lang_code|is_default_language %}<xhtml:link rel="alternate" hreflang="x-default" href="{{ alternate.location }}"/>{% endif %}
+    {% endfor %}
+  </url>
+{% endfor %}
+{% endspaceless %}
+</urlset>

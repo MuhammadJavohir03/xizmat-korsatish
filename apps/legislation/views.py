@@ -84,6 +84,7 @@ def document_detail(request, pk):
         related = related.filter(category_id=document.category_id)
     context = {
         "document": document,
+        "seo_object": document,
         "crumbs": [(_("Qonunchilik"), reverse("legislation:list")), (document.doc_type.name, "")],
         "related": related[:5],
     }

@@ -36,6 +36,7 @@ def region_detail(request, slug):
         return redirect_response
     context = {
         "region": region,
+        "seo_object": region,
         "crumbs": [(_("Hududlar"), reverse("regions:list")), (region.name, "")],
         "services": Service.objects.active().filter(is_primary=True),
         "others": Region.objects.filter(is_active=True).exclude(pk=region.pk),

@@ -80,6 +80,7 @@ def course_detail(request, slug):
         return redirect_response
     context = {
         "course": course,
+        "seo_object": course,
         "groups": course.upcoming,
         "program": [
             line.strip(" -•\t") for line in course.program.splitlines() if line.strip(" -•\t")

@@ -1,13 +1,16 @@
-{% load i18n static ui %}<!DOCTYPE html>
+{% load i18n static ui seo %}<!DOCTYPE html>
 {% get_current_language as LANGUAGE_CODE %}
+{% capture as page_title %}{% block title %}{{ company.name }}{% endblock %}{% endcapture %}
+{% capture as page_description %}{% block description %}{{ company.tagline }}{% endblock %}{% endcapture %}
 <html lang="{{ LANGUAGE_CODE|html_lang }}" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{{ company.name }}{% endblock %}</title>
-  <meta name="description" content="{% block description %}{{ company.tagline }}{% endblock %}">
+  <title>{{ page_title }}</title>
+  {% if page_description %}<meta name="description" content="{{ page_description }}">{% endif %}
   {% if robots_noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   {% block meta %}{% endblock %}
+  {% block seo %}{% seo_head %}{% endblock %}
   <meta name="theme-color" content="#F6F5F1">
   <meta name="csrf-token" content="{{ csrf_token }}">
   <meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false,"allowScriptTags":false,"historyCacheSize":0}'>

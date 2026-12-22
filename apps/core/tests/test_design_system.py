@@ -127,11 +127,16 @@ def test_home_has_layout_parts(client, lang):
 
 @pytest.mark.django_db
 def test_pages_are_csp_clean(client, staff_user):
-    """CSP inline skript/stilsiz: sahifalarda <script> faqat src bilan, style="" atributi yo'q."""
+    """CSP inline skript/stilsiz: sahifalarda <script> faqat src bilan, style="" atributi yo'q.
+
+    Istisno: schema.org JSON-LD (type="application/ld+json") bajarilmaydigan ma'lumot bloki.
+    """
     client.force_login(staff_user)
     for url in ["/uz/", "/oz/", "/ru/", reverse("core:styleguide"), "/uz/yoq-sahifa/"]:
         html = client.get(url).content.decode()
-        assert not re.search(r"<script(?![^>]*\bsrc=)[^>]*>", html), url
+        assert not re.search(
+            r"<script(?![^>]*\b(?:src=|type=\"application/ld\+json\"))[^>]*>", html
+        ), url
         assert not re.search(r"\sstyle=\"", html), url
         assert not re.search(r"\son[a-z]+=\"", html), url  # onclick= va h.k.
 

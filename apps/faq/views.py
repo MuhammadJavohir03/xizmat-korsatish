@@ -16,16 +16,18 @@ def faq_list(request):
     items = FAQItem.objects.filter(is_active=True)
     if q:
         items = items.filter(Q(question__icontains=q) | Q(answer__icontains=q))
-    groups = [
+    categories = [
         group
         for group in FAQCategory.objects.filter(is_active=True).prefetch_related(
             Prefetch("items", queryset=items, to_attr="visible_items")
         )
         if group.visible_items
     ]
+    groups = [(g, [(i.question, i.answer) for i in g.visible_items]) for g in categories]
     context = {
-        "groups": [(g, [(i.question, i.answer) for i in g.visible_items]) for g in groups],
+        "groups": groups,
         "q": q,
+        "seo_faq": [pair for _group, pairs in groups for pair in pairs] if not q else None,
         "crumbs": [(_("Savol-javob"), "")],
     }
     if request.htmx and request.htmx.target == "faq-results":

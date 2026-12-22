@@ -205,6 +205,19 @@ Zaxira nusxani boshqa serverga ham ko'chiring (u ham O'zbekistonda bo'lsin). Kal
 
 ---
 
+## SEO
+
+- `/sitemap.xml`: hamma ommaviy sahifalar uchala tilda, `hreflang` bilan (`uz-Latn`, `uz-Cyrl`, `ru`, `x-default` = uz). Sertifikat sahifalari (`/verify/<token>/`) kirmaydi. 1 soat keshlanadi.
+- `/robots.txt`: admin, `/panel/` va `/verify/` yopiq. Staging serverda `.env`ga `SEO_ALLOW_INDEXING=False` qo'ying: sayt butunlay yopiladi.
+- Har sahifada: `canonical` (faqat `?page=` parametri qoladi), `hreflang` muqobillari, OpenGraph va schema.org JSON-LD
+  (Organization, BreadcrumbList; xizmatda Service, kursda Course, maqolada BlogPosting, savol-javobda FAQPage).
+- Mutlaq manzillar `SITE_SCHEME://SITE_DOMAIN` dan quriladi: prod'da `SITE_DOMAIN` to'g'ri domen bo'lishi shart.
+- Sarlavha va tavsif har obyektning admin'dagi "SEO" bo'limidan, bo'sh bo'lsa nomi va qisqa tavsifidan olinadi.
+  OpenGraph rasmi: obyektning "OpenGraph rasmi", keyin uning rasmi/muqovasi, keyin "Sayt sozlamalari"dagi standart rasm.
+- Detail sahifa yangi qo'shilsa view kontekstiga `seo_object` bering: shunda hreflang har tildagi slug'ni oladi.
+
+---
+
 ## Tarjimalar
 
 Interfeys matnlari kodda o'zbek lotinida yoziladi (`{% translate "..." %}`, `gettext`).

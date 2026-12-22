@@ -34,6 +34,7 @@ def post_list(request, slug=None, by=None):
         "posts": page.object_list,
         "categories": BlogCategory.objects.filter(is_active=True),
         "current_category": current_category,
+        "seo_object": current_category,
         "current_tag": current_tag,
         "crumbs": crumbs,
     }
@@ -54,5 +55,5 @@ def post_detail(request, slug):
     if post.category:
         crumbs.append((post.category.name, post.category.get_absolute_url()))
     crumbs.append((post.title, ""))
-    context = {"post": post, "related": related[:3], "crumbs": crumbs}
+    context = {"post": post, "seo_object": post, "related": related[:3], "crumbs": crumbs}
     return render(request, "blog/detail.html", context)

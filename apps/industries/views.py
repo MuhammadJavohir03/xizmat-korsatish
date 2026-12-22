@@ -22,6 +22,7 @@ def industry_detail(request, slug):
         return redirect_response
     context = {
         "industry": industry,
+        "seo_object": industry,
         "crumbs": [(_("Sohalar"), reverse("industries:list")), (industry.name, "")],
         "services": Service.objects.active().filter(industries=industry),
         "others": Industry.objects.filter(is_active=True).exclude(pk=industry.pk),
