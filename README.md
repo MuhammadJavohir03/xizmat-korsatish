@@ -5,6 +5,9 @@ Django 5.2 · Tailwind CSS · HTMX/Alpine.js · django-unfold admin · uz / oz /
 Reja va qarorlar: [docs/PLAN.md](docs/PLAN.md). Kelajak rejasi: [docs/ROADMAP.md](docs/ROADMAP.md).
 Holat: rejadagi hamma bosqichlar (a–g) bajarilgan.
 
+**Saytdan foydalanish qo'llanmasi (skrinshotlar bilan):** [docs/QOLLANMA.md](docs/QOLLANMA.md): mijoz uchun sahifalar,
+boshqaruv paneli, kurs va guruhlar, sertifikat berish va tekshirish, arizalar, narxlar, rollar.
+
 ---
 
 ## Ishga tushirish

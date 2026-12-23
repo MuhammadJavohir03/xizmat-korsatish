@@ -273,6 +273,19 @@ def test_admin_editor_issue_and_pdf(client, participation, issuer):
     assert pdf.status_code == 200 and pdf["Content-Type"] == "application/pdf"
 
 
+def test_admin_preview_iframe_has_whole_document(client, participation, issuer):
+    """Ko'rinish srcdoc atributiga qochirilgan holda tushadi: qo'shtirnoq atributni kesmasin."""
+    import html
+    import re
+
+    draft = services.create_training_draft(participation)
+    client.force_login(issuer)
+    page = client.get(admin_url("change", draft.pk)).content.decode()
+    srcdoc = html.unescape(re.search(r'id="cert-frame"[^>]*srcdoc="([^"]*)"', page).group(1))
+    assert srcdoc.startswith("<!DOCTYPE html>") and "</html>" in srcdoc
+    assert participation.person.last_name.upper() in srcdoc.upper()
+
+
 def test_admin_without_role_cannot_issue(client, participation, django_user_model):
     from django.contrib.auth.models import Permission
 

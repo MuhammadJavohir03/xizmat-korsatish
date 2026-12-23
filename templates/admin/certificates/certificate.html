@@ -5,7 +5,7 @@
 <style>
   .cert-grid { display: grid; grid-template-columns: minmax(320px, 440px) 1fr; gap: 18px; align-items: start; }
   @media (max-width: 1100px) { .cert-grid { grid-template-columns: 1fr; } }
-  .cert-frame-wrap { position: sticky; top: 12px; }
+  .cert-frame-wrap { position: sticky; top: 12px; min-width: 0; }
   .cert-frame-box { width: 100%; overflow: hidden; border: 1px solid rgba(127,127,127,.25); border-radius: 8px; background: #e5e5e5; }
   .cert-frame-box iframe { width: 794px; height: 1123px; border: 0; transform-origin: 0 0; background: #fff; display: block; }
   .cert-dl { display: grid; grid-template-columns: 180px 1fr; gap: 6px 12px; font-size: 13px; }
@@ -87,7 +87,7 @@
       <div class="tool-card">
         <strong>{% translate "Holat tarixi" %}</strong>
         <table class="tool-table" style="margin-top:8px">
-          {% for log in logs %}<tr><td>{{ log.changed_at|date:"d.m.Y H:i" }}</td><td>{{ log.from_status|default:"—" }} → {{ log.to_status }}</td><td>{{ log.reason }}</td><td>{{ log.changed_by|default:"" }}</td></tr>
+          {% for log in logs %}<tr><td>{{ log.changed_at|date:"d.m.Y H:i" }}</td><td>{% if log.from_status %}{{ log.get_from_status_display }}{% else %}—{% endif %} → {{ log.get_to_status_display }}</td><td>{{ log.reason }}</td><td>{{ log.changed_by|default:"" }}</td></tr>
           {% empty %}<tr><td class="tool-muted">—</td></tr>{% endfor %}
         </table>
       </div>
@@ -103,7 +103,7 @@
 
   <div class="cert-frame-wrap">
     <div class="cert-frame-box" id="cert-frame-box">
-      <iframe id="cert-frame" title="{% translate 'Sertifikat ko‘rinishi' %}" sandbox="allow-same-origin" srcdoc="{{ preview_html }}"></iframe>
+      <iframe id="cert-frame" title="{% translate 'Sertifikat ko‘rinishi' %}" sandbox="allow-same-origin" srcdoc="{{ preview_html|force_escape }}"></iframe>
     </div>
   </div>
 </div>
@@ -118,6 +118,9 @@
     box.style.height = Math.ceil(1123 * scale) + "px";
   }
   window.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  // Admin kontenti kechroq ko'rinadi: ochilish paytida quti kengligi 0 bo'lib, blanka ko'rinmay qolardi
+  if ("ResizeObserver" in window) new ResizeObserver(fit).observe(box);
   fit();
 
   document.querySelectorAll("[data-confirm]").forEach(function (btn) {
