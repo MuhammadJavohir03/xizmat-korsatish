@@ -1,0 +1,32 @@
+{% load i18n ui %}{# Xizmat sahifasi: ruxsat hujjati (birinchi sahifa rasmi + ma'lumot + PDF). with permit #}
+<article class="card grid gap-6 p-5 sm:grid-cols-[minmax(0,13rem)_1fr] sm:p-6">
+  {% if permit.preview %}
+    <a href="{% if permit.file %}{{ permit.file.url }}{% else %}{{ permit.preview.url }}{% endif %}" target="_blank" rel="noopener" class="group block self-start overflow-hidden rounded-md border border-line bg-white shadow-sm transition hover:border-accent hover:shadow-md" aria-label="{% translate "PDF'ni ochish" %}: {{ permit.get_kind_display }} {{ permit.number }}">
+      <img src="{{ permit.preview.url }}" alt="{{ permit.get_kind_display }} {{ permit.number }}" width="714" height="1117" loading="lazy" class="block h-auto w-full transition group-hover:opacity-90">
+    </a>
+  {% endif %}
+  <div class="flex min-w-0 flex-col">
+    <div class="flex flex-wrap items-center gap-3">
+      <span class="grid size-10 shrink-0 place-items-center rounded-md bg-accent-soft text-accent">{% if permit.kind == "notice" %}{% icon "graduation-cap" "size-5" %}{% else %}{% icon "award" "size-5" %}{% endif %}</span>
+      <p class="text-sm font-semibold text-muted">{{ permit.get_kind_display }} <span class="readout text-ink">{{ permit.number }}</span></p>
+      {% if permit.is_valid %}
+        {% if permit.expires_soon %}{% translate "Yangilanmoqda" as l %}{% include "components/status_badge.html" with status="warn" label=l %}{% else %}{% translate "Amal qiladi" as l %}{% include "components/status_badge.html" with status="ok" label=l %}{% endif %}
+      {% else %}{% translate "Muddati tugagan" as l %}{% include "components/status_badge.html" with status="danger" label=l %}{% endif %}
+    </div>
+    <h3 class="mt-3 text-lg leading-snug">{{ permit.title }}</h3>
+    <dl class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+      <div class="sm:col-span-2"><dt class="text-muted">{% translate "Bergan organ" %}</dt><dd class="font-medium">{{ permit.issuer }}</dd></div>
+      {% if permit.registry_number %}<div><dt class="text-muted">{% translate "Reyestr raqami" %}</dt><dd class="readout">{{ permit.registry_number }}</dd></div>{% endif %}
+      <div><dt class="text-muted">{% translate "Amal qilish muddati" %}</dt><dd class="readout">{% if permit.valid_until %}{% if permit.valid_from %}{{ permit.valid_from|date:"d.m.Y" }} – {% endif %}{{ permit.valid_until|date:"d.m.Y" }}{% else %}{% translate "muddatsiz" %}{% endif %}</dd></div>
+    </dl>
+    {% if permit.file or permit.official_url %}
+      <div class="mt-auto flex flex-wrap gap-2 pt-5">
+        {% if permit.file %}
+          <a href="{{ permit.file.url }}" class="btn btn-signal btn-sm" target="_blank" rel="noopener">{% icon "file-text" "size-4" %}{% translate "PDF'ni ochish" %}</a>
+          <a href="{{ permit.file.url }}" class="btn btn-outline btn-sm" download>{% icon "download" "size-4" %}{% translate "Yuklab olish" %}</a>
+        {% endif %}
+        {% if permit.official_url %}<a href="{{ permit.official_url }}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">{% icon "external-link" "size-4" %}{% translate "Reyestrda tekshirish" %}</a>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+</article>

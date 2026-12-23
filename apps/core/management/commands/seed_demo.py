@@ -17,6 +17,7 @@ from django.db import transaction
 
 from apps.certificates.models import CertificateSettings
 from apps.core.models import Feature, Permit, SiteSettings, StaticPage
+from apps.core.permit_documents import attach_permit_file
 from apps.faq.models import FAQCategory, FAQItem
 from apps.industries.models import Industry
 from apps.leads.models import PriceModifier, PriceRule, PriceTier
@@ -509,7 +510,7 @@ PERMITS = [
         "number": "№956664",
         "kind": Permit.Kind.NOTICE,
         "registry_number": "X-1772534",
-        "service": "malaka-oshirish-va-qayta-tayyorlash",
+        "services": ["malaka-oshirish-va-qayta-tayyorlash"],
         "valid_from": None,
         "valid_until": None,
         "fields": merge(
@@ -534,7 +535,7 @@ PERMITS = [
         "number": "№1853532",
         "kind": Permit.Kind.PERMISSION,
         "registry_number": "R-8111121166457",
-        "service": "bosim-ostidagi-qurilmalar",
+        "services": ["bosim-ostidagi-qurilmalar"],
         "valid_from": dt.date(2026, 9, 15),
         "valid_until": dt.date(2027, 9, 15),
         "fields": merge(
@@ -550,7 +551,7 @@ PERMITS = [
         "number": "№1924330",
         "kind": Permit.Kind.PERMISSION,
         "registry_number": "R-8111442413240",
-        "service": "qozonlar",
+        "services": ["qozonlar"],
         "valid_from": dt.date(2026, 10, 21),
         "valid_until": dt.date(2027, 10, 21),
         "fields": merge(
@@ -566,7 +567,7 @@ PERMITS = [
         "number": "№1924327",
         "kind": Permit.Kind.PERMISSION,
         "registry_number": "R-8111249885845",
-        "service": "yuk-kotarish-inshootlari",
+        "services": ["yuk-kotarish-inshootlari"],
         "valid_from": dt.date(2026, 10, 21),
         "valid_until": dt.date(2027, 10, 21),
         "fields": merge(
@@ -576,6 +577,42 @@ PERMITS = [
                 "Разрешение на осмотр и испытание грузоподъёмных сооружений",
             ),
             tr("issuer", COMMITTEE, COMMITTEE_RU),
+        ),
+    },
+    {
+        "number": "№2092438",
+        "kind": Permit.Kind.NOTICE,
+        "registry_number": "X-132840879252",
+        "services": [
+            "kadrlar-malakasini-oshirish",
+            "mehnat-muhofazasi-xizmati",
+            "mehnat-muhofazasi-auditi",
+        ],
+        "valid_from": None,
+        "valid_until": None,
+        "fields": merge(
+            tr(
+                "title",
+                "Mehnatni muhofaza qilish sohasidagi xizmatlar bozorining professional "
+                "ishtirokchisi sifatida faoliyat boshlanganligi to'g'risida tasdiqnoma",
+                "Уведомление о начале деятельности профессионального участника рынка услуг "
+                "в области охраны труда",
+            ),
+            tr(
+                "issuer",
+                "O'zbekiston Respublikasi Kambag'allikni qisqartirish va bandlik vazirligi",
+                "Министерство по сокращению бедности и занятости Республики Узбекистан",
+            ),
+            tr(
+                "activity",
+                "Tashkilotlarda mehnatni muhofaza qilish sohasidagi xizmat vazifasini amalga "
+                "oshirish.\nMehnatni muhofaza qilish sohasi mutaxassislarining malakasini oshirish "
+                "va qayta tayyorlash.\nTashkilotlarda mehnatni muhofaza qilish sohasida audit "
+                "o'tkazish.",
+                "Выполнение функций службы охраны труда в организациях.\nПовышение квалификации "
+                "и переподготовка специалистов в области охраны труда.\nПроведение аудита в "
+                "области охраны труда в организациях.",
+            ),
         ),
     },
 ]
@@ -1008,7 +1045,7 @@ class Command(BaseCommand):
         ).delete()
 
         for order, data in enumerate(PERMITS, 1):
-            self.save(
+            permit = self.save(
                 Permit,
                 {"number": data["number"]},
                 merge(
@@ -1017,11 +1054,12 @@ class Command(BaseCommand):
                     registry_number=data["registry_number"],
                     valid_from=data["valid_from"],
                     valid_until=data["valid_until"],
-                    service=services[data["service"]],
                     order=order,
                     is_active=True,
                 ),
             )
+            permit.services.add(*[services[key] for key in data["services"]])
+            attach_permit_file(permit)
 
         for order, (uz, ru, text_uz, text_ru, dur_uz, dur_ru) in enumerate(PROCESS, 1):
             self.save(

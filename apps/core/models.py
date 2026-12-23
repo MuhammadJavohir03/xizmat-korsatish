@@ -285,20 +285,30 @@ class Permit(OrderedModel, TimeStampedModel):
     valid_until = models.DateField(
         _("amal qilish muddati"), null=True, blank=True, help_text=_("Bo'sh bo'lsa: muddatsiz.")
     )
-    file = models.FileField(_("PDF fayl"), upload_to="permits/", blank=True)
+    file = models.FileField(
+        _("PDF fayl"),
+        upload_to="permits/",
+        blank=True,
+        help_text=_("Xizmat sahifasida ko'rsatiladi. Birinchi sahifasidan rasm avtomatik olinadi."),
+    )
+    preview = models.ImageField(
+        _("birinchi sahifa rasmi"),
+        upload_to="permits/previews/",
+        blank=True,
+        help_text=_("Bo'sh qoldiring: PDF yuklanganda avtomatik yaratiladi."),
+    )
     official_url = models.URLField(
         _("rasmiy reyestrdagi havola"),
         blank=True,
         max_length=500,
         help_text=_("Hujjatdagi QR kod olib boradigan manzil."),
     )
-    service = models.ForeignKey(
+    services = models.ManyToManyField(
         "services.Service",
-        verbose_name=_("tegishli xizmat"),
-        on_delete=models.SET_NULL,
-        null=True,
+        verbose_name=_("tegishli xizmatlar"),
         blank=True,
         related_name="permits",
+        help_text=_("Hujjat shu xizmatlarning batafsil sahifasida chiqadi."),
     )
 
     class Meta(OrderedModel.Meta):
@@ -307,6 +317,54 @@ class Permit(OrderedModel, TimeStampedModel):
 
     def __str__(self):
         return f"{self.get_kind_display()} {self.number}".strip()
+
+    def save(self, *args, **kwargs):
+        # PDF yangilansa (yoki rasm hali yo'q bo'lsa) rasm qayta olinadi; PDF olib tashlansa rasm ham.
+        if not self.file:
+            self.preview = ""
+        else:
+            old_file = old_preview = None
+            if self.pk:
+                old_file, old_preview = type(self).objects.filter(pk=self.pk).values_list(
+                    "file", "preview"
+                ).first() or (None, None)
+            file_changed = old_file != self.file.name
+            preview_given = self.preview and self.preview.name != old_preview
+            if not self.preview or (file_changed and not preview_given):
+                self.make_preview()
+        super().save(*args, **kwargs)
+
+    def make_preview(self) -> bool:
+        """PDF'ning birinchi sahifasini WebP rasmga aylantiradi (pypdfium2 bo'lmasa o'tkazib yuboradi)."""
+        try:
+            import pypdfium2 as pdfium
+        except ImportError:
+            return False
+        import io
+
+        from django.core.files.base import ContentFile
+
+        # Yangi yuklangan fayl hali saqlanmagan: o'qib, boshiga qaytaramiz (yopilsa saqlab bo'lmaydi).
+        committed = getattr(self.file, "_committed", True)
+        self.file.open("rb")
+        try:
+            data = self.file.read()
+        finally:
+            if committed:
+                self.file.close()
+            else:
+                self.file.seek(0)
+        try:
+            pdf = pdfium.PdfDocument(data)
+        except pdfium.PdfiumError:
+            return False
+        image = pdf[0].render(scale=1.6).to_pil().convert("RGB")
+        image.thumbnail((900, 1300))
+        buf = io.BytesIO()
+        image.save(buf, "WEBP", quality=82)
+        name = (self.number or "hujjat").replace("№", "").strip() or "hujjat"
+        self.preview.save(f"{name}.webp", ContentFile(buf.getvalue()), save=False)
+        return True
 
     @property
     def is_valid(self) -> bool:

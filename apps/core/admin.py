@@ -119,6 +119,7 @@ class PermitAdmin(TranslatedAdmin):
     list_editable = ["order", "is_active"]
     list_filter = ["kind", "is_active"]
     search_fields = ["title", "number", "registry_number"]
+    filter_horizontal = ["services"]
     fieldsets = [
         (
             None,
@@ -130,11 +131,14 @@ class PermitAdmin(TranslatedAdmin):
                     "registry_number",
                     "issuer",
                     "activity",
-                    "service",
+                    "services",
                 ]
             },
         ),
-        (_("Muddat va fayl"), {"fields": ["valid_from", "valid_until", "file", "official_url"]}),
+        (
+            _("Muddat va fayl"),
+            {"fields": ["valid_from", "valid_until", "file", "preview", "official_url"]},
+        ),
         (_("Ko'rinish"), {"fields": ["order", "is_active"]}),
     ]
 

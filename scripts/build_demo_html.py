@@ -270,14 +270,28 @@ def _status_label(cert, last, lang):
 
 
 def static_assets(pages, special):
-    """HTML'dagi /static/... rasmlari → data URI (bir marta, runtime almashtiradi)."""
+    """HTML'dagi /static/... rasmlari va /media/... fayllari (ruxsat hujjati rasmi va PDF'i) → data URI.
+
+    Bir marta joylanadi; rasmlarni runtime almashtiradi, PDF havolasini bosganda ochadi.
+    """
     found = set()
+    pattern = r"/(?:static|media)/[\w\-./]+\.(?:svg|png|webp|jpg|pdf)"
     for page in [*pages.values(), *special.values()]:
-        found.update(re.findall(r"/static/[\w\-./]+\.(?:svg|png|webp|jpg)", page.get("body", "")))
-    mime = {"svg": "image/svg+xml", "png": "image/png", "webp": "image/webp", "jpg": "image/jpeg"}
+        found.update(re.findall(pattern, page.get("body", "")))
+    mime = {
+        "svg": "image/svg+xml",
+        "png": "image/png",
+        "webp": "image/webp",
+        "jpg": "image/jpeg",
+        "pdf": "application/pdf",
+    }
+    media = Path(settings.MEDIA_ROOT)
     assets = {}
     for url in sorted(found):
-        file = STATIC / url.removeprefix("/static/")
+        if url.startswith("/media/"):
+            file = media / url.removeprefix(settings.MEDIA_URL)
+        else:
+            file = STATIC / url.removeprefix("/static/")
         if file.exists():
             data = base64.b64encode(file.read_bytes()).decode()
             assets[url] = f"data:{mime[file.suffix[1:]]};base64,{data}"

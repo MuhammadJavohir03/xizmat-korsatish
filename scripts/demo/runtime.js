@@ -49,7 +49,7 @@
   }
 
   function withAssets(html) {
-    return html.replace(/\/static\/[\w\-./]+\.(?:svg|png|webp|jpg)/g, (url) => DATA.assets[url] || url);
+    return html.replace(/\/(?:static|media)\/[\w\-./]+\.(?:svg|png|webp|jpg)/g, (url) => DATA.assets[url] || url);
   }
 
   // --- Marshrut -----------------------------------------------------------------------------
@@ -116,6 +116,7 @@
       return;
     }
     event.preventDefault();
+    if (href.startsWith("/media/") && DATA.assets[href]) return openAsset(href, link.hasAttribute("download"));
     if (href.startsWith("#")) {
       const el = document.getElementById(href.slice(1));
       if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -125,6 +126,18 @@
     if (!/^\/(uz|oz|ru)\//.test(path)) return toast(t("missing"));
     go(path, anchor);
   });
+
+  // Fayl ichidagi PDF: data URI'ni Blob'ga aylantirib ochadi yoki yuklaydi (brauzer data: sahifani ochmaydi).
+  function openAsset(href, download) {
+    const [meta, b64] = DATA.assets[href].split(",");
+    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    const url = URL.createObjectURL(new Blob([bytes], { type: meta.slice(5).split(";")[0] }));
+    if (!download) return window.open(url, "_blank");
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = href.split("/").pop();
+    a.click();
+  }
 
   window.addEventListener("hashchange", () => {
     const { url, anchor } = routeFromHash();

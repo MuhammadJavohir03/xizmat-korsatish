@@ -154,9 +154,7 @@ def contacts(request):
 
 
 def licenses(request):
-    permits = (
-        Permit.objects.filter(is_active=True).select_related("service").prefetch_related("items")
-    )
+    permits = Permit.objects.filter(is_active=True).prefetch_related("items", "services")
     return render(
         request, "core/licenses.html", {"permits": permits, "crumbs": [(_("Litsenziyalar"), "")]}
     )

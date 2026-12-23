@@ -56,7 +56,7 @@ def test_all_seeded_pages_200(client, seeded, lang):
 def test_seed_is_idempotent(seeded):
     call_command("seed_demo", verbosity=0)
     assert Service.objects.filter(is_primary=True).count() == 7
-    assert Permit.objects.count() == 4
+    assert Permit.objects.count() == 5
 
 
 def test_site_settings_singleton(db):
@@ -140,7 +140,7 @@ def test_permit_status(db):
 
 def test_licenses_page_lists_permits(client, seeded):
     content = client.get(reverse("core:licenses")).content.decode()
-    for number in ["№956664", "№1853532", "№1924330", "№1924327"]:
+    for number in ["№956664", "№1853532", "№1924330", "№1924327", "№2092438"]:
         assert number in content
 
 
