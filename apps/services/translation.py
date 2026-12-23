@@ -27,6 +27,7 @@ class ServiceTR(TranslationOptions):
         "menu_hint",
         "short_description",
         "description",
+        "objects_title",
         "objects_text",
         "deliverables_text",
         "risks_text",

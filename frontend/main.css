@@ -64,7 +64,7 @@
   --color-accent-soft: #e7edf6;
   --color-accent-bright: #9fbbe6; /* to'q fonda aksent matn */
 
-  --color-signal: #e8a317; /* sariq: faqat CTA va muhim belgilar */
+  --color-signal: #e8a317; /* sariq: faqat kichik urg'u (yulduzcha, ofis belgisi, rasmlar) */
   --color-signal-dark: #c98a0c;
   --color-signal-soft: #fbf0d6;
 
@@ -144,8 +144,9 @@
   .btn-sm {
     @apply px-3 py-1.5 text-sm;
   }
+  /* Asosiy chaqiriq (Ariza qoldirish): logo rangida. Sariq faqat kichik belgilar uchun qoladi. */
   .btn-signal {
-    @apply bg-signal text-ink hover:bg-signal-dark;
+    @apply bg-accent text-white hover:bg-accent-dark;
   }
   .btn-primary {
     @apply bg-accent text-white hover:bg-accent-dark;

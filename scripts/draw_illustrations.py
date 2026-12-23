@@ -581,6 +581,79 @@ def gauge_dial():
     return svg("".join(b), "O'lchov asbobi shkalasi")
 
 
+def qualification():
+    """Malaka oshirish: o'sish zinapoyasi, sertifikat ushlagan xodim, kitoblar va kurs kartochkasi."""
+    b = [grid(), ground()]
+    s = f'stroke="{INK}" stroke-width="1.5"'
+    # o'sish zinapoyasi (uch daraja)
+    for i, (h, color) in enumerate(((60, ASOFT), (110, ABRIGHT), (160, ACCENT))):
+        x = 262 + i * 60
+        b.append(f'<rect x="{x}" y="{GROUND - h}" width="60" height="{h}" fill="{color}" {s}/>')
+        b.append(
+            f'<text x="{x + 30}" y="{GROUND - h + 30}" text-anchor="middle" font-family="Inter, Arial, sans-serif" '
+            f'font-size="18" font-weight="700" fill="{WHITE if i == 2 else INK}">{i + 1}</text>'
+        )
+    # yuqori pog'onada medal
+    mx, my = 412, GROUND - 160 - 34
+    b.append(
+        f'<path d="M{mx - 8} {my + 10}l-6 22 8-4 6 7 4-22M{mx + 8} {my + 10}l6 22-8-4-6 7-4-22" fill="{SIGNAL}" {s}/>'
+    )
+    b.append(f'<circle cx="{mx}" cy="{my}" r="16" fill="{SIGNAL}" {s}/>')
+    b.append(f'<circle cx="{mx}" cy="{my}" r="9" fill="{WHITE}" {s} stroke-opacity=".6"/>')
+    b.append(f'<path d="M{mx - 4} {my}l3 3 5-6" stroke="{OK}" stroke-width="2"/>')
+    # o'sish o'qi
+    b.append(
+        f'<path d="M262 120C300 116 340 96 372 66" stroke="{ACCENT}" stroke-width="3" stroke-dasharray="6 6"/>'
+    )
+    b.append(f'<path d="M360 64l14-2-2 14" stroke="{ACCENT}" stroke-width="3"/>')
+    # kitoblar
+    for i, (w, color) in enumerate(((84, ACCENT), (76, SIGNAL), (80, ABRIGHT), (70, LINE))):
+        y = GROUND - 14 - i * 14
+        x = 44 + (i % 2) * 6
+        b.append(f'<rect x="{x}" y="{y}" width="{w}" height="14" rx="2" fill="{color}" {s}/>')
+        b.append(
+            f'<path d="M{x + 8} {y + 7}h{w - 26}" stroke="{WHITE}" stroke-opacity=".7" stroke-width="2"/>'
+        )
+    # xodim: ikki qo'lida sertifikat
+    b.append(
+        person(
+            196,
+            GROUND,
+            shirt=ACCENT,
+            helmet=False,
+            vest=False,
+            arm_l="M180 202 C176 214 178 222 186 226",
+            arm_r="M212 202 C218 214 216 222 208 226",
+        )
+    )
+    b.append(f'<path d="M196 192l-5 12h10z" fill="{WHITE}" {s}/>')
+    b.append(f'<rect x="166" y="212" width="60" height="42" rx="3" fill="{WHITE}" {s}/>')
+    b.append(f'<path d="M176 222h40" stroke="{ACCENT}" stroke-width="3"/>')
+    b.append(text_lines(176, 231, [32, 26], gap=6, color=LINE, width=3))
+    b.append(qr(206, 236, 14, modules=11, seed=3))
+    # bitiruvchi shapkasi (boshida)
+    b.append(f'<path d="M170 152l26-10 26 10-26 10z" fill="{INK}" {s}/>')
+    b.append(f'<path d="M184 157v7c6 3 18 3 24 0v-7" fill="{INK2}" {s}/>')
+    b.append(
+        f'<path d="M222 152v14" stroke="{SIGNAL}" stroke-width="2"/><circle cx="222" cy="168" r="3" fill="{SIGNAL}"/>'
+    )
+    # kurs kartochkasi
+    b.append(f'<rect x="40" y="48" width="150" height="86" rx="8" fill="{WHITE}" {s}/>')
+    b.append(f'<rect x="54" y="62" width="26" height="26" rx="6" fill="{ASOFT}"/>')
+    b.append(
+        f'<path d="M58 72l9-4 9 4-9 4z" fill="{ACCENT}"/><path d="M62 74v5c3 2 7 2 10 0v-5" stroke="{ACCENT}" stroke-width="1.5"/>'
+    )
+    b.append(text_lines(90, 68, [70, 48], gap=10, color=LINE, width=4))
+    b.append(
+        f'<path d="M54 110h122" stroke="{ASOFT}" stroke-width="6"/><path d="M54 110h92" stroke="{ACCENT}" stroke-width="6"/>'
+    )
+    b.append(
+        f'<text x="176" y="126" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="11" '
+        f'font-weight="600" fill="{ACCENT}">75%</text>'
+    )
+    return svg("".join(b), "Xodimlar malakasini oshirish va qayta tayyorlash")
+
+
 def document_audit():
     """Auditor lupa bilan hujjatni tekshirmoqda: stenddagi dalolatnoma, papkalar, nazorat ro'yxati."""
     b = [grid(), ground()]
@@ -809,6 +882,7 @@ DRAWINGS = {
     "team": team,
     "gauge-dial": gauge_dial,
     "document-audit": document_audit,
+    "qualification": qualification,
     "boiler": boiler,
     "crane": crane,
 }

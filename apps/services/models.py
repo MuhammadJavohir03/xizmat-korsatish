@@ -57,6 +57,14 @@ class Service(SeoMixin, OrderedModel, TimeStampedModel):
     )  # [T]
     short_description = models.TextField(_("qisqa tavsif"), blank=True)  # [T]
     description = models.TextField(_("batafsil tavsif"), blank=True)  # [T] HTML
+    objects_title = models.CharField(
+        _("ro'yxat sarlavhasi"),
+        max_length=100,
+        blank=True,
+        help_text=_(
+            "Bo'sh bo'lsa: \"Nimalar tekshiriladi\". O'qitishda masalan: \"Kimlar o'qitiladi\"."
+        ),
+    )  # [T]
     objects_text = models.TextField(
         _("nimalar tekshiriladi"), blank=True, help_text=_("Har bir qator alohida band bo'ladi.")
     )  # [T]

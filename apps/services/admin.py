@@ -70,6 +70,7 @@ class ServiceAdmin(TranslatedAdmin):
             {
                 "fields": [
                     "description",
+                    "objects_title",
                     "objects_text",
                     "deliverables_text",
                     "risks_text",

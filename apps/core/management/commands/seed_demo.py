@@ -269,6 +269,7 @@ SERVICES = [
                 "Обучаем руководителей и специалистов по охране труда, проверяем знания и выдаём сертификат "
                 "с QR-кодом.",
             ),
+            tr("objects_title", "Kimlar o'qitiladi", "Кого обучаем"),
             tr(
                 "objects_text",
                 "Korxona va tashkilot rahbarlari\nMehnat muhofazasi xizmati mutaxassislari\n"
@@ -301,6 +302,68 @@ SERVICES = [
         "industries": [],
     },
     {
+        # Oliy ta'lim, fan va innovatsiyalar vazirligi tasdiqnomasi №956664 asosida.
+        # services 0005 migratsiyasida ham shu matnlar (seed qilingan bazaga qo'shish uchun).
+        "key": "malaka-oshirish-va-qayta-tayyorlash",
+        "icon": "book-open",
+        "illustration": "qualification",
+        "fields": merge(
+            tr(
+                "title",
+                "Kadrlar malakasini oshirish va qayta tayyorlash",
+                "Повышение квалификации и переподготовка кадров",
+            ),
+            tr("short_title", "Kadrlar malakasini oshirish", "Повышение квалификации кадров"),
+            tr(
+                "menu_hint",
+                "Malaka oshirish va qayta tayyorlash kurslari",
+                "Курсы повышения квалификации и переподготовки",
+            ),
+            tr(
+                "short_description",
+                "Korxona xodimlarining malakasini oshiramiz va ularni qayta tayyorlaymiz. Kurslar Oliy ta'lim, "
+                "fan va innovatsiyalar vazirligi tasdiqnomasi asosida o'tkaziladi.",
+                "Повышаем квалификацию и проводим переподготовку работников предприятий. Курсы проводятся "
+                "на основании уведомления Министерства высшего образования, науки и инноваций.",
+            ),
+            tr("objects_title", "Kimlar o'qitiladi", "Кого обучаем"),
+            tr(
+                "objects_text",
+                "Muhandis-texnik xodimlar\nXavfli ishlab chiqarish obyektlari xodimlari\n"
+                "Bo'linma rahbarlari va mutaxassislar\nYangi lavozimga o'tayotgan xodimlar",
+                "Инженерно-технические работники\nРаботники опасных производственных объектов\n"
+                "Руководители подразделений и специалисты\nРаботники, переходящие на новую должность",
+            ),
+            tr(
+                "audience",
+                "Korxona va tashkilotlar xodimlari",
+                "Работники предприятий и организаций",
+            ),
+            tr("frequency", "Kurs dasturiga ko'ra", "По программе курса"),
+            tr("duration", "Kurs dasturiga ko'ra", "По программе курса"),
+            tr("result", "Imtihon va QR kodli sertifikat", "Экзамен и сертификат с QR-кодом"),
+            tr("price_unit", "tinglovchi uchun", "за слушателя"),
+            tr(
+                "deliverables_text",
+                "QR kodli sertifikat (reyestrda tekshiriladi)\nImtihon bayonnomasi\nTinglovchilar ro'yxati",
+                "Сертификат с QR-кодом (проверяется в реестре)\nПротокол экзамена\nСписок слушателей",
+            ),
+        ),
+        "steps": [
+            ("Ariza", "Xodimlar ro'yxati va o'qitish yo'nalishi aniqlanadi."),
+            ("O'qish", "Tasdiqlangan o'quv dasturi bo'yicha nazariy va amaliy mashg'ulotlar."),
+            ("Imtihon", "Attestatsiya komissiyasi bilimni tekshiradi."),
+            ("Sertifikat", "Har bir tinglovchiga reyestr raqami va QR kodli sertifikat beriladi."),
+        ],
+        "documents": [
+            "Xodimlar ro'yxati (F.I.Sh., lavozimi)",
+            "Ma'lumoti to'g'risidagi hujjat nusxasi",
+            "Korxona rekvizitlari",
+            "Shartnoma",
+        ],
+        "industries": [],
+    },
+    {
         "key": "mehnat-muhofazasi-xizmati",
         "icon": "hard-hat",
         "illustration": "inspector-column",
@@ -319,6 +382,7 @@ SERVICES = [
                 "Выполняем функции службы охраны труда по договору в организациях без собственной службы: "
                 "документы, инструктажи, контроль и отчётность.",
             ),
+            tr("objects_title", "Nimalarni bajaramiz", "Что мы выполняем"),
             tr(
                 "objects_text",
                 "Mehnat muhofazasi bo'yicha buyruq va yo'riqnomalar\nYo'riqnomalar o'tkazish va jurnallarni yuritish\n"
@@ -445,7 +509,7 @@ PERMITS = [
         "number": "№956664",
         "kind": Permit.Kind.NOTICE,
         "registry_number": "X-1772534",
-        "service": "kadrlar-malakasini-oshirish",
+        "service": "malaka-oshirish-va-qayta-tayyorlash",
         "valid_from": None,
         "valid_until": None,
         "fields": merge(
@@ -616,6 +680,7 @@ DEMO_PRICES = [
     ("qozonlar", PriceRule.Unit.EQUIPMENT, 500_000, 1_000_000, "equipment"),
     ("yuk-kotarish-inshootlari", PriceRule.Unit.EQUIPMENT, 400_000, 800_000, "equipment"),
     ("kadrlar-malakasini-oshirish", PriceRule.Unit.PERSON, 250_000, 500_000, "training"),
+    ("malaka-oshirish-va-qayta-tayyorlash", PriceRule.Unit.PERSON, 300_000, 600_000, "training"),
 ]
 DEMO_TIERS = [(5, 5), (10, 10), (30, 15)]
 DEMO_MODIFIERS = {

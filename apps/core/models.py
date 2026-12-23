@@ -22,6 +22,7 @@ ILLUSTRATION_CHOICES = [
     ("team", _("Jamoa")),
     ("gauge-dial", _("O'lchov shkalasi")),
     ("document-audit", _("Hujjatlar auditi")),
+    ("qualification", _("Malaka oshirish")),
 ]
 
 

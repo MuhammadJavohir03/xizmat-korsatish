@@ -11,7 +11,8 @@
 
       {% if service.object_lines %}
         <div>
-          <h2 class="text-2xl">{% translate "Nimalar tekshiriladi" %}</h2>
+          {% translate "Nimalar tekshiriladi" as objects_default %}
+          <h2 class="text-2xl">{% firstof service.objects_title objects_default %}</h2>
           <ul class="mt-5 grid gap-3 sm:grid-cols-2">
             {% for line in service.object_lines %}<li class="flex items-start gap-3 rounded-md border border-line bg-surface p-4">{% icon "circle-check" "mt-0.5 size-5 text-accent" %}<span>{{ line }}</span></li>{% endfor %}
           </ul>
