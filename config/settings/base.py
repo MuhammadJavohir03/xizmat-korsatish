@@ -233,7 +233,13 @@ UNFOLD = {
     "SITE_HEADER": _("Boshqaruv paneli"),
     "SITE_URL": "/",
     "SHOW_LANGUAGES": True,
-    "SIDEBAR": {"show_search": True, "show_all_applications": True},
+    "DASHBOARD_CALLBACK": "apps.core.dashboard.dashboard_callback",
+    # Chap menyu ish bo'yicha guruhlangan (apps/core/admin_menu.py); bosh sahifa: kartochkalar.
+    "SIDEBAR": {
+        "show_search": True,
+        "show_all_applications": True,
+        "navigation": "apps.core.admin_menu.sidebar",
+    },
     # Palitra: asosiy aksent #244579 (logo rangi, to'q ko'k), fon sovuq kulrang. primary-600 = logo.
     "COLORS": {
         "base": {

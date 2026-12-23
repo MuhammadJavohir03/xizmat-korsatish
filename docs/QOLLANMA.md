@@ -104,15 +104,23 @@ Login va parolni kiriting. Parolni bilmasangiz yoki unutsangiz, administrator un
 
 ![Boshqaruv paneli](qollanma/11-admin-bosh-sahifa.webp)
 
-Chap tomonda bo'limlar ro'yxati (sidebar) bor. Eng ko'p kerak bo'ladiganlari:
+Bosh sahifada yuqorida raqamlar turadi: yangi arizalar, faol sertifikatlar, shu oy berilganlar va oxirgi 30 kundagi
+tekshirishlar. Raqamni bossangiz, o'sha ro'yxat ochiladi. Pastda har bir bo'lim kartochka ko'rinishida, qisqa
+izohi bilan berilgan. Eng pastda oxirgi arizalar va oxirgi berilgan sertifikatlar chiqadi (sertifikat yonidagi
+**PDF** uni darhol yuklab beradi).
 
-| Bo'lim | Nima uchun |
+Chap menyu ish bo'yicha guruhlangan:
+
+| Menyu guruhi | Ichida |
 |---|---|
-| **Arizalar** | saytdan kelgan arizalar, kalkulyator narxlari |
-| **O'qitish** | kurslar va o'quv guruhlari |
-| **Reyestr (mijozlar, xodimlar, uskunalar)** | korxonalar, tinglovchilar, uskunalar, texnik tekshiruvlar |
-| **Sertifikatlar** | berilgan sertifikatlar, sertifikat sozlamalari, tekshirish jurnali |
-| **Sayt** | sayt sozlamalari (kompaniya nomi, telefon, manzil, ijtimoiy tarmoqlar) |
+| **Arizalar va mijozlar** | arizalar, korxonalar, xodimlar (tinglovchilar), kalkulyator narxlari |
+| **O'qitish va sertifikatlar** | o'quv guruhlari, sertifikatlar, kurslar, o'qish natijalari, tekshirishlar jurnali, sertifikat blankasi |
+| **Tekshiruvlar va uskunalar** | texnik tekshiruvlar, uskunalar, uskuna turlari |
+| **Sayt sahifalari** | xizmatlar, sohalar, bosh sahifa bloklari, sahifalar, ruxsat hujjatlari, mijozlar |
+| **Blog, qonunchilik, savollar** | maqolalar, me'yoriy hujjatlar, jarimalar, savol-javob |
+| **Sozlamalar** | sayt sozlamalari, foydalanuvchilar, rollar |
+
+Har kim faqat o'z huquqi yetadigan bo'limlarni ko'radi.
 | **Xizmatlar, Sohalar, Blog, Qonunchilik, Savol-javob, Hududlar, Mijozlar** | saytdagi kontent |
 | **Foydalanuvchilar va rollar** | xodimlarning login-parollari va huquqlari |
 
@@ -198,7 +206,8 @@ Guruh sahifasining yuqorisidagi tugmalar:
 | **Excel shablon** | tinglovchilar ro'yxati uchun bo'sh Excel faylni yuklab beradi |
 | **Excel import** | to'ldirilgan Excel faylni guruhga yuklaydi |
 | **O'tganlarga sertifikat berish** | imtihondan o'tganlarga birdaniga sertifikat beradi ([5-bo'lim](#5-oquv-sertifikatini-berish)) |
-| **PDF'lar (ZIP)** | guruhning hamma sertifikatlarini bitta ZIP arxivda yuklab beradi |
+| **Hammasi bitta PDF** | guruhning hamma sertifikatlarini raqam tartibida bitta PDF faylda yuklab beradi (chop etishga qulay) |
+| **PDF'lar (ZIP)** | o'sha sertifikatlarni alohida PDF fayllar qilib, bitta ZIP arxivda yuklab beradi |
 
 **O'qish natijalari** yorlig'ida har bir tinglovchining bali va "o'tdi / o'tmadi" belgisi bor. Ularni shu
 yerda qo'lda ham o'zgartirish mumkin.
@@ -233,7 +242,7 @@ Imtihondan o'tmaganlarga sertifikat berilmaydi. Natijani o'zgartirish kerak bo'l
 **O'qish natijalari** yorlig'ida "o'tdi" belgisini qo'ying.
 
 Berilgan sertifikatlar **Sertifikatlar → Sertifikatlar** ro'yxatida chiqadi. Hammasini birdaniga yuklab olish
-uchun guruh sahifasidagi **PDF'lar (ZIP)** tugmasini bosing.
+uchun guruh sahifasidagi **Hammasi bitta PDF** tugmasini bosing.
 
 ---
 
@@ -279,8 +288,11 @@ tekshirib bo'lmaydi.
 - **Qidirish** (Type to search): raqam, egasining ismi, zavod raqami yoki korxona bo'yicha.
 - **Filters**: holat, turi (o'quv yoki uskuna) va amal qilish holati bo'yicha saralash.
 - Yuqoridagi yillar (2026, 2027) berilgan sana bo'yicha saralaydi.
-- Bir nechtasini belgilab, amallar menyusidan **Tanlanganlarning PDF'lari (ZIP)**ni tanlasangiz, hammasi bitta
-  arxivda yuklanadi.
+- Har bir qatordagi **Yuklab olish** o'sha sertifikat PDF'ini yuklaydi.
+- Bir nechtasini katakcha bilan belgilang (eng yuqoridagi katakcha hammasini belgilaydi). Pastda chiqqan
+  amallar menyusidan **Bitta PDF qilib yuklash**ni tanlab, **Run** tugmasini bosing: belgilanganlar raqam
+  tartibida bitta PDF faylga yig'ilib yuklanadi. Alohida fayllar kerak bo'lsa, **Alohida PDF fayllar (ZIP)**ni
+  tanlang.
 
 Holatlar:
 
@@ -477,7 +489,8 @@ Sertifikatni oching va **Tuzatib qayta berish**ni bosing. Eski sertifikat bekor 
 deb chiqadi.
 
 **Bir guruhning hamma sertifikatini chop etmoqchiman.**
-Guruh sahifasida **PDF'lar (ZIP)** tugmasini bosing.
+Guruh sahifasida **Hammasi bitta PDF** tugmasini bosing: hamma sertifikat bitta faylda, raqam tartibida
+yuklanadi.
 
 **Mijoz "sertifikat topilmadi" deyapti.**
 Raqamni **Sertifikatlar** ro'yxatida qidiring. Holati "Qoralama" bo'lsa, u hali berilmagan: muharrirda

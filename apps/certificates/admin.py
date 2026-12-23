@@ -168,12 +168,13 @@ class CertificateAdmin(ModelAdmin):
         "issued_at",
         "valid_until",
         "verification_count",
+        "pdf_link",
     ]
     list_filter = ["status", "kind", StateFilter]
     search_fields = ["number", "data__holder_name", "data__serial_number", "data__organization"]
     date_hierarchy = "issued_at"
     inlines = [StatusLogInline]
-    actions = ["download_zip"]
+    actions = ["download_pdf", "download_zip"]
     list_per_page = 50
 
     # --- ro'yxat ---------------------------------------------------------------------------
@@ -206,7 +207,27 @@ class CertificateAdmin(ModelAdmin):
         }
         return obj.public_state, labels[obj.public_state]
 
-    @admin.action(description=_("Tanlanganlarning PDF'lari (ZIP)"))
+    @display(description=_("PDF"))
+    def pdf_link(self, obj):
+        if not obj.pdf_file:
+            return "—"
+        return format_html(
+            '<a href="{}?download=1" style="font-weight:600;color:#244579">{}</a>',
+            self._url("pdf", obj),
+            _("Yuklab olish"),
+        )
+
+    @admin.action(description=_("Bitta PDF qilib yuklash"))
+    def download_pdf(self, request, queryset):
+        from .bundle import merged_pdf_response
+
+        queryset = queryset.exclude(pdf_file="").order_by("number")
+        if not queryset.exists():
+            self.message_user(request, _("Tanlanganlar orasida PDF yo'q."), messages.WARNING)
+            return None
+        return merged_pdf_response(queryset, "sertifikatlar.pdf")
+
+    @admin.action(description=_("Alohida PDF fayllar (ZIP)"))
     def download_zip(self, request, queryset):
         from apps.training.admin import zip_response
 

@@ -8,6 +8,9 @@ from unfold.decorators import display
 from .admin_base import TranslatedAdmin, TranslatedTabularInline
 from .models import Feature, HomeSection, Permit, PermitItem, SiteSettings, StaticPage
 
+# Sahifa sarlavhasi ("Site administration" o'rniga). Bosh sahifa: templates/admin/index.html.
+admin.site.index_title = _("Bosh sahifa")
+
 
 @admin.register(SiteSettings)
 class SiteSettingsAdmin(TranslatedAdmin):

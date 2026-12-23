@@ -125,7 +125,13 @@ class TrainingGroupAdmin(TranslatedAdmin):
     list_filter = ["status", "course", "is_public"]
     search_fields = ["code", "course__title"]
     date_hierarchy = "start_date"
-    actions_detail = ["import_excel", "download_template", "issue_all", "download_zip"]
+    actions_detail = [
+        "import_excel",
+        "download_template",
+        "issue_all",
+        "download_pdf",
+        "download_zip",
+    ]
     fieldsets = [
         (
             None,
@@ -252,14 +258,30 @@ class TrainingGroupAdmin(TranslatedAdmin):
             messages.success(request, _("{count} ta sertifikat berildi.").format(count=len(issued)))
         return redirect(self._change_url(object_id))
 
-    @action(description=_("PDF'lar (ZIP)"), url_path="zip", icon="folder_zip")
-    def download_zip(self, request, object_id):
+    def _group_certificates(self, object_id):
         from apps.certificates.models import Certificate
 
         group = get_object_or_404(TrainingGroup, pk=object_id)
-        certificates = Certificate.objects.filter(
-            participation__group=group, status=Certificate.Status.ACTIVE
-        ).exclude(pdf_file="")
+        certificates = (
+            Certificate.objects.filter(participation__group=group, status=Certificate.Status.ACTIVE)
+            .exclude(pdf_file="")
+            .order_by("number")
+        )
+        return group, certificates
+
+    @action(description=_("Hammasi bitta PDF"), url_path="pdf", icon="picture_as_pdf")
+    def download_pdf(self, request, object_id):
+        from apps.certificates.bundle import merged_pdf_response
+
+        group, certificates = self._group_certificates(object_id)
+        if not certificates.exists():
+            messages.warning(request, _("Bu guruhda PDF'li sertifikat yo'q."))
+            return redirect(self._change_url(object_id))
+        return merged_pdf_response(certificates, f"{group.code}.pdf")
+
+    @action(description=_("PDF'lar (ZIP)"), url_path="zip", icon="folder_zip")
+    def download_zip(self, request, object_id):
+        group, certificates = self._group_certificates(object_id)
         if not certificates.exists():
             messages.warning(request, _("Bu guruhda PDF'li sertifikat yo'q."))
             return redirect(self._change_url(object_id))
