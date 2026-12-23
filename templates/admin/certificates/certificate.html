@@ -8,8 +8,11 @@
   .cert-frame-wrap { position: sticky; top: 12px; min-width: 0; }
   .cert-frame-box { width: 100%; overflow: hidden; border: 1px solid rgba(127,127,127,.25); border-radius: 8px; background: #e5e5e5; }
   .cert-frame-box iframe { width: 794px; height: 1123px; border: 0; transform-origin: 0 0; background: #fff; display: block; }
-  .cert-dl { display: grid; grid-template-columns: 180px 1fr; gap: 6px 12px; font-size: 13px; }
+  /* Ustunlar tarkibga qarab kengaymasin: uzun havola/SHA o'z ustunida bo'linadi, rasm ustiga chiqmaydi. */
+  .cert-grid > * { min-width: 0; }
+  .cert-dl { display: grid; grid-template-columns: minmax(110px, 180px) minmax(0, 1fr); gap: 6px 12px; font-size: 13px; }
   .cert-dl dt { opacity: .7; }
+  .cert-dl dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
   .cert-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
   .cert-head h2 { font-size: 18px; font-weight: 700; margin: 0; }
   .tool-badge.danger { background: rgba(220,38,38,.12); color: #b91c1c; }
