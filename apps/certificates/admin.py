@@ -10,7 +10,7 @@ from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin, TabularInline
-from unfold.decorators import display
+from unfold.decorators import action, display
 
 from . import services
 from .models import Certificate, CertificateSettings, CertificateStatusLog, VerificationLog
@@ -61,9 +61,57 @@ class CertificateSettingsAdmin(ModelAdmin):
         ),
         (_("Tekshirish sahifasi"), {"fields": ["abbreviate_person_name", "show_pdf_download"]}),
     ]
+    actions_detail = ["refresh_certificates"]
 
     def has_add_permission(self, request):
         return False
+
+    def has_issue_permission(self, request, object_id=None):
+        return request.user.has_perm("certificates.issue_certificate")
+
+    @action(
+        description=_("Blankadan yangilash"),
+        url_path="refresh-certificates",
+        icon="sync",
+        permissions=["issue"],
+    )
+    def refresh_certificates(self, request, object_id):
+        """Hamma sertifikatlardagi blanka matnlarini hozirgi sozlamaga moslash (raqam va QR qoladi)."""
+        back_url = reverse("admin:certificates_certificatesettings_change", args=[object_id])
+        if request.method == "POST":
+            try:
+                result = services.refresh_from_blank(request.user)
+            except PermissionDenied as exc:
+                messages.error(request, str(exc))
+                return redirect(back_url)
+            messages.success(
+                request,
+                _(
+                    "{updated} ta sertifikat yangilandi, {unchanged} tasi allaqachon mos edi."
+                ).format(**result),
+            )
+            for number, error in result["errors"]:
+                messages.error(request, _("№ {number}: {error}").format(number=number, error=error))
+            return redirect(back_url)
+        settings = CertificateSettings.load()
+        pending = [
+            cert
+            for cert in Certificate.objects.exclude(status=Certificate.Status.REVOKED).order_by(
+                "kind", "number", "pk"
+            )
+            if any(
+                cert.data.get(key) != value
+                for key, value in services.blank_values(cert.kind, cert.data, settings).items()
+            )
+        ]
+        context = {
+            **self.admin_site.each_context(request),
+            "title": _("Blankadan yangilash"),
+            "pending": pending,
+            "opts": self.model._meta,
+            "back_url": back_url,
+        }
+        return render(request, "admin/certificates/refresh_blank.html", context)
 
     def has_delete_permission(self, request, obj=None):
         return False

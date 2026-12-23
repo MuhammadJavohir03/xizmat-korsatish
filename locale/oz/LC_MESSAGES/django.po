@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 21:51+0500\n"
+"POT-Creation-Date: 2026-12-23 22:42+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -126,10 +126,10 @@ msgstr "тег"
 msgid "teglar"
 msgstr "теглар"
 
-#: .\apps\blog\models.py:63 .\apps\certificates\admin.py:201
+#: .\apps\blog\models.py:63 .\apps\certificates\admin.py:249
 #: .\apps\certificates\models.py:209 .\apps\training\admin.py:105
-#: .\templates\admin\certificates\certificate.html:20
-#: .\templates\admin\certificates\certificate.html:21
+#: .\templates\admin\certificates\certificate.html:23
+#: .\templates\admin\certificates\certificate.html:24
 msgid "Qoralama"
 msgstr "Қоралама"
 
@@ -217,100 +217,121 @@ msgid "Rasmlar"
 msgstr "Расмлар"
 
 #: .\apps\certificates\admin.py:62
-#: .\templates\admin\certificates\certificate.html:60
+#: .\templates\admin\certificates\certificate.html:63
 msgid "Tekshirish sahifasi"
 msgstr "Текшириш саҳифаси"
 
-#: .\apps\certificates\admin.py:101
+#: .\apps\certificates\admin.py:73 .\apps\certificates\admin.py:109
+msgid "Blankadan yangilash"
+msgstr "Бланкадан янгилаш"
+
+#: .\apps\certificates\admin.py:90
+#, python-brace-format
+msgid ""
+"{updated} ta sertifikat yangilandi, {unchanged} tasi allaqachon mos edi."
+msgstr ""
+"{updated} та сертификат янгиланди, {unchanged} таси аллақачон мос эди."
+
+#: .\apps\certificates\admin.py:94
+#, python-brace-format
+msgid "№ {number}: {error}"
+msgstr "№ {number}: {error}"
+
+#: .\apps\certificates\admin.py:149
 msgid "muddat"
 msgstr "муддат"
 
-#: .\apps\certificates\admin.py:105 .\apps\core\admin.py:153
+#: .\apps\certificates\admin.py:153 .\apps\core\admin.py:153
 msgid "30 kun ichida tugaydi"
 msgstr "30 кун ичида тугайди"
 
-#: .\apps\certificates\admin.py:105 .\apps\certificates\admin.py:204
+#: .\apps\certificates\admin.py:153 .\apps\certificates\admin.py:252
 #: .\apps\certificates\views.py:76 .\templates\core\styleguide.html:41
 #: .\templates\core\styleguide.html:48
 msgid "Muddati o'tgan"
 msgstr "Муддати ўтган"
 
-#: .\apps\certificates\admin.py:181 .\templates\legislation\detail.html:27
+#: .\apps\certificates\admin.py:229
+#: .\templates\admin\certificates\refresh_blank.html:11
+#: .\templates\legislation\detail.html:27
 msgid "Raqami"
 msgstr "Рақами"
 
-#: .\apps\certificates\admin.py:183
-#: .\templates\admin\certificates\certificate.html:59
+#: .\apps\certificates\admin.py:231
+#: .\templates\admin\certificates\certificate.html:62
+#: .\templates\admin\certificates\refresh_blank.html:12
 msgid "qoralama"
 msgstr "қоралама"
 
-#: .\apps\certificates\admin.py:185
+#: .\apps\certificates\admin.py:233
+#: .\templates\admin\certificates\refresh_blank.html:11
 msgid "Egasi / uskuna"
 msgstr "Эгаси / ускуна"
 
-#: .\apps\certificates\admin.py:190 .\apps\registry\reports.py:24
+#: .\apps\certificates\admin.py:238 .\apps\registry\reports.py:24
+#: .\templates\admin\certificates\refresh_blank.html:11
 msgid "Holati"
 msgstr "Ҳолати"
 
-#: .\apps\certificates\admin.py:203 .\apps\certificates\models.py:210
+#: .\apps\certificates\admin.py:251 .\apps\certificates\models.py:210
 #: .\apps\certificates\views.py:75 .\apps\core\admin.py:154
-#: .\templates\admin\certificates\certificate.html:22
+#: .\templates\admin\certificates\certificate.html:25
 #: .\templates\core\_permit_card.html:6 .\templates\core\styleguide.html:41
 #: .\templates\services\_permit_document.html:13
 msgid "Amal qiladi"
 msgstr "Амал қилади"
 
-#: .\apps\certificates\admin.py:205 .\apps\certificates\models.py:211
+#: .\apps\certificates\admin.py:253 .\apps\certificates\models.py:211
 #: .\apps\certificates\views.py:77
 msgid "To'xtatilgan"
 msgstr "Тўхтатилган"
 
-#: .\apps\certificates\admin.py:206 .\apps\certificates\models.py:212
+#: .\apps\certificates\admin.py:254 .\apps\certificates\models.py:212
 #: .\apps\certificates\views.py:78
-#: .\templates\admin\certificates\certificate.html:23
+#: .\templates\admin\certificates\certificate.html:26
 #: .\templates\core\styleguide.html:41 .\templates\core\styleguide.html:48
 msgid "Bekor qilingan"
 msgstr "Бекор қилинган"
 
-#: .\apps\certificates\admin.py:210 .\apps\certificates\models.py:256
+#: .\apps\certificates\admin.py:258 .\apps\certificates\models.py:256
 msgid "PDF"
 msgstr "PDF"
 
-#: .\apps\certificates\admin.py:217 .\templates\core\styleguide.html:35
+#: .\apps\certificates\admin.py:265 .\templates\core\styleguide.html:35
 #: .\templates\services\_permit_document.html:26
 msgid "Yuklab olish"
 msgstr "Юклаб олиш"
 
-#: .\apps\certificates\admin.py:220
+#: .\apps\certificates\admin.py:268
 msgid "Bitta PDF qilib yuklash"
 msgstr "Битта PDF қилиб юклаш"
 
-#: .\apps\certificates\admin.py:226 .\apps\certificates\admin.py:236
+#: .\apps\certificates\admin.py:274 .\apps\certificates\admin.py:284
 msgid "Tanlanganlar orasida PDF yo'q."
 msgstr "Танланганлар орасида PDF ёъқ."
 
-#: .\apps\certificates\admin.py:230
+#: .\apps\certificates\admin.py:278
 msgid "Alohida PDF fayllar (ZIP)"
 msgstr "Алоҳида PDF файллар (ZIP)"
 
-#: .\apps\certificates\admin.py:290
+#: .\apps\certificates\admin.py:338
 msgid "Qoralama o'chirildi."
 msgstr "Қоралама ўчирилди."
 
-#: .\apps\certificates\admin.py:302
+#: .\apps\certificates\admin.py:350
 #, python-brace-format
 msgid "Sertifikat berildi: № {number}"
 msgstr "Сертификат берилди: № {number}"
 
-#: .\apps\certificates\admin.py:305
+#: .\apps\certificates\admin.py:353
 msgid "Qoralama saqlandi."
 msgstr "Қоралама сақланди."
 
-#: .\apps\certificates\admin.py:357
+#: .\apps\certificates\admin.py:405
 msgid "Holat o'zgartirildi."
 msgstr "Ҳолат ўзгартирилди."
 
-#: .\apps\certificates\admin.py:372
+#: .\apps\certificates\admin.py:420
 msgid ""
 "Yangi qoralama ochildi. Tuzatib «Saqlash va berish»ni bossangiz, eski "
 "sertifikat bekor bo'ladi."
@@ -319,7 +340,7 @@ msgstr ""
 " бекор бўлади."
 
 #: .\apps\certificates\apps.py:8 .\apps\core\dashboard.py:28
-#: .\templates\admin\certificates\certificate.html:19
+#: .\templates\admin\certificates\certificate.html:22
 #: .\templates\admin\index.html:77
 msgid "Sertifikatlar"
 msgstr "Сертификатлар"
@@ -590,7 +611,7 @@ msgid "Qo'lda"
 msgstr "Қўлда"
 
 #: .\apps\certificates\models.py:366
-#: .\templates\admin\certificates\certificate.html:64
+#: .\templates\admin\certificates\certificate.html:67
 #: .\templates\legislation\detail.html:35
 msgid "PDF yuklab olish"
 msgstr "PDF юклаб олиш"
@@ -670,15 +691,19 @@ msgstr "Фамилия ва исм тўлдирилиши шарт."
 msgid "Qayta berildi: № {number}"
 msgstr "Қайта берилди: № {number}"
 
-#: .\apps\certificates\services.py:340
+#: .\apps\certificates\services.py:359
+msgid "Blanka matni yangilandi"
+msgstr "Бланка матни янгиланди"
+
+#: .\apps\certificates\services.py:410
 msgid "Bu holatga o'tkazib bo'lmaydi."
 msgstr "Бу ҳолатга ўтказиб бўлмайди."
 
-#: .\apps\certificates\services.py:342
+#: .\apps\certificates\services.py:412
 msgid "Sababni yozing."
 msgstr "Сабабни ёзинг."
 
-#: .\apps\certificates\services.py:352
+#: .\apps\certificates\services.py:422
 msgid "Faqat amaldagi yoki to'xtatilgan sertifikatni qayta berish mumkin."
 msgstr "Фақат амалдаги ёки тўхтатилган сертификатни қайта бериш мумкин."
 
@@ -3166,11 +3191,11 @@ msgstr "Жуда кўп уриниш"
 msgid "Bir daqiqadan keyin qayta urinib ko'ring."
 msgstr "Бир дақиқадан кейин қайта уриниб кўринг."
 
-#: .\templates\admin\certificates\certificate.html:24
+#: .\templates\admin\certificates\certificate.html:27
 msgid "muddati o'tgan"
 msgstr "муддати ўтган"
 
-#: .\templates\admin\certificates\certificate.html:32
+#: .\templates\admin\certificates\certificate.html:35
 msgid ""
 "Maydonlarni o'zgartiring: o'ngdagi ko'rinish darhol yangilanadi. «Saqlash va"
 " berish» bosilganda raqam, QR va PDF yaratiladi; shundan keyin matnni "
@@ -3180,73 +3205,73 @@ msgstr ""
 "бериш» босилганда рақам, QR ва PDF яратилади; шундан кейин матнни ўзгартириб"
 " бўлмайди (фақат «Тузатиб қайта бериш»)."
 
-#: .\templates\admin\certificates\certificate.html:33
+#: .\templates\admin\certificates\certificate.html:36
 #, python-format
 msgid "№ %(n)s o'rniga beriladi"
 msgstr "№ %(n)s ўрнига берилади"
 
-#: .\templates\admin\certificates\certificate.html:43
+#: .\templates\admin\certificates\certificate.html:46
 msgid "Saqlash"
 msgstr "Сақлаш"
 
-#: .\templates\admin\certificates\certificate.html:44
+#: .\templates\admin\certificates\certificate.html:47
 msgid "Sertifikat beriladi: raqam va QR yaratiladi. Davom etasizmi?"
 msgstr "Сертификат берилади: рақам ва QR яратилади. Давом этасизми?"
 
-#: .\templates\admin\certificates\certificate.html:44
+#: .\templates\admin\certificates\certificate.html:47
 msgid "Saqlash va berish"
 msgstr "Сақлаш ва бериш"
 
-#: .\templates\admin\certificates\certificate.html:45
+#: .\templates\admin\certificates\certificate.html:48
 msgid "Qoralama o‘chirilsinmi?"
 msgstr "Қоралама ўчирилсинми?"
 
-#: .\templates\admin\certificates\certificate.html:45
+#: .\templates\admin\certificates\certificate.html:48
 msgid "O'chirish"
 msgstr "Ўчириш"
 
-#: .\templates\admin\certificates\certificate.html:47
+#: .\templates\admin\certificates\certificate.html:50
 msgid "Sertifikat berish huquqi faqat «Sertifikat beruvchi» rolida."
 msgstr "Сертификат бериш ҳуқуқи фақат «Сертификат берувчи» ролида."
 
-#: .\templates\admin\certificates\certificate.html:52
+#: .\templates\admin\certificates\certificate.html:55
 msgid "Reestr raqami"
 msgstr "Реестр рақами"
 
-#: .\templates\admin\certificates\certificate.html:53
+#: .\templates\admin\certificates\certificate.html:56
 #: .\templates\certificates\detail.html:45
 msgid "Egasi"
 msgstr "Эгаси"
 
-#: .\templates\admin\certificates\certificate.html:54
+#: .\templates\admin\certificates\certificate.html:57
 #: .\templates\certificates\detail.html:48
 msgid "Berilgan sana"
 msgstr "Берилган сана"
 
-#: .\templates\admin\certificates\certificate.html:55
+#: .\templates\admin\certificates\certificate.html:58
 #: .\templates\certificates\detail.html:49
 #: .\templates\core\_permit_card.html:14
 #: .\templates\services\_permit_document.html:20
 msgid "Amal qilish muddati"
 msgstr "Амал қилиш муддати"
 
-#: .\templates\admin\certificates\certificate.html:56
+#: .\templates\admin\certificates\certificate.html:59
 msgid "Tekshirishlar soni"
 msgstr "Текширишлар сони"
 
-#: .\templates\admin\certificates\certificate.html:57
+#: .\templates\admin\certificates\certificate.html:60
 msgid "Sabab"
 msgstr "Сабаб"
 
-#: .\templates\admin\certificates\certificate.html:58
+#: .\templates\admin\certificates\certificate.html:61
 msgid "O'rniga berilgan"
 msgstr "Ўрнига берилган"
 
-#: .\templates\admin\certificates\certificate.html:59
+#: .\templates\admin\certificates\certificate.html:62
 msgid "Keyingi nusxa"
 msgstr "Кейинги нусха"
 
-#: .\templates\admin\certificates\certificate.html:66
+#: .\templates\admin\certificates\certificate.html:69
 msgid ""
 "Ma’lumotlari ko‘chirilgan yangi qoralama ochiladi. Yangisi berilganda bu "
 "sertifikat bekor bo‘ladi."
@@ -3254,54 +3279,100 @@ msgstr ""
 "Маълумотлари кўчирилган янги қоралама очилади. Янгиси берилганда бу "
 "сертификат бекор бўлади."
 
-#: .\templates\admin\certificates\certificate.html:66
+#: .\templates\admin\certificates\certificate.html:69
 msgid "Tuzatib qayta berish"
 msgstr "Тузатиб қайта бериш"
 
-#: .\templates\admin\certificates\certificate.html:74
+#: .\templates\admin\certificates\certificate.html:77
 msgid "Holatni o'zgartirish"
 msgstr "Ҳолатни ўзгартириш"
 
-#: .\templates\admin\certificates\certificate.html:75
+#: .\templates\admin\certificates\certificate.html:78
 msgid "Yangi holat"
 msgstr "Янги ҳолат"
 
-#: .\templates\admin\certificates\certificate.html:77
+#: .\templates\admin\certificates\certificate.html:80
 msgid "To'xtatish"
 msgstr "Тўхтатиш"
 
-#: .\templates\admin\certificates\certificate.html:78
+#: .\templates\admin\certificates\certificate.html:81
 msgid "Qayta faollashtirish"
 msgstr "Қайта фаоллаштириш"
 
-#: .\templates\admin\certificates\certificate.html:79
+#: .\templates\admin\certificates\certificate.html:82
 #: .\templates\admin\training\import.html:39
 msgid "Bekor qilish"
 msgstr "Бекор қилиш"
 
-#: .\templates\admin\certificates\certificate.html:81
+#: .\templates\admin\certificates\certificate.html:84
 msgid "Sabab (to'xtatish va bekor qilishda majburiy)"
 msgstr "Сабаб (тўхтатиш ва бекор қилишда мажбурий)"
 
-#: .\templates\admin\certificates\certificate.html:83
+#: .\templates\admin\certificates\certificate.html:86
 msgid "Qo'llash"
 msgstr "Қўллаш"
 
-#: .\templates\admin\certificates\certificate.html:88
+#: .\templates\admin\certificates\certificate.html:91
 msgid "Holat tarixi"
 msgstr "Ҳолат тарихи"
 
-#: .\templates\admin\certificates\certificate.html:95
+#: .\templates\admin\certificates\certificate.html:98
 msgid "Oxirgi tekshirishlar"
 msgstr "Охирги текширишлар"
 
-#: .\templates\admin\certificates\certificate.html:98
+#: .\templates\admin\certificates\certificate.html:101
 msgid "Hali tekshirilmagan"
 msgstr "Ҳали текширилмаган"
 
-#: .\templates\admin\certificates\certificate.html:106
+#: .\templates\admin\certificates\certificate.html:109
 msgid "Sertifikat ko‘rinishi"
 msgstr "Сертификат кўриниши"
+
+#: .\templates\admin\certificates\refresh_blank.html:5
+msgid "Blanka matnlari hozirgi sozlamadan olinadi:"
+msgstr "Бланка матнлари ҳозирги созламадан олинади:"
+
+#: .\templates\admin\certificates\refresh_blank.html:6
+msgid ""
+"litsenziya / tasdiqnoma, ta'lim muassasasi nomi, sarlavha, yuqori qator, "
+"o'quv rejasi jumlasi, amal qilish muddati matni, huquqiy asos, pastki qator."
+" Gerb, fon, imzo va muhr rasmlari ham yangisi bilan chiziladi."
+msgstr ""
+"литсензия / тасдиқнома, таълим муассасаси номи, сарлавҳа, юқори қатор, ўқув "
+"режаси жумласи, амал қилиш муддати матни, ҳуқуқий асос, пастки қатор. Герб, "
+"фон, имзо ва муҳр расмлари ҳам янгиси билан чизилади."
+
+#: .\templates\admin\certificates\refresh_blank.html:7
+msgid ""
+"Raqam, QR kod, egasining ismi, tashkilot, sanalar va imzolovchilar "
+"o'zgarmaydi. Qog'ozdagi QR kod ishlashda davom etadi. Bekor qilingan "
+"sertifikatlarga tegilmaydi."
+msgstr ""
+"Рақам, QR код, эгасининг исми, ташкилот, саналар ва имзоловчилар ўзгармайди."
+" Қоғоздаги QR код ишлашда давом этади. Бекор қилинган сертификатларга "
+"тегилмайди."
+
+#: .\templates\admin\certificates\refresh_blank.html:9
+#, python-format
+msgid "%(n)s ta sertifikat yangilanadi va PDF'i qayta yaratiladi:"
+msgid_plural "%(n)s ta sertifikat yangilanadi va PDF'i qayta yaratiladi:"
+msgstr[0] "%(n)s та сертификат янгиланади ва PDF'и қайта яратилади:"
+msgstr[1] "%(n)s та сертификат янгиланади ва PDF'и қайта яратилади:"
+
+#: .\templates\admin\certificates\refresh_blank.html:15
+msgid "Hammasini yangilash"
+msgstr "Ҳаммасини янгилаш"
+
+#: .\templates\admin\certificates\refresh_blank.html:16
+#: .\templates\admin\certificates\refresh_blank.html:20
+#: .\templates\admin\training\issue_all.html:9
+#: .\templates\admin\training\issue_all.html:12
+msgid "Orqaga"
+msgstr "Орқага"
+
+#: .\templates\admin\certificates\refresh_blank.html:19
+msgid "Hamma sertifikatlar blanka bilan mos: yangilanadigan narsa yo'q."
+msgstr "Ҳамма сертификатлар бланка билан мос: янгиланадиган нарса ёъқ."
 
 #: .\templates\admin\index.html:8
 msgid "Django site admin"
@@ -3431,11 +3502,6 @@ msgstr ""
 #: .\templates\admin\training\issue_all.html:9
 msgid "Sertifikatlarni berish"
 msgstr "Сертификатларни бериш"
-
-#: .\templates\admin\training\issue_all.html:9
-#: .\templates\admin\training\issue_all.html:12
-msgid "Orqaga"
-msgstr "Орқага"
 
 #: .\templates\admin\training\issue_all.html:11
 msgid ""

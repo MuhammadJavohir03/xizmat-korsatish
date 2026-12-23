@@ -310,6 +310,76 @@ def issue(cert: Certificate, user=None, render=True) -> Certificate:
     return cert
 
 
+def blank_values(kind: str, data: dict, settings: CertificateSettings) -> dict:
+    """Sertifikatdagi "Sertifikat blankasi" sozlamasidan olinadigan matnlar (shaxsga oid emas).
+
+    Ism, tashkilot, sana, raqam, imzolovchilar va boshqa ma'lumotlar bu ro'yxatga kirmaydi.
+    """
+    values = {
+        "country_text": settings.country_text,
+        "institution_name": settings.institution_name,
+        "license_text": settings.license_text,
+        "legal_text": settings.legal_text,
+        "footer_text": settings.footer_text,
+    }
+    if kind == Certificate.Kind.TRAINING:
+        values["title_text"] = settings.title_text
+        values["validity_text"] = settings.validity_text
+        values["curriculum_text"] = curriculum_text(settings, data.get("hours"))
+    else:
+        values["title_text"] = settings.equipment_title_text
+    return values
+
+
+def refresh_from_blank(user=None, render=True) -> dict:
+    """ "Blankadan yangilash": hamma sertifikatlardagi blanka matnlarini hozirgi sozlamaga moslaydi.
+
+    Raqam, QR (token), ism va sanalar o'zgarmaydi. Berilganlarning PDF'i qayta yaratiladi, holat
+    tarixiga yoziladi. Bekor qilinganlarga tegilmaydi (tarix sifatida qoladi).
+    Natija: {"updated": n, "unchanged": n, "errors": [(raqam, xato), ...]}.
+    """
+    from .pdf import PdfEngineError
+
+    _check(user, "issue_certificate")
+    settings = CertificateSettings.load()
+    result = {"updated": 0, "unchanged": 0, "errors": []}
+    queryset = Certificate.objects.exclude(status=Certificate.Status.REVOKED).order_by("pk")
+    for cert in queryset:
+        values = blank_values(cert.kind, cert.data, settings)
+        if all(cert.data.get(key) == value for key, value in values.items()):
+            result["unchanged"] += 1
+            continue
+        try:
+            with transaction.atomic():
+                cert.data.update(values)
+                cert.save(update_fields=["data", "updated_at"])
+                if not cert.is_draft:
+                    if render:
+                        _replace_pdf(cert)
+                    _log(cert, cert.status, cert.status, _("Blanka matni yangilandi"), user)
+        except (PdfEngineError, OSError) as exc:
+            result["errors"].append((cert.number or f"#{cert.pk}", str(exc)))
+            continue
+        result["updated"] += 1
+    return result
+
+
+def _replace_pdf(cert: Certificate) -> None:
+    """Yangi PDF avval yaratiladi; muvaffaqiyatli bo'lsa eski PDF va uning rasmi almashtiriladi."""
+    from .pdf import render_certificate_pdf
+
+    content = render_certificate_pdf(cert)
+    if cert.pdf_file:
+        storage, name = cert.pdf_file.storage, cert.pdf_file.name
+        storage.delete(name)
+        preview = name.rsplit(".", 1)[0] + ".webp"
+        if storage.exists(preview):
+            storage.delete(preview)
+    cert.pdf_sha256 = hashlib.sha256(content).hexdigest()
+    cert.pdf_file.save(f"{cert.number}.pdf", ContentFile(content), save=False)
+    cert.save(update_fields=["pdf_file", "pdf_sha256", "updated_at"])
+
+
 def attach_pdf(cert: Certificate) -> None:
     """PDF bir marta, berish paytida yaratiladi. Holat o'zgarsa qayta yaratilmaydi."""
     from .pdf import render_certificate_pdf

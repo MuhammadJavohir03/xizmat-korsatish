@@ -316,6 +316,11 @@ SHA-256 (PDF soxta emasligini tasdiqlovchi barmoq izi). O'ng tomonda sertifikatn
 - **PDF yuklab olish**: chop etish uchun.
 - **Tuzatib qayta berish**: xato topilsa, muharrir ochiladi. Yangi sertifikat beriladi, eskisi avtomatik
   "Bekor qilingan" bo'ladi va saytda yangisiga ishora qiladi.
+- **Blankadan yangilash** (**Sertifikat blankasi** sahifasining o'ng yuqorisida): blanka matnini (masalan,
+  tasdiqnoma qatorini) o'zgartirgandan keyin bosing. Qaysi sertifikatlar yangilanishi ro'yxatda chiqadi,
+  **Hammasini yangilash** bosilganda ulardagi blanka matnlari yangilanadi va PDF qayta yaratiladi.
+  **Raqam va QR kod o'zgarmaydi**, egasining ismi, sanalar va imzolovchilar ham o'zgarmaydi. Bekor
+  qilingan sertifikatlarga tegilmaydi. Har bir yangilash holat tarixiga yoziladi.
 - **Holatni o'zgartirish**: **Yangi holat**ni tanlang, **Sabab**ni yozing (to'xtatish va bekor qilishda
   majburiy) va **Qo'llash**ni bosing. To'xtatilganni qayta "Amal qiladi"ga qaytarish mumkin, bekor qilinganni
   esa yo'q.
