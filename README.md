@@ -278,7 +278,7 @@ npm run watch     # ishlab chiqish paytida: o'zgarishlarni kuzatadi
 npm run build     # yakuniy minify build va vendor fayllarni ko'chirish
 ```
 
-- **Dizayn tokenlari:** `static/src/main.css` (`@theme`). Ranglar: paper, ink, accent, signal, line. Holat ranglari: ok, warn, danger.
+- **Dizayn tokenlari:** `frontend/main.css` (`@theme`). Ranglar: paper, ink, accent, signal, line. Holat ranglari: ok, warn, danger.
 - **Shrift:** Inter. Manrope'da o'zbek kirill harflari (қ ғ ҳ) va ʻ belgisi yo'q, shuning uchun Inter tanlandi.
 - **JS:** htmx va Alpine.js'ning **CSP build**i. Komponentlar `static/js/app.js` da ro'yxatdan o'tadi, shablonlarda inline JS yozilmaydi.
 - **Ikonkalar:** Lucide. Kerakli nomlarni `templates/icons/_list.txt` ga yozing, `npm run build` ularni ko'chiradi.
@@ -384,3 +384,40 @@ nginx ochiq `media/` ni o'zi beradi. `private/` (sertifikat PDF'lari, import fay
 Django orqali, huquq tekshirilib beriladi. Zaxira nusxa: "Shaxsiy ma'lumotlar, zaxira va muntazam vazifalar" bo'limi.
 
 Staging (sinov) serverda `.env`ga `SEO_ALLOW_INDEXING=False` qo'ying: sayt qidiruv tizimlaridan yopiladi.
+
+## Oddiy hostingga o'rnatish (Docker'siz, SQLite)
+
+Docker, Redis va PostgreSQL 14+ bo'lmagan hosting uchun (cPanel "Python App", Passenger).
+Talablar: Python 3.12+, WeasyPrint uchun Pango (hostingda bor-yo'qligini tekshiring), O'zbekiston hududi.
+Node.js va gettext kerak emas: `static/css/main.css`, `static/js/vendor/` va `.mo` fayllar git'da bor.
+
+1. `.env` ([.env.example](.env.example) dan), Docker'dagidan farqlari:
+   ```
+   DATABASE_URL=sqlite:////home/<user>/data/db.sqlite3   # public_html dan TASHQARIDA
+   CACHE_URL=                                            # bo'sh: bazadagi kesh (Redis'siz)
+   RATELIMIT_IP_META_KEY=REMOTE_ADDR                     # nginx yo'q
+   SERVE_MEDIA=True                                      # /media/ ni Django beradi
+   ```
+   SQLite avtomatik WAL rejimida ishlaydi: kimdir yozayotganda boshqalar o'qishda davom etadi.
+2. Python ilovasi: kirish fayli `config/wsgi.py` (`application`), sozlama `config.settings.prod`.
+3. Birinchi marta (virtual muhitda, loyiha papkasida):
+   ```bash
+   pip install -r requirements/prod.txt
+   python manage.py migrate
+   python manage.py createcachetable
+   python manage.py collectstatic --noinput
+   python manage.py createsuperuser
+   python manage.py seed_demo
+   ```
+4. Yangilash: `git pull`, keyin `migrate` va `collectstatic`, so'ng ilovani qayta ishga tushirish
+   (cPanel'da "Restart" yoki `touch tmp/restart.txt`).
+5. Cron (cPanel → Cron Jobs), har kuni:
+   ```bash
+   cd /home/<user>/<loyiha> && <venv>/bin/python manage.py backup_db --dest /home/<user>/backups --with-files
+   cd /home/<user>/<loyiha> && <venv>/bin/python manage.py purge_ip_hashes
+   ```
+   `backup_db` ishlab turgan bazadan ham butun nusxa oladi (faylni oddiy nusxalash yozish paytida buzilgan nusxa
+   beradi), 30 kundan eskisini o'chiradi (`--keep`). Tiklash: `gunzip` qilib, `db.sqlite3` o'rniga qo'yish.
+6. Tekshirish: `/healthz/`, bitta sinov sertifikati (PDF va QR), admin'da yuklangan logotip ko'rinishi.
+
+Xodimlar ko'payib sayt sekinlashsa, VPS va yuqoridagi Docker yo'liga o'tiladi (`dumpdata`/`loaddata` bilan).

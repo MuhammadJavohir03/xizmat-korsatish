@@ -7,6 +7,7 @@ FROM node:22-alpine AS assets
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
+COPY frontend/ frontend/
 COPY static/ static/
 COPY templates/ templates/
 COPY apps/ apps/

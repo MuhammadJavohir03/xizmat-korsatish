@@ -12,9 +12,15 @@ if _missing:
 if not ALLOWED_HOSTS:  # noqa: F405
     raise ImproperlyConfigured("ALLOWED_HOSTS bo'sh")
 
-# Umumiy kesh (Redis) shart: ratelimit hamma gunicorn workerlari uchun bitta hisoblagich bilan ishlaydi.
-CACHES = {"default": env.cache("CACHE_URL")}
-RATELIMIT_IP_META_KEY = env("RATELIMIT_IP_META_KEY", default="HTTP_X_REAL_IP")
+# Umumiy kesh: ratelimit hamma workerlar uchun bitta hisoblagich bilan ishlaydi.
+# Docker: Redis (compose faylida). Redis'siz hosting: bazadagi kesh (bir marta `createcachetable`).
+CACHES = {"default": env.cache_url_config(env("CACHE_URL", default="") or "dbcache://django_cache")}
+if CACHES["default"]["BACKEND"] == "django.core.cache.backends.db.DatabaseCache":
+    # django-ratelimit bazadagi keshni "atomar emas" deb rad etadi. Kichik saytda bu faqat
+    # hisoblagich ba'zan bittaga kam sanashini bildiradi, shuning uchun tekshiruv o'chiriladi.
+    SILENCED_SYSTEM_CHECKS = ["django_ratelimit.E003", "django_ratelimit.W001"]
+# nginx ortida (Docker) HTTP_X_REAL_IP: compose faylida beriladi. Oddiy hostingda REMOTE_ADDR.
+RATELIMIT_IP_META_KEY = env("RATELIMIT_IP_META_KEY", default="") or "REMOTE_ADDR"
 
 # --- HTTPS va cookie'lar ----------------------------------------------------
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

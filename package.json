@@ -2,8 +2,8 @@
   "name": "barkamol-frontend",
   "private": true,
   "scripts": {
-    "build": "tailwindcss -i static/src/main.css -o static/css/main.css --minify && node scripts/copy-vendor.mjs",
-    "watch": "tailwindcss -i static/src/main.css -o static/css/main.css --watch"
+    "build": "tailwindcss -i frontend/main.css -o static/css/main.css --minify && node scripts/copy-vendor.mjs",
+    "watch": "tailwindcss -i frontend/main.css -o static/css/main.css --watch"
   },
   "devDependencies": {
     "@alpinejs/csp": "^3.17.6",

@@ -1,12 +1,13 @@
 /* Dizayn tizimi: "muhandislik laboratoriyasi".
    Toza, aniq, ishonchli: ingichka chegaralar, setka va shkala motivlari, raqamlar tabular.
+   Bu fayl static/ dan tashqarida: collectstatic Tailwind manbasini (@import "tailwindcss") o'qimasligi uchun.
    Build: npm run build (yoki npm run watch). Natija: static/css/main.css */
 
 @import "tailwindcss";
 
-@source "../../templates";
-@source "../../apps";
-@source "../js";
+@source "../templates";
+@source "../apps";
+@source "../static/js";
 
 /* --- Shrift: Inter (o'zimizda saqlanadi). O'zbek lotin ʻ va kirill қ ғ ҳ ў qo'llanadi. --- */
 @font-face {
