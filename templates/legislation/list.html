@@ -56,7 +56,7 @@
     {% translate "Javobgarlik" as k %}{% translate "Talablar bajarilmasa: jarimalar" as t %}
     {% if bhm %}{% blocktranslate asvar s with amount=bhm|floatformat:"0g" %}So'mdagi miqdor bazaviy hisoblash miqdori (BHM) {{ amount }} so'm bo'yicha hisoblangan.{% endblocktranslate %}{% endif %}
     {% include "components/section_header.html" with kicker=k title=t subtitle=s id="fines-title" %}
-    <div class="mt-8 overflow-x-auto rounded-lg border border-line bg-paper">
+    <div class="relative mt-8 overflow-x-auto rounded-lg border border-line bg-paper">
       <table class="w-full min-w-[640px] text-left text-sm">
         <thead class="border-b border-line bg-surface text-muted">
           <tr><th scope="col" class="px-4 py-3 font-medium">{% translate "Buzilish" %}</th><th scope="col" class="px-4 py-3 font-medium">{% translate "BHM" %}</th>{% if bhm %}<th scope="col" class="px-4 py-3 font-medium">{% translate "So'm" %}</th>{% endif %}<th scope="col" class="px-4 py-3 font-medium">{% translate "Asos" %}</th></tr>

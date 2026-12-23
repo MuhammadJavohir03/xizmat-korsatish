@@ -114,3 +114,14 @@ def test_seed_demo_refuses_demo_certificates_in_production(settings):
     with pytest.raises(CommandError):
         call_command("seed_demo", demo=True)
     assert not Certificate.objects.exists()
+
+
+@pytest.mark.django_db
+def test_seed_demo_refreshes_cyrillic_company_name():
+    from apps.core.models import SiteSettings
+
+    SiteSettings.load()  # standart "Kompaniya nomi" (va uning kirill nusxasi) yaratiladi
+    call_command("seed_demo", stdout=io.StringIO())
+    company = SiteSettings.objects.get()
+    assert company.name_uz == "MAGRUR TEX NAZORAT"
+    assert "Компания" not in company.name_oz

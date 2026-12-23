@@ -303,6 +303,23 @@ black --check .
 
 ---
 
+## Bitta faylli demo (ko'rib chiqish uchun)
+
+```powershell
+python scripts/build_demo_html.py        # → dist/barkamol-demo.html (~3 MB)
+```
+
+Serversiz, internetsiz ochiladigan bitta HTML: hamma sahifalar uchala tilda, CSS, shriftlar va rasmlar ichida.
+Skript vaqtinchalik bazada `seed_demo --demo` ni ishga tushiradi (ishchi `db.sqlite3` ga tegmaydi) va saytni test client bilan aylanib chiqadi.
+Serverli qismlar brauzerda taqlid qilinadi (`scripts/demo/runtime.js`): ariza (rahmat sahifasi, hech qayerga yuborilmaydi),
+kalkulyator (formula `apps/leads/pricing.py` bilan bir xil), sertifikat tekshirish (3 ta namuna: amal qiladi, to'xtatilgan, bekor qilingan),
+FAQ va qonunchilik qidiruvi, til almashtirish. Admin va PDF demo'da yo'q.
+
+Saytga yangi sahifa qo'shilsa skriptni qayta ishga tushirish kifoya. Yangi forma yoki HTMX endpoint qo'shilsa,
+`runtime.js` dagi `handleSubmit` ga ishlov beruvchi qo'shing.
+
+---
+
 ## Loyiha tuzilishi
 
 ```

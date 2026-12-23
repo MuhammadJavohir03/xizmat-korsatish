@@ -35,3 +35,6 @@ static/js/vendor/.built
 /deploy/certs/
 /deploy/certbot/
 /deploy/certs-le/
+
+# Bitta faylli demo (scripts/build_demo_html.py)
+/dist/

@@ -39,7 +39,7 @@
   <div class="container-page">
     {% translate "Sohalar" as k %}{% translate "Qaysi korxonalar bilan ishlaymiz" as t %}{% url "industries:list" as u %}{% translate "Barcha sohalar" as l %}
     {% include "components/section_header.html" with kicker=k title=t action_href=u action_label=l %}
-    <ul class="mt-8 flex flex-wrap gap-3">{% for i in industries %}<li><a href="{{ i.get_absolute_url }}" class="btn btn-outline">{% icon i.icon|default:"factory" "size-4" %}{{ i.name }}</a></li>{% endfor %}</ul>
+    <ul class="mt-8 flex flex-wrap gap-3">{% for i in industries %}<li><a href="{{ i.get_absolute_url }}" class="btn btn-outline max-w-full whitespace-normal text-left">{% icon i.icon|default:"factory" "size-4" %}{{ i.name }}</a></li>{% endfor %}</ul>
   </div>
 </section>
 {% endif %}

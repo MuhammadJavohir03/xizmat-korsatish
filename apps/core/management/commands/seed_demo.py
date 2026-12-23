@@ -897,6 +897,9 @@ class Command(BaseCommand):
             )
             for key, value in values.items():
                 setattr(settings, key, value)
+                if key.endswith("_uz") and hasattr(settings, f"{key[:-3]}_oz"):
+                    # load() yaratgan "Kompaniya nomi" ning kirill nusxasi qolib ketmasin
+                    setattr(settings, f"{key[:-3]}_oz", "")
             settings.save()
 
         industries = {}
