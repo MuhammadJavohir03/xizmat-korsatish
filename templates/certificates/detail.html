@@ -20,6 +20,20 @@
       <p class="mt-4 text-sm leading-6 text-muted">{% translate "Sertifikatning amal qilish muddati tugagan." %}</p>
     {% endif %}
 
+    {% if show_pdf %}
+      <div data-cert-image>{# demo nusxada olib tashlanadi: u yerda haqiqiy PDF yo'q #}
+      <figure class="mt-8">
+        <a href="{% url 'certificates:pdf' certificate.verify_token %}" target="_blank" rel="noopener" class="block overflow-hidden rounded-lg border border-line bg-white shadow-sm transition hover:border-accent hover:shadow-md">
+          <img src="{% url 'certificates:image' certificate.verify_token %}" alt="{% translate "Sertifikat" %} № {{ certificate.number }}" width="1240" height="1754" class="block h-auto w-full">
+        </a>
+      </figure>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a href="{% url 'certificates:pdf' certificate.verify_token %}?download=1" class="btn btn-signal">{% icon "download" "size-5" %}{% translate "Yuklab olish (PDF)" %}</a>
+        <a href="{% url 'certificates:pdf' certificate.verify_token %}" target="_blank" rel="noopener" class="btn btn-outline">{% icon "file-text" "size-5" %}{% translate "PDF'ni ochish" %}</a>
+      </div>
+      </div>
+    {% endif %}
+
     <dl class="card mt-8 divide-y divide-line-soft">
       {% if certificate.kind == "training" %}
         <div class="grid gap-1 p-5 sm:grid-cols-[14rem_1fr]"><dt class="text-sm text-muted">{% translate "Sertifikat egasi" %}</dt><dd class="text-lg font-semibold">{{ holder }}</dd></div>
@@ -36,7 +50,6 @@
       <div class="grid gap-1 p-5 sm:grid-cols-[14rem_1fr]"><dt class="text-sm text-muted">{% translate "Bergan tashkilot" %}</dt><dd>{{ company.legal_name|default:company.name }}</dd></div>
     </dl>
 
-    {% if show_pdf %}<a href="{% url 'certificates:pdf' certificate.verify_token %}" class="btn btn-outline mt-6">{% icon "download" "size-5" %}{% translate "Asl nusxa (PDF)" %}</a>{% endif %}
 
     <div class="mt-8">{% include "certificates/_domain_warning.html" %}</div>
     <p class="mt-6 text-sm text-muted"><a href="{% url 'certificates:verify' %}" class="font-semibold text-accent">{% translate "Boshqa sertifikatni tekshirish" %}</a></p>

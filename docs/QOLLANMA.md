@@ -77,6 +77,8 @@ kiritish mumkin.
 Tekshiruvchi ko'radigan narsalar:
 
 - sertifikat **amal qiladimi**, to'xtatilganmi, bekor qilinganmi yoki muddati o'tganmi;
+- **sertifikatning o'zi** (rasm ko'rinishida) va **Yuklab olish (PDF)**, **PDF'ni ochish** tugmalari.
+  Bekor qilingan yoki to'xtatilgan sertifikatda rasm va PDF chiqmaydi;
 - egasi, kurs yoki uskuna, berilgan sana va amal qilish muddati.
 
 Shaxsiy ma'lumotlar (pasport, JShShIR) bu sahifada **hech qachon** ko'rsatilmaydi. Sertifikat qayta berilgan
@@ -343,7 +345,8 @@ telefon); komissiya raisi, muassasa rahbari va davlat inspektorining lavozimi va
 **Rasmlar va ko'rinish**: gerb, blanka foni (bo'sh bo'lsa standart naqshli ramka chiziladi), imzo va muhr
 rasmlari, sahifa (A4 tik yoki yotiq).
 
-**Tekshirish sahifasi**: ismni qisqartirib ko'rsatish va tekshiruvchiga PDF yuklab olishga ruxsat berish.
+**Tekshirish sahifasi**: ismni qisqartirib ko'rsatish; sertifikatning o'zini (rasm) va PDF yuklab olishni
+ko'rsatish (standart holatda yoqilgan, o'chirsangiz faqat holat va ma'lumotlar qoladi).
 
 O'zgartirish faqat **bundan keyin beriladigan** sertifikatlarga ta'sir qiladi. Avval berilganlari o'zgarmaydi.
 

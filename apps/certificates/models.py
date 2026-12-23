@@ -134,7 +134,12 @@ class CertificateSettings(TimeStampedModel):
         help_text=_('O\'chiq: "Karimov Aziz B.". Yoqilgan: "Karimov A. B."'),
     )
     show_pdf_download = models.BooleanField(
-        _("tekshirish sahifasida PDF yuklab olish"), default=False
+        _("tekshirish sahifasida sertifikatning o'zi va PDF yuklab olish"),
+        default=True,
+        help_text=_(
+            'Yoqilgan: QR yoki raqam bilan tekshirganda sertifikat rasmi, "Yuklab olish" va '
+            "\"PDF'ni ochish\" tugmalari chiqadi (bekor qilingan va to'xtatilganlarda chiqmaydi)."
+        ),
     )
 
     class Meta:

@@ -10,7 +10,7 @@ import re
 from django import forms
 from django.conf import settings
 from django.db.models import F
-from django.http import FileResponse, Http404
+from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import translation
@@ -125,7 +125,9 @@ def detail(request, token):
         "successor": (
             certificate.successor if certificate.status == Certificate.Status.REVOKED else None
         ),
-        "show_pdf": cfg.show_pdf_download and bool(certificate.pdf_file),
+        # Sertifikatning o'zi (rasm) va PDF: faqat amaldagi yoki muddati o'tgan bo'lsa;
+        # bekor qilingan / to'xtatilgan sertifikat nusxasi tarqatilmaydi.
+        "show_pdf": _can_share(cfg, certificate),
         "robots_noindex": True,
     }
     return _private(render(request, "certificates/detail.html", context))
@@ -187,17 +189,41 @@ def manual(request):
     )
 
 
+def _can_share(cfg, certificate) -> bool:
+    return (
+        cfg.show_pdf_download
+        and bool(certificate.pdf_file)
+        and certificate.status == Certificate.Status.ACTIVE
+    )
+
+
+def _shared_certificate(token):
+    cfg = CertificateSettings.load()
+    if not TOKEN_RE.match(token):
+        raise Http404
+    certificate = Certificate.objects.issued().filter(verify_token=token).first()
+    if certificate is None or not _can_share(cfg, certificate):
+        raise Http404
+    return certificate
+
+
 @never_cache
 def pdf(request, token):
-    cfg = CertificateSettings.load()
-    if not cfg.show_pdf_download or not TOKEN_RE.match(token):
-        raise Http404
-    certificate = (
-        Certificate.objects.issued().filter(verify_token=token).exclude(pdf_file="").first()
-    )
-    if certificate is None:
-        raise Http404
+    certificate = _shared_certificate(token)
     _log(request, certificate, VerificationLog.Method.PDF, True)
     response = FileResponse(certificate.pdf_file.open("rb"), content_type="application/pdf")
-    response["Content-Disposition"] = f'inline; filename="{certificate.number}.pdf"'
+    disposition = "attachment" if request.GET.get("download") else "inline"
+    response["Content-Disposition"] = f'{disposition}; filename="{certificate.number}.pdf"'
     return _private(response)
+
+
+@never_cache
+def image(request, token):
+    """Sertifikatning birinchi sahifasi rasm sifatida: tekshirish sahifasida ko'rsatiladi."""
+    from .bundle import preview_image
+
+    certificate = _shared_certificate(token)
+    data = preview_image(certificate)
+    if data is None:
+        raise Http404
+    return _private(HttpResponse(data, content_type="image/webp"))

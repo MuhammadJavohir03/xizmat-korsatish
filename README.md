@@ -160,7 +160,7 @@ PDF bitta HTML shablondan (`templates/certificates/pdf/`) chiziladi. Shriftlar (
 PDF'lar va blanka rasmlari `PRIVATE_MEDIA_ROOT` (default `private/`) papkasida turadi.
 
 - Ular URL orqali ochilmaydi.
-- Admin ularni login ortida beradi. Ommaviy PDF yuklab olish "Sertifikat sozlamalari"da alohida yoqiladi.
+- Admin ularni login ortida beradi. Tekshirish sahifasida sertifikat rasmi va PDF (faqat amaldagilar uchun) standart holatda ko'rsatiladi; "Sertifikat sozlamalari"da o'chiriladi.
 - Bu papka zaxira nusxaga albatta kirishi kerak.
 
 ---

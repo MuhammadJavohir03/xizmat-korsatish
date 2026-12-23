@@ -104,6 +104,7 @@
     root.querySelectorAll('a[target="_blank"]').forEach((a) => a.setAttribute("rel", "noopener"));
     enhanceCalculator(root.querySelector("#calculator"));
     showDemoCertificates();
+    root.querySelectorAll("[data-cert-image]").forEach((el) => el.remove()); // demo'da haqiqiy PDF yo'q
   }
 
   // --- Havolalar ------------------------------------------------------------------------------

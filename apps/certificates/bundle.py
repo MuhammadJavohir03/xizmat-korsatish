@@ -27,3 +27,36 @@ def merged_pdf_response(certificates, filename: str) -> HttpResponse:
     response = HttpResponse(merged_pdf(certificates), content_type="application/pdf")
     response["Content-Disposition"] = f'attachment; filename="{filename}"'
     return response
+
+
+def preview_image(certificate) -> bytes | None:
+    """Sertifikat PDF'ining birinchi sahifasi WebP rasm sifatida (tekshirish sahifasi uchun).
+
+    Bir marta yaratiladi va PDF yonida (yopiq papkada) saqlanadi: certificates/2026/001.webp.
+    pypdfium2 o'rnatilmagan yoki PDF buzuq bo'lsa None.
+    """
+    if not certificate.pdf_file:
+        return None
+    storage = certificate.pdf_file.storage
+    name = certificate.pdf_file.name.rsplit(".", 1)[0] + ".webp"
+    if storage.exists(name):
+        with storage.open(name, "rb") as fh:
+            return fh.read()
+    try:
+        import pypdfium2 as pdfium
+    except ImportError:
+        return None
+    with certificate.pdf_file.open("rb") as fh:
+        data = fh.read()
+    try:
+        page = pdfium.PdfDocument(data)[0]
+    except pdfium.PdfiumError:
+        return None
+    image = page.render(scale=2).to_pil().convert("RGB")
+    image.thumbnail((1240, 1754))
+    buf = io.BytesIO()
+    image.save(buf, "WEBP", quality=85)
+    from django.core.files.base import ContentFile
+
+    storage.save(name, ContentFile(buf.getvalue()))
+    return buf.getvalue()

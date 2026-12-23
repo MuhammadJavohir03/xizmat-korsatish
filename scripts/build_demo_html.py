@@ -62,7 +62,7 @@ LANGS = [code for code, _name in settings.LANGUAGES]
 HREFLANG_TO_LANG = {v: k for k, v in settings.HREFLANG.items()}
 STATIC = ROOT / "static"
 ADMIN_PREFIX = re.escape(settings.ADMIN_URL.strip("/"))
-SKIP = re.compile(rf"/pdf/$|^/({ADMIN_PREFIX}|i18n|panel|static|media)/")
+SKIP = re.compile(rf"/(?:pdf|rasm)/$|^/({ADMIN_PREFIX}|i18n|panel|static|media)/")
 
 
 def seed():
