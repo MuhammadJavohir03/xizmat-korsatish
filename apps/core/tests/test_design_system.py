@@ -170,6 +170,8 @@ def test_static_assets_exist(settings):
         "js/vendor/alpine-csp.min.js",
         "fonts/inter-latin.woff2",
         "fonts/inter-cyrillic-ext.woff2",
-        "img/logo-mark.svg",
+        "img/logo-mark.png",
+        "img/logo-mark-white.png",
+        "img/favicon-32.png",
     ]:
         assert (static / rel).exists(), rel

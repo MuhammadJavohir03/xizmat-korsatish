@@ -40,7 +40,7 @@ def template_workbook() -> bytes:
     ws.append([title for _key, title in COLUMNS])
     for cell in ws[1]:
         cell.font = Font(bold=True)
-        cell.fill = PatternFill("solid", fgColor="E4EEEC")
+        cell.fill = PatternFill("solid", fgColor="E7EDF6")
     ws.append(
         [
             "Familiyev",

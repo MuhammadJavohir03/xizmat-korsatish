@@ -56,7 +56,7 @@ def home(request):
             "hero": Block(
                 title=_("Uskunalarni ko'rik va sinovdan o'tkazish, xodimlarni o'qitish"),
                 subtitle=_(
-                    "Kislorod ballonlari va bosim idishlari, qozonlar hamda yuk ko'tarish kranlarini ruxsatnoma "
+                    "Kislorod ballonlari va bosim idishlari, qozonlar hamda yuk ko'tarish inshootlarini ruxsatnoma "
                     "asosida tekshiramiz, mehnat muhofazasi bo'yicha o'qitamiz va QR kod bilan tekshiriladigan "
                     "sertifikat beramiz."
                 ),
@@ -203,13 +203,13 @@ def styleguide(request):
             ),
         ],
         "palette": [
-            ("paper", "#F6F5F1"),
+            ("paper", "#F5F7FA"),
             ("surface", "#FFFFFF"),
-            ("ink", "#1F2A30"),
-            ("muted", "#56626A"),
-            ("line", "#D9D6CE"),
-            ("accent", "#2F6F6A"),
-            ("accent-soft", "#E4EEEC"),
+            ("ink", "#16223A"),
+            ("muted", "#526073"),
+            ("line", "#D6DDE8"),
+            ("accent", "#244579"),
+            ("accent-soft", "#E7EDF6"),
             ("signal", "#E8A317"),
             ("ok", "#2E7D4F"),
             ("warn", "#9A6408"),

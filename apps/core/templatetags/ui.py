@@ -26,6 +26,7 @@ ILLUSTRATIONS = {
     "factory": (480, 360),
     "team": (480, 360),
     "gauge-dial": (480, 360),
+    "document-audit": (480, 360),
     "boiler": (480, 360),
     "crane": (480, 360),
 }

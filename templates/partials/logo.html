@@ -1,6 +1,6 @@
 {% load i18n static %}
 <a href="{% url 'core:home' %}" class="flex shrink-0 items-center gap-2.5 {{ logo_class|default:'' }}" aria-label="{{ company.name }} — {% translate 'Bosh sahifa' %}">
-  <img src="{% static 'img/logo-mark.svg' %}" width="36" height="36" alt="" aria-hidden="true">
+  <img src="{% if dark %}{% static 'img/logo-mark-white.png' %}{% else %}{% static 'img/logo-mark.png' %}{% endif %}" width="36" height="36" alt="" aria-hidden="true">
   <span class="leading-tight">
     <span class="block text-[15px] font-bold tracking-tight {% if dark %}text-white{% else %}text-ink{% endif %}">{{ company.name }}</span>
     <span class="hidden text-[11px] font-medium sm:block xl:hidden 2xl:block {% if dark %}text-white/60{% else %}text-muted{% endif %}">{{ company.tagline }}</span>

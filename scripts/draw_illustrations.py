@@ -1,4 +1,4 @@
-"""static/illustrations/*.svg va static/img/logo-mark.svg ni yaratadi.
+"""static/illustrations/*.svg ni yaratadi (logo mijozdan: static/img/brand/).
 
 Yagona uslub: yassi, 1.5px grafit chiziq, sayt palitrasi. Odam figuralari, setka, shkala
 va QR naqshi umumiy yordamchi funksiyalardan chiziladi, shuning uchun hamma rasm bir xil ko'rinadi.
@@ -13,14 +13,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "static" / "illustrations"
 
-INK = "#1F2A30"
-INK2 = "#2A3840"
-LINE = "#D9D6CE"
-PAPER = "#F6F5F1"
-ACCENT = "#2F6F6A"
-ACCENT_D = "#245853"
-ASOFT = "#E4EEEC"
-ABRIGHT = "#7FC4BB"
+INK = "#16223A"
+INK2 = "#1B3157"
+LINE = "#D6DDE8"
+PAPER = "#F5F7FA"
+ACCENT = "#244579"
+ACCENT_D = "#1B3560"
+ASOFT = "#E7EDF6"
+ABRIGHT = "#9FBBE6"
 SIGNAL = "#E8A317"
 SKIN = "#E6C29E"
 SKIN2 = "#C99A72"
@@ -581,6 +581,81 @@ def gauge_dial():
     return svg("".join(b), "O'lchov asbobi shkalasi")
 
 
+def document_audit():
+    """Auditor lupa bilan hujjatni tekshirmoqda: stenddagi dalolatnoma, papkalar, nazorat ro'yxati."""
+    b = [grid(), ground()]
+    s = f'stroke="{INK}" stroke-width="1.5"'
+    # stend va hujjat
+    b.append(
+        f'<path d="M266 248l-12 {GROUND - 248}M414 248l12 {GROUND - 248}" stroke="{INK}" stroke-width="3"/>'
+    )
+    b.append(f'<rect x="244" y="40" width="192" height="212" rx="6" fill="{LINE}" {s}/>')
+    b.append(f'<path d="M258 54H404L422 72V238H258Z" fill="{WHITE}" {s}/>')
+    b.append(f'<path d="M404 54V72H422" fill="{LINE}" {s}/>')
+    b.append(f'<path d="M272 72h68" stroke="{ACCENT}" stroke-width="5"/>')
+    b.append(text_lines(272, 94, [128, 112, 136, 96, 120, 104], gap=13, color=LINE, width=4))
+    # jadval
+    b.append(
+        f'<rect x="272" y="176" width="136" height="30" fill="{ASOFT}" {s} stroke-opacity=".5"/>'
+    )
+    b.append(f'<path d="M272 191h136M318 176v30M364 176v30" stroke="{INK}" stroke-opacity=".35"/>')
+    # imzo va muhr
+    b.append(f'<path d="M274 226c8-8 12 4 20-4s10 2 16-2" stroke="{INK}" stroke-width="1.5"/>')
+    b.append(f'<path d="M274 230h44" stroke="{INK}" stroke-opacity=".35"/>')
+    b.append(
+        f'<circle cx="388" cy="222" r="13" stroke="{ACCENT}" stroke-width="2"/>'
+        f'<circle cx="388" cy="222" r="8" stroke="{ACCENT}" stroke-opacity=".6"/>'
+    )
+    # papkalar (yerda)
+    for i, color in enumerate((ACCENT, ABRIGHT, LINE, SIGNAL)):
+        y = GROUND - 16 - i * 16
+        b.append(
+            f'<rect x="{44 + i % 2 * 6}" y="{y}" width="78" height="16" rx="2" fill="{color}" {s}/>'
+        )
+        b.append(
+            f'<rect x="{96 + i % 2 * 6}" y="{y + 5}" width="16" height="6" rx="1" fill="{WHITE}" {s}/>'
+        )
+    # nazorat ro'yxati kartochkasi
+    b.append(f'<rect x="40" y="48" width="140" height="92" rx="8" fill="{WHITE}" {s}/>')
+    b.append(f'<path d="M54 64h52" stroke="{LINE}" stroke-width="4"/>')
+    for i, (color, done) in enumerate(((OK, True), (OK, True), (SIGNAL, False))):
+        y = 84 + i * 20
+        if done:
+            b.append(
+                f'<circle cx="60" cy="{y}" r="7" fill="{color}"/>'
+                f'<path d="M56.5 {y}l2.5 2.5 4.5-5" stroke="{WHITE}" stroke-width="1.8"/>'
+            )
+        else:
+            b.append(f'<circle cx="60" cy="{y}" r="6" stroke="{color}" stroke-width="2"/>')
+        b.append(f'<path d="M74 {y}h{[84, 70, 78][i]}" stroke="{LINE}" stroke-width="4"/>')
+    # auditor: o'ng qo'lida lupa, chap qo'lida papka
+    b.append(
+        person(
+            190,
+            GROUND,
+            shirt=ACCENT,
+            helmet=False,
+            vest=False,
+            arm_r="M206 202 C222 196 236 180 246 164",
+            arm_l="M174 202 C164 222 164 238 170 250",
+        )
+    )
+    b.append(f'<path d="M190 192l-5 12h10z" fill="{WHITE}" {s}/>')  # yoqa
+    b.append(f'<rect x="154" y="240" width="24" height="30" rx="2" fill="{SIGNAL}" {s}/>')
+    b.append(f'<path d="M160 248h12M160 255h9" stroke="{INK}" stroke-opacity=".5"/>')
+    # lupa: dasta, gardish va kattalashgan matn
+    cx, cy, r = 284, 120, 26
+    b.append(f'<path d="M248 162L266 140" stroke="{INK}" stroke-width="8"/>')
+    b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{WHITE}" fill-opacity=".92"/>')
+    b.append(
+        f'<path d="M{cx - 14} {cy - 12}h26M{cx - 19} {cy}h36M{cx - 15} {cy + 12}h24" stroke="{INK}" stroke-opacity=".65" stroke-width="5"/>'
+    )
+    b.append(f'<path d="M{cx - 15} {cy + 12}h12" stroke="{ACCENT}" stroke-width="5"/>')
+    b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke="{INK}" stroke-width="5"/>')
+    b.append(f'<path d="M{cx - 14} {cy - 16}a18 18 0 0 1 10-6" stroke="{WHITE}" stroke-width="3"/>')
+    return svg("".join(b), "Auditor lupa bilan hujjatlarni tekshirmoqda")
+
+
 def boiler():
     """Gorizontal qozon: o'txona, mo'ri, manometr, suv sathi shishasi va inspektor."""
     b = [grid(), ground()]
@@ -725,16 +800,6 @@ def crane():
     return svg("".join(b), "Minorali kran, sinov yuki va inspektor")
 
 
-LOGO = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36">
-<rect width="36" height="36" rx="7" fill="{ACCENT}"/>
-<path d="M8 23a10 10 0 0 1 20 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M10.6 18.7l1.3.8M18 14.4V16M25.4 18.7l-1.3.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M18 23l4.2-5" stroke="{SIGNAL}" stroke-width="2.6" stroke-linecap="round"/>
-<circle cx="18" cy="23" r="2.4" fill="{SIGNAL}"/>
-<path d="M11 28.5h14" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/>
-</svg>
-"""
-
 DRAWINGS = {
     "inspector-column": inspector_column,
     "pressure-vessel": pressure_vessel,
@@ -743,6 +808,7 @@ DRAWINGS = {
     "factory": factory,
     "team": team,
     "gauge-dial": gauge_dial,
+    "document-audit": document_audit,
     "boiler": boiler,
     "crane": crane,
 }
@@ -752,9 +818,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, fn in DRAWINGS.items():
         (OUT / f"{name}.svg").write_text(fn(), encoding="utf-8")
-    (ROOT / "static" / "img").mkdir(parents=True, exist_ok=True)
-    (ROOT / "static" / "img" / "logo-mark.svg").write_text(LOGO, encoding="utf-8")
-    print(f"{len(DRAWINGS)} ta illyustratsiya va logo yaratildi: {OUT}")
+    print(f"{len(DRAWINGS)} ta illyustratsiya yaratildi: {OUT}")
 
 
 if __name__ == "__main__":

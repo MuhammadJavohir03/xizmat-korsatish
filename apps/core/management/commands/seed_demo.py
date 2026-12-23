@@ -194,12 +194,11 @@ SERVICES = [
         "fields": merge(
             tr(
                 "title",
-                "Xavfli ishlab chiqarish obyektida qo'llaniladigan texnik qurilmalar va inshootlarni "
-                "(yuk ko'tarish kranlari) ko'rik va sinovdan o'tkazish",
-                "Осмотр и испытание технических устройств и сооружений (грузоподъёмных кранов), применяемых "
-                "на опасных производственных объектах",
+                "Xavfli ishlab chiqarish obyektida qo'llaniladigan yuk ko'tarish inshootlarini ko'rik va "
+                "sinovdan o'tkazish",
+                "Осмотр и испытание грузоподъёмных сооружений, применяемых на опасных производственных объектах",
             ),
-            tr("short_title", "Yuk ko'tarish kranlari", "Грузоподъёмные краны"),
+            tr("short_title", "Yuk ko'tarish inshootlari", "Грузоподъёмные сооружения"),
             tr(
                 "menu_hint",
                 "Minorali, ko'prikli kranlar, avtokranlar",
@@ -207,9 +206,9 @@ SERVICES = [
             ),
             tr(
                 "short_description",
-                "Xavfli ishlab chiqarish obyektlaridagi yuk ko'tarish kranlarini texnik ko'rikdan, statik va "
+                "Xavfli ishlab chiqarish obyektlaridagi yuk ko'tarish inshootlarini texnik ko'rikdan, statik va "
                 "dinamik sinovlardan o'tkazamiz.",
-                "Техническое освидетельствование, статические и динамические испытания грузоподъёмных кранов "
+                "Техническое освидетельствование, статические и динамические испытания грузоподъёмных сооружений "
                 "на опасных производственных объектах.",
             ),
             tr(
@@ -219,8 +218,8 @@ SERVICES = [
             ),
             tr(
                 "audience",
-                "Yuk ko'tarish kranlaridan foydalanadigan korxonalar",
-                "Предприятия, эксплуатирующие краны",
+                "Yuk ko'tarish inshootlaridan foydalanadigan korxonalar",
+                "Предприятия, эксплуатирующие грузоподъёмные сооружения",
             ),
             tr("frequency", "Texnik reglament muddatlarida", "В сроки по техническому регламенту"),
             tr("duration", "1–2 ish kuni", "1–2 рабочих дня"),
@@ -233,7 +232,7 @@ SERVICES = [
             ),
         ),
         "steps": [
-            ("Ariza va hujjatlar", "Kran pasporti va vaxta jurnali ko'rib chiqiladi."),
+            ("Ariza va hujjatlar", "Inshoot pasporti va vaxta jurnali ko'rib chiqiladi."),
             (
                 "Ko'rik",
                 "Metall konstruksiya, mexanizmlar, po'lat arqonlar va xavfsizlik asboblari tekshiriladi.",
@@ -245,7 +244,7 @@ SERVICES = [
             ("Dalolatnoma", "Natijalar pasportga yoziladi va dalolatnoma rasmiylashtiriladi."),
         ],
         "documents": [
-            "Kran pasporti",
+            "Inshoot pasporti",
             "Vaxta jurnali",
             "Oldingi texnik ko'rik dalolatnomasi",
         ],
@@ -364,7 +363,7 @@ SERVICES = [
     {
         "key": "mehnat-muhofazasi-auditi",
         "icon": "clipboard-check",
-        "illustration": "gauge-dial",
+        "illustration": "document-audit",
         "fields": merge(
             tr(
                 "title",
@@ -599,7 +598,7 @@ ADVANTAGES = [
 
 ABOUT_BODY = (
     "<p>MAGRUR TEX NAZORAT — xavfli ishlab chiqarish obyektlaridagi kislorod ballonlari va bosim idishlari, "
-    "qozonlar hamda yuk ko'tarish kranlarini ko'rik va sinovdan o'tkazadigan, shuningdek mehnat muhofazasi "
+    "qozonlar hamda yuk ko'tarish inshootlarini ko'rik va sinovdan o'tkazadigan, shuningdek mehnat muhofazasi "
     "bo'yicha o'qitish, xizmat va audit bilan shug'ullanadigan tashkilot.</p>"
     "<p>Har bir yo'nalish bo'yicha davlat ruxsatnomasi yoki tasdiqnomasi bor. Tekshiruv natijalari dalolatnomada, "
     "o'qitish natijalari esa QR kod bilan tekshiriladigan sertifikatda rasmiylashtiriladi.</p>"

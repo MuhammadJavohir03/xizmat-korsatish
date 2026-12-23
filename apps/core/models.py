@@ -21,6 +21,7 @@ ILLUSTRATION_CHOICES = [
     ("factory", _("Zavod")),
     ("team", _("Jamoa")),
     ("gauge-dial", _("O'lchov shkalasi")),
+    ("document-audit", _("Hujjatlar auditi")),
 ]
 
 

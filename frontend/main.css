@@ -51,18 +51,18 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
 
   /* Asosiy palitra */
-  --color-paper: #f6f5f1; /* fon: iliq oq */
+  --color-paper: #f5f7fa; /* fon: sovuq oq */
   --color-surface: #ffffff; /* kartochkalar */
-  --color-ink: #1f2a30; /* matn: grafit */
-  --color-ink-soft: #2a3840; /* to'q bo'limlar foni */
-  --color-muted: #56626a; /* ikkinchi darajali matn (paper ustida 5.6:1) */
-  --color-line: #d9d6ce; /* chegaralar */
-  --color-line-soft: #e8e5de;
+  --color-ink: #16223a; /* matn: to'q ko'k-grafit */
+  --color-ink-soft: #1b3157; /* to'q bo'limlar foni: chuqur ko'k */
+  --color-muted: #526073; /* ikkinchi darajali matn (paper ustida 6:1) */
+  --color-line: #d6dde8; /* chegaralar */
+  --color-line-soft: #e6ebf2;
 
-  --color-accent: #2f6f6a; /* to'q yashil-ko'k */
-  --color-accent-dark: #245853;
-  --color-accent-soft: #e4eeec;
-  --color-accent-bright: #7fc4bb; /* to'q fonda aksent matn */
+  --color-accent: #244579; /* logo rangi: to'q ko'k */
+  --color-accent-dark: #1b3560;
+  --color-accent-soft: #e7edf6;
+  --color-accent-bright: #9fbbe6; /* to'q fonda aksent matn */
 
   --color-signal: #e8a317; /* sariq: faqat CTA va muhim belgilar */
   --color-signal-dark: #c98a0c;
@@ -80,8 +80,8 @@
   --radius-md: 6px;
   --radius-lg: 8px;
 
-  --shadow-card: 0 1px 0 rgb(31 42 48 / 0.04), 0 1px 3px rgb(31 42 48 / 0.06);
-  --shadow-pop: 0 12px 32px -8px rgb(31 42 48 / 0.18), 0 2px 6px rgb(31 42 48 / 0.06);
+  --shadow-card: 0 1px 0 rgb(22 34 58 / 0.04), 0 1px 3px rgb(22 34 58 / 0.06);
+  --shadow-pop: 0 12px 32px -8px rgb(22 34 58 / 0.18), 0 2px 6px rgb(22 34 58 / 0.06);
 
   --breakpoint-xs: 26rem;
 }
@@ -270,8 +270,8 @@
   /* Mayda setka: millimetrovka */
   .bg-grid {
     background-image:
-      linear-gradient(to right, rgb(31 42 48 / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(31 42 48 / 0.05) 1px, transparent 1px);
+      linear-gradient(to right, rgb(22 34 58 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(22 34 58 / 0.05) 1px, transparent 1px);
     background-size: 24px 24px;
   }
   .bg-grid-dark {

@@ -66,13 +66,13 @@ class PdfEngineError(RuntimeError):
 def qr_svg(url: str, size_mm: float = 25) -> str:
     """QR kod (xatoni tuzatish darajasi Q). Bosmada size_mm o'lchamda chiqadi (≥ 25 mm)."""
     qr = segno.make(url, error="q", micro=False)
-    svg = qr.svg_inline(scale=1, border=2, dark="#1F2A30", omitsize=True)
+    svg = qr.svg_inline(scale=1, border=2, dark="#16223A", omitsize=True)
     return svg.replace("<svg ", f'<svg width="{size_mm}mm" height="{size_mm}mm" ', 1)
 
 
 @cache
 def frame_svg(
-    width: float = 210, height: float = 297, color: str = "#2F6F6A", accent: str = "#B8952E"
+    width: float = 210, height: float = 297, color: str = "#244579", accent: str = "#B8952E"
 ) -> str:
     """Naqshli ramka (gilyosh uslubida): ikki chiziqli ramka va ular orasida to'lqinsimon naqsh. O'lchamlar mm."""
     m, band = 7.0, 7.0  # chetdan masofa va naqsh kengligi
