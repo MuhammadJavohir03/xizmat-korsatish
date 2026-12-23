@@ -44,6 +44,21 @@ def test_tokens_unique_and_numbers_sequential(group, organization):
     assert len({c.verify_token for c in certs}) == 3
 
 
+def test_issue_group_numbers_follow_list_order(group, organization, issuer):
+    """Alifbo emas, ro'yxat (import) tartibi: Yusupov birinchi qo'shilgan bo'lsa, 00001 uniki."""
+    for last_name in ("Yusupov", "Aminov", "Karimov"):
+        person = Person.objects.create(
+            last_name=last_name, first_name="Ism", organization=organization
+        )
+        group.participations.create(person=person, passed=True)
+    certs = services.issue_group(group, issuer, render=False)
+    assert [(c.number, c.data["holder_last_name"]) for c in certs] == [
+        ("00001", "Yusupov"),
+        ("00002", "Aminov"),
+        ("00003", "Karimov"),
+    ]
+
+
 def test_not_passed_cannot_get_certificate(participation):
     participation.passed = False
     participation.save()

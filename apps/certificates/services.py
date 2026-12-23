@@ -365,12 +365,16 @@ def start_reissue(cert: Certificate, user=None) -> Certificate:
 
 @transaction.atomic
 def issue_group(group, user=None, render=True) -> list[Certificate]:
-    """Guruhda imtihondan o'tgan va faol sertifikati yo'q hamma tinglovchiga sertifikat beradi."""
+    """Guruhda imtihondan o'tgan va faol sertifikati yo'q hamma tinglovchiga sertifikat beradi.
+
+    Raqamlar ro'yxat tartibida (Excel'dagi qatorlar ketma-ketligi, ya'ni qo'shilgan tartib) beriladi:
+    qog'ozdagi bayonnoma va reyestr raqamlari bilan mos tushsin.
+    """
     _check(user, "issue_certificate")
     issued = []
     for participation in group.participations.select_related(
         "person", "organization", "person__organization"
-    ):
+    ).order_by("pk"):
         if not participation.passed:
             continue
         if participation.certificates.filter(status=Certificate.Status.ACTIVE).exists():
