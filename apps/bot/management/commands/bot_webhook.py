@@ -3,35 +3,13 @@
 python manage.py bot_webhook          # holat (getMe, getWebhookInfo)
 python manage.py bot_webhook --set    # https://SITE_DOMAIN/telegram/webhook/ ga ulash + buyruqlar menyusi
 python manage.py bot_webhook --delete # uzish
+
+Odatda buni qo'lda bajarish shart emas: sayt o'zi ulaydi (apps/bot/autopilot.py).
 """
 
-from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
-from django.urls import reverse
 
-from apps.bot import api
-
-ALLOWED_UPDATES = ["message", "callback_query", "my_chat_member"]
-
-PRIVATE_COMMANDS = {
-    "uz": [
-        ("tekshir", "Sertifikatni tekshirish"),
-        ("muddatlar", "Korxonam muddatlari"),
-        ("til", "Tilni o'zgartirish"),
-        ("start", "Bosh menyu"),
-    ],
-    "ru": [
-        ("tekshir", "Проверить сертификат"),
-        ("muddatlar", "Сроки моей организации"),
-        ("til", "Сменить язык"),
-        ("start", "Главное меню"),
-    ],
-}
-GROUP_COMMANDS = [("holat", "Qisqa hisobot (xodimlar)"), ("id", "Chat ID")]
-
-
-def _commands(pairs):
-    return [{"command": c, "description": d} for c, d in pairs]
+from apps.bot import api, setup
 
 
 class Command(BaseCommand):
@@ -56,34 +34,12 @@ class Command(BaseCommand):
             raise CommandError(f"Telegram xatosi: {exc}") from None
 
     def _set(self):
-        if settings.SITE_SCHEME != "https" or settings.SITE_DOMAIN.startswith("localhost"):
+        url = setup.webhook_url()
+        if not url:
             raise CommandError(
                 "Webhook faqat HTTPS bilan ishlaydi: .env da SITE_SCHEME=https va SITE_DOMAIN=haqiqiy domen bo'lsin."
             )
-        url = f"https://{settings.SITE_DOMAIN}{reverse('telegram_webhook')}"
-        api.call(
-            "setWebhook",
-            url=url,
-            secret_token=api.webhook_secret(),
-            allowed_updates=ALLOWED_UPDATES,
-            drop_pending_updates=True,
-        )
-        api.call(
-            "setMyCommands",
-            commands=_commands(PRIVATE_COMMANDS["uz"]),
-            scope={"type": "all_private_chats"},
-        )
-        api.call(
-            "setMyCommands",
-            commands=_commands(PRIVATE_COMMANDS["ru"]),
-            scope={"type": "all_private_chats"},
-            language_code="ru",
-        )
-        api.call(
-            "setMyCommands",
-            commands=_commands(GROUP_COMMANDS),
-            scope={"type": "all_group_chats"},
-        )
+        setup.set_webhook(url)
         self.stdout.write(self.style.SUCCESS(f"Webhook ulandi: {url}"))
 
     def _info(self):

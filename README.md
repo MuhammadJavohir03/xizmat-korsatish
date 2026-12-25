@@ -200,15 +200,18 @@ Bitta bot ham xodimlar, ham mijozlar uchun. Kim ekanini chat ID aniqlaydi: `TELE
   bog'lanadi; topilmasa xodimlar guruhiga xabar keladi va admin → "Telegram obunachilar"da qo'lda bog'lanadi
   (foydalanuvchiga xabar boradi). `/muddatlar`: korxona sertifikatlari va navbatdagi tekshiruvlar.
 - **Xodimlar:** `/holat` (arizalar, 30 kunlik muddatlar, obunachilar), `/id` (chat raqami).
-- **Eslatmalar** (`bot_reminders`, kuniga bir marta): sertifikat va navbatdagi tekshiruv muddatiga 30, 7 va 1 kun
+- **Eslatmalar** (kuniga bir marta, 09:00 dan keyin): sertifikat va navbatdagi tekshiruv muddatiga 30, 7 va 1 kun
   qolganda korxona obunachilariga va xodimlar guruhiga (obunachisi yo'q korxonalar "qo'ng'iroq qiling" deb
   belgilanadi). Admin → "Eslatmalar (xodimlar uchun)": SMS balansi, domen, hosting, ruxsatnoma muddati va hokazo,
   takrorlanishi bilan (12 = har yili). Har eslatma bir marta yuboriladi ("Yuborilgan eslatmalar").
 
-Webhook (bir marta, sayt HTTPS'da ishlayotganda; `.env` da `SITE_DOMAIN` haqiqiy domen bo'lsin):
+Serverda hech narsa qilish shart emas (`apps/bot/autopilot.py`): sayt saytga kelgan so'rovlar paytida, alohida
+oqimda, webhook'ni o'zi ulaydi (6 soatda bir tekshiradi; token yoki domen almashsa ham tuzaladi) va har kuni
+09:00 dan keyingi birinchi so'rovda eslatmalarni yuboradi. Shart: sayt HTTPS'da, `.env` da `SITE_DOMAIN` haqiqiy
+domen, `DEBUG=False`. O'chirish: `BOT_AUTOPILOT=False` (sozlamalarda). Qo'lda tekshirish uchun:
 
 ```bash
-python manage.py bot_webhook --set     # ulash va buyruqlar menyusi
+python manage.py bot_webhook --set     # hoziroq ulash va buyruqlar menyusi
 python manage.py bot_webhook           # holat: bot nomi, webhook manzili, oxirgi xato
 python manage.py bot_reminders --dry-run   # eslatmalarni yubormasdan ko'rish
 ```
@@ -446,7 +449,6 @@ Node.js va gettext kerak emas: `static/css/main.css`, `static/js/vendor/` va `.m
    ```bash
    cd /home/<user>/<loyiha> && <venv>/bin/python manage.py backup_db --dest /home/<user>/backups --with-files
    cd /home/<user>/<loyiha> && <venv>/bin/python manage.py purge_ip_hashes
-   cd /home/<user>/<loyiha> && <venv>/bin/python manage.py bot_reminders   # 09:00 da
    ```
    `backup_db` ishlab turgan bazadan ham butun nusxa oladi (faylni oddiy nusxalash yozish paytida buzilgan nusxa
    beradi), 30 kundan eskisini o'chiradi (`--keep`). Tiklash: `gunzip` qilib, `db.sqlite3` o'rniga qo'yish.

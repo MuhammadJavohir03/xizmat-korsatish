@@ -46,7 +46,7 @@ Server: O'zbekiston hududida (README: "Serverga o'rnatish"). `SITE_DOMAIN` aniq 
 
 ### Navbat (taklif qilingan tartibda)
 
-1. **Eslatmalar** — Telegram orqali bajarildi (`apps/bot`, `bot_reminders`); email va SMS orqali qoldi:
+1. **Eslatmalar** — Telegram orqali bajarildi (`apps/bot`, cron'siz: `autopilot.py`); email va SMS orqali qoldi:
    `Certificate.objects.expiring(30)` va `Inspection.next_inspection_date` bo'yicha korxonaga email/Telegram xabari.
    Kunlik cron buyrug'i (`purge_ip_hashes` kabi). Korxona kontakti `Organization` ga qo'shiladi.
 2. **Mijoz kabineti** (`/kabinet/`): korxona foydalanuvchisi faqat o'z `Organization`iga tegishli sertifikatlar,
@@ -69,7 +69,7 @@ cheklov bo'lishi mumkin. Telegram'ga ariza kelayotgan bo'lsa, chiqish bor.
 | 1 | **SMS: Eskiz.uz** (yoki Play Mobile) | Sertifikat berilganda tinglovchiga SMS (raqam + tekshirish havolasi); muddati tugashidan 30 kun oldin korxonaga eslatma (yuqoridagi 1-band "Eslatmalar" bilan birga) | Har SMS pullik | Eskiz akkaunti, SMS shablonlarini tasdiqlatish, `.env`: login/parol | Rejada |
 | 2 | **Cloudflare Turnstile** (yoki Google reCAPTCHA) | Ariza va sertifikat tekshirish formalarini botlardan himoya (hozir faqat so'rovlar soni cheklangan) | Bepul | Cloudflare akkaunti, `.env`: site key + secret | Rejada |
 | 3 | **Yandex Metrika** (va/yoki Google Analytics) | Tashriflar, qaysi xizmatga qiziqish, arizalar manbasi | Bepul | Hisoblagich ID; CSP'ga ruxsat; cookie haqida maxfiylik siyosatiga yozish | Rejada |
-| 4 | **Telegram bot (mijoz uchun)** | Sertifikat raqamini yozsa haqiqiyligini javob qiladi; muddat eslatmalari botga ham | Bepul | Bot @magrurtexnazoratbot; webhook uchun HTTPS (`bot_webhook --set`) | Qilindi (2026-12-25) |
+| 4 | **Telegram bot (mijoz uchun)** | Sertifikat raqamini yozsa haqiqiyligini javob qiladi; muddat eslatmalari botga ham | Bepul | Bot @magrurtexnazoratbot; webhook HTTPS'da, sayt o'zi ulaydi | Qilindi (2026-12-25) |
 | 5 | **Markaziy bank kursi (cbu.uz)** | Narxlar dollarga bog'langan bo'lsa, kalkulyator so'mda hisoblaydi (kursi kuniga bir marta keshlanadi) | Bepul, kalitsiz | Narxlar valyutada bo'lsagina kerak | Kerakmi — aniqlash |
 | 6 | **To'lov: Click / Payme / Uzum** | O'quv kurslari uchun saytda onlayn to'lov | Komissiya | Tadbirkor shartnomasi, merchant ID/kalitlar, oferta matni | Kurslar onlayn sotilsa |
 | 7 | **E-IMZO (ERI)** | Sertifikat PDF fayliga rasmiy elektron imzo (blanka ko'rinishi o'zgarmaydi) | Kalit/sertifikat pullik | Tashkilot ERI kaliti, imzolash xizmati | Murakkab, oxirida |

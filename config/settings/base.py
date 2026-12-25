@@ -91,6 +91,7 @@ MIDDLEWARE = [
     "csp.middleware.CSPMiddleware",
     "django_ratelimit.middleware.RatelimitMiddleware",  # blokda RATELIMIT_VIEW (429)
     "apps.leads.middleware.UTMMiddleware",
+    "apps.bot.autopilot.AutopilotMiddleware",  # webhook + kunlik eslatmalar, cron'siz
 ]
 
 ROOT_URLCONF = "config.urls"

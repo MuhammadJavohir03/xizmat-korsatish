@@ -17,6 +17,7 @@ IP_HASH_KEY = "test-ip-hash-key"
 
 TELEGRAM_BOT_TOKEN = ""
 TELEGRAM_CHAT_ID = ""
+BOT_AUTOPILOT = False
 
 import tempfile  # noqa: E402
 

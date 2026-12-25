@@ -388,3 +388,93 @@ def test_token_from_env_is_sanitized(monkeypatch):
     assert importlib.reload(base).TELEGRAM_BOT_TOKEN == "123:AbC-d_e"
     monkeypatch.delenv("TELEGRAM_BOT_TOKEN")
     importlib.reload(base)
+
+
+# --- autopilot: webhook va eslatmalar cron'siz ---
+
+
+def _at(hour):
+    from django.utils import timezone
+
+    now = timezone.localtime().replace(hour=hour, minute=5)
+    return mock.patch("apps.bot.autopilot.timezone.localtime", return_value=now)
+
+
+@pytest.fixture
+def autopilot_on(settings):
+    settings.BOT_AUTOPILOT = True
+
+
+def test_autopilot_sets_webhook_once(tg, autopilot_on):
+    from apps.bot import autopilot
+
+    with _at(8):
+        autopilot.tick(sync=True)
+        autopilot.tick(sync=True)
+    methods = [m for m, _ in tg.calls]
+    assert methods.count("getWebhookInfo") == 1
+    assert methods.count("setWebhook") == 1
+    params = dict(tg.calls)["setWebhook"]
+    assert params["url"] == "https://sertifikat.test/telegram/webhook/"
+    assert params["secret_token"] == api.webhook_secret()
+
+
+def test_autopilot_skips_set_when_url_matches(autopilot_on):
+    from apps.bot import autopilot
+
+    class Fake(FakeTelegram):
+        def __call__(self, url, json=None, timeout=None):
+            self.calls.append((url.rsplit("/", 1)[1], json or {}))
+            body = {"ok": True, "result": {"url": "https://sertifikat.test/telegram/webhook/"}}
+            return mock.Mock(status_code=200, json=lambda: body, text="")
+
+    fake = Fake()
+    with mock.patch("apps.bot.api.httpx.post", fake), _at(8):
+        autopilot.tick(sync=True)
+    assert [m for m, _ in fake.calls] == ["getWebhookInfo"]
+
+
+def test_autopilot_no_webhook_without_https(tg, autopilot_on, settings):
+    from apps.bot import autopilot
+
+    settings.SITE_DOMAIN = "localhost:8000"
+    with _at(8):
+        autopilot.tick(sync=True)
+    assert tg.calls == []
+
+
+def test_autopilot_reminders_once_per_day_after_hour(tg, autopilot_on):
+    from apps.bot import autopilot
+
+    with mock.patch("apps.bot.autopilot.reminders.run", return_value={"items": 0}) as run:
+        with _at(8):
+            autopilot.tick(sync=True)
+        assert run.call_count == 0
+        with _at(10):
+            autopilot.tick(sync=True)
+            autopilot.tick(sync=True)
+        assert run.call_count == 1
+
+
+def test_autopilot_retries_after_failure(tg, autopilot_on):
+    from apps.bot import autopilot
+
+    with mock.patch("apps.bot.autopilot.reminders.run", side_effect=RuntimeError("x")) as run:
+        with _at(10):
+            autopilot.tick(sync=True)
+            autopilot.daily_reminders()
+        assert run.call_count == 1  # 15 daqiqa band, keyin qayta urinadi
+    assert autopilot.RETRY_SECONDS < 86400
+
+
+def test_autopilot_off_by_default(tg):
+    from apps.bot import autopilot
+
+    autopilot.tick(sync=True)
+    assert tg.calls == []
+
+
+def test_middleware_does_not_break_requests(client, tg, autopilot_on):
+    with mock.patch("apps.bot.autopilot.tick", side_effect=RuntimeError("x")):
+        response = client.get("/robots.txt")
+    assert response.status_code in (200, 404)
