@@ -76,7 +76,9 @@ class ChatAdmin(ModelAdmin):
         if field is not None:
             field.help_text = _(
                 "Bitta korxonaga faqat bitta obunachi. Obunachi korxonaning barcha sertifikatlari va "
-                "tekshiruvlarini ko'radi va eslatma oladi: faqat korxonaning mas'ul xodimini bog'lang."
+                "tekshiruvlarini ko'radi va eslatma oladi: faqat korxonaning mas'ul xodimini bog'lang. "
+                "Korxona kartasida telefon bo'sh bo'lsa, obunachi raqami u yerga yoziladi va bog'lash "
+                "bekor qilinsa o'chadi."
             )
         return form
 

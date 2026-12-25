@@ -513,3 +513,58 @@ def test_middleware_does_not_break_requests(client, tg, autopilot_on):
     with mock.patch("apps.bot.autopilot.tick", side_effect=RuntimeError("x")):
         response = client.get("/robots.txt")
     assert response.status_code in (200, 404)
+
+
+# --- korxona kartasidagi telefon ---
+
+
+def test_admin_link_fills_empty_org_phone(admin_client, tg, organization):
+    organization.phone = ""
+    organization.save()
+    chat = Chat.objects.create(chat_id=USER_ID, title="Aziz", phone="+998901234567")
+    url = reverse("admin:bot_chat_change", args=[chat.pk])
+    admin_client.post(
+        url, {"organizations": [organization.pk], "language": "uz", "is_active": "on"}
+    )
+    organization.refresh_from_db()
+    assert organization.phone == "+998901234567"
+
+    admin_client.post(url, {"organizations": [], "language": "uz", "is_active": "on"})
+    organization.refresh_from_db()
+    assert organization.phone == ""
+    assert not chat.phone_filled.exists()
+
+
+def test_deleting_chat_clears_filled_phone(tg, organization):
+    organization.phone = ""
+    organization.save()
+    chat = Chat.objects.create(chat_id=USER_ID, phone="+998901234567")
+    chat.organizations.add(organization)
+    chat.delete()
+    organization.refresh_from_db()
+    assert organization.phone == ""
+
+
+def test_manual_phone_is_never_cleared(tg, organization):
+    organization.phone = "+998 71 200-00-00"
+    organization.save()
+    chat = Chat.objects.create(chat_id=USER_ID, phone="+998901234567")
+    chat.organizations.add(organization)
+    organization.refresh_from_db()
+    assert organization.phone == "+998 71 200-00-00"  # bo'sh emas edi: tegilmaydi
+    chat.delete()
+    organization.refresh_from_db()
+    assert organization.phone == "+998 71 200-00-00"
+
+
+def test_phone_edited_by_staff_is_kept(tg, organization):
+    organization.phone = ""
+    organization.save()
+    chat = Chat.objects.create(chat_id=USER_ID, phone="+998901234567")
+    chat.organizations.add(organization)
+    organization.refresh_from_db()
+    organization.phone = "+998 90 765-43-21"  # xodim keyin boshqa raqam yozdi
+    organization.save()
+    chat.organizations.remove(organization)
+    organization.refresh_from_db()
+    assert organization.phone == "+998 90 765-43-21"

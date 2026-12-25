@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:26+0500\n"
+"POT-Creation-Date: 2026-12-26 00:30+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -44,7 +44,7 @@ msgstr "Пользователи и роли"
 msgid "otasining ismi"
 msgstr "отчество"
 
-#: .\apps\accounts\models.py:14 .\apps\bot\admin.py:86 .\apps\bot\models.py:27
+#: .\apps\accounts\models.py:14 .\apps\bot\admin.py:88 .\apps\bot\models.py:27
 #: .\apps\core\models.py:74 .\apps\leads\models.py:28
 #: .\apps\regions\models.py:18 .\apps\registry\models.py:27
 msgid "telefon"
@@ -156,7 +156,7 @@ msgstr "краткий текст"
 msgid "Ro'yxatda va SEO'da."
 msgstr "В списке и для SEO."
 
-#: .\apps\blog\models.py:80 .\apps\bot\models.py:103 .\apps\core\models.py:222
+#: .\apps\blog\models.py:80 .\apps\bot\models.py:110 .\apps\core\models.py:222
 #: .\apps\core\models.py:249 .\apps\services\models.py:160
 msgid "matn"
 msgstr "текст"
@@ -215,30 +215,32 @@ msgstr ""
 msgid ""
 "Bitta korxonaga faqat bitta obunachi. Obunachi korxonaning barcha "
 "sertifikatlari va tekshiruvlarini ko'radi va eslatma oladi: faqat "
-"korxonaning mas'ul xodimini bog'lang."
+"korxonaning mas'ul xodimini bog'lang. Korxona kartasida telefon bo'sh "
+"bo'lsa, obunachi raqami u yerga yoziladi va bog'lash bekor qilinsa o'chadi."
 msgstr ""
 "Одна организация — один подписчик. Подписчик видит все сертификаты и "
 "проверки организации и получает напоминания: привязывайте только "
-"ответственного сотрудника."
+"ответственного сотрудника. Если в карточке организации телефон пуст, туда "
+"записывается номер подписчика; при отвязке он удаляется."
 
-#: .\apps\bot\admin.py:90 .\apps\bot\models.py:35
+#: .\apps\bot\admin.py:92 .\apps\bot\models.py:35
 msgid "korxonalar"
 msgstr "предприятия"
 
-#: .\apps\bot\admin.py:104
+#: .\apps\bot\admin.py:106
 msgid "Foydalanuvchiga korxonaga bog'langani haqida xabar yuborildi."
 msgstr "Пользователю отправлено сообщение о привязке к предприятию."
 
-#: .\apps\bot\admin.py:117
+#: .\apps\bot\admin.py:119
 msgid "qoldi"
 msgstr "осталось"
 
-#: .\apps\bot\admin.py:120
+#: .\apps\bot\admin.py:122
 #, python-brace-format
 msgid "{n} kun"
 msgstr "{n} дн."
 
-#: .\apps\bot\admin.py:120
+#: .\apps\bot\admin.py:122
 msgid "o'tib ketgan"
 msgstr "просрочено"
 
@@ -548,15 +550,15 @@ msgid ""
 msgstr ""
 "Приходят напоминания о сроках сертификатов и проверок этих организаций."
 
-#: .\apps\bot\models.py:41
+#: .\apps\bot\models.py:48
 msgid "tili"
 msgstr "язык"
 
-#: .\apps\bot\models.py:44 .\apps\leads\models.py:192
+#: .\apps\bot\models.py:51 .\apps\leads\models.py:192
 msgid "xodim"
 msgstr "сотрудник"
 
-#: .\apps\bot\models.py:47
+#: .\apps\bot\models.py:54
 msgid ""
 "Xodimlar buyruqlari ishlaydi va xodimlar uchun eslatmalar shu chatga ham "
 "keladi."
@@ -564,46 +566,46 @@ msgstr ""
 "Работают команды для сотрудников, служебные напоминания тоже приходят в этот"
 " чат."
 
-#: .\apps\bot\models.py:51 .\apps\bot\models.py:88 .\apps\core\models.py:48
+#: .\apps\bot\models.py:58 .\apps\bot\models.py:95 .\apps\core\models.py:48
 #: .\apps\leads\models.py:222 .\apps\legislation\models.py:76
 #: .\apps\registry\models.py:30
 msgid "faol"
 msgstr "активно"
 
-#: .\apps\bot\models.py:51
+#: .\apps\bot\models.py:58
 msgid "Foydalanuvchi botni bloklasa o'chadi."
 msgstr "Отключается, если пользователь заблокировал бота."
 
-#: .\apps\bot\models.py:53
+#: .\apps\bot\models.py:60
 msgid "oxirgi faollik"
 msgstr "последняя активность"
 
-#: .\apps\bot\models.py:56
+#: .\apps\bot\models.py:63
 msgid "Telegram obunachi"
 msgstr "подписчик Telegram"
 
-#: .\apps\bot\models.py:57
+#: .\apps\bot\models.py:64
 msgid "Telegram obunachilar"
 msgstr "подписчики Telegram"
 
-#: .\apps\bot\models.py:78
+#: .\apps\bot\models.py:85
 msgid "nima haqida"
 msgstr "о чём"
 
-#: .\apps\bot\models.py:79 .\apps\certificates\admin.py:149
+#: .\apps\bot\models.py:86 .\apps\certificates\admin.py:149
 msgid "muddat"
 msgstr "срок"
 
-#: .\apps\bot\models.py:81
+#: .\apps\bot\models.py:88
 msgid "har necha oyda takrorlanadi"
 msgstr "повтор каждые N месяцев"
 
-#: .\apps\bot\models.py:83
+#: .\apps\bot\models.py:90
 msgid "0: bir marta. 12: har yili (domen, hosting, ruxsatnoma). 1: har oy."
 msgstr ""
 "0: один раз. 12: каждый год (домен, хостинг, разрешение). 1: каждый месяц."
 
-#: .\apps\bot\models.py:86 .\apps\core\models.py:184
+#: .\apps\bot\models.py:93 .\apps\core\models.py:184
 #: .\apps\leads\models.py:150 .\apps\leads\models.py:154
 #: .\apps\legislation\models.py:130 .\apps\registry\models.py:29
 #: .\apps\registry\models.py:168 .\apps\services\models.py:187
@@ -611,31 +613,31 @@ msgstr ""
 msgid "izoh"
 msgstr "описание"
 
-#: .\apps\bot\models.py:86
+#: .\apps\bot\models.py:93
 msgid "Masalan: qayerda to'lanadi, kim mas'ul."
 msgstr "Например: где оплачивать, кто ответственный."
 
-#: .\apps\bot\models.py:91
+#: .\apps\bot\models.py:98
 msgid "eslatma"
 msgstr "напоминание"
 
-#: .\apps\bot\models.py:92
+#: .\apps\bot\models.py:99
 msgid "eslatmalar (xodimlar uchun)"
 msgstr "напоминания (для сотрудников)"
 
-#: .\apps\bot\models.py:104
+#: .\apps\bot\models.py:111
 msgid "qabul qiluvchilar"
 msgstr "получатели"
 
-#: .\apps\bot\models.py:105
+#: .\apps\bot\models.py:112
 msgid "yuborilgan"
 msgstr "отправлено"
 
-#: .\apps\bot\models.py:108
+#: .\apps\bot\models.py:115
 msgid "yuborilgan eslatma"
 msgstr "отправленное напоминание"
 
-#: .\apps\bot\models.py:109
+#: .\apps\bot\models.py:116
 msgid "yuborilgan eslatmalar"
 msgstr "отправленные напоминания"
 

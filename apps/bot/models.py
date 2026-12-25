@@ -37,6 +37,13 @@ class Chat(TimeStampedModel):
         related_name="telegram_chats",
         help_text=_("Shu korxonalarning sertifikat va tekshiruv muddatlari haqida eslatma keladi."),
     )
+    phone_filled = models.ManyToManyField(
+        "registry.Organization",
+        blank=True,
+        related_name="+",
+        editable=False,
+        help_text="Telefoni bo'sh bo'lgani uchun bot shu chat raqamini yozib qo'ygan korxonalar.",
+    )
     language = models.CharField(
         _("tili"), max_length=2, choices=Language.choices, default=Language.UZ
     )

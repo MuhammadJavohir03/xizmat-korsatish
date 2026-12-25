@@ -6,3 +6,6 @@ class BotConfig(AppConfig):
     name = "apps.bot"
     label = "bot"
     verbose_name = _("Telegram bot")
+
+    def ready(self):
+        from . import signals  # noqa: F401

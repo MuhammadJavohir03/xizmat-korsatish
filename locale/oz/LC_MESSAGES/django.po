@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:26+0500\n"
+"POT-Creation-Date: 2026-12-26 00:30+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -44,7 +44,7 @@ msgstr "Фойдаланувчилар ва роллар"
 msgid "otasining ismi"
 msgstr "отасининг исми"
 
-#: .\apps\accounts\models.py:14 .\apps\bot\admin.py:86 .\apps\bot\models.py:27
+#: .\apps\accounts\models.py:14 .\apps\bot\admin.py:88 .\apps\bot\models.py:27
 #: .\apps\core\models.py:74 .\apps\leads\models.py:28
 #: .\apps\regions\models.py:18 .\apps\registry\models.py:27
 msgid "telefon"
@@ -156,7 +156,7 @@ msgstr "қисқа матн"
 msgid "Ro'yxatda va SEO'da."
 msgstr "Рўйхатда ва SEO'да."
 
-#: .\apps\blog\models.py:80 .\apps\bot\models.py:103 .\apps\core\models.py:222
+#: .\apps\blog\models.py:80 .\apps\bot\models.py:110 .\apps\core\models.py:222
 #: .\apps\core\models.py:249 .\apps\services\models.py:160
 msgid "matn"
 msgstr "матн"
@@ -211,33 +211,39 @@ msgstr ""
 "бор: %(names)s. Аввал ўша обуначидан корхонани олиб ташланг."
 
 #: .\apps\bot\admin.py:78
+#| msgid ""
+#| "Bitta korxonaga faqat bitta obunachi. Obunachi korxonaning barcha "
+#| "sertifikatlari va tekshiruvlarini ko'radi va eslatma oladi: faqat "
+#| "korxonaning mas'ul xodimini bog'lang."
 msgid ""
 "Bitta korxonaga faqat bitta obunachi. Obunachi korxonaning barcha "
 "sertifikatlari va tekshiruvlarini ko'radi va eslatma oladi: faqat "
-"korxonaning mas'ul xodimini bog'lang."
+"korxonaning mas'ul xodimini bog'lang. Korxona kartasida telefon bo'sh "
+"bo'lsa, obunachi raqami u yerga yoziladi va bog'lash bekor qilinsa o'chadi."
 msgstr ""
 "Битта корхонага фақат битта обуначи. Обуначи корхонанинг барча "
 "сертификатлари ва текширувларини кўради ва эслатма олади: фақат корхонанинг "
-"масъул ходимини боғланг."
+"масъул ходимини боғланг. Корхона картасида телефон бўш бўлса, обуначи рақами"
+" у ерга ёзилади ва боғлаш бекор қилинса ўчади."
 
-#: .\apps\bot\admin.py:90 .\apps\bot\models.py:35
+#: .\apps\bot\admin.py:92 .\apps\bot\models.py:35
 msgid "korxonalar"
 msgstr "корхоналар"
 
-#: .\apps\bot\admin.py:104
+#: .\apps\bot\admin.py:106
 msgid "Foydalanuvchiga korxonaga bog'langani haqida xabar yuborildi."
 msgstr "Фойдаланувчига корхонага боғлангани ҳақида хабар юборилди."
 
-#: .\apps\bot\admin.py:117
+#: .\apps\bot\admin.py:119
 msgid "qoldi"
 msgstr "қолди"
 
-#: .\apps\bot\admin.py:120
+#: .\apps\bot\admin.py:122
 #, python-brace-format
 msgid "{n} kun"
 msgstr "{n} кун"
 
-#: .\apps\bot\admin.py:120
+#: .\apps\bot\admin.py:122
 msgid "o'tib ketgan"
 msgstr "ўтиб кетган"
 
@@ -404,10 +410,6 @@ msgstr ""
 "Сертификат ва текширув муддатлари тугашидан 30, 7 ва 1 кун олдин шу ерга эслатма келади. Ҳозирги муддатлар: {command}"
 
 #: .\apps\bot\handlers.py:406
-#| msgid ""
-#| "Rahmat, raqamingiz qabul qilindi. U bazamizdagi korxonalar orasida "
-#| "topilmadi. Mutaxassisimiz tekshirib, sizni korxonangizga bog'laydi va shu "
-#| "yerga xabar beramiz."
 msgid ""
 "Rahmat, raqamingiz qabul qilindi. Bu korxona nomidan botga boshqa raqam "
 "allaqachon obuna bo'lgan (bitta korxonaga bitta raqam). Mutaxassisimiz "
@@ -553,60 +555,60 @@ msgid ""
 msgstr ""
 "Шу корхоналарнинг сертификат ва текширув муддатлари ҳақида эслатма келади."
 
-#: .\apps\bot\models.py:41
+#: .\apps\bot\models.py:48
 msgid "tili"
 msgstr "тили"
 
-#: .\apps\bot\models.py:44 .\apps\leads\models.py:192
+#: .\apps\bot\models.py:51 .\apps\leads\models.py:192
 msgid "xodim"
 msgstr "ходим"
 
-#: .\apps\bot\models.py:47
+#: .\apps\bot\models.py:54
 msgid ""
 "Xodimlar buyruqlari ishlaydi va xodimlar uchun eslatmalar shu chatga ham "
 "keladi."
 msgstr ""
 "Ходимлар буйруқлари ишлайди ва ходимлар учун эслатмалар шу чатга ҳам келади."
 
-#: .\apps\bot\models.py:51 .\apps\bot\models.py:88 .\apps\core\models.py:48
+#: .\apps\bot\models.py:58 .\apps\bot\models.py:95 .\apps\core\models.py:48
 #: .\apps\leads\models.py:222 .\apps\legislation\models.py:76
 #: .\apps\registry\models.py:30
 msgid "faol"
 msgstr "фаол"
 
-#: .\apps\bot\models.py:51
+#: .\apps\bot\models.py:58
 msgid "Foydalanuvchi botni bloklasa o'chadi."
 msgstr "Фойдаланувчи ботни блокласа ўчади."
 
-#: .\apps\bot\models.py:53
+#: .\apps\bot\models.py:60
 msgid "oxirgi faollik"
 msgstr "охирги фаоллик"
 
-#: .\apps\bot\models.py:56
+#: .\apps\bot\models.py:63
 msgid "Telegram obunachi"
 msgstr "Телеграм обуначи"
 
-#: .\apps\bot\models.py:57
+#: .\apps\bot\models.py:64
 msgid "Telegram obunachilar"
 msgstr "Телеграм обуначилар"
 
-#: .\apps\bot\models.py:78
+#: .\apps\bot\models.py:85
 msgid "nima haqida"
 msgstr "нима ҳақида"
 
-#: .\apps\bot\models.py:79 .\apps\certificates\admin.py:149
+#: .\apps\bot\models.py:86 .\apps\certificates\admin.py:149
 msgid "muddat"
 msgstr "муддат"
 
-#: .\apps\bot\models.py:81
+#: .\apps\bot\models.py:88
 msgid "har necha oyda takrorlanadi"
 msgstr "ҳар неча ойда такрорланади"
 
-#: .\apps\bot\models.py:83
+#: .\apps\bot\models.py:90
 msgid "0: bir marta. 12: har yili (domen, hosting, ruxsatnoma). 1: har oy."
 msgstr "0: бир марта. 12: ҳар йили (домен, ҳостинг, рухсатнома). 1: ҳар ой."
 
-#: .\apps\bot\models.py:86 .\apps\core\models.py:184
+#: .\apps\bot\models.py:93 .\apps\core\models.py:184
 #: .\apps\leads\models.py:150 .\apps\leads\models.py:154
 #: .\apps\legislation\models.py:130 .\apps\registry\models.py:29
 #: .\apps\registry\models.py:168 .\apps\services\models.py:187
@@ -614,31 +616,31 @@ msgstr "0: бир марта. 12: ҳар йили (домен, ҳостинг, �
 msgid "izoh"
 msgstr "изоҳ"
 
-#: .\apps\bot\models.py:86
+#: .\apps\bot\models.py:93
 msgid "Masalan: qayerda to'lanadi, kim mas'ul."
 msgstr "Масалан: қаерда тўланади, ким масъул."
 
-#: .\apps\bot\models.py:91
+#: .\apps\bot\models.py:98
 msgid "eslatma"
 msgstr "эслатма"
 
-#: .\apps\bot\models.py:92
+#: .\apps\bot\models.py:99
 msgid "eslatmalar (xodimlar uchun)"
 msgstr "эслатмалар (ходимлар учун)"
 
-#: .\apps\bot\models.py:104
+#: .\apps\bot\models.py:111
 msgid "qabul qiluvchilar"
 msgstr "қабул қилувчилар"
 
-#: .\apps\bot\models.py:105
+#: .\apps\bot\models.py:112
 msgid "yuborilgan"
 msgstr "юборилган"
 
-#: .\apps\bot\models.py:108
+#: .\apps\bot\models.py:115
 msgid "yuborilgan eslatma"
 msgstr "юборилган эслатма"
 
-#: .\apps\bot\models.py:109
+#: .\apps\bot\models.py:116
 msgid "yuborilgan eslatmalar"
 msgstr "юборилган эслатмалар"
 
