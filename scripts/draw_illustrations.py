@@ -1,6 +1,8 @@
 """static/illustrations/*.svg ni yaratadi (logo mijozdan: static/img/brand/).
 
-Yagona uslub: yassi, 1.5px grafit chiziq, sayt palitrasi. Odam figuralari, setka, shkala
+Yagona uslub: yassi, 1.5px grafit chiziq, ikki rangli palitra (logo ko'ki + firuza).
+Rasmlar "jonli": SVG ichidagi CSS animatsiyalar (strelka tebranadi, ilmoq chayqaladi, tutun ko'tariladi,
+odamlar sekin nafas oladi). <img> ichida ham ishlaydi; "harakatni kamaytirish" yoqilgan bo'lsa to'xtaydi. Odam figuralari, setka, shkala
 va QR naqshi umumiy yordamchi funksiyalardan chiziladi, shuning uchun hamma rasm bir xil ko'rinadi.
 
     python scripts/draw_illustrations.py
@@ -21,7 +23,10 @@ ACCENT = "#244579"
 ACCENT_D = "#1B3560"
 ASOFT = "#E7EDF6"
 ABRIGHT = "#9FBBE6"
-SIGNAL = "#E8A317"
+SIGNAL = "#14B8A6"  # ikkinchi brend rangi: firuza
+TEAL_D = "#0F766E"
+TEAL_S = "#DDF6F2"
+TEAL_B = "#5EEAD4"
 SKIN = "#E6C29E"
 SKIN2 = "#C99A72"
 WHITE = "#FFFFFF"
@@ -32,11 +37,73 @@ W, H = 480, 360
 GROUND = 318
 
 
-def svg(body: str, title: str) -> str:
+STYLE = """<style>
+@media (prefers-reduced-motion: no-preference) {
+.fl{animation:fl 6s ease-in-out infinite}
+.fl2{animation:fl 7.5s ease-in-out -2.5s infinite}
+.br{animation:br 4.2s ease-in-out infinite}
+.nd{animation:nd 3.4s ease-in-out infinite}
+.sw{animation:sw 5s ease-in-out infinite}
+.bl{animation:bl 2.4s ease-in-out infinite}
+.sc{animation:sc 2.8s ease-in-out infinite}
+.st{animation:st 4.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.fz{animation:fz .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.ds{animation:ds 1.4s linear infinite}
+.sp{animation:sp 14s linear infinite;transform-box:fill-box;transform-origin:center}
+.gr{animation:gr 4s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}
+.tw{animation:tw 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.pp{animation:pp 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes br{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+@keyframes nd{0%,100%{transform:rotate(-14deg)}45%{transform:rotate(10deg)}60%{transform:rotate(6deg)}}
+@keyframes sw{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes sc{0%,100%{transform:translateY(-22px)}50%{transform:translateY(24px)}}
+@keyframes st{0%{transform:translateY(8px) scale(.6);opacity:0}25%{opacity:.9}100%{transform:translateY(-26px) scale(1.25);opacity:0}}
+@keyframes fz{from{transform:scaleY(.86) scaleX(1.04)}to{transform:scaleY(1.08) scaleX(.96)}}
+@keyframes ds{to{stroke-dashoffset:-24}}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes gr{0%,100%{transform:scaleX(.55)}50%{transform:scaleX(1)}}
+@keyframes tw{0%,100%{transform:scale(.4);opacity:0}50%{transform:scale(1);opacity:1}}
+@keyframes pp{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+</style>"""
+
+DEFS = (
+    "<defs>"
+    f'<radialGradient id="blob" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="{TEAL_S}"/>'
+    f'<stop offset=".55" stop-color="{ASOFT}" stop-opacity=".9"/><stop offset="1" stop-color="{ASOFT}" stop-opacity="0"/></radialGradient>'
+    f'<linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2D5AA0"/><stop offset="1" stop-color="{ACCENT_D}"/></linearGradient>'
+    f'<linearGradient id="teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{TEAL_B}"/><stop offset="1" stop-color="{SIGNAL}"/></linearGradient>'
+    f'<linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="{ACCENT}"/><stop offset=".5" stop-color="{SIGNAL}"/><stop offset="1" stop-color="{TEAL_B}"/></linearGradient>'
+    "</defs>"
+)
+
+
+def sparkle(x, y, r=6, delay=0.0, color=SIGNAL):
+    """To'rt qirrali yulduzcha: sekin yonib-o'chadi (bezak)."""
+    d = f"M{x} {y - r}Q{x} {y} {x + r} {y}Q{x} {y} {x} {y + r}Q{x} {y} {x - r} {y}Q{x} {y} {x} {y - r}z"
+    return f'<path class="tw" style="animation-delay:{delay}s" d="{d}" fill="{color}"/>'
+
+
+def anim(cls, body, origin=None, delay=None):
+    """Animatsiya guruhi. origin: (x, y) aylanish markazi (viewBox koordinatasi)."""
+    style = []
+    if origin:
+        style.append(f"transform-origin:{origin[0]}px {origin[1]}px")
+    if delay:
+        style.append(f"animation-delay:{delay}s")
+    attr = f' style="{";".join(style)}"' if style else ""
+    return f'<g class="{cls}"{attr}>{body}</g>'
+
+
+def svg(body: str, title: str, sparkles=((52, 40, 0), (440, 70, 1.2), (420, 250, 2.1))) -> str:
+    deco = f'<ellipse cx="{W / 2}" cy="{H / 2 - 10}" rx="{W / 2 - 10}" ry="{H / 2 - 20}" fill="url(#blob)"/>'
+    deco += "".join(sparkle(x, y, 6, d) for x, y, d in sparkles)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
         f'fill="none" stroke-linejoin="round" stroke-linecap="round">\n'
-        f"<title>{title}</title>\n{body}\n</svg>\n"
+        f"<title>{title}</title>\n{STYLE}\n{DEFS}\n{deco}\n{body}\n</svg>\n"
     )
 
 
@@ -118,15 +185,19 @@ def person(
         parts.append(
             f'<path d="M{cx - 13} {y - 143}a13 13 0 0 1 26 0c-6-4-18-5-26 0z" fill="{hair}" stroke="{INK}" stroke-width="1.5"/>'
         )
-    return "<g>" + "".join(parts) + "</g>"
+    return anim("br", "".join(parts), delay=round(-(cx % 7) * 0.6, 1))
 
 
 def seated_back(cx, top, shirt, hair=INK, skin=SKIN):
     """Orqa tomondan o'tirgan tinglovchi (yelka va bosh)."""
-    return (
-        f'<path d="M{cx - 32} {top + 62}c0-26 12-36 32-36s32 10 32 36z" fill="{shirt}" stroke="{INK}" stroke-width="1.5"/>'
-        f'<circle cx="{cx}" cy="{top + 12}" r="15" fill="{skin}" stroke="{INK}" stroke-width="1.5"/>'
-        f'<path d="M{cx - 15} {top + 12}a15 15 0 0 1 30 0c0 6-4 10-4 10h-22s-4-4-4-10z" fill="{hair}" stroke="{INK}" stroke-width="1.5"/>'
+    return anim(
+        "br",
+        (
+            f'<path d="M{cx - 32} {top + 62}c0-26 12-36 32-36s32 10 32 36z" fill="{shirt}" stroke="{INK}" stroke-width="1.5"/>'
+            f'<circle cx="{cx}" cy="{top + 12}" r="15" fill="{skin}" stroke="{INK}" stroke-width="1.5"/>'
+            f'<path d="M{cx - 15} {top + 12}a15 15 0 0 1 30 0c0 6-4 10-4 10h-22s-4-4-4-10z" fill="{hair}" stroke="{INK}" stroke-width="1.5"/>'
+        ),
+        delay=round(-(cx % 5) * 0.7, 1),
     )
 
 
@@ -184,8 +255,12 @@ def gauge(cx, cy, r, value=0.62, ticks=9, face=WHITE, zone=True):
         )
     a = start + (end - start) * value
     parts.append(
-        f'<path d="M{cx} {cy}L{cx + (r - 12) * math.cos(a):.1f} {cy - (r - 12) * math.sin(a):.1f}" stroke="{ACCENT}" stroke-width="2.5"/>'
-        f'<circle cx="{cx}" cy="{cy}" r="3.5" fill="{INK}"/>'
+        anim(
+            "nd",
+            f'<path d="M{cx} {cy}L{cx + (r - 12) * math.cos(a):.1f} {cy - (r - 12) * math.sin(a):.1f}" stroke="{ACCENT}" stroke-width="2.5"/>',
+            origin=(cx, cy),
+        )
+        + f'<circle cx="{cx}" cy="{cy}" r="3.5" fill="{INK}"/>'
     )
     return "".join(parts)
 
@@ -255,26 +330,29 @@ def inspector_column():
     b.append(f'<rect x="229" y="187" width="10" height="8" rx="1" fill="{ABRIGHT}"/>')
     b.append(f'<path d="M242 200c8 2 12 4 18 4" stroke="{INK}" stroke-width="1.5"/>')
     b.append(
-        f'<circle cx="261" cy="204" r="3.5" fill="{SIGNAL}" stroke="{INK}" stroke-width="1.5"/>'
+        f'<circle class="bl" cx="261" cy="204" r="3.5" fill="{SIGNAL}" stroke="{INK}" stroke-width="1.5"/>'
     )
     # o'lchov natijasi kartochkasi
     b.append(
-        f'<path d="M234 184L178 120" stroke="{INK}" stroke-width="1.5" stroke-dasharray="3 4" stroke-opacity=".6"/>'
+        f'<path class="ds" d="M234 184L178 120" stroke="{SIGNAL}" stroke-width="1.8" stroke-dasharray="3 4"/>'
     )
-    b.append(
-        f'<rect x="40" y="48" width="140" height="74" rx="8" fill="{WHITE}" stroke="{INK}" stroke-width="1.5"/>'
-    )
+    card = [
+        f'<rect x="40" y="52" width="140" height="74" rx="10" fill="{ACCENT}" fill-opacity=".12"/>',
+        f'<rect x="40" y="48" width="140" height="74" rx="10" fill="{WHITE}" stroke="{INK}" stroke-width="1.5"/>',
+    ]
+    b.append('<g class="fl">' + "".join(card))
     b.append(f'<path d="M54 64h44" stroke="{LINE}" stroke-width="4"/>')
     b.append(
         f'<text x="54" y="100" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="{INK}">12,4</text>'
         f'<text x="104" y="100" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="{ACCENT}">mm</text>'
     )
     b.append(
-        f'<path d="M54 110h92" stroke="{ASOFT}" stroke-width="4"/><path d="M54 110h64" stroke="{ACCENT}" stroke-width="4"/>'
+        f'<path d="M54 110h92" stroke="{ASOFT}" stroke-width="4"/><path class="gr" d="M54 110h64" stroke="{SIGNAL}" stroke-width="4"/>'
     )
     b.append(
-        f'<circle cx="160" cy="66" r="7" fill="{OK}"/><path d="M156.5 66l2.5 2.5 4.5-5" stroke="{WHITE}" stroke-width="1.8"/>'
+        f'<circle class="pp" cx="160" cy="66" r="7" fill="{SIGNAL}"/><path d="M156.5 66l2.5 2.5 4.5-5" stroke="{WHITE}" stroke-width="1.8"/>'
     )
+    b.append("</g>")
     return svg("".join(b), "Inspektor kolonnani o'lchov asbobi bilan tekshirmoqda")
 
 
@@ -332,7 +410,10 @@ def pressure_vessel():
     )
     # o'lchov belgisi: payvand chok nazorati
     b.append(
-        f'<circle cx="310" cy="168" r="10" fill="none" stroke="{SIGNAL}" stroke-width="2" stroke-dasharray="4 3"/>'
+        f'<circle class="sp" cx="310" cy="168" r="10" fill="none" stroke="{SIGNAL}" stroke-width="2" stroke-dasharray="4 3"/>'
+    )
+    b.append(
+        f'<path class="ds" d="M360 200H430V{GROUND - 6}" stroke="{TEAL_B}" stroke-width="2.5" stroke-dasharray="4 8"/>'
     )
     return svg("".join(b), "Bosim ostida ishlaydigan idish, quvurlar va manometr")
 
@@ -346,7 +427,7 @@ def classroom():
     b.append(f'<path d="M160 196h292" stroke="{INK}" stroke-width="3"/>')
     # doskadagi chizma: idish va o'lchov chiziqlari
     b.append(
-        f'<path d="M196 92h70a18 22 0 0 1 0 44h-70a18 22 0 0 1 0-44z" fill="{ASOFT}" stroke="{ACCENT}" stroke-width="1.5"/>'
+        f'<path d="M196 92h70a18 22 0 0 1 0 44h-70a18 22 0 0 1 0-44z" fill="{TEAL_S}" stroke="{ACCENT}" stroke-width="1.5"/>'
         f'<path d="M178 150h106M178 146v8M284 146v8" stroke="{INK}" stroke-width="1.2" stroke-opacity=".6"/>'
         f'<path d="M296 92v44M292 92h8M292 136h8" stroke="{INK}" stroke-width="1.2" stroke-opacity=".6"/>'
         f'<path d="M196 62h80" stroke="{INK}" stroke-width="4" stroke-opacity=".8"/>'
@@ -357,10 +438,12 @@ def classroom():
         b.append(
             f'<rect x="326" y="{y - 7}" width="14" height="14" rx="3" fill="{ASOFT}" stroke="{ACCENT}" stroke-width="1.5"/>'
         )
-        b.append(f'<path d="M329.5 {y}l3 3 5-6" stroke="{ACCENT}" stroke-width="1.8"/>')
+        b.append(
+            f'<path class="bl" style="animation-delay:{i * 0.8}s" d="M329.5 {y}l3 3 5-6" stroke="{TEAL_D}" stroke-width="1.8"/>'
+        )
         b.append(f'<path d="M348 {y}h{w - 20}" stroke="{LINE}" stroke-width="4"/>')
     b.append(
-        f'<path d="M326 160l10-18 10 18z" fill="{SIGNAL}" stroke="{INK}" stroke-width="1.5"/><path d="M336 149v5M336 157v.5" stroke="{INK}" stroke-width="1.8"/>'
+        f'<g class="pp"><path d="M326 160l10-18 10 18z" fill="{SIGNAL}" stroke="{INK}" stroke-width="1.5"/><path d="M336 149v5M336 157v.5" stroke="{INK}" stroke-width="1.8"/></g>'
     )
     b.append(f'<path d="M354 154h54" stroke="{LINE}" stroke-width="4"/>')
     # o'qituvchi: qo'li bilan doskani ko'rsatmoqda
@@ -375,7 +458,9 @@ def classroom():
             arm_l="M94 202 L88 246",
         )
     )
-    b.append(f'<path d="M166 156l10-8" stroke="{INK}" stroke-width="2"/>')
+    b.append(
+        anim("sw", f'<path d="M166 156l10-8" stroke="{INK}" stroke-width="2"/>', origin=(166, 156))
+    )
     # partalar va tinglovchilar
     b.append(
         f'<rect x="176" y="290" width="284" height="10" rx="2" fill="{LINE}" stroke="{INK}" stroke-width="1.5"/>'
@@ -383,7 +468,7 @@ def classroom():
     b.append(
         f'<path d="M196 300v{GROUND - 300}M440 300v{GROUND - 300}" stroke="{INK}" stroke-width="1.5"/>'
     )
-    for cx, shirt, hair in ((226, ACCENT, INK), (318, ABRIGHT, "#5a4636"), (410, LINE, INK)):
+    for cx, shirt, hair in ((226, ACCENT, INK), (318, SIGNAL, "#5a4636"), (410, ABRIGHT, INK)):
         b.append(seated_back(cx, 226, shirt, hair=hair))
     return svg("".join(b), "O'quv xonasida mehnat muhofazasi bo'yicha dars")
 
@@ -416,32 +501,45 @@ def certificate_qr():
     # QR (sertifikatda, chap pastda)
     b.append(qr(206, 238, 56, seed=11))
     # telefon
-    b.append(f'<rect x="262" y="104" width="138" height="236" rx="20" fill="{INK}"/>')
+    b.append('<g class="fl2">')
+    b.append(
+        f'<rect x="268" y="112" width="138" height="236" rx="20" fill="{ACCENT}" fill-opacity=".14"/>'
+    )
+    b.append(
+        f'<rect x="262" y="104" width="138" height="236" rx="20" fill="url(#navy)" stroke="{INK}" stroke-width="1.5"/>'
+    )
     b.append(f'<rect x="271" y="118" width="120" height="208" rx="12" fill="{WHITE}"/>')
     b.append(f'<path d="M318 111h26" stroke="{INK2}" stroke-width="3"/>')
     # skaner ramkasi
     b.append(qr(306, 146, 50, seed=11))
     corners = "M296 152v-12h12M366 140h12v12M378 200v12h-12M308 212h-12v-12"
     b.append(f'<path d="{corners}" stroke="{ACCENT}" stroke-width="3"/>')
-    b.append(f'<path d="M290 176h94" stroke="{SIGNAL}" stroke-width="2"/>')
-    # natija
-    b.append(f'<rect x="282" y="228" width="98" height="36" rx="6" fill="{"#E3F1E8"}"/>')
     b.append(
-        f'<circle cx="300" cy="246" r="10" fill="{OK}"/><path d="M295.5 246l3 3 6-6.5" stroke="{WHITE}" stroke-width="2"/>'
+        anim(
+            "sc",
+            f'<rect x="290" y="172" width="94" height="8" fill="{SIGNAL}" fill-opacity=".18"/>'
+            f'<path d="M290 176h94" stroke="{SIGNAL}" stroke-width="2.5"/>',
+        )
+    )
+    # natija
+    b.append(f'<rect x="282" y="228" width="98" height="36" rx="8" fill="{TEAL_S}"/>')
+    b.append(
+        f'<circle class="pp" cx="300" cy="246" r="10" fill="{SIGNAL}"/><path d="M295.5 246l3 3 6-6.5" stroke="{WHITE}" stroke-width="2"/>'
     )
     b.append(
-        f'<path d="M318 241h50M318 251h36" stroke="{OK}" stroke-width="3" stroke-opacity=".7"/>'
+        f'<path d="M318 241h50M318 251h36" stroke="{TEAL_D}" stroke-width="3" stroke-opacity=".7"/>'
     )
     b.append(text_lines(284, 282, [92, 70, 84], gap=11))
+    b.append("</g>")
     return svg("".join(b), "QR kodli sertifikat va uni telefonda tekshirish")
 
 
 def factory():
     b = [grid(), ground()]
     # tutun
-    for cx, cy, r in ((214, 44, 10), (228, 32, 13), (246, 24, 9)):
+    for i, (cx, cy, r) in enumerate(((214, 44, 10), (228, 32, 13), (246, 24, 9))):
         b.append(
-            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{PAPER}" stroke="{INK}" stroke-opacity=".25" stroke-width="1.5"/>'
+            f'<circle class="st" style="animation-delay:{i * 1.5}s" cx="{cx}" cy="{cy}" r="{r}" fill="{WHITE}" stroke="{INK}" stroke-opacity=".25" stroke-width="1.5"/>'
         )
     # quvur (aviatsiya chiziqlari bilan)
     b.append(
@@ -451,6 +549,7 @@ def factory():
         b.append(
             f'<rect x="196" y="{y}" width="24" height="14" fill="{SIGNAL}" stroke="{INK}" stroke-width="1.5"/>'
         )
+    b.append(f'<circle class="bl" cx="208" cy="58" r="3.5" fill="{TEAL_B}" stroke="{INK}"/>')
     # sex binosi (arrasimon tom)
     roof = "M36 200l34-30v30l34-30v30l34-30v30l34-30v30"
     b.append(
@@ -475,14 +574,19 @@ def factory():
             b.append(f'<path d="M{x - 6} {y}h{w + 12}" stroke="{INK}" stroke-width="2.5"/>')
     # estakada
     b.append(pipe("M172 236H340", width=5))
-    b.append(pipe("M172 252H340", width=5, color=ABRIGHT))
+    b.append(pipe("M172 252H340", width=5, color=TEAL_B))
+    b.append(
+        f'<path class="ds" d="M176 252H336" stroke="{WHITE}" stroke-width="2" stroke-dasharray="4 8"/>'
+    )
     # rezervuarlar
     b.append(
         f'<path d="M340 {GROUND}V238a32 10 0 0 1 64 0V{GROUND}" fill="{WHITE}" stroke="{INK}" stroke-width="1.5"/>'
     )
     b.append(f'<path d="M340 262h64M340 290h64" stroke="{INK}" stroke-opacity=".25"/>')
     b.append(f'<path d="M418 {GROUND}l8-46M458 {GROUND}l-8-46" stroke="{INK}" stroke-width="2"/>')
-    b.append(f'<circle cx="438" cy="252" r="30" fill="{ASOFT}" stroke="{INK}" stroke-width="1.5"/>')
+    b.append(
+        f'<circle cx="438" cy="252" r="30" fill="{TEAL_S}" stroke="{INK}" stroke-width="1.5"/>'
+    )
     b.append(f'<path d="M408 252h60" stroke="{INK}" stroke-opacity=".3"/>')
     return svg("".join(b), "Sanoat korxonasining tashqi ko'rinishi")
 
@@ -523,7 +627,7 @@ def team():
         f'<rect x="212" y="232" width="22" height="30" rx="2" fill="{ASOFT}" stroke="{INK}" stroke-width="1.5"/>'
     )
     b.append(text_lines(217, 241, [12, 9, 12], gap=6, color=ACCENT, width=1.5))
-    b.append(person(276, GROUND, shirt=ABRIGHT, helmet=True, vest=False, skin=SKIN2))
+    b.append(person(276, GROUND, shirt=SIGNAL, helmet=True, vest=False, skin=SKIN2))
     b.append(
         person(
             350,
@@ -568,12 +672,16 @@ def gauge_dial():
         x1, y1 = cx + rr * math.cos(a1), cy - rr * math.sin(a1)
         return f'<path d="M{x0:.1f} {y0:.1f}A{rr} {rr} 0 0 1 {x1:.1f} {y1:.1f}" stroke="{color}" stroke-width="{width}"/>'
 
-    b.insert(0, arc(math.pi, math.pi * 0.35, r + 10, ACCENT, 6))
+    b.insert(0, arc(math.pi, math.pi * 0.35, r + 10, "url(#navy)", 6))
     b.insert(1, arc(math.pi * 0.35, math.pi * 0.15, r + 10, SIGNAL, 6))
     b.insert(2, arc(math.pi * 0.15, 0, r + 10, DANGER, 6))
     a = math.pi * 0.42
     b.append(
-        f'<path d="M{cx} {cy}L{cx + (r - 50) * math.cos(a):.1f} {cy - (r - 50) * math.sin(a):.1f}" stroke="{INK}" stroke-width="4"/>'
+        anim(
+            "nd",
+            f'<path d="M{cx} {cy}L{cx + (r - 50) * math.cos(a):.1f} {cy - (r - 50) * math.sin(a):.1f}" stroke="{INK}" stroke-width="4"/>',
+            origin=(cx, cy),
+        )
     )
     b.append(
         f'<circle cx="{cx}" cy="{cy}" r="12" fill="{INK}"/><circle cx="{cx}" cy="{cy}" r="4" fill="{SIGNAL}"/>'
@@ -586,7 +694,7 @@ def qualification():
     b = [grid(), ground()]
     s = f'stroke="{INK}" stroke-width="1.5"'
     # o'sish zinapoyasi (uch daraja)
-    for i, (h, color) in enumerate(((60, ASOFT), (110, ABRIGHT), (160, ACCENT))):
+    for i, (h, color) in enumerate(((60, ASOFT), (110, SIGNAL), (160, "url(#navy)"))):
         x = 262 + i * 60
         b.append(f'<rect x="{x}" y="{GROUND - h}" width="60" height="{h}" fill="{color}" {s}/>')
         b.append(
@@ -595,15 +703,17 @@ def qualification():
         )
     # yuqori pog'onada medal
     mx, my = 412, GROUND - 160 - 34
+    b.append('<g class="fl">')
     b.append(
         f'<path d="M{mx - 8} {my + 10}l-6 22 8-4 6 7 4-22M{mx + 8} {my + 10}l6 22-8-4-6 7-4-22" fill="{SIGNAL}" {s}/>'
     )
     b.append(f'<circle cx="{mx}" cy="{my}" r="16" fill="{SIGNAL}" {s}/>')
     b.append(f'<circle cx="{mx}" cy="{my}" r="9" fill="{WHITE}" {s} stroke-opacity=".6"/>')
-    b.append(f'<path d="M{mx - 4} {my}l3 3 5-6" stroke="{OK}" stroke-width="2"/>')
+    b.append(f'<path d="M{mx - 4} {my}l3 3 5-6" stroke="{TEAL_D}" stroke-width="2"/>')
+    b.append("</g>")
     # o'sish o'qi
     b.append(
-        f'<path d="M262 120C300 116 340 96 372 66" stroke="{ACCENT}" stroke-width="3" stroke-dasharray="6 6"/>'
+        f'<path class="ds" d="M262 120C300 116 340 96 372 66" stroke="{SIGNAL}" stroke-width="3" stroke-dasharray="6 6"/>'
     )
     b.append(f'<path d="M360 64l14-2-2 14" stroke="{ACCENT}" stroke-width="3"/>')
     # kitoblar
@@ -638,19 +748,21 @@ def qualification():
         f'<path d="M222 152v14" stroke="{SIGNAL}" stroke-width="2"/><circle cx="222" cy="168" r="3" fill="{SIGNAL}"/>'
     )
     # kurs kartochkasi
-    b.append(f'<rect x="40" y="48" width="150" height="86" rx="8" fill="{WHITE}" {s}/>')
+    b.append('<g class="fl2">')
+    b.append(f'<rect x="40" y="48" width="150" height="86" rx="10" fill="{WHITE}" {s}/>')
     b.append(f'<rect x="54" y="62" width="26" height="26" rx="6" fill="{ASOFT}"/>')
     b.append(
         f'<path d="M58 72l9-4 9 4-9 4z" fill="{ACCENT}"/><path d="M62 74v5c3 2 7 2 10 0v-5" stroke="{ACCENT}" stroke-width="1.5"/>'
     )
     b.append(text_lines(90, 68, [70, 48], gap=10, color=LINE, width=4))
     b.append(
-        f'<path d="M54 110h122" stroke="{ASOFT}" stroke-width="6"/><path d="M54 110h92" stroke="{ACCENT}" stroke-width="6"/>'
+        f'<path d="M54 110h122" stroke="{ASOFT}" stroke-width="6"/><path class="gr" d="M54 110h92" stroke="{SIGNAL}" stroke-width="6"/>'
     )
     b.append(
         f'<text x="176" y="126" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="11" '
         f'font-weight="600" fill="{ACCENT}">75%</text>'
     )
+    b.append("</g>")
     return svg("".join(b), "Xodimlar malakasini oshirish va qayta tayyorlash")
 
 
@@ -689,9 +801,10 @@ def document_audit():
             f'<rect x="{96 + i % 2 * 6}" y="{y + 5}" width="16" height="6" rx="1" fill="{WHITE}" {s}/>'
         )
     # nazorat ro'yxati kartochkasi
-    b.append(f'<rect x="40" y="48" width="140" height="92" rx="8" fill="{WHITE}" {s}/>')
+    b.append('<g class="fl">')
+    b.append(f'<rect x="40" y="48" width="140" height="92" rx="10" fill="{WHITE}" {s}/>')
     b.append(f'<path d="M54 64h52" stroke="{LINE}" stroke-width="4"/>')
-    for i, (color, done) in enumerate(((OK, True), (OK, True), (SIGNAL, False))):
+    for i, (color, done) in enumerate(((SIGNAL, True), (SIGNAL, True), (ACCENT, False))):
         y = 84 + i * 20
         if done:
             b.append(
@@ -699,8 +812,11 @@ def document_audit():
                 f'<path d="M56.5 {y}l2.5 2.5 4.5-5" stroke="{WHITE}" stroke-width="1.8"/>'
             )
         else:
-            b.append(f'<circle cx="60" cy="{y}" r="6" stroke="{color}" stroke-width="2"/>')
+            b.append(
+                f'<circle class="bl" cx="60" cy="{y}" r="6" stroke="{color}" stroke-width="2"/>'
+            )
         b.append(f'<path d="M74 {y}h{[84, 70, 78][i]}" stroke="{LINE}" stroke-width="4"/>')
+    b.append("</g>")
     # auditor: o'ng qo'lida lupa, chap qo'lida papka
     b.append(
         person(
@@ -718,6 +834,7 @@ def document_audit():
     b.append(f'<path d="M160 248h12M160 255h9" stroke="{INK}" stroke-opacity=".5"/>')
     # lupa: dasta, gardish va kattalashgan matn
     cx, cy, r = 284, 120, 26
+    b.append('<g class="sw" style="transform-origin:248px 162px">')
     b.append(f'<path d="M248 162L266 140" stroke="{INK}" stroke-width="8"/>')
     b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{WHITE}" fill-opacity=".92"/>')
     b.append(
@@ -726,6 +843,7 @@ def document_audit():
     b.append(f'<path d="M{cx - 15} {cy + 12}h12" stroke="{ACCENT}" stroke-width="5"/>')
     b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke="{INK}" stroke-width="5"/>')
     b.append(f'<path d="M{cx - 14} {cy - 16}a18 18 0 0 1 10-6" stroke="{WHITE}" stroke-width="3"/>')
+    b.append("</g>")
     return svg("".join(b), "Auditor lupa bilan hujjatlarni tekshirmoqda")
 
 
@@ -746,7 +864,7 @@ def boiler():
     b.append(f'<circle cx="98" cy="252" r="22" fill="{WHITE}" stroke="{INK}" stroke-width="1.5"/>')
     b.append(
         f'<path d="M98 268c-10 0-14-8-10-16 2 4 5 5 6 2-1-6 2-12 8-15-1 6 3 8 5 12 3 7-1 17-9 17z" '
-        f'fill="{SIGNAL}" stroke="{INK}" stroke-width="1.5"/>'
+        f'fill="url(#flame)" stroke="{INK}" stroke-width="1.5" class="fz"/>'
     )
     # gorelka quvuri
     b.append(pipe("M30 252H74", width=6))
@@ -758,13 +876,15 @@ def boiler():
         f'<rect x="278" y="52" width="34" height="8" rx="1" fill="{WHITE}" stroke="{INK}" stroke-width="1.5"/>'
     )
     b.append(
-        f'<path d="M290 42c-6-6 4-10-2-16M300 40c-6-6 4-10-2-16" stroke="{INK}" stroke-opacity=".35" stroke-width="1.5"/>'
+        f'<path class="st" d="M290 42c-6-6 4-10-2-16" stroke="{INK}" stroke-opacity=".35" stroke-width="1.5"/>'
+        f'<path class="st" style="animation-delay:1.6s" d="M300 40c-6-6 4-10-2-16" stroke="{INK}" stroke-opacity=".35" stroke-width="1.5"/>'
+        f'<circle class="st" style="animation-delay:.8s" cx="296" cy="30" r="7" fill="{WHITE}" stroke="{INK}" stroke-opacity=".2"/>'
     )
     # suv sathi shishasi
     b.append(
         f'<rect x="196" y="190" width="14" height="60" rx="3" fill="{WHITE}" stroke="{INK}" stroke-width="1.5"/>'
     )
-    b.append(f'<rect x="199" y="218" width="8" height="29" fill="{ABRIGHT}"/>')
+    b.append(f'<rect class="fl" x="199" y="218" width="8" height="29" fill="{SIGNAL}"/>')
     b.append(f'<path d="M192 210h22M192 234h22" stroke="{DANGER}" stroke-width="1.5"/>')
     # manometr va saqlash klapani
     b.append(pipe("M160 170V132", width=5))
@@ -787,7 +907,7 @@ def boiler():
         f'transform="rotate(-12 367 {GROUND - 88})"/>'
     )
     b.append(
-        f'<path d="M360 {GROUND - 96}l5 5 9-11" stroke="{OK}" stroke-width="2.5" transform="rotate(-12 367 {GROUND - 88})"/>'
+        f'<path class="bl" d="M360 {GROUND - 96}l5 5 9-11" stroke="{TEAL_D}" stroke-width="2.5" transform="rotate(-12 367 {GROUND - 88})"/>'
     )
     return svg("".join(b), "Bug' qozoni, mo'ri, manometr va inspektor")
 
@@ -845,6 +965,7 @@ def crane():
         f'<rect x="{hx - 10}" y="{jib_y + 14}" width="20" height="8" fill="{WHITE}" stroke="{INK}" stroke-width="1.5"/>'
     )
     load_top = 214
+    b.append(f'<g class="sw" style="transform-origin:{hx}px {jib_y + 22}px">')
     b.append(
         f'<path d="M{hx - 3} {jib_y + 22}V{load_top - 30}M{hx + 3} {jib_y + 22}V{load_top - 30}" stroke="{INK}" stroke-width="1.2"/>'
     )
@@ -857,16 +978,17 @@ def crane():
     )
     # sinov yuki
     b.append(
-        f'<rect x="{hx - 36}" y="{load_top}" width="72" height="44" rx="3" fill="{ACCENT}" stroke="{INK}" stroke-width="1.5"/>'
+        f'<rect x="{hx - 36}" y="{load_top}" width="72" height="44" rx="3" fill="url(#navy)" stroke="{INK}" stroke-width="1.5"/>'
     )
     b.append(f'<path d="M{hx - 36} {load_top + 14}h72" stroke="{ACCENT_D}" stroke-width="1.5"/>')
     b.append(
         f'<rect x="{hx - 16}" y="{load_top + 20}" width="32" height="16" rx="2" fill="{WHITE}" stroke="{INK}" stroke-width="1"/>'
     )
     b.append(text_lines(hx - 11, load_top + 25, [22, 14], gap=6, color=INK, width=1.5))
+    b.append("</g>")
     # balandlik o'lchovi
     b.append(
-        f'<path d="M{hx + 52} {load_top + 44}V{GROUND}M{hx + 46} {load_top + 44}h12M{hx + 46} {GROUND}h12" stroke="{ACCENT}" stroke-width="1.5" stroke-dasharray="3 3"/>'
+        f'<path d="M{hx + 52} {load_top + 44}V{GROUND}M{hx + 46} {load_top + 44}h12M{hx + 46} {GROUND}h12" stroke="{SIGNAL}" stroke-width="1.5" stroke-dasharray="3 3" class="ds"/>'
     )
     # inspektor
     b.append(person(250, GROUND, arm_r=f"M266 {GROUND - 116} L292 {GROUND - 148}"))
