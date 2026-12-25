@@ -40,16 +40,19 @@ def test_icon_rejects_path_traversal():
         render('{% icon "../settings" %}')
 
 
-def test_illustration_svg_fallback_is_decorative():
-    html = render('{% illustration "classroom" %}')
-    assert "illustrations/classroom.svg" in html
-    assert 'alt=""' in html and 'aria-hidden="true"' in html
-    assert 'width="480"' in html and 'loading="lazy"' in html
+def test_illustration_svg_is_inline_and_decorative():
+    html = render('{% illustration "classroom" cls="w-full" %}')
+    # ichki SVG: CSS animatsiyalari kursorga javob berishi uchun
+    assert html.startswith('<span class="ill w-full">') and 'class="i-scene i-classroom"' in html
+    assert 'aria-hidden="true"' in html and "<title>" not in html
+    assert 'width="480"' in html and 'height="360"' in html
+    assert "<style" not in html and "style=" not in html  # CSP: inline style taqiqlangan
 
 
 def test_illustration_with_alt_is_not_hidden():
     html = render('{% illustration "classroom" alt="Dars" %}')
-    assert 'alt="Dars"' in html and "aria-hidden" not in html
+    assert 'role="img" aria-label="Dars"' in html and "<title>Dars</title>" in html
+    assert "aria-hidden" not in html
 
 
 def _uploaded_jpeg(width=1600, height=900):
@@ -90,7 +93,7 @@ def test_illustration_prefers_uploaded_image_as_webp(tmp_path, settings):
 
     html = render('{% illustration "classroom" image=img alt="Sex" %}', img=Field(image))
     assert ".webp" in html and "srcset=" in html
-    assert "illustrations/classroom.svg" not in html
+    assert "i-scene" not in html
     widths = sorted(int(w) for w in re.findall(r" (\d+)w", html))
     assert widths == [480, 960, 1440]  # asl rasm 1600px: kattaroq yaratilmaydi
     assert len(list((tmp_path / "thumbs").rglob("*.webp"))) == 3

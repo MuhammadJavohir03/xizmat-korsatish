@@ -4,6 +4,7 @@
    Build: npm run build (yoki npm run watch). Natija: static/css/main.css */
 
 @import "tailwindcss";
+@import "./illustrations.css";
 
 @source "../templates";
 @source "../apps";

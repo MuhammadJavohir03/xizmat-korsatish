@@ -141,3 +141,34 @@ document.addEventListener("htmx:beforeSwap", (event) => {
     if (e.persisted) setup();
   });
 })();
+
+// Illyustratsiyalar: sichqonchasiz qurilmada (telefon) rasm ekranga chiqqanda sahna bir marta o'ynaydi.
+// Kompyuterda kursor kartochka ustiga borganda CSS o'zi o'ynatadi (frontend/illustrations.css).
+(() => {
+  if (!("IntersectionObserver" in window)) return;
+  if (!window.matchMedia("(hover: none)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        // ekrandan chiqsa qayta tayyorlanadi: keyingi safar yana o'ynaydi
+        entry.target.classList.toggle("is-playing", entry.isIntersecting);
+      });
+    },
+    { threshold: 0.55 },
+  );
+  const scan = (root) => {
+    root.querySelectorAll(".ill:not([data-io])").forEach((el) => {
+      el.dataset.io = "1";
+      io.observe(el);
+    });
+  };
+  const start = () => {
+    scan(document);
+    // sahifa qismlari almashganda (HTMX, demo) yangi rasmlar ham kuzatiladi
+    new MutationObserver(() => scan(document)).observe(document.body, { childList: true, subtree: true });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
