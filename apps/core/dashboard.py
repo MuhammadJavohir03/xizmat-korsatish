@@ -11,6 +11,8 @@ from django.urls import NoReverseMatch, reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from .admin_views import can_see_metrika
+
 # (model, ikonka, sarlavha, izoh). Ikonkalar: Material Symbols (Unfold bilan birga keladi).
 SECTIONS = [
     (
@@ -297,6 +299,7 @@ def dashboard_callback(request, context):
             "dash_certs": recent_certs,
             "dash_certs_url": _changelist(Certificate) if _can_view(user, Certificate) else None,
             "dash_greeting": user.get_short_name() or user.get_username(),
+            "dash_metrika_url": reverse("admin_metrika_panel") if can_see_metrika(user) else None,
         }
     )
     return context

@@ -12,11 +12,15 @@ from django.views.static import serve
 
 from apps.bot import views as bot_views
 from apps.certificates import views as certificate_views
+from apps.core import admin_views as core_admin_views
 from apps.core import views as core_views
 from apps.core.sitemaps import SITEMAPS
 
 # Tilsiz manzillar: admin, til almashtirish, ichki panel, texnik endpointlar.
 urlpatterns = [
+    path(
+        f"{settings.ADMIN_URL}metrika/", core_admin_views.metrika_panel, name="admin_metrika_panel"
+    ),
     path(settings.ADMIN_URL, admin.site.urls),
     path("i18n/", include("django.conf.urls.i18n")),
     path("panel/", include("apps.panel.urls")),

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:57+0500\n"
+"POT-Creation-Date: 2026-12-26 01:22+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -629,7 +629,7 @@ msgstr ""
 msgid "yuborilgan eslatmalar"
 msgstr ""
 
-#: .\apps\bot\reminders.py:136
+#: .\apps\bot\reminders.py:136 .\templates\admin\_metrika_panel.html:75
 msgid "bugun"
 msgstr ""
 
@@ -824,7 +824,7 @@ msgid ""
 "sertifikat bekor bo'ladi."
 msgstr ""
 
-#: .\apps\certificates\apps.py:8 .\apps\core\dashboard.py:28
+#: .\apps\certificates\apps.py:8 .\apps\core\dashboard.py:30
 #: .\templates\admin\certificates\certificate.html:22
 #: .\templates\admin\index.html:114
 msgid "Sertifikatlar"
@@ -1347,7 +1347,7 @@ msgstr ""
 msgid "Blog, qonunchilik, savollar"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:92 .\apps\core\dashboard.py:111
+#: .\apps\core\admin_menu.py:92 .\apps\core\dashboard.py:113
 msgid "Sozlamalar"
 msgstr ""
 
@@ -1355,7 +1355,7 @@ msgstr ""
 msgid "Rollar (huquq guruhlari)"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:105 .\apps\core\dashboard.py:122
+#: .\apps\core\admin_menu.py:105 .\apps\core\dashboard.py:124
 msgid "Sertifikat blankasi"
 msgstr ""
 
@@ -1455,62 +1455,62 @@ msgstr "Keyingi"
 msgid "Sayt"
 msgstr ""
 
-#: .\apps\core\dashboard.py:17
+#: .\apps\core\dashboard.py:19
 msgid "Kundalik ish"
 msgstr ""
 
-#: .\apps\core\dashboard.py:22 .\apps\leads\apps.py:8
+#: .\apps\core\dashboard.py:24 .\apps\leads\apps.py:8
 #: .\templates\admin\index.html:115
 msgid "Arizalar"
 msgstr ""
 
-#: .\apps\core\dashboard.py:23
+#: .\apps\core\dashboard.py:25
 msgid ""
 "Saytdan kelgan so'rovlar. Mijozga qo'ng'iroq qiling va holatini belgilang."
 msgstr ""
 
-#: .\apps\core\dashboard.py:29
+#: .\apps\core\dashboard.py:31
 msgid ""
 "Qidirish, ko'rish va PDF yuklab olish: bittalab yoki belgilab bitta faylda."
 msgstr ""
 
-#: .\apps\core\dashboard.py:34
+#: .\apps\core\dashboard.py:36
 msgid "O'quv guruhlari"
 msgstr ""
 
-#: .\apps\core\dashboard.py:35
+#: .\apps\core\dashboard.py:37
 msgid "Excel orqali tinglovchilarni qo'shish va o'tganlarga sertifikat berish."
 msgstr ""
 
-#: .\apps\core\dashboard.py:40
+#: .\apps\core\dashboard.py:42
 msgid "Korxonalar"
 msgstr ""
 
-#: .\apps\core\dashboard.py:41
+#: .\apps\core\dashboard.py:43
 msgid "Mijoz korxonalar, ularning xodimlari va hisobotlari."
 msgstr ""
 
-#: .\apps\core\dashboard.py:46
+#: .\apps\core\dashboard.py:48
 msgid "Tekshiruvlar"
 msgstr ""
 
-#: .\apps\core\dashboard.py:47
+#: .\apps\core\dashboard.py:49
 msgid "Uskunalar tekshiruvi va ularga beriladigan sertifikatlar."
 msgstr ""
 
-#: .\apps\core\dashboard.py:52
+#: .\apps\core\dashboard.py:54
 msgid "Tekshirishlar jurnali"
 msgstr ""
 
-#: .\apps\core\dashboard.py:53
+#: .\apps\core\dashboard.py:55
 msgid "Sertifikat QR yoki raqam orqali qachon va qanday tekshirilgan."
 msgstr ""
 
-#: .\apps\core\dashboard.py:58
+#: .\apps\core\dashboard.py:60
 msgid "Sayt mazmuni"
 msgstr ""
 
-#: .\apps\core\dashboard.py:63 .\apps\core\navigation.py:64
+#: .\apps\core\dashboard.py:65 .\apps\core\navigation.py:64
 #: .\apps\core\navigation.py:87 .\apps\services\apps.py:8
 #: .\apps\services\views.py:16 .\apps\services\views.py:33
 #: .\templates\regions\detail.html:14 .\templates\services\list.html:2
@@ -1518,43 +1518,43 @@ msgstr ""
 msgid "Xizmatlar"
 msgstr ""
 
-#: .\apps\core\dashboard.py:64
+#: .\apps\core\dashboard.py:66
 msgid "Xizmat sahifalari: matn, rasm, bosqichlar va kerakli hujjatlar."
 msgstr ""
 
-#: .\apps\core\dashboard.py:69
+#: .\apps\core\dashboard.py:71
 msgid "Kurslar"
 msgstr ""
 
-#: .\apps\core\dashboard.py:70
+#: .\apps\core\dashboard.py:72
 msgid "O'quv kurslari, soatlari va sertifikat muddati."
 msgstr ""
 
-#: .\apps\core\dashboard.py:75
+#: .\apps\core\dashboard.py:77
 msgid "Kalkulyator narxlari"
 msgstr ""
 
-#: .\apps\core\dashboard.py:76
+#: .\apps\core\dashboard.py:78
 msgid "Narx kiritilmagan xizmatni saytdagi kalkulyatorda tanlab bo'lmaydi."
 msgstr ""
 
-#: .\apps\core\dashboard.py:81
+#: .\apps\core\dashboard.py:83
 msgid "Maqolalar"
 msgstr ""
 
-#: .\apps\core\dashboard.py:82
+#: .\apps\core\dashboard.py:84
 msgid "Blog: yangiliklar va foydali maqolalar."
 msgstr ""
 
-#: .\apps\core\dashboard.py:87
+#: .\apps\core\dashboard.py:89
 msgid "Me'yoriy hujjatlar"
 msgstr ""
 
-#: .\apps\core\dashboard.py:88
+#: .\apps\core\dashboard.py:90
 msgid "Qonunlar, qarorlar va ularning havolalari."
 msgstr ""
 
-#: .\apps\core\dashboard.py:93 .\apps\core\models.py:190
+#: .\apps\core\dashboard.py:95 .\apps\core\models.py:190
 #: .\apps\core\navigation.py:77 .\apps\core\navigation.py:105
 #: .\apps\core\views.py:95 .\apps\faq\apps.py:8 .\apps\faq\views.py:31
 #: .\templates\core\styleguide.html:94 .\templates\faq\list.html:2
@@ -1562,109 +1562,109 @@ msgstr ""
 msgid "Savol-javob"
 msgstr ""
 
-#: .\apps\core\dashboard.py:94
+#: .\apps\core\dashboard.py:96
 msgid "Ko'p beriladigan savollar va javoblar."
 msgstr ""
 
-#: .\apps\core\dashboard.py:99
+#: .\apps\core\dashboard.py:101
 msgid "Mijozlar logotiplari"
 msgstr ""
 
-#: .\apps\core\dashboard.py:100
+#: .\apps\core\dashboard.py:102
 msgid "Bosh sahifadagi \"Bizga ishonishadi\" bloki."
 msgstr ""
 
-#: .\apps\core\dashboard.py:105 .\apps\core\views.py:71
+#: .\apps\core\dashboard.py:107 .\apps\core\views.py:71
 #: .\templates\core\about.html:75
 msgid "Ruxsat hujjatlari"
 msgstr ""
 
-#: .\apps\core\dashboard.py:106
+#: .\apps\core\dashboard.py:108
 msgid "Litsenziya va tasdiqnomalar ro'yxati."
 msgstr ""
 
-#: .\apps\core\dashboard.py:116 .\apps\core\models.py:131
+#: .\apps\core\dashboard.py:118 .\apps\core\models.py:131
 msgid "Sayt sozlamalari"
 msgstr ""
 
-#: .\apps\core\dashboard.py:117
+#: .\apps\core\dashboard.py:119
 msgid "Telefon, email, manzil, ish vaqti va ijtimoiy tarmoqlar."
 msgstr ""
 
-#: .\apps\core\dashboard.py:123
+#: .\apps\core\dashboard.py:125
 msgid "Blanka matnlari, raqam formati, imzo, muhr, gerb va fon."
 msgstr ""
 
-#: .\apps\core\dashboard.py:128
+#: .\apps\core\dashboard.py:130
 msgid "Foydalanuvchilar"
 msgstr ""
 
-#: .\apps\core\dashboard.py:129
+#: .\apps\core\dashboard.py:131
 msgid "Xodimlar uchun login, parol va huquqlar."
 msgstr ""
 
-#: .\apps\core\dashboard.py:164 .\templates\admin\index.html:161
+#: .\apps\core\dashboard.py:166 .\templates\admin\index.html:185
 msgid "Yangi arizalar"
 msgstr ""
 
-#: .\apps\core\dashboard.py:167
+#: .\apps\core\dashboard.py:169
 msgid "javob kutmoqda"
 msgstr ""
 
-#: .\apps\core\dashboard.py:174
+#: .\apps\core\dashboard.py:176
 msgid "Faol sertifikatlar"
 msgstr ""
 
-#: .\apps\core\dashboard.py:177
+#: .\apps\core\dashboard.py:179
 msgid "jami berilgan"
 msgstr ""
 
-#: .\apps\core\dashboard.py:183
+#: .\apps\core\dashboard.py:185
 msgid "Shu oy berilgan"
 msgstr ""
 
-#: .\apps\core\dashboard.py:198
+#: .\apps\core\dashboard.py:200
 msgid "Tekshirishlar"
 msgstr ""
 
-#: .\apps\core\dashboard.py:201
+#: .\apps\core\dashboard.py:203
 msgid "oxirgi 30 kun"
 msgstr ""
 
-#: .\apps\core\dashboard.py:239
+#: .\apps\core\dashboard.py:241
 msgid "Guruh oching"
 msgstr ""
 
-#: .\apps\core\dashboard.py:241
+#: .\apps\core\dashboard.py:243
 msgid ""
 "Kurs va sanalarni tanlang. Imzolar bo'sh qolsa blanka sozlamasidan olinadi."
 msgstr ""
 
-#: .\apps\core\dashboard.py:247
+#: .\apps\core\dashboard.py:249
 msgid "Tinglovchilarni qo'shing"
 msgstr ""
 
-#: .\apps\core\dashboard.py:249
+#: .\apps\core\dashboard.py:251
 msgid ""
 "Excel shablon orqali yoki qo'lda. Korxona va lavozim xodim kartasidan o'zi "
 "olinadi."
 msgstr ""
 
-#: .\apps\core\dashboard.py:255
+#: .\apps\core\dashboard.py:257
 msgid "Natijani belgilang"
 msgstr ""
 
-#: .\apps\core\dashboard.py:257
+#: .\apps\core\dashboard.py:259
 msgid ""
 "Guruhning \"O'qish natijalari\" bo'limida \"imtihondan o'tdi\" belgisini "
 "qo'ying."
 msgstr ""
 
-#: .\apps\core\dashboard.py:263
+#: .\apps\core\dashboard.py:265
 msgid "Sertifikat bering"
 msgstr ""
 
-#: .\apps\core\dashboard.py:265
+#: .\apps\core\dashboard.py:267
 msgid ""
 "\"O'tganlarga sertifikat berish\" tugmasi: raqam, QR va PDF o'zi "
 "tayyorlanadi."
@@ -3765,41 +3765,41 @@ msgstr ""
 msgid "O'qituvchilar korxonangizga chiqib, ish joyida o'qitadi."
 msgstr ""
 
-#: .\config\settings\base.py:244 .\config\settings\base.py:246
+#: .\config\settings\base.py:252 .\config\settings\base.py:254
 msgid "Boshqaruv paneli"
 msgstr ""
 
-#: .\config\urls.py:39
+#: .\config\urls.py:43
 msgctxt "url"
 msgid "xizmatlar/"
 msgstr ""
 
-#: .\config\urls.py:40
+#: .\config\urls.py:44
 msgctxt "url"
 msgid "sohalar/"
 msgstr ""
 
-#: .\config\urls.py:41
+#: .\config\urls.py:45
 msgctxt "url"
 msgid "kurslar/"
 msgstr ""
 
-#: .\config\urls.py:42
+#: .\config\urls.py:46
 msgctxt "url"
 msgid "qonunchilik/"
 msgstr ""
 
-#: .\config\urls.py:44
+#: .\config\urls.py:48
 msgctxt "url"
 msgid "savol-javob/"
 msgstr ""
 
-#: .\config\urls.py:45
+#: .\config\urls.py:49
 msgctxt "url"
 msgid "hududlar/"
 msgstr ""
 
-#: .\config\urls.py:46
+#: .\config\urls.py:50
 msgctxt "url"
 msgid "mijozlar/"
 msgstr ""
@@ -3850,6 +3850,114 @@ msgstr ""
 
 #: .\templates\429.html:9
 msgid "Bir daqiqadan keyin qayta urinib ko'ring."
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:30 .\templates\admin\index.html:137
+msgid "Sayt statistikasi (Yandex Metrika)"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:32
+#, python-format
+msgid "%(t)s holati"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:33
+msgid "Yangilash"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:34
+msgid "Metrika'da ochish"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:40
+msgid "Hisoblagich raqami kiritilmagan: Sayt sozlamalari → Statistika."
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:41
+msgid ""
+"Statistikani shu yerda ko'rish uchun serverdagi .env ga YANDEX_METRIKA_TOKEN "
+"yozing va ilovani qayta ishga tushiring (Restart)."
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:44
+msgid "Metrika javob bermadi, birozdan keyin qayta urinib ko'ring."
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:45
+msgid "Qayta urinish"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:51
+msgid "Tashriflar bugun"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:51
+msgid "Tashriflar, 7 kun"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:51
+msgid "Tashriflar, 30 kun"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:53
+msgid "oldingi davrga nisbatan"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:54
+#, python-format
+msgid "Arizalar: %(n)s"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:61
+msgid "Konversiya, 30 kun"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:62
+msgid "tashriflarning necha foizi ariza qoldirgan"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:64
+msgid "Konversiya"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:65
+msgid "Metrikada \"lead\" identifikatorli maqsad topilmadi."
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:71
+msgid "Kunlik tashriflar, 30 kun"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:72
+msgid "Kunlik tashriflar grafigi"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:75
+#, python-format
+msgid "eng ko'p: %(n)s"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:80
+msgid "Qayerdan kelishdi"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:81
+#, python-format
+msgid "%(n)s ariza"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:82
+#: .\templates\admin\_metrika_panel.html:87
+#: .\templates\admin\_metrika_panel.html:92
+msgid "Hali ma'lumot yo'q."
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:85
+msgid "Ko'p ko'rilgan sahifalar"
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:90
+msgid "Qurilmalar"
 msgstr ""
 
 #: .\templates\admin\certificates\certificate.html:27
@@ -4042,35 +4150,39 @@ msgstr ""
 msgid "Saytni ochish"
 msgstr ""
 
-#: .\templates\admin\index.html:137
+#: .\templates\admin\index.html:138
+msgid "Yuklanmoqda…"
+msgstr ""
+
+#: .\templates\admin\index.html:161
 msgid "Sertifikat berish: 4 qadam"
 msgstr ""
 
-#: .\templates\admin\index.html:138
+#: .\templates\admin\index.html:162
 msgid ""
 "Ma'lumot bir marta kiritiladi: xodimning korxonasi va lavozimi sertifikatga "
 "o'zi tushadi."
 msgstr ""
 
-#: .\templates\admin\index.html:173
+#: .\templates\admin\index.html:197
 msgid "Oxirgi arizalar"
 msgstr ""
 
-#: .\templates\admin\index.html:174 .\templates\admin\index.html:194
+#: .\templates\admin\index.html:198 .\templates\admin\index.html:218
 #: .\templates\blog\list.html:12 .\templates\legislation\list.html:22
 #: .\templates\legislation\list.html:31 .\templates\legislation\list.html:40
 msgid "Hammasi"
 msgstr ""
 
-#: .\templates\admin\index.html:185
+#: .\templates\admin\index.html:209
 msgid "Hozircha ariza yo'q."
 msgstr ""
 
-#: .\templates\admin\index.html:193
+#: .\templates\admin\index.html:217
 msgid "Oxirgi berilgan sertifikatlar"
 msgstr ""
 
-#: .\templates\admin\index.html:205
+#: .\templates\admin\index.html:229
 msgid "Hozircha sertifikat berilmagan."
 msgstr ""
 

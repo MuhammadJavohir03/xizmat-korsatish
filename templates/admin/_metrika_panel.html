@@ -1,0 +1,95 @@
+{% load i18n %}{# admin/index.html dagi #dash-metrika ichiga fetch bilan yuklanadi #}
+<style>
+  .ym-box { border-radius:16px; background:var(--card); border:1px solid var(--line); padding:18px;
+            box-shadow:0 1px 2px rgba(22,34,58,.04),0 6px 18px -12px rgba(36,69,121,.25); }
+  .ym-muted { color:var(--muted); font-size:13px; }
+  .ym-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+  .ym-head h2 { margin:0 !important; }
+  .ym-head a { font-size:13px; font-weight:600; color:var(--navy); }
+  .dark .ym-head a { color:#9fbbe6; }
+  .ym-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:14px; }
+  .ym-card .num { font-size:28px; font-weight:800; letter-spacing:-.02em; line-height:1.1; }
+  .ym-card .lbl { font-size:13px; font-weight:600; margin-top:2px; }
+  .ym-card .sub { font-size:12px; color:var(--muted); margin-top:4px; }
+  .ym-up { color:#15803d; font-weight:700; } .ym-down { color:#b91c1c; font-weight:700; }
+  .ym-chart { display:flex; align-items:flex-end; gap:3px; height:120px; padding-top:8px; }
+  .ym-chart span { flex:1; min-width:3px; border-radius:4px 4px 0 0; background:linear-gradient(180deg,#2d5aa0,#244579); position:relative; }
+  .ym-chart span:hover { background:linear-gradient(180deg,#f97316,#c2410c); }
+  .ym-chart span.zero { background:var(--line); }
+  .ym-axis { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:6px; }
+  .ym-lists { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-top:14px; }
+  .ym-lists h3 { font-size:14px; font-weight:700; margin:0 0 10px; }
+  .ym-row { display:flex; justify-content:space-between; gap:10px; font-size:13px; padding:6px 0; border-top:1px solid var(--line); }
+  .ym-row:first-of-type { border-top:0; }
+  .ym-row .n { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ym-row .v { font-variant-numeric:tabular-nums; color:var(--muted); white-space:nowrap; }
+  .ym-bar { height:6px; border-radius:99px; background:var(--navy-soft); margin-top:4px; overflow:hidden; }
+  .ym-bar i { display:block; height:100%; background:var(--navy); }
+</style>
+<div class="ym-head">
+  <h2>{% translate "Sayt statistikasi (Yandex Metrika)" %}</h2>
+  {% if metrika and not metrika.error %}
+  <span class="ym-muted">{% blocktranslate with t=metrika.fetched_at|date:"H:i" %}{{ t }} holati{% endblocktranslate %} ·
+    <a href="#" data-refresh>{% translate "Yangilash" %}</a> ·
+    <a href="https://metrika.yandex.uz/dashboard?id={{ metrika.counter }}" target="_blank" rel="noopener">{% translate "Metrika'da ochish" %} ↗</a></span>
+  {% endif %}
+</div>
+
+{% if not metrika %}
+  <div class="ym-box ym-muted">
+    {% if not has_counter %}{% translate "Hisoblagich raqami kiritilmagan: Sayt sozlamalari → Statistika." %}
+    {% elif not has_token %}{% translate "Statistikani shu yerda ko'rish uchun serverdagi .env ga YANDEX_METRIKA_TOKEN yozing va ilovani qayta ishga tushiring (Restart)." %}{% endif %}
+  </div>
+{% elif metrika.error %}
+  <div class="ym-box ym-muted">{% translate "Metrika javob bermadi, birozdan keyin qayta urinib ko'ring." %} <code>{{ metrika.error }}</code>
+    · <a href="#" data-refresh>{% translate "Qayta urinish" %}</a></div>
+{% else %}
+  <div class="ym-cards">
+    {% for c in metrika.cards %}
+    <div class="ym-box ym-card">
+      <div class="num">{{ c.visits }}</div>
+      <div class="lbl">{% if c.label == "today" %}{% translate "Tashriflar bugun" %}{% elif c.label == "week" %}{% translate "Tashriflar, 7 kun" %}{% else %}{% translate "Tashriflar, 30 kun" %}{% endif %}</div>
+      <div class="sub">
+        {% if c.change is not None %}<span class="{% if c.change >= 0 %}ym-up{% else %}ym-down{% endif %}">{% if c.change >= 0 %}+{% endif %}{{ c.change }}%</span> {% translate "oldingi davrga nisbatan" %}{% endif %}
+        {% if c.leads is not None %}<br>{% blocktranslate with n=c.leads %}Arizalar: {{ n }}{% endblocktranslate %}{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+    <div class="ym-box ym-card">
+      {% if metrika.has_goal %}
+      <div class="num">{{ metrika.conversion|default_if_none:"0" }}%</div>
+      <div class="lbl">{% translate "Konversiya, 30 kun" %}</div>
+      <div class="sub">{% translate "tashriflarning necha foizi ariza qoldirgan" %}</div>
+      {% else %}
+      <div class="lbl">{% translate "Konversiya" %}</div>
+      <div class="sub">{% translate 'Metrikada "lead" identifikatorli maqsad topilmadi.' %}</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="ym-box">
+    <h3 style="font-size:14px;font-weight:700;margin:0">{% translate "Kunlik tashriflar, 30 kun" %}</h3>
+    <div class="ym-chart" role="img" aria-label="{% translate 'Kunlik tashriflar grafigi' %}">
+      {% for d in metrika.chart %}<span class="{% if not d.visits %}zero{% endif %}" style="height:{% if d.visits %}{{ d.height }}{% else %}2{% endif %}%" title="{{ d.date|date:'d.m' }}: {{ d.visits }}"></span>{% endfor %}
+    </div>
+    <div class="ym-axis"><span>{{ metrika.chart.0.date|date:"d.m" }}</span><span>{% blocktranslate with n=metrika.chart_peak %}eng ko'p: {{ n }}{% endblocktranslate %}</span><span>{% translate "bugun" %}</span></div>
+  </div>
+
+  <div class="ym-lists">
+    <div class="ym-box">
+      <h3>{% translate "Qayerdan kelishdi" %}</h3>
+      {% for r in metrika.sources %}<div class="ym-row"><span class="n">{{ r.name }}</span><span class="v">{{ r.values.0 }}{% if metrika.has_goal %} · {% blocktranslate with n=r.values.1 %}{{ n }} ariza{% endblocktranslate %}{% endif %}</span></div>
+      {% empty %}<p class="ym-muted">{% translate "Hali ma'lumot yo'q." %}</p>{% endfor %}
+    </div>
+    <div class="ym-box">
+      <h3>{% translate "Ko'p ko'rilgan sahifalar" %}</h3>
+      {% for r in metrika.pages %}<div class="ym-row"><span class="n" title="{{ r.name }}">{{ r.name }}</span><span class="v">{{ r.values.0 }}</span></div>
+      {% empty %}<p class="ym-muted">{% translate "Hali ma'lumot yo'q." %}</p>{% endfor %}
+    </div>
+    <div class="ym-box">
+      <h3>{% translate "Qurilmalar" %}</h3>
+      {% for r in metrika.devices %}<div class="ym-row" style="display:block"><div style="display:flex;justify-content:space-between"><span class="n">{{ r.name }}</span><span class="v">{{ r.share }}%</span></div><div class="ym-bar"><i style="width:{{ r.share }}%"></i></div></div>
+      {% empty %}<p class="ym-muted">{% translate "Hali ma'lumot yo'q." %}</p>{% endfor %}
+    </div>
+  </div>
+{% endif %}

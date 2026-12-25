@@ -205,6 +205,8 @@ TELEGRAM_BOT_TOKEN = re.sub(r"[^A-Za-z0-9:_-]", "", env("TELEGRAM_BOT_TOKEN", de
 TELEGRAM_CHAT_ID = env("TELEGRAM_CHAT_ID", default="").strip()
 # Webhook maxfiy kaliti. Bo'sh bo'lsa SECRET_KEY'dan hosil qilinadi (apps/bot/api.py).
 TELEGRAM_WEBHOOK_SECRET = env("TELEGRAM_WEBHOOK_SECRET", default="").strip()
+# Admin bosh sahifasidagi Metrika statistikasi (oauth.yandex.ru, huquq metrika:read). Bo'sh: ko'rinmaydi.
+YANDEX_METRIKA_TOKEN = re.sub(r"[^A-Za-z0-9_.-]", "", env("YANDEX_METRIKA_TOKEN", default=""))
 # Bitta IP'dan ariza yuborish chegarasi (django-ratelimit formati: 5/10m = 10 daqiqada 5 ta)
 LEAD_RATELIMIT = env("LEAD_RATELIMIT", default="5/10m")
 
