@@ -11,6 +11,7 @@ Ish alohida oqimda bajariladi, saytga kirgan odam kutmaydi. BOT_AUTOPILOT=False 
 (testlar va DEBUG'da o'chiq).
 """
 
+import hashlib
 import logging
 import threading
 import time
@@ -32,13 +33,23 @@ LOCAL_CHECK_SECONDS = 60  # jarayon ichida: keshni (DB) har so'rovda emas, daqiq
 _next_check = 0.0
 
 
+def webhook_key() -> str:
+    """Kesh kaliti tokenga bog'liq: token almashsa webhook darhol (6 soat kutmasdan) qayta ulanadi.
+
+    BotFather'da token bekor qilinsa (Revoke) Telegram webhook'ni o'chiradi; eski kalit qolsa
+    bot 6 soatgacha hech narsa olmasdi.
+    """
+    digest = hashlib.sha256(settings.TELEGRAM_BOT_TOKEN.encode()).hexdigest()[:12]
+    return f"bot:autopilot:webhook:{digest}"
+
+
 def enabled() -> bool:
     return getattr(settings, "BOT_AUTOPILOT", not settings.DEBUG) and api.configured()
 
 
 def ensure_webhook() -> None:
     url = setup.webhook_url()
-    if not url or not cache.add("bot:autopilot:webhook", 1, WEBHOOK_CHECK_SECONDS):
+    if not url or not cache.add(webhook_key(), 1, WEBHOOK_CHECK_SECONDS):
         return
     try:
         if (api.call("getWebhookInfo") or {}).get("url") != url:
@@ -46,7 +57,7 @@ def ensure_webhook() -> None:
             logger.info("Telegram webhook ulandi: %s", url)
     except api.TelegramError as exc:
         logger.warning("Telegram webhook ulanmadi: %s", exc)
-        cache.set("bot:autopilot:webhook", 1, RETRY_SECONDS)
+        cache.set(webhook_key(), 1, RETRY_SECONDS)
 
 
 def daily_reminders() -> None:
@@ -82,7 +93,7 @@ def tick(sync: bool = False) -> None:
             return
         _next_check = time.monotonic() + LOCAL_CHECK_SECONDS
     now = timezone.localtime()
-    due = cache.get("bot:autopilot:webhook") is None or (
+    due = cache.get(webhook_key()) is None or (
         now.hour >= REMINDER_HOUR
         and cache.get(f"bot:autopilot:reminders:{now.date().isoformat()}") is None
     )

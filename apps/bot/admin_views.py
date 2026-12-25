@@ -10,7 +10,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
-from . import api, setup, status
+from . import api, autopilot, setup, status
 
 
 def can_see_status(user) -> bool:
@@ -69,6 +69,6 @@ def status_action(request):
             except api.TelegramError as exc:
                 messages.error(request, _("Webhook ulanmadi: %(error)s") % {"error": exc})
             else:
-                cache.set("bot:autopilot:webhook", 1, 6 * 3600)
+                cache.set(autopilot.webhook_key(), 1, autopilot.WEBHOOK_CHECK_SECONDS)
                 messages.success(request, _("Webhook ulandi: %(url)s") % {"url": url})
     return redirect("admin_bot_status")

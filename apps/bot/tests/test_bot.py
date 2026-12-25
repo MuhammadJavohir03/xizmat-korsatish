@@ -475,6 +475,19 @@ def test_autopilot_sets_webhook_once(tg, autopilot_on):
     assert params["secret_token"] == api.webhook_secret()
 
 
+def test_autopilot_reconnects_right_after_token_change(tg, autopilot_on, settings):
+    """BotFather'da yangi token: 6 soat kutmasdan webhook qayta tekshiriladi va ulanadi."""
+    from apps.bot import autopilot
+
+    with _at(8):
+        autopilot.tick(sync=True)
+        settings.TELEGRAM_BOT_TOKEN = "456:new"
+        autopilot.tick(sync=True)
+    methods = [m for m, _ in tg.calls]
+    assert methods.count("getWebhookInfo") == 2
+    assert methods.count("setWebhook") == 2
+
+
 def test_autopilot_skips_set_when_url_matches(autopilot_on):
     from apps.bot import autopilot
 
