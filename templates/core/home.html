@@ -4,40 +4,45 @@
 {% block content %}
 
 {% with b=blocks.hero %}{% if b %}
-<section class="bg-aurora relative overflow-hidden border-b border-line">
-  <div class="bg-grid pointer-events-none absolute inset-0 mask-fade-b" aria-hidden="true"></div>
-  <div class="container-page relative grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:py-20">
-    <div>
+<section class="page-hero">
+  <div class="container-page relative grid gap-12 pt-12 pb-20 sm:pt-16 sm:pb-24 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:pt-20 lg:pb-28">
+    <div class="reveal">
       {% if company.accreditation %}
-        <p class="inline-flex items-center gap-2 rounded-full border border-signal/30 bg-surface/80 px-3 py-1 text-xs font-semibold text-ink/80 shadow-card backdrop-blur">
-          <span class="relative flex size-2" aria-hidden="true"><span class="absolute inline-flex size-full animate-ping rounded-full bg-signal opacity-60 motion-reduce:hidden"></span><span class="relative inline-flex size-2 rounded-full bg-signal"></span></span>{{ company.accreditation }}
+        <p class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white/90 backdrop-blur">
+          <span class="relative flex size-2" aria-hidden="true"><span class="absolute inline-flex size-full animate-ping rounded-full bg-signal-bright opacity-70 motion-reduce:hidden"></span><span class="relative inline-flex size-2 rounded-full bg-signal-bright"></span></span>{{ company.accreditation }}
         </p>
       {% endif %}
-      <h1 class="mt-6 text-4xl leading-[1.08] sm:text-5xl lg:text-[3.4rem]">{{ b.title }}</h1>
-      {% if b.subtitle %}<p class="mt-6 max-w-xl text-lg leading-8 text-muted">{{ b.subtitle }}</p>{% endif %}
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href="{% url 'leads:submit' %}" class="btn btn-signal btn-lg">{% translate "Ariza qoldirish" %}{% icon "arrow-right" "size-5" %}</a>
-        <a href="{{ verify_url }}" class="btn btn-outline btn-lg">{% icon "qr-code" "size-5" %}{% translate "Sertifikatni tekshirish" %}</a>
+      <h1 class="hero-title mt-6 text-4xl leading-[1.06] sm:text-5xl lg:text-[3.6rem]">{{ b.title }}</h1>
+      {% if b.subtitle %}<p class="mt-6 max-w-xl text-lg leading-8 text-white/75">{{ b.subtitle }}</p>{% endif %}
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <a href="{% url 'leads:submit' %}" class="btn btn-teal btn-lg">{% translate "Ariza qoldirish" %}{% icon "arrow-right" "size-5" %}</a>
+        <a href="{{ verify_url }}" class="btn btn-on-dark btn-lg">{% icon "qr-code" "size-5" %}{% translate "Sertifikatni tekshirish" %}</a>
       </div>
-      <a href="{% url 'leads:calculator' %}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-dark">{% icon "calculator" "size-4" %}{% translate "Narxni oldindan hisoblash" %}</a>
+      <a href="{% url 'leads:calculator' %}" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-signal-bright hover:text-white">{% icon "calculator" "size-4" %}{% translate "Narxni oldindan hisoblash" %}</a>
       {% if primary_services %}
-        <ul class="mt-8 grid gap-3 text-sm text-ink/80 sm:grid-cols-2">
-          {% for s in primary_services %}<li><a href="{{ s.get_absolute_url }}" class="flex items-start gap-2 hover:text-accent">{% icon "circle-check" "mt-0.5 size-4 text-signal-dark" %}{{ s.menu_title }}</a></li>{% endfor %}
+        <ul class="mt-9 flex flex-wrap gap-2 text-sm">
+          {% for s in primary_services %}<li><a href="{{ s.get_absolute_url }}" class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-white/85 backdrop-blur transition hover:-translate-y-0.5 hover:border-signal-bright/50 hover:bg-white/10 hover:text-white">{% icon "circle-check" "size-4 text-signal-bright" %}{{ s.menu_title }}</a></li>{% endfor %}
         </ul>
       {% endif %}
     </div>
     <div class="relative">
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="frame-glass float-slow overflow-hidden">
-        <div class="overflow-hidden rounded-lg bg-paper">{% illustration b.illustration|default:"inspector-column" image=b.image cls="h-auto w-full" eager=True %}</div>
+        <div class="media-soft overflow-hidden rounded-lg">{% illustration b.illustration|default:"inspector-column" image=b.image cls="h-auto w-full" eager=True %}</div>
       </div>
       {% if permits %}
-        <div class="card float-slower absolute -bottom-5 -left-3 hidden items-center gap-3 px-4 py-3 shadow-pop sm:flex">
+        <div class="card float-slower absolute -bottom-6 -left-4 hidden items-center gap-3 px-4 py-3 shadow-pop sm:flex">
           <span class="icon-tile size-10">{% icon "shield-check" "size-5" %}</span>
-          <span><span class="block text-sm font-semibold">{% blocktranslate count n=permits|length %}{{ n }} ta ruxsat hujjati{% plural %}{{ n }} ta ruxsat hujjati{% endblocktranslate %}</span><span class="block text-xs text-muted">{% translate "Davlat reyestrida tekshiriladi" %}</span></span>
+          <span><span class="block text-sm font-semibold text-ink">{% blocktranslate count n=permits|length %}{{ n }} ta ruxsat hujjati{% plural %}{{ n }} ta ruxsat hujjati{% endblocktranslate %}</span><span class="block text-xs text-muted">{% translate "Davlat reyestrida tekshiriladi" %}</span></span>
+        </div>
+        <div class="card float-slow absolute -top-5 -right-3 hidden items-center gap-2.5 px-3.5 py-2.5 shadow-pop md:flex">
+          <span class="grid size-8 place-items-center rounded-full bg-signal-soft text-signal-dark">{% icon "qr-code" "size-4" %}</span>
+          <span class="text-xs font-semibold text-ink">{% translate "QR bilan tekshiriladi" %}</span>
         </div>
       {% endif %}
     </div>
   </div>
+  <svg class="pointer-events-none absolute inset-x-0 -bottom-px h-10 w-full text-paper sm:h-16" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64h1440V0C1200 46 960 64 720 64S240 46 0 0z" fill="currentColor"/></svg>
 </section>
 {% endif %}{% endwith %}
 
@@ -124,7 +129,7 @@
       </ol>
       <a href="{{ verify_url }}" class="btn btn-primary btn-lg mt-8">{% icon "qr-code" "size-5" %}{% translate "Sertifikatni tekshirish" %}</a>
     </div>
-    <div class="frame-glass float-slow overflow-hidden"><div class="overflow-hidden rounded-lg bg-paper">{% illustration b.illustration|default:"certificate-qr" image=b.image cls="h-auto w-full" %}</div></div>
+    <div class="frame-glass float-slow overflow-hidden"><div class="media-soft overflow-hidden rounded-lg">{% illustration b.illustration|default:"certificate-qr" image=b.image cls="h-auto w-full" %}</div></div>
   </div>
 </section>
 {% endif %}{% endwith %}

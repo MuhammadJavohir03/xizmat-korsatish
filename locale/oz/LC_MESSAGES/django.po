@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 21:33+0500\n"
+"POT-Creation-Date: 2026-12-25 21:45+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -727,8 +727,8 @@ msgstr ""
 #: .\apps\certificates\views.py:185 .\apps\core\models.py:174
 #: .\apps\core\navigation.py:102 .\templates\404.html:13
 #: .\templates\certificates\verify.html:2
-#: .\templates\certificates\verify.html:5 .\templates\core\home.html:20
-#: .\templates\core\home.html:125 .\templates\core\styleguide.html:36
+#: .\templates\certificates\verify.html:5 .\templates\core\home.html:19
+#: .\templates\core\home.html:130 .\templates\core\styleguide.html:36
 #: .\templates\partials\header.html:62
 #: .\templates\partials\mobile_menu.html:27 .\templates\training\list.html:80
 msgid "Sertifikatni tekshirish"
@@ -737,7 +737,7 @@ msgstr "Сертификатни текшириш"
 #: .\apps\clients\apps.py:8 .\apps\clients\views.py:14
 #: .\apps\core\navigation.py:75 .\apps\core\navigation.py:101
 #: .\templates\clients\list.html:2 .\templates\clients\list.html:5
-#: .\templates\core\about.html:87 .\templates\core\home.html:171
+#: .\templates\core\about.html:87 .\templates\core\home.html:176
 msgid "Mijozlar"
 msgstr "Мижозлар"
 
@@ -1162,7 +1162,6 @@ msgid "oxirgi 30 kun"
 msgstr "охирги 30 кун"
 
 #: .\apps\core\dashboard.py:239
-#| msgid "guruh kodi"
 msgid "Guruh oching"
 msgstr "Гуруҳ очинг"
 
@@ -1173,7 +1172,6 @@ msgstr ""
 "Курс ва саналарни танланг. Имзолар бўш қолса бланка созламасидан олинади."
 
 #: .\apps\core\dashboard.py:247
-#| msgid "Tinglovchilar"
 msgid "Tinglovchilarni qo'shing"
 msgstr "Тингловчиларни қўшинг"
 
@@ -1186,7 +1184,6 @@ msgstr ""
 "олинади."
 
 #: .\apps\core\dashboard.py:255
-#| msgid "jami berilgan"
 msgid "Natijani belgilang"
 msgstr "Натижани белгиланг"
 
@@ -1197,7 +1194,6 @@ msgid ""
 msgstr "Гуруҳнинг \"Ўқиш натижалари\" бўлимида \"имтиҳондан ўтди\" белгисини қўйинг."
 
 #: .\apps\core\dashboard.py:263
-#| msgid "Sertifikat berish"
 msgid "Sertifikat bering"
 msgstr "Сертификат беринг"
 
@@ -1748,14 +1744,14 @@ msgstr "Ҳудудлар"
 msgid "Kontaktlar"
 msgstr "Контактлар"
 
-#: .\apps\core\navigation.py:90 .\templates\core\home.html:56
+#: .\apps\core\navigation.py:90 .\templates\core\home.html:61
 #: .\templates\partials\header.html:47
 #: .\templates\partials\mobile_menu.html:17
 msgid "Barcha xizmatlar"
 msgstr "Барча хизматлар"
 
 #: .\apps\core\navigation.py:92 .\apps\training\views.py:68
-#: .\templates\core\home.html:106 .\templates\training\list.html:63
+#: .\templates\core\home.html:111 .\templates\training\list.html:63
 #: .\templates\training\schedule.html:2 .\templates\training\schedule.html:5
 msgid "Guruhlar jadvali"
 msgstr "Гуруҳлар жадвали"
@@ -2353,7 +2349,7 @@ msgid "narx-kalkulyatori/hisoblash/"
 msgstr "narx-kalkulyatori/hisoblash/"
 
 #: .\apps\leads\views.py:105 .\scripts\build_demo_html.py:241
-#: .\templates\core\home.html:19 .\templates\core\styleguide.html:34
+#: .\templates\core\home.html:18 .\templates\core\styleguide.html:34
 #: .\templates\industries\detail.html:31 .\templates\leads\page.html:2
 #: .\templates\leads\page.html:5 .\templates\partials\footer.html:13
 #: .\templates\partials\header.html:63 .\templates\regions\detail.html:29
@@ -3030,7 +3026,6 @@ msgid "Narx va format"
 msgstr "Нарх ва формат"
 
 #: .\apps\training\admin.py:89
-#| msgid "lavozimi (o'qish paytida)"
 msgid "Lavozimi (boshqa bo'lsa)"
 msgstr "Лавозими (бошқа бўлса)"
 
@@ -3039,7 +3034,6 @@ msgid "Korxona (boshqa bo'lsa)"
 msgstr "Корхона (бошқа бўлса)"
 
 #: .\apps\training\admin.py:112
-#| msgid "Sertifikat egasi"
 msgid "Sertifikatga tushadi"
 msgstr "Сертификатга тушади"
 
@@ -3048,17 +3042,14 @@ msgid "Excel fayl (.xlsx)"
 msgstr "Эхсел файл (.хлсх)"
 
 #: .\apps\training\admin.py:150
-#| msgid "familiya"
 msgid "Familiya"
 msgstr "Фамилия"
 
 #: .\apps\training\admin.py:151
-#| msgid "ism"
 msgid "Ism"
 msgstr "Исм"
 
 #: .\apps\training\admin.py:152
-#| msgid "otasining ismi"
 msgid "Otasining ismi"
 msgstr "Отасининг исми"
 
@@ -3081,17 +3072,14 @@ msgid "Lavozimi"
 msgstr "Лавозими"
 
 #: .\apps\training\admin.py:165
-#| msgid "imtihon bali"
 msgid "Imtihon bali"
 msgstr "Имтиҳон бали"
 
 #: .\apps\training\admin.py:167
-#| msgid "imtihon sanasi"
 msgid "Imtihon sanasi"
 msgstr "Имтиҳон санаси"
 
 #: .\apps\training\admin.py:171
-#| msgid "imtihondan o'tdi"
 msgid "Imtihondan o'tdi"
 msgstr "Имтиҳондан ўтди"
 
@@ -3116,7 +3104,6 @@ msgid "Tinglovchilar"
 msgstr "Тингловчилар"
 
 #: .\apps\training\admin.py:267
-#| msgid "Tinglovchilar"
 msgid "Tinglovchi qo'shish"
 msgstr "Тингловчи қўшиш"
 
@@ -3623,7 +3610,6 @@ msgid "Saytni ochish"
 msgstr "Сайтни очиш"
 
 #: .\templates\admin\index.html:137
-#| msgid "Sertifikat berish"
 msgid "Sertifikat berish: 4 qadam"
 msgstr "Сертификат бериш: 4 қадам"
 
@@ -3672,7 +3658,6 @@ msgid "Qo'shish va yana qo'shish"
 msgstr "Қўшиш ва яна қўшиш"
 
 #: .\templates\admin\training\add_person.html:41
-#| msgid "Bosh sahifaga qaytish"
 msgid "Qo'shish va guruhga qaytish"
 msgstr "Қўшиш ва гуруҳга қайтиш"
 
@@ -3700,7 +3685,7 @@ msgstr ""
 
 #: .\templates\admin\training\import.html:13
 #: .\templates\certificates\verify.html:21
-#: .\templates\partials\mobile_bar.html:5
+#: .\templates\partials\mobile_bar.html:9
 msgid "Tekshirish"
 msgstr "Текшириш"
 
@@ -3987,7 +3972,7 @@ msgstr "Биз билан ишлайдиган корхоналар"
 msgid "Mijozlar ro'yxati tez orada qo'shiladi."
 msgstr "Мижозлар рўйхати тез орада қўшилади."
 
-#: .\templates\clients\list.html:40 .\templates\core\home.html:135
+#: .\templates\clients\list.html:40 .\templates\core\home.html:140
 msgid "Barcha sohalar"
 msgstr "Барча соҳалар"
 
@@ -4066,7 +4051,7 @@ msgstr "Манзил"
 msgid "Faoliyat yo'nalishlari"
 msgstr "Фаолият ёъналишлари"
 
-#: .\templates\core\about.html:34 .\templates\core\home.html:45
+#: .\templates\core\about.html:34 .\templates\core\home.html:50
 msgid "Raqamlarda"
 msgstr "Рақамларда"
 
@@ -4119,11 +4104,11 @@ msgstr "Иш вақти"
 msgid "Ofis joylashuvi xaritada"
 msgstr "Офис жойлашуви харитада"
 
-#: .\templates\core\contacts.html:63 .\templates\core\home.html:182
+#: .\templates\core\contacts.html:63 .\templates\core\home.html:187
 msgid "Barcha savollar"
 msgstr "Барча саволлар"
 
-#: .\templates\core\home.html:22 .\templates\leads\page.html:32
+#: .\templates\core\home.html:21 .\templates\leads\page.html:32
 #: .\templates\partials\footer.html:10
 msgid "Narxni oldindan hisoblash"
 msgstr "Нархни олдиндан ҳисоблаш"
@@ -4139,11 +4124,16 @@ msgstr[1] "%(n)s та рухсат ҳужжати"
 msgid "Davlat reyestrida tekshiriladi"
 msgstr "Давлат реестрида текширилади"
 
-#: .\templates\core\home.html:63
+#: .\templates\core\home.html:40
+#| msgid "nimalar tekshiriladi"
+msgid "QR bilan tekshiriladi"
+msgstr "QR билан текширилади"
+
+#: .\templates\core\home.html:68
 msgid "Shuningdek:"
 msgstr "Шунингдек:"
 
-#: .\templates\core\home.html:74 .\templates\legislation\detail.html:44
+#: .\templates\core\home.html:79 .\templates\legislation\detail.html:44
 msgid "Barcha hujjatlar"
 msgstr "Барча ҳужжатлар"
 
@@ -4554,7 +4544,7 @@ msgstr "Расмий манбалар"
 msgid "Xodimlar, loyihalar va hisobotlar bo'limi tez orada ishga tushadi."
 msgstr "Ходимлар, лойиҳалар ва ҳисоботлар бўлими тез орада ишга тушади."
 
-#: .\templates\partials\footer.html:7 .\templates\partials\mobile_bar.html:6
+#: .\templates\partials\footer.html:7 .\templates\partials\mobile_bar.html:12
 msgid "Ariza"
 msgstr "Ариза"
 
@@ -4598,11 +4588,11 @@ msgstr "Қўнғироқ қилиш"
 msgid "Menyu"
 msgstr "Меню"
 
-#: .\templates\partials\mobile_bar.html:3
+#: .\templates\partials\mobile_bar.html:4
 msgid "Tezkor amallar"
 msgstr "Тезкор амаллар"
 
-#: .\templates\partials\mobile_bar.html:4
+#: .\templates\partials\mobile_bar.html:6
 msgid "Qo‘ng‘iroq"
 msgstr "Қўнғироқ"
 

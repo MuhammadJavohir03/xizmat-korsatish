@@ -1,6 +1,6 @@
 {% load i18n ui %}
 {# Yuqori ingichka panel: faqat katta ekranda. #}
-<div class="hidden lg:block bg-ink text-white/75 text-xs">
+<div class="hidden lg:block bg-deep text-white/75 text-xs">
   <div class="container-page flex h-9 items-center justify-between gap-6">
     <p class="flex items-center gap-2">{% if company.accreditation %}{% icon "badge-check" "size-4 text-accent-bright" %}<span>{{ company.accreditation }}</span>{% endif %}</p>
     <div class="flex items-center gap-6">
@@ -13,7 +13,7 @@
 {% comment %}Mobil menyu header'dan tashqarida: header'dagi backdrop-blur "fixed" panelni o'z ichiga qamab qo'yadi.
 O'ram "contents": sahifa joylashuviga ta'sir qilmaydi, sticky header body bo'yicha ishlaydi.{% endcomment %}
 <div class="contents" x-data="mobileMenu" @keydown.escape.window="close">
-<header class="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/80" x-ref="header">
+<header class="site-header" x-ref="header">
   <div class="container-page flex h-16 items-center gap-4 lg:h-[4.5rem]">
     {% include "partials/logo.html" %}
 
@@ -23,16 +23,16 @@ O'ram "contents": sahifa joylashuviga ta'sir qilmaydi, sticky header body bo'yic
         {% for item in main_menu %}
           {% if item.children %}
             <li class="relative" x-data="disclosure" @click.outside="close" @keydown.escape="closeAndFocus">
-              <button type="button" x-ref="button" class="flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-ink/80 hover:bg-ink/5 hover:text-ink" @click="toggle" :aria-expanded="open" aria-haspopup="true">
+              <button type="button" x-ref="button" class="nav-link flex items-center gap-1 whitespace-nowrap" @click="toggle" :aria-expanded="open" aria-haspopup="true">
                 {{ item.label }}{% icon "chevron-down" "size-4 transition-transform" %}
               </button>
-              <div x-show="open" x-cloak x-transition.opacity.duration.150ms class="absolute left-0 top-full mt-2 w-[22rem] rounded-lg border border-line bg-surface py-2 shadow-pop">
+              <div x-show="open" x-cloak x-transition.opacity.duration.150ms class="absolute left-0 top-full mt-3 w-[22rem] rounded-lg border border-line-soft bg-surface/95 py-2 shadow-pop backdrop-blur-xl">
                 {% if item.hint %}<p class="border-b border-line-soft px-4 pt-1 pb-2.5 text-[11px] font-semibold tracking-wider text-muted uppercase">{{ item.hint }}</p>{% endif %}
                 <ul class="p-1.5">
                   {% for child in item.children %}
                     <li>
                       <a href="{{ child.url }}" class="flex items-center gap-3 rounded-md px-2.5 py-2 hover:bg-paper{% if request.path == child.url %} bg-paper{% endif %}"{% if request.path == child.url %} aria-current="page"{% endif %}>
-                        {% if child.icon %}<span class="grid size-8 shrink-0 place-items-center rounded-md bg-accent-soft text-accent">{% icon child.icon "size-4" %}</span>{% endif %}
+                        {% if child.icon %}<span class="icon-tile size-9">{% icon child.icon "size-4" %}</span>{% endif %}
                         <span class="min-w-0">
                           <span class="block text-sm font-semibold text-ink">{{ child.label }}</span>
                           {% if child.hint %}<span class="block truncate text-xs text-muted">{{ child.hint }}</span>{% endif %}
@@ -49,7 +49,7 @@ O'ram "contents": sahifa joylashuviga ta'sir qilmaydi, sticky header body bo'yic
               </div>
             </li>
           {% else %}
-            <li><a href="{{ item.url }}" class="block whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-ink/80 hover:bg-ink/5 hover:text-ink{% if request.path == item.url %} text-ink{% endif %}"{% if request.path == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+            <li><a href="{{ item.url }}" class="nav-link block whitespace-nowrap"{% if request.path == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
           {% endif %}
         {% endfor %}
       </ul>

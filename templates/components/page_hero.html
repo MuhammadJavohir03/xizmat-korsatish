@@ -1,12 +1,12 @@
 {% load ui %}{# Ichki sahifa sarlavhasi: with title lead breadcrumbs illustration image #}
-<section class="relative overflow-hidden border-b border-line">
-  <div class="bg-grid pointer-events-none absolute inset-0 mask-fade-b" aria-hidden="true"></div>
-  <div class="container-page relative grid gap-8 py-10 sm:py-14 {% if illustration %}lg:grid-cols-[1.3fr_1fr] lg:items-center{% endif %}">
-    <div>
-      {% include "components/breadcrumb.html" with items=breadcrumbs %}
+<section class="page-hero">
+  <div class="container-page relative grid gap-8 pt-10 pb-16 sm:pt-14 sm:pb-20 {% if illustration %}lg:grid-cols-[1.3fr_1fr] lg:items-center{% endif %}">
+    <div class="reveal">
+      {% include "components/breadcrumb.html" with items=breadcrumbs dark=True %}
       <h1 class="mt-5 text-4xl sm:text-5xl">{{ title }}</h1>
-      {% if lead %}<p class="mt-5 max-w-2xl text-lg leading-8 text-muted">{{ lead }}</p>{% endif %}
+      {% if lead %}<p class="mt-5 max-w-2xl text-lg leading-8 text-white/75">{{ lead }}</p>{% endif %}
     </div>
-    {% if illustration %}<div class="hidden lg:block">{% illustration illustration image=image cls="w-full h-auto" eager=True %}</div>{% endif %}
+    {% if illustration %}<div class="hidden lg:block"><div class="frame-glass float-slow overflow-hidden"><div class="media-soft overflow-hidden rounded-lg">{% illustration illustration image=image cls="w-full h-auto" eager=True %}</div></div></div>{% endif %}
   </div>
+  <svg class="pointer-events-none absolute inset-x-0 -bottom-px h-8 w-full text-paper sm:h-12" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48h1440V0C1200 34 960 48 720 48S240 34 0 0z" fill="currentColor"/></svg>
 </section>

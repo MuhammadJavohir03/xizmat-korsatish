@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 21:33+0500\n"
+"POT-Creation-Date: 2026-12-25 21:45+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -725,8 +725,8 @@ msgstr ""
 #: .\apps\certificates\views.py:185 .\apps\core\models.py:174
 #: .\apps\core\navigation.py:102 .\templates\404.html:13
 #: .\templates\certificates\verify.html:2
-#: .\templates\certificates\verify.html:5 .\templates\core\home.html:20
-#: .\templates\core\home.html:125 .\templates\core\styleguide.html:36
+#: .\templates\certificates\verify.html:5 .\templates\core\home.html:19
+#: .\templates\core\home.html:130 .\templates\core\styleguide.html:36
 #: .\templates\partials\header.html:62
 #: .\templates\partials\mobile_menu.html:27 .\templates\training\list.html:80
 msgid "Sertifikatni tekshirish"
@@ -735,7 +735,7 @@ msgstr "Проверить сертификат"
 #: .\apps\clients\apps.py:8 .\apps\clients\views.py:14
 #: .\apps\core\navigation.py:75 .\apps\core\navigation.py:101
 #: .\templates\clients\list.html:2 .\templates\clients\list.html:5
-#: .\templates\core\about.html:87 .\templates\core\home.html:171
+#: .\templates\core\about.html:87 .\templates\core\home.html:176
 msgid "Mijozlar"
 msgstr "Клиенты"
 
@@ -1743,14 +1743,14 @@ msgstr "Регионы"
 msgid "Kontaktlar"
 msgstr "Контакты"
 
-#: .\apps\core\navigation.py:90 .\templates\core\home.html:56
+#: .\apps\core\navigation.py:90 .\templates\core\home.html:61
 #: .\templates\partials\header.html:47
 #: .\templates\partials\mobile_menu.html:17
 msgid "Barcha xizmatlar"
 msgstr "Все услуги"
 
 #: .\apps\core\navigation.py:92 .\apps\training\views.py:68
-#: .\templates\core\home.html:106 .\templates\training\list.html:63
+#: .\templates\core\home.html:111 .\templates\training\list.html:63
 #: .\templates\training\schedule.html:2 .\templates\training\schedule.html:5
 msgid "Guruhlar jadvali"
 msgstr "Расписание групп"
@@ -2353,7 +2353,7 @@ msgid "narx-kalkulyatori/hisoblash/"
 msgstr "kalkulyator/raschet/"
 
 #: .\apps\leads\views.py:105 .\scripts\build_demo_html.py:241
-#: .\templates\core\home.html:19 .\templates\core\styleguide.html:34
+#: .\templates\core\home.html:18 .\templates\core\styleguide.html:34
 #: .\templates\industries\detail.html:31 .\templates\leads\page.html:2
 #: .\templates\leads\page.html:5 .\templates\partials\footer.html:13
 #: .\templates\partials\header.html:63 .\templates\regions\detail.html:29
@@ -3697,7 +3697,7 @@ msgstr ""
 
 #: .\templates\admin\training\import.html:13
 #: .\templates\certificates\verify.html:21
-#: .\templates\partials\mobile_bar.html:5
+#: .\templates\partials\mobile_bar.html:9
 msgid "Tekshirish"
 msgstr "Проверка"
 
@@ -3991,7 +3991,7 @@ msgstr "Предприятия, которые работают с нами"
 msgid "Mijozlar ro'yxati tez orada qo'shiladi."
 msgstr "Список клиентов скоро появится."
 
-#: .\templates\clients\list.html:40 .\templates\core\home.html:135
+#: .\templates\clients\list.html:40 .\templates\core\home.html:140
 msgid "Barcha sohalar"
 msgstr "Все отрасли"
 
@@ -4071,7 +4071,7 @@ msgstr "Адрес"
 msgid "Faoliyat yo'nalishlari"
 msgstr "Направления деятельности"
 
-#: .\templates\core\about.html:34 .\templates\core\home.html:45
+#: .\templates\core\about.html:34 .\templates\core\home.html:50
 msgid "Raqamlarda"
 msgstr "В цифрах"
 
@@ -4124,11 +4124,11 @@ msgstr "Часы работы"
 msgid "Ofis joylashuvi xaritada"
 msgstr "Расположение офиса на карте"
 
-#: .\templates\core\contacts.html:63 .\templates\core\home.html:182
+#: .\templates\core\contacts.html:63 .\templates\core\home.html:187
 msgid "Barcha savollar"
 msgstr "Все вопросы"
 
-#: .\templates\core\home.html:22 .\templates\leads\page.html:32
+#: .\templates\core\home.html:21 .\templates\leads\page.html:32
 #: .\templates\partials\footer.html:10
 msgid "Narxni oldindan hisoblash"
 msgstr "Рассчитать стоимость заранее"
@@ -4145,11 +4145,15 @@ msgstr[2] "%(n)s разрешительных документов"
 msgid "Davlat reyestrida tekshiriladi"
 msgstr "Проверяется в госреестре"
 
-#: .\templates\core\home.html:63
+#: .\templates\core\home.html:40
+msgid "QR bilan tekshiriladi"
+msgstr "Проверяется по QR"
+
+#: .\templates\core\home.html:68
 msgid "Shuningdek:"
 msgstr "Также:"
 
-#: .\templates\core\home.html:74 .\templates\legislation\detail.html:44
+#: .\templates\core\home.html:79 .\templates\legislation\detail.html:44
 msgid "Barcha hujjatlar"
 msgstr "Все документы"
 
@@ -4561,7 +4565,7 @@ msgstr "Официальные источники"
 msgid "Xodimlar, loyihalar va hisobotlar bo'limi tez orada ishga tushadi."
 msgstr "Раздел сотрудников, проектов и отчётов скоро заработает."
 
-#: .\templates\partials\footer.html:7 .\templates\partials\mobile_bar.html:6
+#: .\templates\partials\footer.html:7 .\templates\partials\mobile_bar.html:12
 msgid "Ariza"
 msgstr "Заявка"
 
@@ -4605,11 +4609,11 @@ msgstr "Позвонить"
 msgid "Menyu"
 msgstr "Меню"
 
-#: .\templates\partials\mobile_bar.html:3
+#: .\templates\partials\mobile_bar.html:4
 msgid "Tezkor amallar"
 msgstr "Быстрые действия"
 
-#: .\templates\partials\mobile_bar.html:4
+#: .\templates\partials\mobile_bar.html:6
 msgid "Qo‘ng‘iroq"
 msgstr "Звонок"
 

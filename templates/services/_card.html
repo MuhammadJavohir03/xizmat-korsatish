@@ -1,6 +1,6 @@
 {% load i18n ui %}{# Asosiy yo'nalish kartochkasi: with service number #}
 <article class="card-link group relative flex flex-col overflow-hidden">
-  <div class="border-b border-line bg-paper">{% illustration service.illustration|default:"gauge-dial" image=service.image alt="" cls="h-auto w-full" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" %}</div>
+  <div class="media-soft overflow-hidden border-b border-line-soft">{% illustration service.illustration|default:"gauge-dial" image=service.image alt="" cls="h-auto w-full" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" %}</div>
   <div class="flex flex-1 flex-col p-6">
     {% if number %}<p class="readout text-sm text-accent">{{ number|stringformat:"02d" }}</p>{% endif %}
     <h3 class="mt-2 text-xl"><a href="{{ service.get_absolute_url }}" class="after:absolute after:inset-0">{{ service.menu_title }}</a></h3>
