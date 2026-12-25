@@ -57,6 +57,16 @@ class Chat(TimeStampedModel):
         verbose_name_plural = _("Telegram obunachilar")
         ordering = ["-last_seen", "-pk"]
 
+    def taken_organizations(self, organizations):
+        """Boshqa shaxsiy chatga bog'langan korxonalar: bitta korxonaga faqat bitta obunachi."""
+        from apps.registry.models import Organization
+
+        others = Chat.objects.filter(kind=Chat.Kind.PRIVATE).exclude(pk=self.pk)
+        taken = Organization.objects.filter(
+            pk__in=[org.pk for org in organizations], telegram_chats__in=others
+        )
+        return taken.distinct()
+
     def __str__(self):
         name = self.title or (f"@{self.username}" if self.username else str(self.chat_id))
         return f"{name} ({self.phone})" if self.phone else name

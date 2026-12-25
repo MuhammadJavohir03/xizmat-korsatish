@@ -272,6 +272,41 @@ def test_admin_link_notifies_user(admin_client, tg, organization):
     assert "bog'landingiz" in tg.sent(USER_ID)[0]["text"]
 
 
+def test_one_subscriber_per_organization(client, tg, organization):
+    organization.phone = "+998901234567"
+    organization.save()
+    first = Chat.objects.create(chat_id=555, title="Birinchi")
+    first.organizations.add(organization)
+    post_update(client, contact("+998901234567"))
+    chat = Chat.objects.get(chat_id=USER_ID)
+    assert not chat.organizations.exists()
+    assert "boshqa raqam allaqachon" in tg.sent(USER_ID)[0]["text"]
+    assert "boshqa obunachi bor" in tg.sent(ADMIN_GROUP)[0]["text"]
+
+
+def test_admin_refuses_second_subscriber(admin_client, tg, organization):
+    Chat.objects.create(chat_id=555, title="Birinchi").organizations.add(organization)
+    chat = Chat.objects.create(chat_id=USER_ID, title="Aziz")
+    response = admin_client.post(
+        reverse("admin:bot_chat_change", args=[chat.pk]),
+        {"organizations": [organization.pk], "language": "uz", "is_active": "on"},
+    )
+    assert response.status_code == 200
+    assert "faqat bitta obunachi" in response.content.decode()
+    assert not chat.organizations.exists()
+    assert tg.sent() == []
+
+
+def test_admin_resave_own_organization_ok(admin_client, tg, organization):
+    chat = Chat.objects.create(chat_id=USER_ID, title="Aziz")
+    chat.organizations.add(organization)
+    response = admin_client.post(
+        reverse("admin:bot_chat_change", args=[chat.pk]),
+        {"organizations": [organization.pk], "language": "ru", "is_active": "on"},
+    )
+    assert response.status_code == 302
+
+
 # --- xodimlar ----------------------------------------------------------------------------------
 
 

@@ -1,3 +1,4 @@
+from django import forms
 from django.contrib import admin, messages
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -10,8 +11,31 @@ from . import handlers
 from .models import Chat, Reminder, ReminderLog
 
 
+class ChatForm(forms.ModelForm):
+    class Meta:
+        model = Chat
+        fields = ["organizations", "language", "is_staff", "is_active"]
+
+    def clean_organizations(self):
+        organizations = self.cleaned_data.get("organizations")
+        if not organizations or self.instance.kind != Chat.Kind.PRIVATE:
+            return organizations
+        taken = self.instance.taken_organizations(organizations)
+        if taken:
+            names = ", ".join(org.name for org in taken)
+            raise forms.ValidationError(
+                _(
+                    "Bitta korxonaga faqat bitta obunachi bog'lanadi. Bu korxonada boshqa obunachi "
+                    "bor: %(names)s. Avval o'sha obunachidan korxonani olib tashlang."
+                ),
+                params={"names": names},
+            )
+        return organizations
+
+
 @admin.register(Chat)
 class ChatAdmin(ModelAdmin):
+    form = ChatForm
     list_display = [
         "__str__",
         "phone_display",
@@ -45,6 +69,16 @@ class ChatAdmin(ModelAdmin):
         "created_at",
     ]
     readonly_fields = ["title", "username", "phone", "kind", "chat_id", "last_seen", "created_at"]
+
+    def get_form(self, request, obj=None, **kwargs):
+        form = super().get_form(request, obj, **kwargs)
+        field = form.base_fields.get("organizations")
+        if field is not None:
+            field.help_text = _(
+                "Bitta korxonaga faqat bitta obunachi. Obunachi korxonaning barcha sertifikatlari va "
+                "tekshiruvlarini ko'radi va eslatma oladi: faqat korxonaning mas'ul xodimini bog'lang."
+            )
+        return form
 
     def has_add_permission(self, request):
         return False  # chat faqat foydalanuvchi botga yozganda paydo bo'ladi

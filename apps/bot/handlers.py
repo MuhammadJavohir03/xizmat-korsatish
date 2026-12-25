@@ -382,9 +382,12 @@ def on_contact(chat: Chat, message: dict) -> None:
     phone = normalize_phone(raw) or ("+" + "".join(c for c in raw if c.isdigit()))[:16]
     chat.phone = phone
     chat.save(update_fields=["phone", "updated_at"])
-    organizations = organizations_by_phone(phone)
-    if organizations:
-        chat.organizations.add(*organizations)
+    found = organizations_by_phone(phone)
+    taken = set(chat.taken_organizations(found).values_list("pk", flat=True))
+    busy = [org for org in found if org.pk in taken]
+    free = [org for org in found if org.pk not in taken]
+    if free:
+        chat.organizations.add(*free)
     linked = list(chat.organizations.all())
     if linked:
         names = "\n".join(f"• {escape(org.name)}" for org in linked)
@@ -396,6 +399,15 @@ def on_contact(chat: Chat, message: dict) -> None:
                 "keladi. Hozirgi muddatlar: {command}"
             ).format(names=names, command="/muddatlar"),
         )
+    elif busy:
+        reply(
+            chat,
+            _(
+                "Rahmat, raqamingiz qabul qilindi. Bu korxona nomidan botga boshqa raqam allaqachon "
+                "obuna bo'lgan (bitta korxonaga bitta raqam). Mutaxassisimiz tekshirib, shu yerga "
+                "xabar beradi."
+            ),
+        )
     else:
         reply(
             chat,
@@ -404,14 +416,14 @@ def on_contact(chat: Chat, message: dict) -> None:
                 "Mutaxassisimiz tekshirib, sizni korxonangizga bog'laydi va shu yerga xabar beramiz."
             ),
         )
-    notify_staff_new_subscriber(chat, linked)
+    notify_staff_new_subscriber(chat, linked, busy)
 
 
 def admin_change_url(chat: Chat) -> str:
     return site_url(reverse("admin:bot_chat_change", args=[chat.pk]))
 
 
-def notify_staff_new_subscriber(chat: Chat, organizations) -> None:
+def notify_staff_new_subscriber(chat: Chat, organizations, busy=()) -> None:
     with translation.override("uz"):
         who = escape(chat.title or "")
         if chat.username:
@@ -422,6 +434,11 @@ def notify_staff_new_subscriber(chat: Chat, organizations) -> None:
         text = _("📱 Botga yangi obunachi: {who}\nTelefon: {phone}\nKorxona: {orgs}\n{url}").format(
             who=who, phone=format_phone(chat.phone), orgs=orgs, url=admin_change_url(chat)
         )
+        if busy:
+            text += "\n" + _(
+                "⚠️ Bog'lanmadi, boshqa obunachi bor: {orgs}. Kerak bo'lsa eskisini uzib, "
+                "bunisini bog'lang."
+            ).format(orgs=", ".join(escape(o.name) for o in busy))
     for chat_id in api.staff_chat_ids():
         if chat_id != chat.chat_id:
             api.send(chat_id, text)
