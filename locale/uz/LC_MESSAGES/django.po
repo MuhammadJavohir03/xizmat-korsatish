@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 02:13+0500\n"
+"POT-Creation-Date: 2026-12-26 02:29+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -235,10 +235,11 @@ msgid "o'tib ketgan"
 msgstr ""
 
 #: .\apps\bot\admin_views.py:34 .\apps\core\admin_menu.py:133
+#: .\templates\admin\index.html:114
 msgid "Bot holati"
 msgstr ""
 
-#: .\apps\bot\admin_views.py:50 .\apps\bot\status.py:59
+#: .\apps\bot\admin_views.py:50 .\apps\bot\health.py:58 .\apps\bot\status.py:97
 msgid "TELEGRAM_CHAT_ID (xodimlar guruhi) bo'sh yoki noto'g'ri."
 msgstr ""
 
@@ -540,6 +541,32 @@ msgid ""
 "Bot obunachilari: {subscribers} (korxonaga bog'lanmagan: {unlinked})"
 msgstr ""
 
+#: .\apps\bot\health.py:47 .\apps\bot\status.py:94
+msgid "Serverdagi .env faylida TELEGRAM_BOT_TOKEN bo'sh."
+msgstr ""
+
+#: .\apps\bot\health.py:65
+#, python-format
+msgid ""
+"Bot xodimlar guruhini topa olmayapti (%(error)s). Guruh supergroup'ga "
+"aylangan bo'lsa ID o'zgaradi: guruhda /id yozib, yangi ID'ni .env'dagi "
+"TELEGRAM_CHAT_ID'ga yozing yoki botni guruhga qayta qo'shing."
+msgstr ""
+
+#: .\apps\bot\health.py:110
+#, python-format
+msgid "✅ Bot qayta ishlayapti (%(time)s dan beri uzilgan edi)."
+msgstr ""
+
+#: .\apps\bot\health.py:115
+#, python-format
+msgid "Shu orada kelgan %(count)s ta ariza yuqorida qayta yuborildi."
+msgstr ""
+
+#: .\apps\bot\health.py:127 .\templates\admin\index.html:110
+msgid "Telegram bot ishlamayapti"
+msgstr ""
+
 #: .\apps\bot\models.py:19
 msgid "Shaxsiy"
 msgstr ""
@@ -727,14 +754,25 @@ msgstr ""
 msgid "(botda obunachi yo'q, qo'ng'iroq qiling)"
 msgstr ""
 
-#: .\apps\bot\status.py:26
+#: .\apps\bot\status.py:44
+msgid ""
+"cPanel → Setup Python App → Environment variables (.env'dagi qiymat "
+"ishlatilmaydi)"
+msgstr ""
+
+#: .\apps\bot\status.py:47
+#, python-format
+msgid ".env fayli: %(path)s"
+msgstr ""
+
+#: .\apps\bot\status.py:59
 msgid ""
 "Token noto'g'ri yoki BotFather'da bekor qilingan (Revoke). BotFather → bot → "
 "API Token'dagi hozirgi tokenni serverdagi .env faylidagi "
 "TELEGRAM_BOT_TOKEN'ga yozing va ilovani qayta ishga tushiring."
 msgstr ""
 
-#: .\apps\bot\status.py:32
+#: .\apps\bot\status.py:65
 #, python-format
 msgid ""
 "Server api.telegram.org'ga ulana olmayapti (%(error)s). Hosting tashqi "
@@ -742,37 +780,40 @@ msgid ""
 "qiling."
 msgstr ""
 
-#: .\apps\bot\status.py:35
+#: .\apps\bot\status.py:68
 #, python-format
 msgid "Telegram xato qaytardi: %(status)s %(error)s"
 msgstr ""
 
-#: .\apps\bot\status.py:56
-msgid "Serverdagi .env faylida TELEGRAM_BOT_TOKEN bo'sh."
-msgstr ""
-
-#: .\apps\bot\status.py:79
+#: .\apps\bot\status.py:117
 msgid ""
 "Webhook ulanmagan: Telegram xabarlarni saytga yubormaydi. \"Webhook'ni qayta "
 "ulash\" tugmasini bosing."
 msgstr ""
 
-#: .\apps\bot\status.py:84
+#: .\apps\bot\status.py:122
 msgid ""
 "Webhook boshqa manzilga ulangan. \"Webhook'ni qayta ulash\" tugmasini bosing."
 msgstr ""
 
-#: .\apps\bot\status.py:89
+#: .\apps\bot\status.py:127
 #, python-format
 msgid "Telegram saytga xabar yetkaza olmayapti: %(error)s"
 msgstr ""
 
-#: .\apps\bot\status.py:94
+#: .\apps\bot\status.py:132
 #, python-format
 msgid "Telegram'da %(count)s ta yetkazilmagan xabar navbatda turibdi."
 msgstr ""
 
-#: .\apps\bot\status.py:102
+#: .\apps\bot\status.py:139
+#, python-format
+msgid ""
+"Oxirgi 3 kunda %(count)s ta ariza guruhga yetib bormagan; bot tiklangach "
+"o'zi qayta yuboriladi."
+msgstr ""
+
+#: .\apps\bot\status.py:150
 #, python-format
 msgid "Oxirgi yuborish muvaffaqiyatsiz: %(status)s %(error)s"
 msgstr ""
@@ -911,7 +952,7 @@ msgstr ""
 
 #: .\apps\certificates\apps.py:8 .\apps\core\dashboard.py:30
 #: .\templates\admin\certificates\certificate.html:22
-#: .\templates\admin\index.html:114
+#: .\templates\admin\index.html:123
 msgid "Sertifikatlar"
 msgstr ""
 
@@ -1380,7 +1421,7 @@ msgstr ""
 msgid "Jarimalar jadvalida so'mdagi miqdor shu qiymatdan hisoblanadi."
 msgstr ""
 
-#: .\apps\core\admin.py:61 .\templates\admin\index.html:116
+#: .\apps\core\admin.py:61 .\templates\admin\index.html:125
 msgid "Statistika"
 msgstr ""
 
@@ -1549,7 +1590,7 @@ msgid "Kundalik ish"
 msgstr ""
 
 #: .\apps\core\dashboard.py:24 .\apps\leads\apps.py:8
-#: .\templates\admin\index.html:115
+#: .\templates\admin\index.html:124
 msgid "Arizalar"
 msgstr ""
 
@@ -1692,7 +1733,7 @@ msgstr ""
 msgid "Xodimlar uchun login, parol va huquqlar."
 msgstr ""
 
-#: .\apps\core\dashboard.py:166 .\templates\admin\index.html:163
+#: .\apps\core\dashboard.py:166 .\templates\admin\index.html:172
 msgid "Yangi arizalar"
 msgstr ""
 
@@ -4010,7 +4051,7 @@ msgstr ""
 msgid "O'qituvchilar korxonangizga chiqib, ish joyida o'qitadi."
 msgstr ""
 
-#: .\config\settings\base.py:259 .\config\settings\base.py:261
+#: .\config\settings\base.py:278 .\config\settings\base.py:280
 msgid "Boshqaruv paneli"
 msgstr ""
 
@@ -4115,54 +4156,94 @@ msgid "BotFather → API Token'dagi token bilan solishtiring."
 msgstr ""
 
 #: .\templates\admin\bot\status.html:41
+msgid "Token qayerdan olinyapti"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:42
 msgid "Telegram javobi (getMe)"
 msgstr ""
 
-#: .\templates\admin\bot\status.html:43
+#: .\templates\admin\bot\status.html:44
 msgid "Xodimlar guruhi (TELEGRAM_CHAT_ID)"
 msgstr ""
 
-#: .\templates\admin\bot\status.html:49
+#: .\templates\admin\bot\status.html:50
 msgid "Webhook (Telegram → sayt)"
 msgstr ""
 
-#: .\templates\admin\bot\status.html:51
+#: .\templates\admin\bot\status.html:52
 msgid "Kerakli manzil"
 msgstr ""
 
-#: .\templates\admin\bot\status.html:52
+#: .\templates\admin\bot\status.html:53
 msgid "Telegram'dagi manzil"
 msgstr ""
 
-#: .\templates\admin\bot\status.html:53
+#: .\templates\admin\bot\status.html:54
 msgid "Navbatdagi xabarlar"
 msgstr ""
 
-#: .\templates\admin\bot\status.html:54
+#: .\templates\admin\bot\status.html:55
 msgid "Oxirgi yetkazish xatosi"
 msgstr ""
 
-#: .\templates\admin\bot\status.html:60
+#: .\templates\admin\bot\status.html:61
 msgid "Xabar yuborish (sayt → Telegram)"
 msgstr ""
 
-#: .\templates\admin\bot\status.html:62
+#: .\templates\admin\bot\status.html:63
 msgid "Oxirgi muvaffaqiyatli yuborish"
 msgstr ""
 
-#: .\templates\admin\bot\status.html:64
+#: .\templates\admin\bot\status.html:65
 msgid "Oxirgi xato"
 msgstr ""
 
-#: .\templates\admin\bot\status.html:71
-msgid "Qayta tekshirish"
+#: .\templates\admin\bot\status.html:72
+msgid "Server"
 msgstr ""
 
 #: .\templates\admin\bot\status.html:74
-msgid "Guruhga sinov xabari"
+msgid "Ishlayotgan kod versiyasi"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:75
+msgid "GitHub'dagi oxirgi commit bilan bir xil bo'lishi kerak."
+msgstr ""
+
+#: .\templates\admin\bot\status.html:76
+msgid "Avtomatik tekshiruv (har 15 daqiqada)"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:76
+msgid "joyida"
 msgstr ""
 
 #: .\templates\admin\bot\status.html:77
+msgid ""
+"Bot buzilsa o'zi tuzatishga urinadi, bo'lmasa admin tepasida qizil belgi "
+"chiqadi."
+msgstr ""
+
+#: .\templates\admin\bot\status.html:78
+msgid "Ilova qayta ishga tushgan"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:79
+msgid ""
+".env o'zgargandan keyingi vaqt bo'lishi kerak, aks holda yangi qiymat hali "
+"o'qilmagan."
+msgstr ""
+
+#: .\templates\admin\bot\status.html:84
+msgid "Qayta tekshirish"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:87
+msgid "Guruhga sinov xabari"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:90
 msgid "Webhook'ni qayta ulash"
 msgstr ""
 
@@ -4341,50 +4422,60 @@ msgstr ""
 msgid "Django site admin"
 msgstr ""
 
-#: .\templates\admin\index.html:110
+#: .\templates\admin\index.html:111
+#, python-format
+msgid "%(time)s dan beri"
+msgstr ""
+
+#: .\templates\admin\index.html:113
+msgid ""
+"Arizalar saytda saqlanadi; bot tiklangach guruhga o'zi qayta yuboriladi."
+msgstr ""
+
+#: .\templates\admin\index.html:119
 #, python-format
 msgid "Xush kelibsiz, %(name)s!"
 msgstr ""
 
-#: .\templates\admin\index.html:111
+#: .\templates\admin\index.html:120
 msgid ""
 "Kerakli bo'limni pastdagi kartochkalardan tanlang. Barcha bo'limlar chap "
 "menyuda ham bor."
 msgstr ""
 
-#: .\templates\admin\index.html:117
+#: .\templates\admin\index.html:126
 msgid "Saytni ochish"
 msgstr ""
 
-#: .\templates\admin\index.html:139
+#: .\templates\admin\index.html:148
 msgid "Sertifikat berish: 4 qadam"
 msgstr ""
 
-#: .\templates\admin\index.html:140
+#: .\templates\admin\index.html:149
 msgid ""
 "Ma'lumot bir marta kiritiladi: xodimning korxonasi va lavozimi sertifikatga "
 "o'zi tushadi."
 msgstr ""
 
-#: .\templates\admin\index.html:175
+#: .\templates\admin\index.html:184
 msgid "Oxirgi arizalar"
 msgstr ""
 
-#: .\templates\admin\index.html:176 .\templates\admin\index.html:196
+#: .\templates\admin\index.html:185 .\templates\admin\index.html:205
 #: .\templates\blog\list.html:12 .\templates\legislation\list.html:22
 #: .\templates\legislation\list.html:31 .\templates\legislation\list.html:40
 msgid "Hammasi"
 msgstr ""
 
-#: .\templates\admin\index.html:187
+#: .\templates\admin\index.html:196
 msgid "Hozircha ariza yo'q."
 msgstr ""
 
-#: .\templates\admin\index.html:195
+#: .\templates\admin\index.html:204
 msgid "Oxirgi berilgan sertifikatlar"
 msgstr ""
 
-#: .\templates\admin\index.html:207
+#: .\templates\admin\index.html:216
 msgid "Hozircha sertifikat berilmagan."
 msgstr ""
 

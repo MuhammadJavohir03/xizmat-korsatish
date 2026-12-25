@@ -6,12 +6,45 @@ webhook boshqa manzilda yoki Telegram saytga yetolmayapti.
 """
 
 import datetime as dt
+from pathlib import Path
 
+from django.conf import settings
 from django.core.cache import cache
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
-from . import api, setup
+from . import api, health, setup
+
+# Taxminan ilova ishga tushgan vaqt (modul birinchi so'rovda yuklanadi): restart bo'lganini ko'rish uchun.
+STARTED_AT = timezone.now()
+
+
+def running_commit() -> str:
+    """Serverda ishlayotgan kod versiyasi (.git'dan, git buyrug'isiz)."""
+    git = Path(settings.BASE_DIR) / ".git"
+    try:
+        head = (git / "HEAD").read_text().strip()
+        if head.startswith("ref: "):
+            ref = head[5:]
+            path = git / ref
+            if path.exists():
+                return path.read_text().strip()[:7]
+            for line in (git / "packed-refs").read_text().splitlines():
+                if line.endswith(" " + ref):
+                    return line[:7]
+            return ""
+        return head[:7]
+    except OSError:
+        return ""
+
+
+def token_source() -> str:
+    if getattr(settings, "TELEGRAM_TOKEN_FROM_PROCESS_ENV", False):
+        return _(
+            "cPanel → Setup Python App → Environment variables (.env'dagi qiymat ishlatilmaydi)"
+        )
+    env_file = getattr(settings, "ENV_FILE", None)
+    return _(".env fayli: %(path)s") % {"path": env_file} if env_file else ".env"
 
 
 def _from_ts(value):
@@ -43,6 +76,11 @@ def collect() -> dict:
     result = {
         "configured": api.configured(),
         "token_hint": api.token_hint(),
+        "token_source": token_source(),
+        "commit": running_commit(),
+        "started_at": STARTED_AT,
+        "health": health.state(),
+        "unsent_leads": health.unsent_leads().count(),
         "admin_group": api.admin_group_id(),
         "expected_url": setup.webhook_url(),
         "me": None,
@@ -95,6 +133,13 @@ def collect() -> dict:
             % {"count": info["pending_update_count"]}
         )
 
+    if result["unsent_leads"]:
+        problems.append(
+            _(
+                "Oxirgi 3 kunda %(count)s ta ariza guruhga yetib bormagan; bot tiklangach o'zi qayta yuboriladi."
+            )
+            % {"count": result["unsent_leads"]}
+        )
     last_error, last_ok = result["last_error"], result["last_ok"]
     if (
         last_error

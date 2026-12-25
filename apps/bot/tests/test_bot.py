@@ -504,7 +504,7 @@ def test_autopilot_skips_set_when_url_matches(autopilot_on):
     fake = Fake()
     with mock.patch("apps.bot.api.httpx.post", fake), _at(8):
         autopilot.tick(sync=True)
-    assert [m for m, _ in fake.calls] == ["getWebhookInfo"]
+    assert [m for m, _ in fake.calls] == ["getMe", "getWebhookInfo", "getChat"]
 
 
 def test_autopilot_no_webhook_without_https(tg, autopilot_on, settings):

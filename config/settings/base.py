@@ -1,5 +1,6 @@
 """Umumiy sozlamalar. Muhitga bog'liq qiymatlar .env dan o'qiladi (qarang: .env.example)."""
 
+import os
 import re
 from pathlib import Path
 
@@ -13,8 +14,12 @@ from django.utils.translation import gettext_lazy as _
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 env = environ.Env()
-if (BASE_DIR / ".env").exists():
-    environ.Env.read_env(BASE_DIR / ".env")
+ENV_FILE = BASE_DIR / ".env"
+# read_env jarayon muhitidagi qiymatni almashtirmaydi: cPanel "Setup Python App"da o'zgaruvchi
+# bo'lsa, .env'dagi qiymat e'tiborsiz qoladi. "Bot holati" token qayerdan olinganini ko'rsatadi.
+TELEGRAM_TOKEN_FROM_PROCESS_ENV = "TELEGRAM_BOT_TOKEN" in os.environ
+if ENV_FILE.exists():
+    environ.Env.read_env(ENV_FILE)
 
 # --- Asosiy ---------------------------------------------------------------
 SECRET_KEY = env("SECRET_KEY", default="")
@@ -288,6 +293,8 @@ UNFOLD = {
     "LOGIN": {"image": lambda request: static("illustrations/inspector-column.svg")},
     "SHOW_LANGUAGES": True,
     "DASHBOARD_CALLBACK": "apps.core.dashboard.dashboard_callback",
+    # Bot ishlamasa admin'ning har sahifasi tepasida qizil belgi (apps/bot/health.py).
+    "ENVIRONMENT": "apps.bot.health.environment_badge",
     # Chap menyu ish bo'yicha guruhlangan (apps/core/admin_menu.py); bosh sahifa: kartochkalar.
     "SIDEBAR": {
         "show_search": True,

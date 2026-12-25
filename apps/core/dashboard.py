@@ -289,8 +289,20 @@ def dashboard_callback(request, context):
             )[:6]
         )
 
+    from apps.bot import health
+    from apps.bot.admin_views import can_see_status
+
+    bot_state = health.state()
+    bot_alert = None
+    if bot_state and not bot_state["ok"] and user.is_staff:
+        bot_alert = {
+            **bot_state,
+            "url": reverse("admin_bot_status") if can_see_status(user) else None,
+        }
+
     context.update(
         {
+            "dash_bot_alert": bot_alert,
             "dash_stats": stats,
             "dash_sections": _sections(user, new_leads),
             "dash_guide": _guide(user),

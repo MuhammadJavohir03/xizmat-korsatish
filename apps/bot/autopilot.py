@@ -1,8 +1,8 @@
 """Serverga tegmasdan ishlash: webhook'ni ulash va kunlik eslatmalarni sayt o'zi bajaradi.
 
 Hostingda faqat deploy.sh cron'i bor (git pull + migrate + restart), shuning uchun:
-- webhook: 6 soatda bir marta getWebhookInfo; manzil boshqacha bo'lsa setWebhook (token yoki
-  domen almashsa ham o'zi tuzaladi);
+- qorovul (apps/bot/health.py): 15 daqiqada bir marta bot va webhook tekshiriladi, webhook
+  o'chgan bo'lsa qayta ulanadi, yetmagan arizalar qayta yuboriladi (buzilganda 5 daqiqada);
 - eslatmalar: har kuni REMINDER_HOUR dan keyingi birinchi so'rovda reminders.run().
   Telegram'ning o'z so'rovlari ham, admin panel ham "so'rov" hisoblanadi. Takror yuborilmaydi:
   kesh kaliti kuniga bitta, ReminderLog esa har eslatmaga bitta.
@@ -21,23 +21,23 @@ from django.core.cache import cache
 from django.db import close_old_connections
 from django.utils import timezone
 
-from apps.bot import api, reminders, setup
+from apps.bot import api, health, reminders, setup
 
 logger = logging.getLogger(__name__)
 
 REMINDER_HOUR = 9
-WEBHOOK_CHECK_SECONDS = 6 * 3600
-RETRY_SECONDS = 15 * 60
+WEBHOOK_CHECK_SECONDS = 15 * 60
+RETRY_SECONDS = 5 * 60
 LOCAL_CHECK_SECONDS = 60  # jarayon ichida: keshni (DB) har so'rovda emas, daqiqada bir so'raymiz
 
 _next_check = 0.0
 
 
 def webhook_key() -> str:
-    """Kesh kaliti tokenga bog'liq: token almashsa webhook darhol (6 soat kutmasdan) qayta ulanadi.
+    """Kesh kaliti tokenga bog'liq: token almashsa webhook darhol (navbatni kutmasdan) qayta ulanadi.
 
     BotFather'da token bekor qilinsa (Revoke) Telegram webhook'ni o'chiradi; eski kalit qolsa
-    bot 6 soatgacha hech narsa olmasdi.
+    bot navbatdagi tekshiruvgacha hech narsa olmasdi.
     """
     digest = hashlib.sha256(settings.TELEGRAM_BOT_TOKEN.encode()).hexdigest()[:12]
     return f"bot:autopilot:webhook:{digest}"
@@ -48,15 +48,10 @@ def enabled() -> bool:
 
 
 def ensure_webhook() -> None:
-    url = setup.webhook_url()
-    if not url or not cache.add(webhook_key(), 1, WEBHOOK_CHECK_SECONDS):
+    """Qorovul (health.check): bot ishlayaptimi, webhook joyidami; o'zi tuzatadi."""
+    if not setup.webhook_url() or not cache.add(webhook_key(), 1, WEBHOOK_CHECK_SECONDS):
         return
-    try:
-        if (api.call("getWebhookInfo") or {}).get("url") != url:
-            setup.set_webhook(url)
-            logger.info("Telegram webhook ulandi: %s", url)
-    except api.TelegramError as exc:
-        logger.warning("Telegram webhook ulanmadi: %s", exc)
+    if not health.check()["ok"]:
         cache.set(webhook_key(), 1, RETRY_SECONDS)
 
 

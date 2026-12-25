@@ -37,6 +37,7 @@
       <tr><th>{% translate "Token (bot ID va oxirgi 4 belgi)" %}</th>
           <td>{% if s.token_hint %}<code>{{ s.token_hint }}</code>
               <div class="bs-muted">{% translate "BotFather → API Token'dagi token bilan solishtiring." %}</div>{% else %}—{% endif %}</td></tr>
+      <tr><th>{% translate "Token qayerdan olinyapti" %}</th><td>{{ s.token_source }}</td></tr>
       <tr><th>{% translate "Telegram javobi (getMe)" %}</th>
           <td>{% if s.me %}@{{ s.me.username }} ({{ s.me.first_name }}){% else %}—{% endif %}</td></tr>
       <tr><th>{% translate "Xodimlar guruhi (TELEGRAM_CHAT_ID)" %}</th>
@@ -63,6 +64,18 @@
       <tr><th>{% translate "Oxirgi xato" %}</th>
           <td>{% if s.last_error %}{{ s.last_error.at|date:"d.m.Y H:i" }} <span class="bs-muted">({{ s.last_error.method }})</span><br>
               <code>{% if s.last_error.status %}{{ s.last_error.status }} {% endif %}{{ s.last_error.description }}</code>{% else %}—{% endif %}</td></tr>
+    </table>
+  </div>
+
+  <div class="bs-box">
+    <h2>{% translate "Server" %}</h2>
+    <table>
+      <tr><th>{% translate "Ishlayotgan kod versiyasi" %}</th><td><code>{{ s.commit|default:"—" }}</code>
+          <div class="bs-muted">{% translate "GitHub'dagi oxirgi commit bilan bir xil bo'lishi kerak." %}</div></td></tr>
+      <tr><th>{% translate "Avtomatik tekshiruv (har 15 daqiqada)" %}</th><td>{% if s.health %}{{ s.health.checked|date:"d.m.Y H:i" }}: {% if s.health.ok %}✅ {% translate "joyida" %}{% else %}❌ {{ s.health.problem }}{% endif %}
+          <div class="bs-muted">{% translate "Bot buzilsa o'zi tuzatishga urinadi, bo'lmasa admin tepasida qizil belgi chiqadi." %}</div>{% else %}—{% endif %}</td></tr>
+      <tr><th>{% translate "Ilova qayta ishga tushgan" %}</th><td>{{ s.started_at|date:"d.m.Y H:i" }}
+          <div class="bs-muted">{% translate ".env o'zgargandan keyingi vaqt bo'lishi kerak, aks holda yangi qiymat hali o'qilmagan." %}</div></td></tr>
     </table>
   </div>
 

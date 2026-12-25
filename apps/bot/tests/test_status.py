@@ -100,3 +100,9 @@ def test_staff_without_permission_denied(client, staff_user):
     client.force_login(staff_user)
     assert client.get(reverse("admin_bot_status")).status_code == 403
     assert client.post(reverse("admin_bot_status_action"), {"action": "test"}).status_code == 403
+
+
+def test_shows_token_source_and_version(admin_client, settings):
+    settings.TELEGRAM_TOKEN_FROM_PROCESS_ENV = True
+    html = page(admin_client)
+    assert "Setup Python App" in html and "Ishlayotgan kod versiyasi" in html
