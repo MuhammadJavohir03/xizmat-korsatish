@@ -224,6 +224,51 @@ def _sections(user, new_leads: int) -> list[dict]:
     return result
 
 
+def _guide(user) -> list[dict]:
+    """Sertifikat berish yo'li: qaysi tugma qayerda (yangi admin uchun)."""
+    Group = apps.get_model("training", "TrainingGroup")
+    if not _can_view(user, Group):
+        return []
+    opts = Group._meta
+    groups = _changelist(Group)
+    can_add = user.has_perm(f"{opts.app_label}.add_{opts.model_name}")
+    add = reverse(f"admin:{opts.app_label}_{opts.model_name}_add") if can_add else groups
+    return [
+        {
+            "icon": "group_add",
+            "title": _("Guruh oching"),
+            "text": _(
+                "Kurs va sanalarni tanlang. Imzolar bo'sh qolsa blanka sozlamasidan olinadi."
+            ),
+            "url": add,
+        },
+        {
+            "icon": "upload_file",
+            "title": _("Tinglovchilarni qo'shing"),
+            "text": _(
+                "Excel shablon orqali yoki qo'lda. Korxona va lavozim xodim kartasidan o'zi olinadi."
+            ),
+            "url": groups,
+        },
+        {
+            "icon": "fact_check",
+            "title": _("Natijani belgilang"),
+            "text": _(
+                "Guruhning \"O'qish natijalari\" bo'limida \"imtihondan o'tdi\" belgisini qo'ying."
+            ),
+            "url": groups,
+        },
+        {
+            "icon": "workspace_premium",
+            "title": _("Sertifikat bering"),
+            "text": _(
+                "\"O'tganlarga sertifikat berish\" tugmasi: raqam, QR va PDF o'zi tayyorlanadi."
+            ),
+            "url": groups,
+        },
+    ]
+
+
 def dashboard_callback(request, context):
     user = request.user
     Lead = apps.get_model("leads", "Lead")
@@ -246,6 +291,7 @@ def dashboard_callback(request, context):
         {
             "dash_stats": stats,
             "dash_sections": _sections(user, new_leads),
+            "dash_guide": _guide(user),
             "dash_leads": recent_leads,
             "dash_leads_url": _changelist(Lead) if _can_view(user, Lead) else None,
             "dash_certs": recent_certs,

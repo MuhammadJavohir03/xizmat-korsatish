@@ -1013,7 +1013,7 @@ DRAWINGS = {
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, fn in DRAWINGS.items():
-        (OUT / f"{name}.svg").write_text(fn(), encoding="utf-8")
+        (OUT / f"{name}.svg").write_text(fn(), encoding="utf-8", newline="\n")
     print(f"{len(DRAWINGS)} ta illyustratsiya yaratildi: {OUT}")
 
 

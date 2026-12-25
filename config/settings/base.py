@@ -5,6 +5,7 @@ from pathlib import Path
 import django.conf.locale
 import environ
 from csp.constants import NONE, SELF
+from django.templatetags.static import static
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 
@@ -230,8 +231,17 @@ CONTENT_SECURITY_POLICY = {
 # --- Admin (unfold) -------------------------------------------------------
 UNFOLD = {
     "SITE_TITLE": _("Boshqaruv paneli"),
-    "SITE_HEADER": _("Boshqaruv paneli"),
+    "SITE_HEADER": "MAGRUR TEX NAZORAT",
+    "SITE_SUBHEADER": _("Boshqaruv paneli"),
     "SITE_URL": "/",
+    "SITE_ICON": lambda request: static("img/brand/logo-mark-512.png"),
+    "SITE_FAVICONS": [
+        {"rel": "icon", "type": "image/png", "href": lambda request: static("img/brand/logo-mark-512.png")}
+    ],
+    "BORDER_RADIUS": "10px",
+    # Bezak: soyalar, gradient tugmalar, firuza fokus, meros qiymatlar (placeholder) ko'rinishi.
+    "STYLES": [lambda request: static("css/admin.css")],
+    "LOGIN": {"image": lambda request: static("illustrations/inspector-column.svg")},
     "SHOW_LANGUAGES": True,
     "DASHBOARD_CALLBACK": "apps.core.dashboard.dashboard_callback",
     # Chap menyu ish bo'yicha guruhlangan (apps/core/admin_menu.py); bosh sahifa: kartochkalar.

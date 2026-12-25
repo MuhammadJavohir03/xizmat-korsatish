@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 22:42+0500\n"
+"POT-Creation-Date: 2026-12-25 21:33+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,6 +31,7 @@ msgid "Muhim sanalar"
 msgstr ""
 
 #: .\apps\accounts\admin.py:53 .\apps\registry\admin.py:91
+#: .\templates\admin\training\add_person.html:49
 #: .\templates\admin\training\import.html:19
 msgid "F.I.Sh."
 msgstr ""
@@ -126,7 +127,7 @@ msgid "teglar"
 msgstr ""
 
 #: .\apps\blog\models.py:63 .\apps\certificates\admin.py:249
-#: .\apps\certificates\models.py:209 .\apps\training\admin.py:105
+#: .\apps\certificates\models.py:209 .\apps\training\admin.py:139
 #: .\templates\admin\certificates\certificate.html:23
 #: .\templates\admin\certificates\certificate.html:24
 msgid "Qoralama"
@@ -140,8 +141,9 @@ msgstr ""
 msgid "bo'lim"
 msgstr ""
 
-#: .\apps\blog\models.py:75 .\apps\core\models.py:183 .\apps\core\models.py:221
-#: .\apps\core\models.py:246 .\apps\services\models.py:159
+#: .\apps\blog\models.py:75 .\apps\core\models.py:183
+#: .\apps\core\models.py:221 .\apps\core\models.py:246
+#: .\apps\services\models.py:159
 msgid "sarlavha"
 msgstr ""
 
@@ -153,8 +155,8 @@ msgstr ""
 msgid "Ro'yxatda va SEO'da."
 msgstr ""
 
-#: .\apps\blog\models.py:80 .\apps\core\models.py:222 .\apps\core\models.py:249
-#: .\apps\services\models.py:160
+#: .\apps\blog\models.py:80 .\apps\core\models.py:222
+#: .\apps\core\models.py:249 .\apps\services\models.py:160
 msgid "matn"
 msgstr ""
 
@@ -336,7 +338,7 @@ msgstr ""
 
 #: .\apps\certificates\apps.py:8 .\apps\core\dashboard.py:28
 #: .\templates\admin\certificates\certificate.html:22
-#: .\templates\admin\index.html:77
+#: .\templates\admin\index.html:114
 msgid "Sertifikatlar"
 msgstr ""
 
@@ -705,8 +707,8 @@ msgstr ""
 
 #: .\apps\certificates\views.py:142
 msgid ""
-"O'quv sertifikati uchun egasining familiyasi, uskuna sertifikati uchun zavod "
-"raqami."
+"O'quv sertifikati uchun egasining familiyasi, uskuna sertifikati uchun zavod"
+" raqami."
 msgstr ""
 
 #: .\apps\certificates\views.py:185 .\apps\core\models.py:174
@@ -714,8 +716,8 @@ msgstr ""
 #: .\templates\certificates\verify.html:2
 #: .\templates\certificates\verify.html:5 .\templates\core\home.html:20
 #: .\templates\core\home.html:125 .\templates\core\styleguide.html:36
-#: .\templates\partials\header.html:62 .\templates\partials\mobile_menu.html:27
-#: .\templates\training\list.html:80
+#: .\templates\partials\header.html:62
+#: .\templates\partials\mobile_menu.html:27 .\templates\training\list.html:80
 msgid "Sertifikatni tekshirish"
 msgstr ""
 
@@ -775,8 +777,9 @@ msgstr ""
 msgid "mijozlar fikrlari"
 msgstr ""
 
-#: .\apps\core\admin.py:12 .\apps\core\admin_menu.py:142 .\apps\core\seo.py:139
-#: .\templates\components\breadcrumb.html:4 .\templates\partials\logo.html:2
+#: .\apps\core\admin.py:12 .\apps\core\admin_menu.py:142
+#: .\apps\core\seo.py:139 .\templates\components\breadcrumb.html:4
+#: .\templates\partials\logo.html:2
 msgid "Bosh sahifa"
 msgstr ""
 
@@ -871,6 +874,98 @@ msgstr ""
 msgid "Sertifikat blankasi"
 msgstr ""
 
+#: .\apps\core\admin_strings.py:11
+msgid "History"
+msgstr "Tarix"
+
+#: .\apps\core\admin_strings.py:12
+msgid "General"
+msgstr "Asosiy"
+
+#: .\apps\core\admin_strings.py:13
+msgid "Save and add another"
+msgstr "Saqlash va yana qo'shish"
+
+#: .\apps\core\admin_strings.py:14
+msgid "Save and continue editing"
+msgstr "Saqlash va tahrirni davom ettirish"
+
+#: .\apps\core\admin_strings.py:15
+msgid "Save and view"
+msgstr "Saqlash va ko'rish"
+
+#: .\apps\core\admin_strings.py:16
+msgid "All applications"
+msgstr "Barcha bo'limlar"
+
+#: .\apps\core\admin_strings.py:17
+msgid "Search apps and models..."
+msgstr "Bo'lim qidirish..."
+
+#: .\apps\core\admin_strings.py:18
+msgid "Type to search"
+msgstr "Qidirish uchun yozing"
+
+#: .\apps\core\admin_strings.py:19
+msgid "Filters"
+msgstr "Filtrlar"
+
+#: .\apps\core\admin_strings.py:20
+msgid "Apply Filters"
+msgstr "Filtrlash"
+
+#: .\apps\core\admin_strings.py:21
+msgid "Clear all filters"
+msgstr "Filtrlarni tozalash"
+
+#: .\apps\core\admin_strings.py:22
+msgid "Hide counts"
+msgstr "Sonini yashirish"
+
+#: .\apps\core\admin_strings.py:23
+msgid "Show counts"
+msgstr "Sonini ko'rsatish"
+
+#: .\apps\core\admin_strings.py:24
+msgid "Run the selected action"
+msgstr "Tanlangan amalni bajarish"
+
+#: .\apps\core\admin_strings.py:25
+msgid "Run"
+msgstr "Bajarish"
+
+#: .\apps\core\admin_strings.py:26
+msgid "Clear selection"
+msgstr "Tanlovni bekor qilish"
+
+#: .\apps\core\admin_strings.py:27
+msgid "Change password"
+msgstr "Parolni o'zgartirish"
+
+#: .\apps\core\admin_strings.py:28
+msgid "Log out"
+msgstr "Chiqish"
+
+#: .\apps\core\admin_strings.py:29
+msgid "Light"
+msgstr "Yorug'"
+
+#: .\apps\core\admin_strings.py:30
+msgid "Dark"
+msgstr "Qorong'i"
+
+#: .\apps\core\admin_strings.py:31
+msgid "System"
+msgstr "Tizim bo'yicha"
+
+#: .\apps\core\admin_strings.py:32
+msgid "Previous"
+msgstr "Oldingi"
+
+#: .\apps\core\admin_strings.py:33
+msgid "Next"
+msgstr "Keyingi"
+
 #: .\apps\core\apps.py:9
 msgid "Sayt"
 msgstr ""
@@ -880,7 +975,7 @@ msgid "Kundalik ish"
 msgstr ""
 
 #: .\apps\core\dashboard.py:22 .\apps\leads\apps.py:8
-#: .\templates\admin\index.html:78
+#: .\templates\admin\index.html:115
 msgid "Arizalar"
 msgstr ""
 
@@ -899,7 +994,8 @@ msgid "O'quv guruhlari"
 msgstr ""
 
 #: .\apps\core\dashboard.py:35
-msgid "Excel orqali tinglovchilarni qo'shish va o'tganlarga sertifikat berish."
+msgid ""
+"Excel orqali tinglovchilarni qo'shish va o'tganlarga sertifikat berish."
 msgstr ""
 
 #: .\apps\core\dashboard.py:40
@@ -1023,7 +1119,7 @@ msgstr ""
 msgid "Xodimlar uchun login, parol va huquqlar."
 msgstr ""
 
-#: .\apps\core\dashboard.py:164 .\templates\admin\index.html:109
+#: .\apps\core\dashboard.py:164 .\templates\admin\index.html:161
 msgid "Yangi arizalar"
 msgstr ""
 
@@ -1049,6 +1145,45 @@ msgstr ""
 
 #: .\apps\core\dashboard.py:201
 msgid "oxirgi 30 kun"
+msgstr ""
+
+#: .\apps\core\dashboard.py:239
+msgid "Guruh oching"
+msgstr ""
+
+#: .\apps\core\dashboard.py:241
+msgid ""
+"Kurs va sanalarni tanlang. Imzolar bo'sh qolsa blanka sozlamasidan olinadi."
+msgstr ""
+
+#: .\apps\core\dashboard.py:247
+msgid "Tinglovchilarni qo'shing"
+msgstr ""
+
+#: .\apps\core\dashboard.py:249
+msgid ""
+"Excel shablon orqali yoki qo'lda. Korxona va lavozim xodim kartasidan o'zi "
+"olinadi."
+msgstr ""
+
+#: .\apps\core\dashboard.py:255
+msgid "Natijani belgilang"
+msgstr ""
+
+#: .\apps\core\dashboard.py:257
+msgid ""
+"Guruhning \"O'qish natijalari\" bo'limida \"imtihondan o'tdi\" belgisini "
+"qo'ying."
+msgstr ""
+
+#: .\apps\core\dashboard.py:263
+msgid "Sertifikat bering"
+msgstr ""
+
+#: .\apps\core\dashboard.py:265
+msgid ""
+"\"O'tganlarga sertifikat berish\" tugmasi: raqam, QR va PDF o'zi "
+"tayyorlanadi."
 msgstr ""
 
 #: .\apps\core\forms.py:8 .\apps\leads\forms.py:83
@@ -1077,7 +1212,7 @@ msgstr ""
 
 #: .\apps\core\forms.py:18 .\apps\core\models.py:274
 #: .\apps\registry\reports.py:23 .\apps\training\admin.py:59
-#: .\apps\training\admin.py:94 .\templates\certificates\detail.html:2
+#: .\apps\training\admin.py:128 .\templates\certificates\detail.html:2
 #: .\templates\certificates\detail.html:27
 #: .\templates\training\_course_card.html:13 .\templates\training\list.html:73
 msgid "Sertifikat"
@@ -1591,7 +1726,8 @@ msgid "Kontaktlar"
 msgstr ""
 
 #: .\apps\core\navigation.py:90 .\templates\core\home.html:56
-#: .\templates\partials\header.html:47 .\templates\partials\mobile_menu.html:17
+#: .\templates\partials\header.html:47
+#: .\templates\partials\mobile_menu.html:17
 msgid "Barcha xizmatlar"
 msgstr ""
 
@@ -1706,7 +1842,8 @@ msgstr ""
 
 #: .\apps\core\views.py:92
 msgid ""
-"Bo'sh o'rin bor guruhga yoziling yoki korxonangiz uchun alohida guruh oching."
+"Bo'sh o'rin bor guruhga yoziling yoki korxonangiz uchun alohida guruh "
+"oching."
 msgstr ""
 
 #: .\apps\core\views.py:94 .\templates\clients\list.html:24
@@ -2104,8 +2241,7 @@ msgid "oraliq (±%)"
 msgstr ""
 
 #: .\apps\leads\models.py:215
-msgid ""
-"Natija \"dan–gacha\" oraliq bo'lib chiqadi: hisoblangan narx ± shu foiz."
+msgid "Natija \"dan–gacha\" oraliq bo'lib chiqadi: hisoblangan narx ± shu foiz."
 msgstr ""
 
 #: .\apps\leads\models.py:218
@@ -2631,7 +2767,8 @@ msgstr ""
 msgid "qatorlar"
 msgstr ""
 
-#: .\apps\registry\models.py:292 .\apps\training\admin.py:191
+#: .\apps\registry\models.py:292 .\apps\training\admin.py:316
+#: .\templates\admin\training\add_person.html:18
 msgid "Excel import"
 msgstr ""
 
@@ -2857,63 +2994,138 @@ msgstr ""
 msgid "Narx va format"
 msgstr ""
 
-#: .\apps\training\admin.py:110
+#: .\apps\training\admin.py:89
+msgid "Lavozimi (boshqa bo'lsa)"
+msgstr ""
+
+#: .\apps\training\admin.py:93
+msgid "Korxona (boshqa bo'lsa)"
+msgstr ""
+
+#: .\apps\training\admin.py:112
+msgid "Sertifikatga tushadi"
+msgstr ""
+
+#: .\apps\training\admin.py:144
 msgid "Excel fayl (.xlsx)"
 msgstr ""
 
 #: .\apps\training\admin.py:150
-msgid "O'rinlar"
+msgid "Familiya"
+msgstr ""
+
+#: .\apps\training\admin.py:151
+msgid "Ism"
 msgstr ""
 
 #: .\apps\training\admin.py:152
-msgid "Sertifikatdagi imzolar"
+msgid "Otasining ismi"
+msgstr ""
+
+#: .\apps\training\admin.py:154 .\templates\admin\training\import.html:19
+msgid "Tug'ilgan sana"
+msgstr ""
+
+#: .\apps\training\admin.py:159 .\templates\admin\training\add_person.html:49
+#: .\templates\admin\training\import.html:19
+msgid "Korxona"
 msgstr ""
 
 #: .\apps\training\admin.py:161
-msgid "Bo'sh qoldirilsa \"Sertifikat sozlamalari\"dagi qiymatlar olinadi."
+msgid "Ro'yxatdan tanlang yoki yangi nom yozing: korxona o'zi yaratiladi."
+msgstr ""
+
+#: .\apps\training\admin.py:164 .\templates\admin\training\add_person.html:49
+#: .\templates\admin\training\import.html:19
+msgid "Lavozimi"
+msgstr ""
+
+#: .\apps\training\admin.py:165
+msgid "Imtihon bali"
 msgstr ""
 
 #: .\apps\training\admin.py:167
+msgid "Imtihon sanasi"
+msgstr ""
+
+#: .\apps\training\admin.py:171
+msgid "Imtihondan o'tdi"
+msgstr ""
+
+#: .\apps\training\admin.py:212
+msgid "O'rinlar"
+msgstr ""
+
+#: .\apps\training\admin.py:214
+msgid "Sertifikatdagi imzolar"
+msgstr ""
+
+#: .\apps\training\admin.py:223
+msgid ""
+"Bo'sh qoldirilsa blanka sozlamasidagi qiymat olinadi (maydonda och rangda "
+"ko'rinib turadi). Faqat shu guruh uchun boshqacha bo'lsa yozing."
+msgstr ""
+
+#: .\apps\training\admin.py:252
 msgid "Tinglovchilar"
 msgstr ""
 
-#: .\apps\training\admin.py:181 .\templates\admin\training\import.html:6
+#: .\apps\training\admin.py:267
+msgid "Tinglovchi qo'shish"
+msgstr ""
+
+#: .\apps\training\admin.py:281
+#, python-brace-format
+msgid "{name} guruhga qo'shildi (yangi xodim kartasi yaratildi)."
+msgstr ""
+
+#: .\apps\training\admin.py:283
+#, python-brace-format
+msgid "{name} guruhga qo'shildi (mavjud xodim kartasi ishlatildi)."
+msgstr ""
+
+#: .\apps\training\admin.py:293
+#, python-brace-format
+msgid "Tinglovchi qo'shish: {code}"
+msgstr ""
+
+#: .\apps\training\admin.py:306 .\templates\admin\training\import.html:6
 msgid "Excel shablon"
 msgstr ""
 
-#: .\apps\training\admin.py:204
+#: .\apps\training\admin.py:329
 #, python-brace-format
 msgid "{count} ta tinglovchi guruhga qo'shildi."
 msgstr ""
 
-#: .\apps\training\admin.py:215
+#: .\apps\training\admin.py:340
 #, python-brace-format
 msgid "Excel import: {code}"
 msgstr ""
 
-#: .\apps\training\admin.py:228
+#: .\apps\training\admin.py:353
 msgid "O'tganlarga sertifikat berish"
 msgstr ""
 
-#: .\apps\training\admin.py:246
+#: .\apps\training\admin.py:371
 #, python-brace-format
 msgid "Sertifikat berish: {code}"
 msgstr ""
 
-#: .\apps\training\admin.py:258
+#: .\apps\training\admin.py:383
 #, python-brace-format
 msgid "{count} ta sertifikat berildi."
 msgstr ""
 
-#: .\apps\training\admin.py:272
+#: .\apps\training\admin.py:397
 msgid "Hammasi bitta PDF"
 msgstr ""
 
-#: .\apps\training\admin.py:278 .\apps\training\admin.py:286
+#: .\apps\training\admin.py:403 .\apps\training\admin.py:411
 msgid "Bu guruhda PDF'li sertifikat yo'q."
 msgstr ""
 
-#: .\apps\training\admin.py:282
+#: .\apps\training\admin.py:407
 msgid "PDF'lar (ZIP)"
 msgstr ""
 
@@ -2946,8 +3158,7 @@ msgid "sertifikatdagi dastur nomi"
 msgstr ""
 
 #: .\apps\training\models.py:48
-msgid ""
-"Sertifikatda \"o'quv dasturi\" qatorida chiqadi. Bo'sh bo'lsa kurs nomi."
+msgid "Sertifikatda \"o'quv dasturi\" qatorida chiqadi. Bo'sh bo'lsa kurs nomi."
 msgstr ""
 
 #: .\apps\training\models.py:53
@@ -3072,7 +3283,7 @@ msgstr ""
 msgid "O'qituvchilar korxonangizga chiqib, ish joyida o'qitadi."
 msgstr ""
 
-#: .\config\settings\base.py:232 .\config\settings\base.py:233
+#: .\config\settings\base.py:233 .\config\settings\base.py:235
 msgid "Boshqaruv paneli"
 msgstr ""
 
@@ -3165,8 +3376,8 @@ msgstr ""
 
 #: .\templates\admin\certificates\certificate.html:35
 msgid ""
-"Maydonlarni o'zgartiring: o'ngdagi ko'rinish darhol yangilanadi. «Saqlash va "
-"berish» bosilganda raqam, QR va PDF yaratiladi; shundan keyin matnni "
+"Maydonlarni o'zgartiring: o'ngdagi ko'rinish darhol yangilanadi. «Saqlash va"
+" berish» bosilganda raqam, QR va PDF yaratiladi; shundan keyin matnni "
 "o'zgartirib bo'lmaydi (faqat «Tuzatib qayta berish»)."
 msgstr ""
 
@@ -3298,8 +3509,8 @@ msgstr ""
 #: .\templates\admin\certificates\refresh_blank.html:6
 msgid ""
 "litsenziya / tasdiqnoma, ta'lim muassasasi nomi, sarlavha, yuqori qator, "
-"o'quv rejasi jumlasi, amal qilish muddati matni, huquqiy asos, pastki qator. "
-"Gerb, fon, imzo va muhr rasmlari ham yangisi bilan chiziladi."
+"o'quv rejasi jumlasi, amal qilish muddati matni, huquqiy asos, pastki qator."
+" Gerb, fon, imzo va muhr rasmlari ham yangisi bilan chiziladi."
 msgstr ""
 
 #: .\templates\admin\certificates\refresh_blank.html:7
@@ -3334,41 +3545,77 @@ msgstr ""
 msgid "Django site admin"
 msgstr ""
 
-#: .\templates\admin\index.html:73
+#: .\templates\admin\index.html:110
 #, python-format
 msgid "Xush kelibsiz, %(name)s!"
 msgstr ""
 
-#: .\templates\admin\index.html:74
+#: .\templates\admin\index.html:111
 msgid ""
 "Kerakli bo'limni pastdagi kartochkalardan tanlang. Barcha bo'limlar chap "
 "menyuda ham bor."
 msgstr ""
 
-#: .\templates\admin\index.html:79
+#: .\templates\admin\index.html:116
 msgid "Saytni ochish"
 msgstr ""
 
-#: .\templates\admin\index.html:121
+#: .\templates\admin\index.html:137
+msgid "Sertifikat berish: 4 qadam"
+msgstr ""
+
+#: .\templates\admin\index.html:138
+msgid ""
+"Ma'lumot bir marta kiritiladi: xodimning korxonasi va lavozimi sertifikatga "
+"o'zi tushadi."
+msgstr ""
+
+#: .\templates\admin\index.html:173
 msgid "Oxirgi arizalar"
 msgstr ""
 
-#: .\templates\admin\index.html:122 .\templates\admin\index.html:142
+#: .\templates\admin\index.html:174 .\templates\admin\index.html:194
 #: .\templates\blog\list.html:12 .\templates\legislation\list.html:22
 #: .\templates\legislation\list.html:31 .\templates\legislation\list.html:40
 msgid "Hammasi"
 msgstr ""
 
-#: .\templates\admin\index.html:133
+#: .\templates\admin\index.html:185
 msgid "Hozircha ariza yo'q."
 msgstr ""
 
-#: .\templates\admin\index.html:141
+#: .\templates\admin\index.html:193
 msgid "Oxirgi berilgan sertifikatlar"
 msgstr ""
 
-#: .\templates\admin\index.html:153
+#: .\templates\admin\index.html:205
 msgid "Hozircha sertifikat berilmagan."
+msgstr ""
+
+#: .\templates\admin\training\add_person.html:16
+msgid ""
+"Xodim kartasi va korxona shu yerda o'zi yaratiladi (yoki mavjudi topiladi). "
+"Korxona va lavozim bir marta kiritiladi: sertifikatga xodim kartasidan o'zi "
+"tushadi. Ko'p odam bo'lsa Excel import qulayroq."
+msgstr ""
+
+#: .\templates\admin\training\add_person.html:40
+msgid "Qo'shish va yana qo'shish"
+msgstr ""
+
+#: .\templates\admin\training\add_person.html:41
+msgid "Qo'shish va guruhga qaytish"
+msgstr ""
+
+#: .\templates\admin\training\add_person.html:47
+#, python-format
+msgid "Guruhda %(n)s ta tinglovchi"
+msgid_plural "Guruhda %(n)s ta tinglovchi"
+msgstr[0] ""
+
+#: .\templates\admin\training\add_person.html:49
+#: .\templates\admin\training\import.html:19
+msgid "O'tdi"
 msgstr ""
 
 #: .\templates\admin\training\import.html:5
@@ -3391,23 +3638,7 @@ msgid_plural "%(n)s qator"
 msgstr[0] ""
 
 #: .\templates\admin\training\import.html:19
-msgid "Tug'ilgan sana"
-msgstr ""
-
-#: .\templates\admin\training\import.html:19
-msgid "Korxona"
-msgstr ""
-
-#: .\templates\admin\training\import.html:19
-msgid "Lavozimi"
-msgstr ""
-
-#: .\templates\admin\training\import.html:19
 msgid "Ball"
-msgstr ""
-
-#: .\templates\admin\training\import.html:19
-msgid "O'tdi"
 msgstr ""
 
 #: .\templates\admin\training\import.html:27
@@ -3442,8 +3673,8 @@ msgstr[0] ""
 
 #: .\templates\admin\training\issue_all.html:8
 msgid ""
-"Imzolar va sana guruh sozlamasidan (bo'lmasa umumiy sozlamadan) olinadi. Har "
-"biriga raqam, QR va PDF yaratiladi."
+"Imzolar va sana guruh sozlamasidan (bo'lmasa umumiy sozlamadan) olinadi. Har"
+" biriga raqam, QR va PDF yaratiladi."
 msgstr ""
 
 #: .\templates\admin\training\issue_all.html:9
@@ -3482,8 +3713,8 @@ msgstr ""
 
 #: .\templates\blog\list.html:3
 msgid ""
-"Uskunalar xavfsizligi, ko'rik va sinov, mehnat muhofazasi bo'yicha maqolalar "
-"va yangiliklar."
+"Uskunalar xavfsizligi, ko'rik va sinov, mehnat muhofazasi bo'yicha maqolalar"
+" va yangiliklar."
 msgstr ""
 
 #: .\templates\blog\list.html:7
@@ -3934,8 +4165,8 @@ msgstr ""
 
 #: .\templates\faq\list.html:3
 msgid ""
-"Uskunalarni ko'rik va sinovdan o'tkazish, o'qitish va sertifikatlar bo'yicha "
-"ko'p beriladigan savollar."
+"Uskunalarni ko'rik va sinovdan o'tkazish, o'qitish va sertifikatlar bo'yicha"
+" ko'p beriladigan savollar."
 msgstr ""
 
 #: .\templates\faq\list.html:5
@@ -4023,7 +4254,8 @@ msgid "Ariza yuborish"
 msgstr ""
 
 #: .\templates\leads\_success.html:7 .\templates\leads\thanks.html:9
-msgid "Rahmat! Mutaxassisimiz ish vaqtida qisqa muddatda siz bilan bog'lanadi."
+msgid ""
+"Rahmat! Mutaxassisimiz ish vaqtida qisqa muddatda siz bilan bog'lanadi."
 msgstr ""
 
 #: .\templates\leads\_success.html:8
@@ -4569,8 +4801,8 @@ msgstr ""
 
 #: .\templates\training\list.html:73
 msgid ""
-"Har bir tinglovchiga reyestr raqami va QR kodi bilan. Haqiqiyligini istalgan "
-"kishi shu saytda tekshira oladi."
+"Har bir tinglovchiga reyestr raqami va QR kodi bilan. Haqiqiyligini istalgan"
+" kishi shu saytda tekshira oladi."
 msgstr ""
 
 #: .\templates\training\list.html:75
