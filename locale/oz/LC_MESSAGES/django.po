@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 01:48+0500\n"
+"POT-Creation-Date: 2026-12-26 01:58+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgstr "Роллар ва ҳуқуқлар"
 msgid "Muhim sanalar"
 msgstr "Муҳим саналар"
 
-#: .\apps\accounts\admin.py:53 .\apps\registry\admin.py:91
+#: .\apps\accounts\admin.py:53 .\apps\registry\admin.py:93
 #: .\templates\admin\training\add_person.html:49
 #: .\templates\admin\training\import.html:19
 msgid "F.I.Sh."
@@ -40,13 +40,13 @@ msgstr "Ф.И.Ш."
 msgid "Foydalanuvchilar va rollar"
 msgstr "Фойдаланувчилар ва роллар"
 
-#: .\apps\accounts\models.py:13 .\apps\registry\models.py:48
+#: .\apps\accounts\models.py:13 .\apps\registry\models.py:49
 msgid "otasining ismi"
 msgstr "отасининг исми"
 
 #: .\apps\accounts\models.py:14 .\apps\bot\admin.py:65 .\apps\bot\models.py:27
 #: .\apps\core\models.py:75 .\apps\leads\models.py:28
-#: .\apps\regions\models.py:18 .\apps\registry\models.py:27
+#: .\apps\regions\models.py:18 .\apps\registry\models.py:28
 msgid "telefon"
 msgstr "телефон"
 
@@ -54,7 +54,7 @@ msgstr "телефон"
 msgid "lavozim"
 msgstr "лавозим"
 
-#: .\apps\accounts\models.py:17 .\apps\registry\models.py:156
+#: .\apps\accounts\models.py:17 .\apps\registry\models.py:157
 msgid "inspektor"
 msgstr "инспектор"
 
@@ -95,9 +95,9 @@ msgstr "Блог"
 #: .\apps\industries\models.py:12 .\apps\leads\models.py:266
 #: .\apps\legislation\models.py:16 .\apps\legislation\models.py:29
 #: .\apps\legislation\models.py:61 .\apps\legislation\models.py:129
-#: .\apps\regions\models.py:13 .\apps\registry\models.py:21
-#: .\apps\registry\models.py:89 .\apps\registry\models.py:103
-#: .\apps\registry\models.py:209 .\apps\services\models.py:14
+#: .\apps\regions\models.py:13 .\apps\registry\models.py:22
+#: .\apps\registry\models.py:90 .\apps\registry\models.py:104
+#: .\apps\registry\models.py:213 .\apps\services\models.py:14
 #: .\apps\services\models.py:41 .\apps\services\models.py:214
 #: .\apps\training\models.py:22 .\apps\training\models.py:42
 msgid "nomi"
@@ -171,7 +171,7 @@ msgid "muallif"
 msgstr "муаллиф"
 
 #: .\apps\blog\models.py:91 .\apps\certificates\models.py:232
-#: .\apps\registry\models.py:287 .\apps\training\models.py:146
+#: .\apps\registry\models.py:298 .\apps\training\models.py:146
 msgid "holati"
 msgstr "ҳолати"
 
@@ -246,32 +246,32 @@ msgstr "ўтиб кетган"
 msgid "Telegram bot"
 msgstr "Телеграм бот"
 
-#: .\apps\bot\handlers.py:40
+#: .\apps\bot\handlers.py:41
 msgid "🔎 Sertifikatni tekshirish"
 msgstr "🔎 Сертификатни текшириш"
 
-#: .\apps\bot\handlers.py:41
+#: .\apps\bot\handlers.py:42
 msgid "📱 Telefon raqamni yuborish"
 msgstr "📱 Телефон рақамни юбориш"
 
-#: .\apps\bot\handlers.py:42
+#: .\apps\bot\handlers.py:43
 msgid "📋 Muddatlar"
 msgstr "📋 Муддатлар"
 
-#: .\apps\bot\handlers.py:43
+#: .\apps\bot\handlers.py:44
 msgid "🌐 Til"
 msgstr "🌐 Тил"
 
-#: .\apps\bot\handlers.py:208
+#: .\apps\bot\handlers.py:209
 #, python-brace-format
 msgid "Chat ID: <code>{id}</code>"
 msgstr "Чат ID: <code>{id}</code>"
 
-#: .\apps\bot\handlers.py:213
+#: .\apps\bot\handlers.py:214
 msgid "Bu buyruq faqat xodimlar uchun."
 msgstr "Бу буйруқ фақат ходимлар учун."
 
-#: .\apps\bot\handlers.py:232
+#: .\apps\bot\handlers.py:233
 #, python-brace-format
 msgid ""
 "Assalomu alaykum! Bu {company} boti.\n"
@@ -290,12 +290,12 @@ msgstr ""
 "\n"
 "Пастдаги тугмалардан фойдаланинг."
 
-#: .\apps\bot\handlers.py:240
+#: .\apps\bot\handlers.py:241
 #, python-brace-format
 msgid "Xodimlar uchun: {command} — qisqa hisobot."
 msgstr "Ходимлар учун: {command} — қисқа ҳисобот."
 
-#: .\apps\bot\handlers.py:247
+#: .\apps\bot\handlers.py:248
 #, python-brace-format
 msgid ""
 "Bu guruhga saytdan kelgan arizalar va muddat ogohlantirishlari tushadi.\n"
@@ -304,11 +304,11 @@ msgstr ""
 "Бу гуруҳга сайтдан келган аризалар ва муддат огоҳлантиришлари тушади.\n"
 "Буйруқлар: {status} — қисқа ҳисобот, {id} — чат рақами."
 
-#: .\apps\bot\handlers.py:250
+#: .\apps\bot\handlers.py:251
 msgid "Men shaxsiy chatda ishlayman: menga to'g'ridan-to'g'ri yozing."
 msgstr "Мен шахсий чатда ишлайман: менга тўғридан-тўғри ёзинг."
 
-#: .\apps\bot\handlers.py:255
+#: .\apps\bot\handlers.py:256
 msgid ""
 "Sertifikat raqamini va egasining familiyasini bitta xabarda yozing. Uskuna sertifikati uchun familiya o'rniga zavod raqamini yozing.\n"
 "\n"
@@ -318,15 +318,15 @@ msgstr ""
 "\n"
 "Масалан: <code>00015 Каримов</code>"
 
-#: .\apps\bot\handlers.py:267
+#: .\apps\bot\handlers.py:268
 msgid "Tilni tanlang:"
 msgstr "Тилни танланг:"
 
-#: .\apps\bot\handlers.py:293
+#: .\apps\bot\handlers.py:300
 msgid "Juda ko'p urinish. Bir daqiqadan keyin qayta urinib ko'ring."
 msgstr "Жуда кўп уриниш. Бир дақиқадан кейин қайта уриниб кўринг."
 
-#: .\apps\bot\handlers.py:306
+#: .\apps\bot\handlers.py:313
 #, python-brace-format
 msgid ""
 "Bunday sertifikat topilmadi. Raqam va familiyani (zavod raqamini) tekshirib, qayta yozing.\n"
@@ -337,52 +337,52 @@ msgstr ""
 "\n"
 "Сайтда ҳам текшириш мумкин: {url}"
 
-#: .\apps\bot\handlers.py:323
+#: .\apps\bot\handlers.py:330
 #, python-brace-format
 msgid "Sertifikat № {number}"
 msgstr "Сертификат № {number}"
 
-#: .\apps\bot\handlers.py:332
+#: .\apps\bot\handlers.py:339
 #, python-brace-format
 msgid "Egasi: {value}"
 msgstr "Эгаси: {value}"
 
-#: .\apps\bot\handlers.py:334
+#: .\apps\bot\handlers.py:341
 #, python-brace-format
 msgid "Dastur: {value}"
 msgstr "Дастур: {value}"
 
-#: .\apps\bot\handlers.py:337
+#: .\apps\bot\handlers.py:344
 #, python-brace-format
 msgid "Uskuna: {value}"
 msgstr "Ускуна: {value}"
 
-#: .\apps\bot\handlers.py:340
+#: .\apps\bot\handlers.py:347
 #, python-brace-format
 msgid "Korxona: {value}"
 msgstr "Корхона: {value}"
 
-#: .\apps\bot\handlers.py:342
+#: .\apps\bot\handlers.py:349
 #, python-brace-format
 msgid "Berilgan: {value}"
 msgstr "Берилган: {value}"
 
-#: .\apps\bot\handlers.py:345
+#: .\apps\bot\handlers.py:352
 #, python-brace-format
 msgid "Amal qilish muddati: {value}"
 msgstr "Амал қилиш муддати: {value}"
 
-#: .\apps\bot\handlers.py:350
+#: .\apps\bot\handlers.py:357
 #, python-brace-format
 msgid "O'rniga berilgan: № {number}"
 msgstr "Ўрнига берилган: № {number}"
 
-#: .\apps\bot\handlers.py:351
+#: .\apps\bot\handlers.py:358
 #, python-brace-format
 msgid "Batafsil: {url}"
 msgstr "Батафсил: {url}"
 
-#: .\apps\bot\handlers.py:377
+#: .\apps\bot\handlers.py:384
 msgid ""
 "Iltimos, o'zingizning raqamingizni \"Telefon raqamni yuborish\" tugmasi "
 "orqali yuboring."
@@ -390,7 +390,7 @@ msgstr ""
 "Илтимос, ўзингизнинг рақамингизни \"Телефон рақамни юбориш\" тугмаси орқали "
 "юборинг."
 
-#: .\apps\bot\handlers.py:397
+#: .\apps\bot\handlers.py:404
 #, python-brace-format
 msgid ""
 "Rahmat! Siz quyidagi korxona nomidan obuna bo'ldingiz:\n"
@@ -403,7 +403,7 @@ msgstr ""
 "\n"
 "Сертификат ва текширув муддатлари тугашидан 30, 7 ва 1 кун олдин шу ерга эслатма келади. Ҳозирги муддатлар: {command}"
 
-#: .\apps\bot\handlers.py:406
+#: .\apps\bot\handlers.py:413
 msgid ""
 "Rahmat, raqamingiz qabul qilindi. Bu korxona nomidan botga boshqa raqam "
 "allaqachon obuna bo'lgan (bitta korxonaga bitta raqam). Mutaxassisimiz "
@@ -413,7 +413,7 @@ msgstr ""
 "аллақачон обуна бўлган (битта корхонага битта рақам). Мутахассисимиз "
 "текшириб, шу ерга хабар беради."
 
-#: .\apps\bot\handlers.py:415
+#: .\apps\bot\handlers.py:422
 msgid ""
 "Rahmat, raqamingiz qabul qilindi. U bazamizdagi korxonalar orasida "
 "topilmadi. Mutaxassisimiz tekshirib, sizni korxonangizga bog'laydi va shu "
@@ -423,11 +423,11 @@ msgstr ""
 "топилмади. Мутахассисимиз текшириб, сизни корхонангизга боғлайди ва шу ерга "
 "хабар берамиз."
 
-#: .\apps\bot\handlers.py:432
+#: .\apps\bot\handlers.py:439
 msgid "topilmadi: admin panelda korxonaga bog'lang"
 msgstr "топилмади: админ панелда корхонага боғланг"
 
-#: .\apps\bot\handlers.py:434
+#: .\apps\bot\handlers.py:441
 #, python-brace-format
 msgid ""
 "📱 Botga yangi obunachi: {who}\n"
@@ -440,7 +440,7 @@ msgstr ""
 "Корхона: {orgs}\n"
 "{url}"
 
-#: .\apps\bot\handlers.py:439
+#: .\apps\bot\handlers.py:446
 #, python-brace-format
 msgid ""
 "⚠️ Avtomatik bog'lanmadi, korxonada boshqa obunachi bor: {orgs}. Kerak "
@@ -449,49 +449,49 @@ msgstr ""
 "⚠️ Автоматик боғланмади, корхонада бошқа обуначи бор: {orgs}. Керак бўлса "
 "админ панелда бунисини ҳам боғланг."
 
-#: .\apps\bot\handlers.py:469
+#: .\apps\bot\handlers.py:476
 #, python-brace-format
 msgid "👤 Obunachi: {who}"
 msgstr "👤 Обуначи: {who}"
 
-#: .\apps\bot\handlers.py:471
+#: .\apps\bot\handlers.py:478
 msgid "🗑 Obunachi o'chirildi"
 msgstr "🗑 Обуначи ўчирилди"
 
-#: .\apps\bot\handlers.py:473
+#: .\apps\bot\handlers.py:480
 #, python-brace-format
 msgid "➕ Bog'landi: {orgs}"
 msgstr "➕ Боғланди: {orgs}"
 
-#: .\apps\bot\handlers.py:475
+#: .\apps\bot\handlers.py:482
 #, python-brace-format
 msgid "➖ Uzildi: {orgs}"
 msgstr "➖ Узилди: {orgs}"
 
-#: .\apps\bot\handlers.py:477
+#: .\apps\bot\handlers.py:484
 #, python-brace-format
 msgid "📇 Raqam korxona kartasiga yozildi: {orgs}"
 msgstr "📇 Рақам корхона картасига ёзилди: {orgs}"
 
-#: .\apps\bot\handlers.py:480
+#: .\apps\bot\handlers.py:487
 #, python-brace-format
 msgid "📇 Raqam korxona kartasidan o'chirildi: {orgs}"
 msgstr "📇 Рақам корхона картасидан ўчирилди: {orgs}"
 
-#: .\apps\bot\handlers.py:483
+#: .\apps\bot\handlers.py:490
 msgid "🛡 Endi xodim"
 msgstr "🛡 Энди ходим"
 
-#: .\apps\bot\handlers.py:483
+#: .\apps\bot\handlers.py:490
 msgid "🛡 Endi xodim emas"
 msgstr "🛡 Энди ходим эмас"
 
-#: .\apps\bot\handlers.py:484
+#: .\apps\bot\handlers.py:491
 #, python-brace-format
 msgid "Kim o'zgartirdi: {admin}"
 msgstr "Ким ўзгартирди: {admin}"
 
-#: .\apps\bot\handlers.py:502
+#: .\apps\bot\handlers.py:509
 #, python-brace-format
 msgid ""
 "Siz quyidagi korxonaga bog'landingiz:\n"
@@ -504,7 +504,7 @@ msgstr ""
 "\n"
 "Энди муддатлар ҳақида эслатмалар шу ерга келади. Ҳозирги муддатлар: {command}"
 
-#: .\apps\bot\handlers.py:515
+#: .\apps\bot\handlers.py:522
 msgid ""
 "Siz hali biror korxonaga bog'lanmagansiz. Telefon raqamingizni pastdagi "
 "\"Telefon raqamni yuborish\" tugmasi orqali yuboring."
@@ -512,28 +512,28 @@ msgstr ""
 "Сиз ҳали бирор корхонага боғланмагансиз. Телефон рақамингизни пастдаги "
 "\"Телефон рақамни юбориш\" тугмаси орқали юборинг."
 
-#: .\apps\bot\handlers.py:533
+#: .\apps\bot\handlers.py:540
 msgid "Amaldagi sertifikatlar va rejalashtirilgan tekshiruvlar yo'q."
 msgstr "Амалдаги сертификатлар ва режалаштирилган текширувлар ёъқ."
 
-#: .\apps\bot\handlers.py:540
+#: .\apps\bot\handlers.py:547
 msgid "<b>Sertifikatlar</b> (amal qilish muddati):"
 msgstr "<b>Сертификатлар</b> (амал қилиш муддати):"
 
-#: .\apps\bot\handlers.py:547 .\apps\bot\handlers.py:556
+#: .\apps\bot\handlers.py:554 .\apps\bot\handlers.py:563
 msgid "… va boshqalar"
 msgstr "… ва бошқалар"
 
-#: .\apps\bot\handlers.py:549
+#: .\apps\bot\handlers.py:556
 msgid "<b>Navbatdagi tekshiruvlar:</b>"
 msgstr "<b>Навбатдаги текширувлар:</b>"
 
-#: .\apps\bot\handlers.py:559
+#: .\apps\bot\handlers.py:566
 #, python-brace-format
 msgid "⚠️ — 30 kundan kam qoldi. Ariza: {url}"
 msgstr "⚠️ — 30 кундан кам қолди. Ариза: {url}"
 
-#: .\apps\bot\handlers.py:578
+#: .\apps\bot\handlers.py:585
 #, python-brace-format
 msgid ""
 "<b>Qisqa hisobot</b> ({date})\n"
@@ -566,8 +566,8 @@ msgstr "чат ID"
 
 #: .\apps\bot\models.py:23 .\apps\certificates\models.py:214
 #: .\apps\core\models.py:287 .\apps\leads\models.py:265
-#: .\apps\legislation\models.py:47 .\apps\registry\models.py:105
-#: .\apps\registry\models.py:162
+#: .\apps\legislation\models.py:47 .\apps\registry\models.py:106
+#: .\apps\registry\models.py:163
 msgid "turi"
 msgstr "тури"
 
@@ -608,7 +608,7 @@ msgstr ""
 
 #: .\apps\bot\models.py:58 .\apps\bot\models.py:95 .\apps\core\models.py:49
 #: .\apps\leads\models.py:222 .\apps\legislation\models.py:76
-#: .\apps\registry\models.py:30
+#: .\apps\registry\models.py:31
 msgid "faol"
 msgstr "фаол"
 
@@ -646,8 +646,8 @@ msgstr "0: бир марта. 12: ҳар йили (домен, ҳостинг, �
 
 #: .\apps\bot\models.py:93 .\apps\core\models.py:195
 #: .\apps\leads\models.py:150 .\apps\leads\models.py:154
-#: .\apps\legislation\models.py:130 .\apps\registry\models.py:29
-#: .\apps\registry\models.py:168 .\apps\services\models.py:187
+#: .\apps\legislation\models.py:130 .\apps\registry\models.py:30
+#: .\apps\registry\models.py:169 .\apps\services\models.py:187
 #: .\apps\services\models.py:216
 msgid "izoh"
 msgstr "изоҳ"
@@ -1066,11 +1066,11 @@ msgstr "Ўқув сертификати"
 msgid "Uskuna sertifikati"
 msgstr "Ускуна сертификати"
 
-#: .\apps\certificates\models.py:217 .\apps\registry\models.py:252
+#: .\apps\certificates\models.py:217 .\apps\registry\models.py:263
 msgid "o'qish natijasi"
 msgstr "ўқиш натижаси"
 
-#: .\apps\certificates\models.py:225 .\apps\registry\models.py:181
+#: .\apps\certificates\models.py:225 .\apps\registry\models.py:182
 msgid "tekshiruv"
 msgstr "текширув"
 
@@ -1115,7 +1115,7 @@ msgstr "сертификат"
 msgid "sertifikatlar"
 msgstr "сертификатлар"
 
-#: .\apps\certificates\models.py:278 .\apps\registry\admin.py:149
+#: .\apps\certificates\models.py:278 .\apps\registry\admin.py:193
 msgid "Sertifikat berish"
 msgstr "Сертификат бериш"
 
@@ -1245,15 +1245,15 @@ msgstr "Сабабни ёзинг."
 msgid "Faqat amaldagi yoki to'xtatilgan sertifikatni qayta berish mumkin."
 msgstr "Фақат амалдаги ёки тўхтатилган сертификатни қайта бериш мумкин."
 
-#: .\apps\certificates\views.py:137
+#: .\apps\certificates\views.py:138
 msgid "Sertifikat raqami"
 msgstr "Сертификат рақами"
 
-#: .\apps\certificates\views.py:139
+#: .\apps\certificates\views.py:140
 msgid "Familiya yoki zavod raqami"
 msgstr "Фамилия ёки завод рақами"
 
-#: .\apps\certificates\views.py:142
+#: .\apps\certificates\views.py:143
 msgid ""
 "O'quv sertifikati uchun egasining familiyasi, uskuna sertifikati uchun zavod"
 " raqami."
@@ -1261,7 +1261,7 @@ msgstr ""
 "Ўқув сертификати учун эгасининг фамилияси, ускуна сертификати учун завод "
 "рақами."
 
-#: .\apps\certificates\views.py:186 .\apps\core\models.py:185
+#: .\apps\certificates\views.py:188 .\apps\core\models.py:185
 #: .\apps\core\navigation.py:102 .\templates\404.html:13
 #: .\templates\certificates\verify.html:2
 #: .\templates\certificates\verify.html:5 .\templates\core\home.html:19
@@ -1302,12 +1302,12 @@ msgstr "мижоз логотипи"
 msgid "mijozlar logotiplari"
 msgstr "мижозлар логотиплари"
 
-#: .\apps\clients\models.py:27 .\apps\registry\models.py:50
+#: .\apps\clients\models.py:27 .\apps\registry\models.py:51
 msgid "lavozimi"
 msgstr "лавозими"
 
-#: .\apps\clients\models.py:28 .\apps\registry\models.py:33
-#: .\apps\registry\models.py:53 .\apps\registry\models.py:101
+#: .\apps\clients\models.py:28 .\apps\registry\models.py:34
+#: .\apps\registry\models.py:54 .\apps\registry\models.py:102
 msgid "korxona"
 msgstr "корхона"
 
@@ -1429,7 +1429,6 @@ msgid "Sertifikat blankasi"
 msgstr "Сертификат бланкаси"
 
 #: .\apps\core\admin_menu.py:155 .\apps\core\admin_views.py:36
-#| msgid "Statistika"
 msgid "Sayt statistikasi"
 msgstr "Сайт статистикаси"
 
@@ -1791,7 +1790,6 @@ msgid "Shaxsiy ma'lumotlarimni qayta ishlashga roziman"
 msgstr "Шахсий маълумотларимни қайта ишлашга розиман"
 
 #: .\apps\core\metrika_api.py:33
-#| msgid "bugun"
 msgid "Bugun"
 msgstr "Бугун"
 
@@ -1800,17 +1798,14 @@ msgid "Kecha"
 msgstr "Кеча"
 
 #: .\apps\core\metrika_api.py:35
-#| msgid "{n} kun"
 msgid "7 kun"
 msgstr "7 кун"
 
 #: .\apps\core\metrika_api.py:36
-#| msgid "oxirgi 30 kun"
 msgid "30 kun"
 msgstr "30 кун"
 
 #: .\apps\core\metrika_api.py:37
-#| msgid "{n} kun"
 msgid "90 kun"
 msgstr "90 кун"
 
@@ -1819,7 +1814,6 @@ msgid "1 yil"
 msgstr "1 йил"
 
 #: .\apps\core\metrika_api.py:54
-#| msgid "rasmiy manbalar"
 msgid "Trafik manbalari"
 msgstr "Трафик манбалари"
 
@@ -1828,12 +1822,10 @@ msgid "Qidiruv tizimlari"
 msgstr "Қидирув тизимлари"
 
 #: .\apps\core\metrika_api.py:56
-#| msgid "Qidiruv"
 msgid "Qidiruv so'zlari"
 msgstr "Қидирув сўзлари"
 
 #: .\apps\core\metrika_api.py:57
-#| msgid "Qaysi shahardan"
 msgid "Qaysi saytlardan o'tishdi"
 msgstr "Қайси сайтлардан ўтишди"
 
@@ -1846,22 +1838,18 @@ msgid "UTM manba (reklama)"
 msgstr "UTM манба (реклама)"
 
 #: .\apps\core\metrika_api.py:61
-#| msgid "Kompaniya"
 msgid "UTM kampaniya"
 msgstr "UTM кампания"
 
 #: .\apps\core\metrika_api.py:62
-#| msgid "Kafolatlar"
 msgid "Davlatlar"
 msgstr "Давлатлар"
 
 #: .\apps\core\metrika_api.py:63
-#| msgid "Xizmatlar"
 msgid "Viloyatlar"
 msgstr "Вилоятлар"
 
 #: .\apps\core\metrika_api.py:64
-#| msgid "Rahbarlar"
 msgid "Shaharlar"
 msgstr "Шаҳарлар"
 
@@ -1874,7 +1862,6 @@ msgid "Yoshi"
 msgstr "Ёши"
 
 #: .\apps\core\metrika_api.py:67
-#| msgid "Qurilmalar"
 msgid "Qurilma turi"
 msgstr "Қурилма тури"
 
@@ -1883,17 +1870,14 @@ msgid "Operatsion tizim"
 msgstr "Операцион тизим"
 
 #: .\apps\core\metrika_api.py:69
-#| msgid "brauzer"
 msgid "Brauzer"
 msgstr "Браузер"
 
 #: .\apps\core\metrika_api.py:70
-#| msgid "Tekshirish sahifasi"
 msgid "Kirish sahifalari"
 msgstr "Кириш саҳифалари"
 
 #: .\apps\core\metrika_api.py:71
-#| msgid "Tekshirish sahifasi"
 msgid "Chiqish sahifalari"
 msgstr "Чиқиш саҳифалари"
 
@@ -1902,7 +1886,6 @@ msgid "Ko'p ko'rilgan sahifalar"
 msgstr "Кўп кўрилган саҳифалар"
 
 #: .\apps\core\metrika_api.py:75
-#| msgid "Sayt sahifalari"
 msgid "Sahifa sarlavhalari"
 msgstr "Саҳифа сарлавҳалари"
 
@@ -1911,7 +1894,6 @@ msgid "Qayerdan kelishdi"
 msgstr "Қаердан келишди"
 
 #: .\apps\core\metrika_api.py:80
-#| msgid "Tipografiya"
 msgid "Geografiya"
 msgstr "География"
 
@@ -1920,7 +1902,6 @@ msgid "Auditoriya"
 msgstr "Аудитория"
 
 #: .\apps\core\metrika_api.py:82
-#| msgid "Qurilmalar"
 msgid "Qurilmalar va texnika"
 msgstr "Қурилмалар ва техника"
 
@@ -1933,17 +1914,14 @@ msgid "(aniqlanmagan)"
 msgstr "(аниқланмаган)"
 
 #: .\apps\core\metrika_api.py:269
-#| msgid "Tashriflar bugun"
 msgid "Tashriflar"
 msgstr "Ташрифлар"
 
 #: .\apps\core\metrika_api.py:271
-#| msgid "Sahifalar"
 msgid "Sahifa ko'rishlar"
 msgstr "Саҳифа кўришлар"
 
 #: .\apps\core\metrika_api.py:272
-#| msgid "Rad etildi"
 msgid "Rad etishlar"
 msgstr "Рад этишлар"
 
@@ -2043,7 +2021,7 @@ msgstr "Масалан: \"…\" МЧЖ"
 msgid "qisqa shior"
 msgstr "қисқа шиор"
 
-#: .\apps\core\models.py:67 .\apps\registry\models.py:23
+#: .\apps\core\models.py:67 .\apps\registry\models.py:24
 #: .\templates\core\about.html:17 .\templates\partials\footer.html:28
 msgid "STIR"
 msgstr "STIR"
@@ -2056,7 +2034,7 @@ msgstr "SVG ёки PNG. Бўш бўлса стандарт белги."
 msgid "qo'shimcha telefon"
 msgstr "қўшимча телефон"
 
-#: .\apps\core\models.py:77 .\apps\registry\models.py:28
+#: .\apps\core\models.py:77 .\apps\registry\models.py:29
 msgid "email"
 msgstr "эмаил"
 
@@ -2081,7 +2059,7 @@ msgid "YouTube"
 msgstr "ЁуТубе"
 
 #: .\apps\core\models.py:83 .\apps\regions\models.py:19
-#: .\apps\registry\models.py:25
+#: .\apps\registry\models.py:26
 msgid "manzil"
 msgstr "манзил"
 
@@ -2282,7 +2260,7 @@ msgid "Jamoa guruhi"
 msgstr "Жамоа гуруҳи"
 
 #: .\apps\core\models.py:225 .\apps\faq\models.py:23
-#: .\apps\registry\models.py:223
+#: .\apps\registry\models.py:234
 msgid "guruh"
 msgstr "гуруҳ"
 
@@ -2821,7 +2799,7 @@ msgstr "Шартнома"
 msgid "Rad etildi"
 msgstr "Рад этилди"
 
-#: .\apps\leads\models.py:27 .\apps\registry\models.py:47
+#: .\apps\leads\models.py:27 .\apps\registry\models.py:48
 msgid "ism"
 msgstr "исм"
 
@@ -2950,8 +2928,8 @@ msgstr "қачон"
 msgid "holat o'zgarishlari"
 msgstr "ҳолат ўзгаришлари"
 
-#: .\apps\leads\models.py:191 .\apps\registry\models.py:124
-#: .\apps\registry\models.py:151
+#: .\apps\leads\models.py:191 .\apps\registry\models.py:125
+#: .\apps\registry\models.py:152
 msgid "uskuna"
 msgstr "ускуна"
 
@@ -3223,20 +3201,25 @@ msgstr "Ҳудуд саҳифасида офис манзили ажратиб �
 msgid "hudud"
 msgstr "ҳудуд"
 
-#: .\apps\registry\admin.py:49
+#: .\apps\registry\admin.py:51
 msgid "Hisobot (Excel)"
 msgstr "Ҳисобот (Эхсел)"
 
-#: .\apps\registry\admin.py:53
+#: .\apps\registry\admin.py:55
 msgid "Hisobot (CSV)"
 msgstr "Ҳисобот (CSV)"
 
-#: .\apps\registry\admin.py:134 .\apps\registry\reports.py:22
+#: .\apps\registry\admin.py:125
+#| msgid "Yuklab olish"
+msgid "yuklab olish"
+msgstr "юклаб олиш"
+
+#: .\apps\registry\admin.py:151 .\apps\registry\reports.py:22
 #: .\templates\services\detail.html:112 .\templates\training\list.html:70
 msgid "Natija"
 msgstr "Натижа"
 
-#: .\apps\registry\admin.py:163
+#: .\apps\registry\admin.py:207
 msgid "Bu tekshiruv uchun sertifikat bor."
 msgstr "Бу текширув учун сертификат бор."
 
@@ -3286,236 +3269,240 @@ msgstr "Бу импорт аллақачон бажарилган."
 msgid "Faylda xatolar bor: tuzatib qayta yuklang."
 msgstr "Файлда хатолар бор: тузатиб қайта юкланг."
 
-#: .\apps\registry\models.py:16
+#: .\apps\registry\models.py:17
 msgid "STIR 9 ta raqamdan iborat bo'lishi kerak."
 msgstr "STIR 9 та рақамдан иборат бўлиши керак."
 
-#: .\apps\registry\models.py:17
+#: .\apps\registry\models.py:18
 msgid "JShShIR 14 ta raqamdan iborat bo'lishi kerak."
 msgstr "ЖШШИР 14 та рақамдан иборат бўлиши керак."
 
-#: .\apps\registry\models.py:26
+#: .\apps\registry\models.py:27
 msgid "mas'ul shaxs"
 msgstr "масъул шахс"
 
-#: .\apps\registry\models.py:34
+#: .\apps\registry\models.py:35
 msgid "korxonalar (mijozlar)"
 msgstr "корхоналар (мижозлар)"
 
-#: .\apps\registry\models.py:46
+#: .\apps\registry\models.py:47
 msgid "familiya"
 msgstr "фамилия"
 
-#: .\apps\registry\models.py:49
+#: .\apps\registry\models.py:50
 msgid "tug'ilgan sana"
 msgstr "туғилган сана"
 
-#: .\apps\registry\models.py:59
+#: .\apps\registry\models.py:60
 msgid "pasport"
 msgstr "паспорт"
 
-#: .\apps\registry\models.py:60
+#: .\apps\registry\models.py:61
 msgid "JShShIR"
 msgstr "ЖШШИР"
 
-#: .\apps\registry\models.py:65
+#: .\apps\registry\models.py:66
 msgid "xodim (tinglovchi)"
 msgstr "ходим (тингловчи)"
 
-#: .\apps\registry\models.py:66
+#: .\apps\registry\models.py:67
 msgid "xodimlar (tinglovchilar)"
 msgstr "ходимлар (тингловчилар)"
 
-#: .\apps\registry\models.py:73
+#: .\apps\registry\models.py:74
 msgid "Pasport va JShShIR'ni ko'rish"
 msgstr "Паспорт ва ЖШШИРъни кўриш"
 
-#: .\apps\registry\models.py:92
+#: .\apps\registry\models.py:93
 msgid "uskuna turi"
 msgstr "ускуна тури"
 
-#: .\apps\registry\models.py:93
+#: .\apps\registry\models.py:94
 msgid "uskuna turlari"
 msgstr "ускуна турлари"
 
-#: .\apps\registry\models.py:107
+#: .\apps\registry\models.py:108
 msgid "zavod raqami"
 msgstr "завод рақами"
 
-#: .\apps\registry\models.py:108
+#: .\apps\registry\models.py:109
 msgid "ro'yxat raqami"
 msgstr "рўйхат рақами"
 
-#: .\apps\registry\models.py:109
+#: .\apps\registry\models.py:110
 msgid "inventar raqami"
 msgstr "инвентар рақами"
 
-#: .\apps\registry\models.py:110
+#: .\apps\registry\models.py:111
 msgid "ishlab chiqaruvchi"
 msgstr "ишлаб чиқарувчи"
 
-#: .\apps\registry\models.py:112
+#: .\apps\registry\models.py:113
 msgid "ishlab chiqarilgan yili"
 msgstr "ишлаб чиқарилган йили"
 
-#: .\apps\registry\models.py:114
+#: .\apps\registry\models.py:115
 msgid "o'rnatilgan joyi"
 msgstr "ўрнатилган жойи"
 
-#: .\apps\registry\models.py:116
+#: .\apps\registry\models.py:117
 msgid "parametrlar"
 msgstr "параметрлар"
 
-#: .\apps\registry\models.py:119
+#: .\apps\registry\models.py:120
 msgid "Masalan: {\"bosim, MPa\": \"1,6\", \"hajm, m³\": \"10\"}"
 msgstr "Масалан: {\"bosim, MPa\": \"1,6\", \"hajm, m³\": \"10\"}"
 
-#: .\apps\registry\models.py:121
+#: .\apps\registry\models.py:122
 msgid "foydalanishda"
 msgstr "фойдаланишда"
 
-#: .\apps\registry\models.py:125
+#: .\apps\registry\models.py:126
 msgid "uskunalar"
 msgstr "ускуналар"
 
-#: .\apps\registry\models.py:139
+#: .\apps\registry\models.py:140
 msgid "Birlamchi"
 msgstr "Бирламчи"
 
-#: .\apps\registry\models.py:140
+#: .\apps\registry\models.py:141
 msgid "Navbatdagi"
 msgstr "Навбатдаги"
 
-#: .\apps\registry\models.py:141
+#: .\apps\registry\models.py:142
 msgid "Navbatdan tashqari"
 msgstr "Навбатдан ташқари"
 
-#: .\apps\registry\models.py:142
+#: .\apps\registry\models.py:143
 msgid "Gidravlik sinov"
 msgstr "Гидравлик синов"
 
-#: .\apps\registry\models.py:143
+#: .\apps\registry\models.py:144
 msgid "Statik va dinamik sinov"
 msgstr "Статик ва динамик синов"
 
-#: .\apps\registry\models.py:146
+#: .\apps\registry\models.py:147
 msgid "Yaroqli"
 msgstr "Яроқли"
 
-#: .\apps\registry\models.py:147
+#: .\apps\registry\models.py:148
 msgid "Shartli yaroqli"
 msgstr "Шартли яроқли"
 
-#: .\apps\registry\models.py:148
+#: .\apps\registry\models.py:149
 msgid "Yaroqsiz"
 msgstr "Яроқсиз"
 
-#: .\apps\registry\models.py:153
+#: .\apps\registry\models.py:154
 msgid "tekshiruv sanasi"
 msgstr "текширув санаси"
 
-#: .\apps\registry\models.py:164 .\apps\services\models.py:91
+#: .\apps\registry\models.py:165 .\apps\services\models.py:91
 msgid "natija"
 msgstr "натижа"
 
-#: .\apps\registry\models.py:166
+#: .\apps\registry\models.py:167
 msgid "shartlar"
 msgstr "шартлар"
 
-#: .\apps\registry\models.py:166
+#: .\apps\registry\models.py:167
 msgid "Shartli yaroqli bo'lsa majburiy."
 msgstr "Шартли яроқли бўлса мажбурий."
 
-#: .\apps\registry\models.py:169
+#: .\apps\registry\models.py:170
 msgid "dalolatnoma raqami"
 msgstr "далолатнома рақами"
 
-#: .\apps\registry\models.py:170
+#: .\apps\registry\models.py:171
 msgid "keyingi tekshiruv"
 msgstr "кейинги текширув"
 
-#: .\apps\registry\models.py:182
+#: .\apps\registry\models.py:183
 msgid "tekshiruvlar"
 msgstr "текширувлар"
 
-#: .\apps\registry\models.py:192
+#: .\apps\registry\models.py:193
 msgid "Shartli yaroqli natijada shartlarni yozing."
 msgstr "Шартли яроқли натижада шартларни ёзинг."
 
-#: .\apps\registry\models.py:197
+#: .\apps\registry\models.py:198
 msgid "Keyingi tekshiruv sanasi tekshiruvdan keyin bo'lishi kerak."
 msgstr "Кейинги текширув санаси текширувдан кейин бўлиши керак."
 
-#: .\apps\registry\models.py:210
+#: .\apps\registry\models.py:216
 msgid "fayl"
 msgstr "файл"
 
-#: .\apps\registry\models.py:213
+#: .\apps\registry\models.py:220
+msgid "PDF, rasm, Word yoki Excel."
+msgstr "PDF, расм, Ворд ёки Эхсел."
+
+#: .\apps\registry\models.py:224
 msgid "ilova fayl"
 msgstr "илова файл"
 
-#: .\apps\registry\models.py:214
+#: .\apps\registry\models.py:225
 msgid "ilova fayllar"
 msgstr "илова файллар"
 
-#: .\apps\registry\models.py:229
+#: .\apps\registry\models.py:240
 msgid "tinglovchi"
 msgstr "тингловчи"
 
-#: .\apps\registry\models.py:234
+#: .\apps\registry\models.py:245
 msgid "lavozimi (o'qish paytida)"
 msgstr "лавозими (ўқиш пайтида)"
 
-#: .\apps\registry\models.py:237
+#: .\apps\registry\models.py:248
 msgid "Bo'sh bo'lsa xodim kartasidagi lavozim."
 msgstr "Бўш бўлса ходим картасидаги лавозим."
 
-#: .\apps\registry\models.py:241
+#: .\apps\registry\models.py:252
 msgid "korxona (o'qish paytida)"
 msgstr "корхона (ўқиш пайтида)"
 
-#: .\apps\registry\models.py:247
+#: .\apps\registry\models.py:258
 msgid "imtihon bali"
 msgstr "имтиҳон бали"
 
-#: .\apps\registry\models.py:248
+#: .\apps\registry\models.py:259
 msgid "imtihon sanasi"
 msgstr "имтиҳон санаси"
 
-#: .\apps\registry\models.py:249
+#: .\apps\registry\models.py:260
 msgid "imtihondan o'tdi"
 msgstr "имтиҳондан ўтди"
 
-#: .\apps\registry\models.py:253
+#: .\apps\registry\models.py:264
 msgid "o'qish natijalari"
 msgstr "ўқиш натижалари"
 
-#: .\apps\registry\models.py:273
+#: .\apps\registry\models.py:284
 msgid "Ko'rib chiqilmoqda"
 msgstr "Кўриб чиқилмоқда"
 
-#: .\apps\registry\models.py:274
+#: .\apps\registry\models.py:285
 msgid "Import qilindi"
 msgstr "Импорт қилинди"
 
-#: .\apps\registry\models.py:275
+#: .\apps\registry\models.py:286
 msgid "Xato"
 msgstr "Хато"
 
-#: .\apps\registry\models.py:282
+#: .\apps\registry\models.py:293
 msgid "fayl nomi"
 msgstr "файл номи"
 
-#: .\apps\registry\models.py:289
+#: .\apps\registry\models.py:300
 msgid "qatorlar"
 msgstr "қаторлар"
 
-#: .\apps\registry\models.py:292 .\apps\training\admin.py:316
+#: .\apps\registry\models.py:303 .\apps\training\admin.py:316
 #: .\templates\admin\training\add_person.html:18
 msgid "Excel import"
 msgstr "Эхсел импорт"
 
-#: .\apps\registry\models.py:293
+#: .\apps\registry\models.py:304
 msgid "Excel importlar"
 msgstr "Эхсел импортлар"
 
@@ -4031,7 +4018,7 @@ msgstr "Назарий қисм масофадан, имтиҳон белгил�
 msgid "O'qituvchilar korxonangizga chiqib, ish joyida o'qitadi."
 msgstr "Ўқитувчилар корхонангизга чиқиб, иш жойида ўқитади."
 
-#: .\config\settings\base.py:255 .\config\settings\base.py:257
+#: .\config\settings\base.py:259 .\config\settings\base.py:261
 msgid "Boshqaruv paneli"
 msgstr "Бошқарув панели"
 
@@ -4396,21 +4383,17 @@ msgstr "Янгилаш"
 
 #: .\templates\admin\metrika\_report.html:15
 #, python-format
-#| msgid "%(n)s ta yo'nalish"
-#| msgid_plural "%(n)s ta yo'nalish"
 msgid "%(n)s ta bo'lim olinmadi"
 msgid_plural "%(n)s ta bo'lim olinmadi"
 msgstr[0] "%(n)s та бўлим олинмади"
 msgstr[1] "%(n)s та бўлим олинмади"
 
 #: .\templates\admin\metrika\_report.html:22
-#| msgid "Yangi arizalar"
 msgid "Saytdan arizalar"
 msgstr "Сайтдан аризалар"
 
 #: .\templates\admin\metrika\_report.html:23
 #, python-format
-#| msgid "Konversiya"
 msgid "konversiya %(c)s%%"
 msgstr "конверсия %(c)s%%"
 
@@ -4419,7 +4402,6 @@ msgid "oldingi davrga nisbatan"
 msgstr "олдинги даврга нисбатан"
 
 #: .\templates\admin\metrika\_report.html:34
-#| msgid "Metrikada \"lead\" identifikatorli maqsad topilmadi."
 msgid ""
 "Metrikada lead identifikatorli maqsad topilmadi, shuning uchun arizalar soni"
 " ko'rinmaydi."
@@ -4428,22 +4410,18 @@ msgstr ""
 "кўринмайди."
 
 #: .\templates\admin\metrika\_report.html:37
-#| msgid "Raqam bo'yicha tekshirish"
 msgid "Soatlar bo'yicha tashriflar"
 msgstr "Соатлар бўйича ташрифлар"
 
 #: .\templates\admin\metrika\_report.html:37
-#| msgid "Kunlik tashriflar grafigi"
 msgid "Kunlar bo'yicha tashriflar"
 msgstr "Кунлар бўйича ташрифлар"
 
 #: .\templates\admin\metrika\_report.html:38
-#| msgid "Kunlik tashriflar grafigi"
 msgid "Tashriflar grafigi"
 msgstr "Ташрифлар графиги"
 
 #: .\templates\admin\metrika\_report.html:39
-#| msgid "tashkilot"
 msgid "tashrif"
 msgstr "ташриф"
 
@@ -4453,12 +4431,10 @@ msgid "eng ko'p: %(n)s"
 msgstr "энг кўп: %(n)s"
 
 #: .\templates\admin\metrika\_report.html:46
-#| msgid "Kafolatlar"
 msgid "Kun soatlari"
 msgstr "Кун соатлари"
 
 #: .\templates\admin\metrika\_report.html:51
-#| msgid "Hamma kurslar"
 msgid "Hafta kunlari"
 msgstr "Ҳафта кунлари"
 
@@ -4471,7 +4447,6 @@ msgid "Maqsad"
 msgstr "Мақсад"
 
 #: .\templates\admin\metrika\_report.html:61
-#| msgid "Bog'lanildi"
 msgid "Bajarildi"
 msgstr "Бажарилди"
 
@@ -4485,7 +4460,6 @@ msgid "%(n)s ariza"
 msgstr "%(n)s ариза"
 
 #: .\templates\admin\metrika\_report.html:75
-#| msgid "Bu holatga o'tkazib bo'lmaydi."
 msgid "Bu bo'limni olib bo'lmadi."
 msgstr "Бу бўлимни олиб бўлмади."
 
@@ -4515,7 +4489,6 @@ msgid "Skroll xaritasi"
 msgstr "Скролл харитаси"
 
 #: .\templates\admin\metrika\_report.html:89
-#| msgid "nimalar tekshiriladi"
 msgid "Formalar tahlili"
 msgstr "Формалар таҳлили"
 
@@ -4528,7 +4501,6 @@ msgid "Hisobotni yuklab bo'lmadi."
 msgstr "Ҳисоботни юклаб бўлмади."
 
 #: .\templates\admin\metrika\page.html:54
-#| msgid "Davriylik"
 msgid "Davr"
 msgstr "Давр"
 

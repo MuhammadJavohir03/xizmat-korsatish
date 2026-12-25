@@ -87,6 +87,7 @@ def verify_redirect(request, token):
 
 
 @never_cache
+@ratelimit(key="ip", rate="120/m", block=True)  # token terish va jurnalni to'ldirishga qarshi
 def detail(request, token):
     certificate = None
     if TOKEN_RE.match(token):
@@ -165,6 +166,7 @@ def find_certificate(number: str, secret: str):
 
 @never_cache
 @ratelimit(key="ip", rate="10/m", method="POST", block=True)
+@ratelimit(key="ip", rate="100/d", method="POST", block=True, group="verify-manual-day")
 def manual(request):
     form = ManualVerifyForm(request.POST or None)
     not_found = False

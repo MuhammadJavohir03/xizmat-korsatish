@@ -31,6 +31,7 @@ SEO_ALLOW_INDEXING = env.bool("SEO_ALLOW_INDEXING", default=True)
 # Admin manzili (taxmin qilinishi qiyin bo'lsin). Doim "xxx/" ko'rinishiga keltiriladi.
 ADMIN_URL = env("ADMIN_URL", default="boshqaruv/").strip("/") + "/"
 ADMIN_LOGIN_RATELIMIT = env("ADMIN_LOGIN_RATELIMIT", default="5/m")
+ADMIN_LOGIN_USER_RATELIMIT = env("ADMIN_LOGIN_USER_RATELIMIT", default="20/h")
 
 # --- Shaxsiy ma'lumotlar uchun kalitlar ------------------------------------
 # Yo'qolsa shifrlangan ma'lumotlarni tiklab bo'lmaydi: README'dagi "Kalitlar" bo'limiga qarang.
@@ -79,6 +80,7 @@ INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "apps.core.security.SecurityHeadersMiddleware",  # cookie'li javob umumiy keshga tushmaydi
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
@@ -141,6 +143,8 @@ CACHES = {"default": env.cache_url_config(env("CACHE_URL", default="") or "locme
 
 # --- Autentifikatsiya -----------------------------------------------------
 AUTH_USER_MODEL = "accounts.User"
+# Admin sessiyasi 12 soat (standart 2 hafta). Sertifikat beradigan panel uzoq ochiq qolmasin.
+SESSION_COOKIE_AGE = env.int("SESSION_COOKIE_AGE", default=12 * 60 * 60)
 LOGIN_URL = reverse_lazy("admin:login")
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},

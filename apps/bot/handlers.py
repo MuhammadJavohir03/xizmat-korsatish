@@ -34,6 +34,7 @@ def escape(value) -> str:
     return _html_escape(str(value), quote=False)
 
 
+VERIFY_DAILY_LIMIT = 100
 VERIFY_LIMIT = 10  # bir chatdan daqiqasiga tekshirishlar
 LIST_LIMIT = 15
 
@@ -273,15 +274,21 @@ def ask_language(chat: Chat) -> None:
 # --- sertifikat tekshirish ---------------------------------------------------------------------
 
 
-def _allowed(chat: Chat) -> bool:
-    key = f"bot:verify:{chat.chat_id}"
-    if cache.add(key, 1, 60):
+def _within(key: str, limit: int, seconds: int) -> bool:
+    if cache.add(key, 1, seconds):
         return True
     try:
-        return cache.incr(key) <= VERIFY_LIMIT
+        return cache.incr(key) <= limit
     except ValueError:  # kalit shu orada eskirdi
-        cache.set(key, 1, 60)
+        cache.set(key, 1, seconds)
         return True
+
+
+def _allowed(chat: Chat) -> bool:
+    """Daqiqasiga 10 va kuniga 100 urinish: familiyani terib topishga yo'l qo'ymaslik uchun."""
+    return _within(f"bot:verify:{chat.chat_id}", VERIFY_LIMIT, 60) and _within(
+        f"bot:verify-day:{chat.chat_id}", VERIFY_DAILY_LIMIT, 24 * 60 * 60
+    )
 
 
 def verify(chat: Chat, text: str) -> None:

@@ -1,8 +1,10 @@
+from django import forms
 from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.http import HttpResponse
+from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect
-from django.urls import reverse
+from django.urls import path, reverse
+from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin, TabularInline
 from unfold.decorators import action, display
@@ -111,6 +113,21 @@ class EquipmentAdmin(ModelAdmin):
 class AttachmentInline(TabularInline):
     model = InspectionAttachment
     extra = 0
+    fields = ["title", "file", "download"]
+    readonly_fields = ["download"]
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        if db_field.name == "file":
+            # Standart vidjet /media/ havolasini ko'rsatadi; fayl yopiq papkada, havola admin orqali.
+            kwargs["widget"] = forms.FileInput
+        return super().formfield_for_dbfield(db_field, request, **kwargs)
+
+    @display(description=_("yuklab olish"))
+    def download(self, obj):
+        if not obj.pk or not obj.file:
+            return "—"
+        url = reverse("admin:registry_inspection_attachment", args=[obj.pk])
+        return format_html('<a href="{}">{}</a>', url, obj.file.name.rsplit("/", 1)[-1])
 
 
 @admin.register(Inspection)
@@ -141,6 +158,33 @@ class InspectionAdmin(ModelAdmin):
         if not change:
             obj.created_by = request.user
         super().save_model(request, obj, form, change)
+
+    def get_urls(self):
+        custom = [
+            path(
+                "attachment/<int:pk>/",
+                self.admin_site.admin_view(self.attachment_view),
+                name="registry_inspection_attachment",
+            )
+        ]
+        return custom + super().get_urls()
+
+    def attachment_view(self, request, pk):
+        attachment = get_object_or_404(
+            InspectionAttachment.objects.select_related("inspection"), pk=pk
+        )
+        if not attachment.file or not self.has_view_permission(request, attachment.inspection):
+            raise Http404
+        try:
+            handle = attachment.file.open("rb")
+        except FileNotFoundError:
+            raise Http404 from None
+        response = FileResponse(
+            handle, as_attachment=True, filename=attachment.file.name.rsplit("/", 1)[-1]
+        )
+        response["Cache-Control"] = "private, no-store"
+        response["X-Content-Type-Options"] = "nosniff"
+        return response
 
     def has_issue_certificate_permission(self, request, object_id=None):
         return request.user.has_perm("certificates.issue_certificate")

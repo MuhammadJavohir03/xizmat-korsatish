@@ -5,13 +5,14 @@ TrainingGroup bajarilgan ish sifatida hisoblanadi (docs/ROADMAP.md).
 """
 
 from django.conf import settings
-from django.core.validators import RegexValidator
+from django.core.validators import FileExtensionValidator, RegexValidator
 from django.db import models
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
 from apps.core.crypto import EncryptedCharField, pii_hash
 from apps.core.models import OrderedModel, TimeStampedModel
+from apps.core.storage import private_storage
 
 inn_validator = RegexValidator(r"^\d{9}$", _("STIR 9 ta raqamdan iborat bo'lishi kerak."))
 pinfl_validator = RegexValidator(r"^\d{14}$", _("JShShIR 14 ta raqamdan iborat bo'lishi kerak."))
@@ -204,10 +205,20 @@ class Inspection(TimeStampedModel):
         return self.result in (self.Result.FIT, self.Result.CONDITIONAL)
 
 
+ATTACHMENT_EXTENSIONS = ["pdf", "jpg", "jpeg", "png", "webp", "doc", "docx", "xls", "xlsx"]
+
+
 class InspectionAttachment(models.Model):
     inspection = models.ForeignKey(Inspection, on_delete=models.CASCADE, related_name="attachments")
     title = models.CharField(_("nomi"), max_length=200)
-    file = models.FileField(_("fayl"), upload_to="inspections/%Y/")
+    # Tekshiruv hujjatlari ichki: ommaviy media'da emas, faqat admin orqali (huquq tekshirilib).
+    file = models.FileField(
+        _("fayl"),
+        upload_to="inspections/%Y/",
+        storage=private_storage,
+        validators=[FileExtensionValidator(ATTACHMENT_EXTENSIONS)],
+        help_text=_("PDF, rasm, Word yoki Excel."),
+    )
 
     class Meta:
         verbose_name = _("ilova fayl")
