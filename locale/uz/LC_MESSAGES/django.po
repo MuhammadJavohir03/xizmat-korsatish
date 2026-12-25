@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 01:22+0500\n"
+"POT-Creation-Date: 2026-12-26 01:28+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -629,7 +629,7 @@ msgstr ""
 msgid "yuborilgan eslatmalar"
 msgstr ""
 
-#: .\apps\bot\reminders.py:136 .\templates\admin\_metrika_panel.html:75
+#: .\apps\bot\reminders.py:136 .\templates\admin\_metrika_panel.html:76
 msgid "bugun"
 msgstr ""
 
@@ -3765,7 +3765,7 @@ msgstr ""
 msgid "O'qituvchilar korxonangizga chiqib, ish joyida o'qitadi."
 msgstr ""
 
-#: .\config\settings\base.py:252 .\config\settings\base.py:254
+#: .\config\settings\base.py:255 .\config\settings\base.py:257
 msgid "Boshqaruv paneli"
 msgstr ""
 
@@ -3884,79 +3884,85 @@ msgid "Metrika javob bermadi, birozdan keyin qayta urinib ko'ring."
 msgstr ""
 
 #: .\templates\admin\_metrika_panel.html:45
+#, python-format
+msgid ""
+"Serverdagi kalit: %(hint)s belgi. To'liq kalit odatda 50–60 belgi bo'ladi."
+msgstr ""
+
+#: .\templates\admin\_metrika_panel.html:46
 msgid "Qayta urinish"
 msgstr ""
 
-#: .\templates\admin\_metrika_panel.html:51
+#: .\templates\admin\_metrika_panel.html:52
 msgid "Tashriflar bugun"
 msgstr ""
 
-#: .\templates\admin\_metrika_panel.html:51
+#: .\templates\admin\_metrika_panel.html:52
 msgid "Tashriflar, 7 kun"
 msgstr ""
 
-#: .\templates\admin\_metrika_panel.html:51
+#: .\templates\admin\_metrika_panel.html:52
 msgid "Tashriflar, 30 kun"
 msgstr ""
 
-#: .\templates\admin\_metrika_panel.html:53
+#: .\templates\admin\_metrika_panel.html:54
 msgid "oldingi davrga nisbatan"
 msgstr ""
 
-#: .\templates\admin\_metrika_panel.html:54
+#: .\templates\admin\_metrika_panel.html:55
 #, python-format
 msgid "Arizalar: %(n)s"
 msgstr ""
 
-#: .\templates\admin\_metrika_panel.html:61
+#: .\templates\admin\_metrika_panel.html:62
 msgid "Konversiya, 30 kun"
 msgstr ""
 
-#: .\templates\admin\_metrika_panel.html:62
+#: .\templates\admin\_metrika_panel.html:63
 msgid "tashriflarning necha foizi ariza qoldirgan"
 msgstr ""
 
-#: .\templates\admin\_metrika_panel.html:64
+#: .\templates\admin\_metrika_panel.html:65
 msgid "Konversiya"
 msgstr ""
 
-#: .\templates\admin\_metrika_panel.html:65
+#: .\templates\admin\_metrika_panel.html:66
 msgid "Metrikada \"lead\" identifikatorli maqsad topilmadi."
 msgstr ""
 
-#: .\templates\admin\_metrika_panel.html:71
+#: .\templates\admin\_metrika_panel.html:72
 msgid "Kunlik tashriflar, 30 kun"
 msgstr ""
 
-#: .\templates\admin\_metrika_panel.html:72
+#: .\templates\admin\_metrika_panel.html:73
 msgid "Kunlik tashriflar grafigi"
 msgstr ""
 
-#: .\templates\admin\_metrika_panel.html:75
+#: .\templates\admin\_metrika_panel.html:76
 #, python-format
 msgid "eng ko'p: %(n)s"
 msgstr ""
 
-#: .\templates\admin\_metrika_panel.html:80
+#: .\templates\admin\_metrika_panel.html:81
 msgid "Qayerdan kelishdi"
 msgstr ""
 
-#: .\templates\admin\_metrika_panel.html:81
+#: .\templates\admin\_metrika_panel.html:82
 #, python-format
 msgid "%(n)s ariza"
 msgstr ""
 
-#: .\templates\admin\_metrika_panel.html:82
-#: .\templates\admin\_metrika_panel.html:87
-#: .\templates\admin\_metrika_panel.html:92
+#: .\templates\admin\_metrika_panel.html:83
+#: .\templates\admin\_metrika_panel.html:88
+#: .\templates\admin\_metrika_panel.html:93
 msgid "Hali ma'lumot yo'q."
 msgstr ""
 
-#: .\templates\admin\_metrika_panel.html:85
+#: .\templates\admin\_metrika_panel.html:86
 msgid "Ko'p ko'rilgan sahifalar"
 msgstr ""
 
-#: .\templates\admin\_metrika_panel.html:90
+#: .\templates\admin\_metrika_panel.html:91
 msgid "Qurilmalar"
 msgstr ""
 
