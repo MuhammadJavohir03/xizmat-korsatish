@@ -1,14 +1,15 @@
 {% load i18n ui %}
-{# Mobil: pastda suzuvchi panel. Joriy sahifa tugmasi ko'k bo'lib turadi (boshqalari oddiy). #}
+{# Mobil: pastda suzuvchi panel. Ko'k "pill" joriy sahifada turadi; tugma bosilganda o'sha tomonga sirpanib boradi (static/js/app.js). #}
 {% with app=request.resolver_match.app_name %}
-<nav class="mobile-bar lg:hidden" aria-label="{% translate 'Tezkor amallar' %}">
-  <a href="tel:{{ company.phone_href }}" class="mobile-bar-item">
+<nav class="mobile-bar lg:hidden" data-mobile-bar data-active="{% if app == 'certificates' %}1{% elif app == 'leads' %}2{% else %}-1{% endif %}" aria-label="{% translate 'Tezkor amallar' %}">
+  <span class="mobile-bar-pill" aria-hidden="true"></span>
+  <a href="tel:{{ company.phone_href }}" class="mobile-bar-item" data-i="0">
     <span class="mobile-bar-icon">{% icon "phone" "size-5" %}</span>{% translate "Qo‘ng‘iroq" %}
   </a>
-  <a href="{{ verify_url }}" class="mobile-bar-item{% if app == 'certificates' %} is-active{% endif %}"{% if app == 'certificates' %} aria-current="page"{% endif %}>
+  <a href="{{ verify_url }}" class="mobile-bar-item{% if app == 'certificates' %} is-active{% endif %}" data-i="1"{% if app == 'certificates' %} aria-current="page"{% endif %}>
     <span class="mobile-bar-icon">{% icon "qr-code" "size-5" %}</span>{% translate "Tekshirish" %}
   </a>
-  <a href="{% url 'leads:submit' %}" class="mobile-bar-item is-cta{% if app == 'leads' %} is-active{% endif %}"{% if app == 'leads' %} aria-current="page"{% endif %}>
+  <a href="{% url 'leads:submit' %}" class="mobile-bar-item is-cta{% if app == 'leads' %} is-active{% endif %}" data-i="2"{% if app == 'leads' %} aria-current="page"{% endif %}>
     <span class="mobile-bar-icon">{% icon "send" "size-5" %}</span>{% translate "Ariza" %}
   </a>
 </nav>

@@ -12,20 +12,20 @@ shuning uchun bezak shu yerdagi <style> da (admin CSP'dan chiqarilgan).{% endcom
 
 {% block content %}
 <style>
-  .dash { --navy:#244579; --teal:#14b8a6; --teal-d:#0f766e; --teal-soft:#ddf6f2; --navy-soft:#e7edf6; --card:#fff; --line:#e2e8f0; --text:#16223a; --muted:#5b6678;
+  .dash { --navy:#244579; --warm:#f97316; --warm-d:#c2410c; --warm-soft:#ffedd5; --navy-soft:#e7edf6; --card:#fff; --line:#e2e8f0; --text:#16223a; --muted:#5b6678;
           display:flex; flex-direction:column; gap:28px; color:var(--text); }
-  .dark .dash { --teal-soft:rgba(20,184,166,.14); --teal-d:#5eead4; --navy-soft:rgba(159,187,230,.12); --card:#111a2b; --line:#24324a; --text:#e6ebf2; --muted:#98a3b6; }
+  .dark .dash { --warm-soft:rgba(249,115,22,.14); --warm-d:#fdba74; --navy-soft:rgba(159,187,230,.12); --card:#111a2b; --line:#24324a; --text:#e6ebf2; --muted:#98a3b6; }
   .dash a { color:inherit; text-decoration:none; }
   .dash-hero { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;
                position:relative; overflow:hidden; isolation:isolate;
                padding:26px 28px; border-radius:18px; color:#fff;
-               background:radial-gradient(38rem 16rem at 100% 0%, rgba(20,184,166,.45), transparent 60%),
+               background:radial-gradient(38rem 16rem at 100% 0%, rgba(249,115,22,.45), transparent 60%),
                           linear-gradient(120deg,#1b3560,#244579 55%,#2d5aa0);
                box-shadow:0 20px 40px -24px rgba(36,69,121,.8); }
   .dash-hero::after { content:""; position:absolute; z-index:-1; right:-60px; bottom:-90px; width:260px; height:260px; border-radius:50%;
                border:28px solid rgba(255,255,255,.06); animation:dash-float 9s ease-in-out infinite; }
   .dash-hero::before { content:""; position:absolute; z-index:-1; right:180px; top:-50px; width:120px; height:120px; border-radius:50%;
-               background:rgba(94,234,212,.18); filter:blur(4px); animation:dash-float 7s ease-in-out -2s infinite; }
+               background:rgba(253,186,116,.18); filter:blur(4px); animation:dash-float 7s ease-in-out -2s infinite; }
   @keyframes dash-float { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-12px) } }
   @keyframes dash-in { from { opacity:0; transform:translateY(10px) } to { opacity:1; transform:none } }
   .dash > * { animation:dash-in .5s cubic-bezier(.22,1,.36,1) both; }
@@ -46,11 +46,11 @@ shuning uchun bezak shu yerdagi <style> da (admin CSP'dan chiqarilgan).{% endcom
   .dash-stat { position:relative; overflow:hidden; display:flex; gap:14px; align-items:center; padding:18px; border-radius:16px; background:var(--card);
                border:1px solid var(--line); box-shadow:0 1px 2px rgba(22,34,58,.04),0 6px 18px -12px rgba(36,69,121,.25);
                transition:transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s, border-color .2s; }
-  .dash-stat::after { content:""; position:absolute; inset:auto 0 0 0; height:3px; background:linear-gradient(90deg,var(--navy),var(--teal));
+  .dash-stat::after { content:""; position:absolute; inset:auto 0 0 0; height:3px; background:linear-gradient(90deg,var(--navy),var(--warm));
                transform:scaleX(0); transform-origin:left; transition:transform .45s cubic-bezier(.22,1,.36,1); }
   .dash-stat:hover { transform:translateY(-3px); border-color:rgba(36,69,121,.3); box-shadow:0 18px 36px -18px rgba(36,69,121,.45); }
   .dash-stat:hover::after { transform:scaleX(1); }
-  .dash-stat:nth-child(even) .ico { background:var(--teal-soft); color:var(--teal-d); }
+  .dash-stat:nth-child(even) .ico { background:var(--warm-soft); color:var(--warm-d); }
   .dash-stat .ico { width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center;
                     background:var(--navy-soft); color:var(--navy); font-size:24px; flex:none; }
   .dark .dash-stat .ico, .dark .dash-card .ico { color:#9fbbe6; }
@@ -64,8 +64,8 @@ shuning uchun bezak shu yerdagi <style> da (admin CSP'dan chiqarilgan).{% endcom
                transition:transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s, border-color .2s; }
   .dash-card:hover { transform:translateY(-4px); border-color:rgba(36,69,121,.3); box-shadow:0 20px 40px -20px rgba(36,69,121,.5); }
   .dash-card .ico { transition:transform .35s cubic-bezier(.22,1,.36,1), background .3s, color .3s; }
-  .dash-card:hover .ico { transform:rotate(-6deg) scale(1.08); background:linear-gradient(135deg,var(--navy),var(--teal-d)); color:#fff !important; }
-  .dash-card:nth-child(3n+2) .ico { background:var(--teal-soft); color:var(--teal-d); }
+  .dash-card:hover .ico { transform:rotate(-6deg) scale(1.08); background:linear-gradient(135deg,var(--navy),var(--warm-d)); color:#fff !important; }
+  .dash-card:nth-child(3n+2) .ico { background:var(--warm-soft); color:var(--warm-d); }
   .dash-card .ico { width:44px; height:44px; border-radius:13px; display:flex; align-items:center; justify-content:center;
                     background:var(--navy-soft); color:var(--navy); font-size:24px; flex:none; }
   .dash-card h3 { font-size:15px; font-weight:700; margin:2px 0 4px; }
@@ -94,11 +94,11 @@ shuning uchun bezak shu yerdagi <style> da (admin CSP'dan chiqarilgan).{% endcom
   .dash-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; counter-reset:step; }
   .dash-step { position:relative; display:block; padding:16px 16px 16px 60px; border-radius:14px; background:linear-gradient(160deg,var(--navy-soft),transparent 70%);
                border:1px solid var(--line); transition:transform .3s cubic-bezier(.22,1,.36,1), border-color .2s, box-shadow .3s; }
-  .dash-step:hover { transform:translateY(-3px); border-color:var(--teal); box-shadow:0 16px 30px -18px rgba(20,184,166,.6); }
+  .dash-step:hover { transform:translateY(-3px); border-color:var(--warm); box-shadow:0 16px 30px -18px rgba(249,115,22,.6); }
   .dash-step::before { counter-increment:step; content:counter(step); position:absolute; left:16px; top:16px; width:30px; height:30px; border-radius:50%;
-               display:grid; place-items:center; font-weight:800; font-size:14px; color:#fff; background:linear-gradient(135deg,var(--navy),var(--teal)); }
+               display:grid; place-items:center; font-weight:800; font-size:14px; color:#fff; background:linear-gradient(135deg,var(--navy),var(--warm)); }
   .dash-step h3 { display:flex; align-items:center; gap:6px; font-size:14px; font-weight:700; margin:4px 0; }
-  .dash-step h3 .ms { font-size:18px; color:var(--teal-d); }
+  .dash-step h3 .ms { font-size:18px; color:var(--warm-d); }
   .dash-step p { margin:0; font-size:12.5px; color:var(--muted); line-height:1.45; }
   .dash-empty { padding:18px; font-size:13px; color:var(--muted); }
 </style>
@@ -133,7 +133,7 @@ shuning uchun bezak shu yerdagi <style> da (admin CSP'dan chiqarilgan).{% endcom
 
   {% if dash_guide %}
   <section class="dash-guide">
-    <h2><span class="ms" style="color:var(--teal-d)">route</span>{% translate "Sertifikat berish: 4 qadam" %}</h2>
+    <h2><span class="ms" style="color:var(--warm-d)">route</span>{% translate "Sertifikat berish: 4 qadam" %}</h2>
     <p>{% translate "Ma'lumot bir marta kiritiladi: xodimning korxonasi va lavozimi sertifikatga o'zi tushadi." %}</p>
     <div class="dash-steps">
       {% for step in dash_guide %}

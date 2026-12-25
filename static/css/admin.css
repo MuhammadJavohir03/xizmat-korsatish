@@ -1,12 +1,12 @@
-/* Admin panel bezagi (Unfold ustidan). Ikki rang: logo ko'ki #244579 va firuza #14b8a6.
+/* Admin panel bezagi (Unfold ustidan). Ikki rang: logo ko'ki #244579 va to'q sariq #f97316.
    Unfold'ning tayyor CSS'iga tegmaymiz: faqat soyalar, gradientlar, hover va o'tishlar qo'shiladi.
    Ulash: config/settings/base.py UNFOLD["STYLES"]. */
 
 :root {
   --mt-navy: #244579;
   --mt-navy-2: #2d5aa0;
-  --mt-teal: #14b8a6;
-  --mt-teal-d: #0f766e;
+  --mt-warm: #f97316;
+  --mt-warm-d: #c2410c;
   --mt-shadow: 0 1px 2px rgb(22 34 58 / 0.04), 0 6px 18px -10px rgb(36 69 121 / 0.25);
   --mt-shadow-hover: 0 18px 36px -18px rgb(36 69 121 / 0.45);
   --mt-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -15,7 +15,7 @@
 /* Fon: juda yengil ikki rangli nur */
 body {
   background-image:
-    radial-gradient(60rem 30rem at 100% -10%, rgb(20 184 166 / 0.06), transparent 60%),
+    radial-gradient(60rem 30rem at 100% -10%, rgb(249 115 22 / 0.06), transparent 60%),
     radial-gradient(50rem 30rem at 0% 110%, rgb(36 69 121 / 0.06), transparent 60%);
   background-attachment: fixed;
 }
@@ -34,7 +34,7 @@ body {
   bottom: 8px;
   width: 3px;
   border-radius: 3px;
-  background: linear-gradient(180deg, var(--mt-navy), var(--mt-teal));
+  background: linear-gradient(180deg, var(--mt-navy), var(--mt-warm));
 }
 #nav-sidebar a {
   transition:
@@ -67,7 +67,7 @@ fieldset.module > h2::before {
   margin-right: 10px;
   border-radius: 3px;
   vertical-align: middle;
-  background: linear-gradient(90deg, var(--mt-navy), var(--mt-teal));
+  background: linear-gradient(90deg, var(--mt-navy), var(--mt-warm));
 }
 
 /* Jadval qatori: ustiga borganda yengil ajraladi */
@@ -104,25 +104,25 @@ input[type="submit"].bg-primary-600:hover {
     0 12px 22px -10px rgb(36 69 121 / 0.8);
 }
 
-/* Fokus: firuza halqa (qaysi maydonda turganingiz aniq ko'rinadi) */
+/* Fokus: to'q sariq halqa (qaysi maydonda turganingiz aniq ko'rinadi) */
 #content input:not([type="checkbox"]):not([type="radio"]):focus,
 #content select:focus,
 #content textarea:focus {
-  border-color: var(--mt-teal) !important;
-  box-shadow: 0 0 0 3px rgb(20 184 166 / 0.18) !important;
+  border-color: var(--mt-warm) !important;
+  box-shadow: 0 0 0 3px rgb(249 115 22 / 0.18) !important;
   outline: none;
 }
 
 /* Bo'sh maydondagi "meros" qiymat (placeholder): sertifikatga shu tushadi */
 #content input::placeholder,
 #content textarea::placeholder {
-  color: var(--mt-teal-d);
+  color: var(--mt-warm-d);
   opacity: 0.75;
   font-style: italic;
 }
 .dark #content input::placeholder,
 .dark #content textarea::placeholder {
-  color: #5eead4;
+  color: #fdba74;
 }
 
 /* Kirish sahifasi */
@@ -142,7 +142,7 @@ input[type="submit"].bg-primary-600:hover {
 
 /* Dashboard va yordamchi sahifalardagi ikonka qutilari uchun umumiy gradient */
 .mt-grad {
-  background: linear-gradient(135deg, var(--mt-navy), var(--mt-teal-d));
+  background: linear-gradient(135deg, var(--mt-navy), var(--mt-warm-d));
   color: #fff;
 }
 
