@@ -41,7 +41,7 @@
     {% elif not has_token %}{% translate "Statistikani shu yerda ko'rish uchun serverdagi .env ga YANDEX_METRIKA_TOKEN yozing va ilovani qayta ishga tushiring (Restart)." %}{% endif %}
   </div>
 {% elif metrika.error %}
-  <div class="ym-box ym-muted">{% translate "Metrika javob bermadi, birozdan keyin qayta urinib ko'ring." %} <code>{{ metrika.error }}</code>
+  <div class="ym-box ym-muted">{% translate "Metrika javob bermadi, birozdan keyin qayta urinib ko'ring." %} <code>{{ metrika.error }}</code>{% if metrika.fetched_at %} ({{ metrika.fetched_at|date:"H:i:s" }}){% endif %}
     {% if token_hint %}<br>{% blocktranslate with hint=token_hint %}Serverdagi kalit: {{ hint }} belgi. To'liq kalit odatda 50–60 belgi bo'ladi.{% endblocktranslate %}{% endif %}
     · <a href="#" data-refresh>{% translate "Qayta urinish" %}</a></div>
 {% else %}

@@ -15,7 +15,7 @@ TODAY = dt.date(2026, 12, 26)
 
 @pytest.fixture(autouse=True)
 def metrika(settings):
-    settings.YANDEX_METRIKA_TOKEN = "y0_test"
+    settings.YANDEX_METRIKA_TOKEN = "y0_test_token_1234"
     obj = SiteSettings.load()
     obj.yandex_metrika_id = "115750376"
     obj.save()
@@ -23,7 +23,7 @@ def metrika(settings):
 
 
 def fake_get(url, params=None, headers=None, timeout=None):
-    assert headers["Authorization"] == "OAuth y0_test"
+    assert headers["Authorization"] == "OAuth y0_test_token_1234"
     if url.endswith("/goals"):
         body = {"goals": [{"id": 42, "conditions": [{"type": "exact", "url": "lead"}]}]}
     elif url.endswith("/bytime"):
@@ -75,7 +75,7 @@ def test_summary_cached_and_errors_soft():
     bad = mock.Mock(status_code=403, json=lambda: {"message": "Access denied"})
     with mock.patch("apps.core.metrika_api.httpx.get", return_value=bad):
         data = metrika_api.summary()
-    assert data["error"].startswith("403") and "y0_test" not in data["error"]
+    assert data["error"].startswith("403") and "y0_test_token_1234" not in data["error"]
 
 
 def test_not_configured_without_token(settings):
@@ -111,4 +111,4 @@ def test_error_shows_masked_token_length(admin_client):
     bad = mock.Mock(status_code=403, json=lambda: {"message": "Invalid oauth_token"})
     with mock.patch("apps.core.metrika_api.httpx.get", return_value=bad):
         html = admin_client.get(reverse("admin_metrika_panel")).content.decode()
-    assert "y0_t… (7)" in html and "y0_test" not in html
+    assert "y0_t…1234 (18)" in html and "y0_test_token_1234" not in html

@@ -35,7 +35,7 @@ def token() -> str:
 def token_hint() -> str:
     """Xatoni tushunish uchun: tokenning boshi va uzunligi (tokenning o'zi ko'rsatilmaydi)."""
     value = token()
-    return f"{value[:4]}… ({len(value)})" if value else ""
+    return f"{value[:4]}…{value[-4:]} ({len(value)})" if len(value) > 12 else ""
 
 
 def counter_id() -> str:
@@ -214,7 +214,7 @@ def summary(refresh: bool = False) -> dict | None:
         data = fetch()
     except (MetrikaError, KeyError, ValueError, TypeError) as exc:
         logger.warning("Yandex Metrika hisobotini olib bo'lmadi: %s", exc)
-        error = {"error": str(exc)}
+        error = {"error": str(exc), "fetched_at": timezone.now()}
         cache.set(key, error, 5 * 60)  # xato bo'lsa Yandex'ga har sahifada urilmaymiz
         return error
     cache.set(key, data, CACHE_SECONDS)
