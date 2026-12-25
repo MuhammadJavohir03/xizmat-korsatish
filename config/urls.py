@@ -10,6 +10,7 @@ from django.utils.translation import pgettext_lazy
 from django.views.decorators.cache import cache_page
 from django.views.static import serve
 
+from apps.bot import admin_views as bot_admin_views
 from apps.bot import views as bot_views
 from apps.certificates import views as certificate_views
 from apps.core import admin_views as core_admin_views
@@ -23,6 +24,12 @@ urlpatterns = [
         f"{settings.ADMIN_URL}statistika/data/",
         core_admin_views.metrika_data,
         name="admin_metrika_data",
+    ),
+    path(f"{settings.ADMIN_URL}bot-holati/", bot_admin_views.status_page, name="admin_bot_status"),
+    path(
+        f"{settings.ADMIN_URL}bot-holati/amal/",
+        bot_admin_views.status_action,
+        name="admin_bot_status_action",
     ),
     path(settings.ADMIN_URL, admin.site.urls),
     path("i18n/", include("django.conf.urls.i18n")),

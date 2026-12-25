@@ -11,7 +11,11 @@ from django.urls import NoReverseMatch, reverse
 from django.utils.text import capfirst
 from django.utils.translation import gettext_lazy as _
 
+from apps.bot.admin_views import can_see_status
+
 from .admin_views import can_see_metrika
+
+BOT_STATUS = "bot:status"  # model emas: admin_bot_status sahifasi
 
 # (guruh nomi, yig'iladimi, [(model, ikonka), ...])
 GROUPS = [
@@ -29,6 +33,7 @@ GROUPS = [
         _("Telegram bot"),
         False,
         [
+            (BOT_STATUS, "monitor_heart"),
             ("bot.Chat", "send"),
             ("bot.Reminder", "alarm"),
             ("bot.ReminderLog", "history"),
@@ -123,6 +128,13 @@ def _permission(model):
 
 
 def _item(label, icon):
+    if label == BOT_STATUS:
+        return {
+            "title": _("Bot holati"),
+            "icon": icon,
+            "link": reverse("admin_bot_status"),
+            "permission": lambda request: can_see_status(request.user),
+        }
     try:
         model = apps.get_model(label)
     except LookupError:

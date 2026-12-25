@@ -14,6 +14,8 @@ from django.core.mail import send_mail
 from django.urls import reverse
 from django.utils import translation
 
+from apps.bot.api import record_error, record_ok
+
 from .models import Lead
 
 logger = logging.getLogger(__name__)
@@ -87,10 +89,13 @@ def send_telegram(lead: Lead) -> str:
             timeout=TELEGRAM_TIMEOUT,
         )
         if response.status_code != 200:
+            record_error("sendMessage (ariza)", response.status_code, response.text[:200])
             return f"Telegram javobi {response.status_code}: {response.text[:200]}"
     except httpx.HTTPError as exc:
         # Xato matnida token bo'lishi mumkin (URL): faqat turini yozamiz.
+        record_error("sendMessage (ariza)", 0, type(exc).__name__)
         return f"Telegram'ga ulanib bo'lmadi: {type(exc).__name__}"
+    record_ok("sendMessage (ariza)")
     return ""
 
 

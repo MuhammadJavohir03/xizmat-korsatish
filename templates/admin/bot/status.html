@@ -1,0 +1,81 @@
+{% extends "admin/base_site.html" %}{% load i18n %}
+{% comment %}Bot holati: apps/bot/status.py natijasi. Har ochilganda Telegram'dan jonli tekshiriladi.{% endcomment %}
+{% block content %}
+<style>
+  .bs { --card:#fff; --line:#e2e8f0; --text:#16223a; --muted:#5b6678; --navy:#244579;
+        display:flex; flex-direction:column; gap:16px; color:var(--text); max-width:900px; }
+  .dark .bs { --card:#111a2b; --line:#24324a; --text:#e6ebf2; --muted:#98a3b6; --navy:#9fbbe6; }
+  .bs-box { border-radius:16px; background:var(--card); border:1px solid var(--line); padding:18px; }
+  .bs-ok { border-color:#86efac; background:rgba(34,197,94,.08); }
+  .bs-bad { border-color:#fca5a5; background:rgba(239,68,68,.08); }
+  .bs h2 { font-size:15px; font-weight:700; margin:0 0 10px; }
+  .bs ul { margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; }
+  .bs table { width:100%; border-collapse:collapse; font-size:14px; }
+  .bs th, .bs td { text-align:left; padding:8px 6px; border-top:1px solid var(--line); vertical-align:top; }
+  .bs tr:first-child th, .bs tr:first-child td { border-top:0; }
+  .bs th { color:var(--muted); font-weight:600; width:38%; }
+  .bs code { font-size:13px; word-break:break-all; }
+  .bs-muted { color:var(--muted); font-size:13px; }
+  .bs-actions { display:flex; flex-wrap:wrap; gap:8px; }
+  .bs-actions button, .bs-actions a { padding:9px 14px; border-radius:10px; border:1px solid var(--line);
+        background:var(--card); color:var(--text); font-size:14px; font-weight:600; cursor:pointer; text-decoration:none; }
+  .bs-actions button.primary { background:#244579; border-color:#244579; color:#fff; }
+</style>
+<div class="bs">
+  {% if s.problems %}
+    <div class="bs-box bs-bad">
+      <h2>❌ {% translate "Bot to'liq ishlamayapti" %}</h2>
+      <ul>{% for p in s.problems %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+  {% else %}
+    <div class="bs-box bs-ok"><h2 style="margin:0">✅ {% translate "Bot ishlayapti: token to'g'ri, server Telegram'ga ulanadi, webhook joyida." %}</h2></div>
+  {% endif %}
+
+  <div class="bs-box">
+    <h2>{% translate "Bot" %}</h2>
+    <table>
+      <tr><th>{% translate "Token (bot ID va oxirgi 4 belgi)" %}</th>
+          <td>{% if s.token_hint %}<code>{{ s.token_hint }}</code>
+              <div class="bs-muted">{% translate "BotFather → API Token'dagi token bilan solishtiring." %}</div>{% else %}—{% endif %}</td></tr>
+      <tr><th>{% translate "Telegram javobi (getMe)" %}</th>
+          <td>{% if s.me %}@{{ s.me.username }} ({{ s.me.first_name }}){% else %}—{% endif %}</td></tr>
+      <tr><th>{% translate "Xodimlar guruhi (TELEGRAM_CHAT_ID)" %}</th>
+          <td>{% if s.admin_group is not None %}<code>{{ s.admin_group }}</code>{% else %}—{% endif %}</td></tr>
+    </table>
+  </div>
+
+  <div class="bs-box">
+    <h2>{% translate "Webhook (Telegram → sayt)" %}</h2>
+    <table>
+      <tr><th>{% translate "Kerakli manzil" %}</th><td><code>{{ s.expected_url|default:"—" }}</code></td></tr>
+      <tr><th>{% translate "Telegram'dagi manzil" %}</th><td><code>{{ s.webhook.url|default:"—" }}</code></td></tr>
+      <tr><th>{% translate "Navbatdagi xabarlar" %}</th><td>{{ s.webhook.pending_update_count|default:0 }}</td></tr>
+      <tr><th>{% translate "Oxirgi yetkazish xatosi" %}</th>
+          <td>{% if s.webhook.last_error_at %}{{ s.webhook.last_error_at|date:"d.m.Y H:i" }}: {{ s.webhook.last_error_message }}{% else %}—{% endif %}</td></tr>
+    </table>
+  </div>
+
+  <div class="bs-box">
+    <h2>{% translate "Xabar yuborish (sayt → Telegram)" %}</h2>
+    <table>
+      <tr><th>{% translate "Oxirgi muvaffaqiyatli yuborish" %}</th>
+          <td>{% if s.last_ok %}{{ s.last_ok.at|date:"d.m.Y H:i" }} <span class="bs-muted">({{ s.last_ok.method }})</span>{% else %}—{% endif %}</td></tr>
+      <tr><th>{% translate "Oxirgi xato" %}</th>
+          <td>{% if s.last_error %}{{ s.last_error.at|date:"d.m.Y H:i" }} <span class="bs-muted">({{ s.last_error.method }})</span><br>
+              <code>{% if s.last_error.status %}{{ s.last_error.status }} {% endif %}{{ s.last_error.description }}</code>{% else %}—{% endif %}</td></tr>
+    </table>
+  </div>
+
+  <div class="bs-actions">
+    <a href="">{% translate "Qayta tekshirish" %}</a>
+    {% if can_manage %}
+      <form method="post" action="{% url 'admin_bot_status_action' %}">{% csrf_token %}
+        <button class="primary" name="action" value="test">{% translate "Guruhga sinov xabari" %}</button>
+      </form>
+      <form method="post" action="{% url 'admin_bot_status_action' %}">{% csrf_token %}
+        <button name="action" value="webhook">{% translate "Webhook'ni qayta ulash" %}</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

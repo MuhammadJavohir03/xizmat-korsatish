@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 01:58+0500\n"
+"POT-Creation-Date: 2026-12-26 02:13+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -234,8 +234,43 @@ msgstr ""
 msgid "o'tib ketgan"
 msgstr ""
 
+#: .\apps\bot\admin_views.py:34 .\apps\core\admin_menu.py:133
+msgid "Bot holati"
+msgstr ""
+
+#: .\apps\bot\admin_views.py:50 .\apps\bot\status.py:59
+msgid "TELEGRAM_CHAT_ID (xodimlar guruhi) bo'sh yoki noto'g'ri."
+msgstr ""
+
+#: .\apps\bot\admin_views.py:53
+#, python-format
+msgid "✅ Sinov xabari: bot ishlayapti (%(time)s, %(user)s)."
+msgstr ""
+
+#: .\apps\bot\admin_views.py:59
+msgid "Sinov xabari xodimlar guruhiga yuborildi."
+msgstr ""
+
+#: .\apps\bot\admin_views.py:61
+msgid "Sinov xabari yuborilmadi. Sababi quyida ko'rsatilgan."
+msgstr ""
+
+#: .\apps\bot\admin_views.py:65
+msgid "Webhook faqat HTTPS va haqiqiy domen bilan ulanadi."
+msgstr ""
+
+#: .\apps\bot\admin_views.py:70
+#, python-format
+msgid "Webhook ulanmadi: %(error)s"
+msgstr ""
+
+#: .\apps\bot\admin_views.py:73
+#, python-format
+msgid "Webhook ulandi: %(url)s"
+msgstr ""
+
 #: .\apps\bot\apps.py:8 .\apps\certificates\models.py:367
-#: .\apps\core\admin_menu.py:29
+#: .\apps\core\admin_menu.py:33
 msgid "Telegram bot"
 msgstr ""
 
@@ -692,6 +727,56 @@ msgstr ""
 msgid "(botda obunachi yo'q, qo'ng'iroq qiling)"
 msgstr ""
 
+#: .\apps\bot\status.py:26
+msgid ""
+"Token noto'g'ri yoki BotFather'da bekor qilingan (Revoke). BotFather → bot → "
+"API Token'dagi hozirgi tokenni serverdagi .env faylidagi "
+"TELEGRAM_BOT_TOKEN'ga yozing va ilovani qayta ishga tushiring."
+msgstr ""
+
+#: .\apps\bot\status.py:32
+#, python-format
+msgid ""
+"Server api.telegram.org'ga ulana olmayapti (%(error)s). Hosting tashqi "
+"internetni cheklayotgan bo'lishi mumkin: hosting yordam xizmatiga murojaat "
+"qiling."
+msgstr ""
+
+#: .\apps\bot\status.py:35
+#, python-format
+msgid "Telegram xato qaytardi: %(status)s %(error)s"
+msgstr ""
+
+#: .\apps\bot\status.py:56
+msgid "Serverdagi .env faylida TELEGRAM_BOT_TOKEN bo'sh."
+msgstr ""
+
+#: .\apps\bot\status.py:79
+msgid ""
+"Webhook ulanmagan: Telegram xabarlarni saytga yubormaydi. \"Webhook'ni qayta "
+"ulash\" tugmasini bosing."
+msgstr ""
+
+#: .\apps\bot\status.py:84
+msgid ""
+"Webhook boshqa manzilga ulangan. \"Webhook'ni qayta ulash\" tugmasini bosing."
+msgstr ""
+
+#: .\apps\bot\status.py:89
+#, python-format
+msgid "Telegram saytga xabar yetkaza olmayapti: %(error)s"
+msgstr ""
+
+#: .\apps\bot\status.py:94
+#, python-format
+msgid "Telegram'da %(count)s ta yetkazilmagan xabar navbatda turibdi."
+msgstr ""
+
+#: .\apps\bot\status.py:102
+#, python-format
+msgid "Oxirgi yuborish muvaffaqiyatsiz: %(status)s %(error)s"
+msgstr ""
+
 #: .\apps\certificates\admin.py:24
 msgid "Raqamlash"
 msgstr ""
@@ -814,11 +899,11 @@ msgstr ""
 msgid "Qoralama saqlandi."
 msgstr ""
 
-#: .\apps\certificates\admin.py:405
+#: .\apps\certificates\admin.py:407
 msgid "Holat o'zgartirildi."
 msgstr ""
 
-#: .\apps\certificates\admin.py:420
+#: .\apps\certificates\admin.py:422
 msgid ""
 "Yangi qoralama ochildi. Tuzatib «Saqlash va berish»ni bossangiz, eski "
 "sertifikat bekor bo'ladi."
@@ -1104,7 +1189,7 @@ msgstr ""
 msgid "Kompyuter"
 msgstr ""
 
-#: .\apps\certificates\models.py:373
+#: .\apps\certificates\models.py:373 .\templates\admin\bot\status.html:36
 msgid "Bot"
 msgstr ""
 
@@ -1259,7 +1344,7 @@ msgstr ""
 msgid "mijozlar fikrlari"
 msgstr ""
 
-#: .\apps\core\admin.py:12 .\apps\core\admin_menu.py:153 .\apps\core\seo.py:139
+#: .\apps\core\admin.py:12 .\apps\core\admin_menu.py:165 .\apps\core\seo.py:139
 #: .\templates\components\breadcrumb.html:4 .\templates\partials\logo.html:2
 msgid "Bosh sahifa"
 msgstr ""
@@ -1327,39 +1412,39 @@ msgstr ""
 msgid "Muddati tugagan"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:19
+#: .\apps\core\admin_menu.py:23
 msgid "Arizalar va mijozlar"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:38
+#: .\apps\core\admin_menu.py:43
 msgid "O'qitish va sertifikatlar"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:52
+#: .\apps\core\admin_menu.py:57
 msgid "Tekshiruvlar va uskunalar"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:61
+#: .\apps\core\admin_menu.py:66
 msgid "Sayt sahifalari"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:78
+#: .\apps\core\admin_menu.py:83
 msgid "Blog, qonunchilik, savollar"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:94 .\apps\core\dashboard.py:113
+#: .\apps\core\admin_menu.py:99 .\apps\core\dashboard.py:113
 msgid "Sozlamalar"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:106
+#: .\apps\core\admin_menu.py:111
 msgid "Rollar (huquq guruhlari)"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:107 .\apps\core\dashboard.py:124
+#: .\apps\core\admin_menu.py:112 .\apps\core\dashboard.py:124
 msgid "Sertifikat blankasi"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:155 .\apps\core\admin_views.py:36
+#: .\apps\core\admin_menu.py:167 .\apps\core\admin_views.py:36
 msgid "Sayt statistikasi"
 msgstr ""
 
@@ -3408,7 +3493,7 @@ msgstr ""
 msgid "qatorlar"
 msgstr ""
 
-#: .\apps\registry\models.py:303 .\apps\training\admin.py:316
+#: .\apps\registry\models.py:303 .\apps\training\admin.py:320
 #: .\templates\admin\training\add_person.html:18
 msgid "Excel import"
 msgstr ""
@@ -3711,62 +3796,62 @@ msgstr ""
 msgid "Tinglovchilar"
 msgstr ""
 
-#: .\apps\training\admin.py:267
+#: .\apps\training\admin.py:271
 msgid "Tinglovchi qo'shish"
 msgstr ""
 
-#: .\apps\training\admin.py:281
+#: .\apps\training\admin.py:285
 #, python-brace-format
 msgid "{name} guruhga qo'shildi (yangi xodim kartasi yaratildi)."
 msgstr ""
 
-#: .\apps\training\admin.py:283
+#: .\apps\training\admin.py:287
 #, python-brace-format
 msgid "{name} guruhga qo'shildi (mavjud xodim kartasi ishlatildi)."
 msgstr ""
 
-#: .\apps\training\admin.py:293
+#: .\apps\training\admin.py:297
 #, python-brace-format
 msgid "Tinglovchi qo'shish: {code}"
 msgstr ""
 
-#: .\apps\training\admin.py:306 .\templates\admin\training\import.html:6
+#: .\apps\training\admin.py:310 .\templates\admin\training\import.html:6
 msgid "Excel shablon"
 msgstr ""
 
-#: .\apps\training\admin.py:329
+#: .\apps\training\admin.py:333
 #, python-brace-format
 msgid "{count} ta tinglovchi guruhga qo'shildi."
 msgstr ""
 
-#: .\apps\training\admin.py:340
+#: .\apps\training\admin.py:344
 #, python-brace-format
 msgid "Excel import: {code}"
 msgstr ""
 
-#: .\apps\training\admin.py:353
+#: .\apps\training\admin.py:357
 msgid "O'tganlarga sertifikat berish"
 msgstr ""
 
-#: .\apps\training\admin.py:371
+#: .\apps\training\admin.py:375
 #, python-brace-format
 msgid "Sertifikat berish: {code}"
 msgstr ""
 
-#: .\apps\training\admin.py:383
+#: .\apps\training\admin.py:387
 #, python-brace-format
 msgid "{count} ta sertifikat berildi."
 msgstr ""
 
-#: .\apps\training\admin.py:397
+#: .\apps\training\admin.py:402
 msgid "Hammasi bitta PDF"
 msgstr ""
 
-#: .\apps\training\admin.py:403 .\apps\training\admin.py:411
+#: .\apps\training\admin.py:412 .\apps\training\admin.py:425
 msgid "Bu guruhda PDF'li sertifikat yo'q."
 msgstr ""
 
-#: .\apps\training\admin.py:407
+#: .\apps\training\admin.py:417
 msgid "PDF'lar (ZIP)"
 msgstr ""
 
@@ -3929,37 +4014,37 @@ msgstr ""
 msgid "Boshqaruv paneli"
 msgstr ""
 
-#: .\config\urls.py:46
+#: .\config\urls.py:53
 msgctxt "url"
 msgid "xizmatlar/"
 msgstr ""
 
-#: .\config\urls.py:47
+#: .\config\urls.py:54
 msgctxt "url"
 msgid "sohalar/"
 msgstr ""
 
-#: .\config\urls.py:48
+#: .\config\urls.py:55
 msgctxt "url"
 msgid "kurslar/"
 msgstr ""
 
-#: .\config\urls.py:49
+#: .\config\urls.py:56
 msgctxt "url"
 msgid "qonunchilik/"
 msgstr ""
 
-#: .\config\urls.py:51
+#: .\config\urls.py:58
 msgctxt "url"
 msgid "savol-javob/"
 msgstr ""
 
-#: .\config\urls.py:52
+#: .\config\urls.py:59
 msgctxt "url"
 msgid "hududlar/"
 msgstr ""
 
-#: .\config\urls.py:53
+#: .\config\urls.py:60
 msgctxt "url"
 msgid "mijozlar/"
 msgstr ""
@@ -4010,6 +4095,75 @@ msgstr ""
 
 #: .\templates\429.html:9
 msgid "Bir daqiqadan keyin qayta urinib ko'ring."
+msgstr ""
+
+#: .\templates\admin\bot\status.html:28
+msgid "Bot to'liq ishlamayapti"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:32
+msgid ""
+"Bot ishlayapti: token to'g'ri, server Telegram'ga ulanadi, webhook joyida."
+msgstr ""
+
+#: .\templates\admin\bot\status.html:38
+msgid "Token (bot ID va oxirgi 4 belgi)"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:40
+msgid "BotFather → API Token'dagi token bilan solishtiring."
+msgstr ""
+
+#: .\templates\admin\bot\status.html:41
+msgid "Telegram javobi (getMe)"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:43
+msgid "Xodimlar guruhi (TELEGRAM_CHAT_ID)"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:49
+msgid "Webhook (Telegram → sayt)"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:51
+msgid "Kerakli manzil"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:52
+msgid "Telegram'dagi manzil"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:53
+msgid "Navbatdagi xabarlar"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:54
+msgid "Oxirgi yetkazish xatosi"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:60
+msgid "Xabar yuborish (sayt → Telegram)"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:62
+msgid "Oxirgi muvaffaqiyatli yuborish"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:64
+msgid "Oxirgi xato"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:71
+msgid "Qayta tekshirish"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:74
+msgid "Guruhga sinov xabari"
+msgstr ""
+
+#: .\templates\admin\bot\status.html:77
+msgid "Webhook'ni qayta ulash"
 msgstr ""
 
 #: .\templates\admin\certificates\certificate.html:27
