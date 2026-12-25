@@ -236,7 +236,11 @@ UNFOLD = {
     "SITE_URL": "/",
     "SITE_ICON": lambda request: static("img/brand/logo-mark-512.png"),
     "SITE_FAVICONS": [
-        {"rel": "icon", "type": "image/png", "href": lambda request: static("img/brand/logo-mark-512.png")}
+        {
+            "rel": "icon",
+            "type": "image/png",
+            "href": lambda request: static("img/brand/logo-mark-512.png"),
+        }
     ],
     "BORDER_RADIUS": "10px",
     # Bezak: soyalar, gradient tugmalar, firuza fokus, meros qiymatlar (placeholder) ko'rinishi.
