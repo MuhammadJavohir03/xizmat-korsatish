@@ -34,6 +34,8 @@ def fake_get(url, params=None, headers=None, timeout=None):
         body = {
             "data": [{"dimensions": [{"name": "Переходы из поисковых систем"}], "metrics": [40, 2]}]
         }
+    elif params["dimensions"] == "ym:s:regionCity":
+        body = {"data": [{"dimensions": [{"name": "Ташкент"}], "metrics": [25, 1]}]}
     elif params["dimensions"] == "ym:pv:URLPath":
         body = {"data": [{"dimensions": [{"name": "/uz/"}], "metrics": [55]}]}
     else:
@@ -57,6 +59,7 @@ def test_fetch_builds_summary():
     assert len(data["chart"]) == 30 and data["chart"][-1]["height"] == 100
     assert data["sources"][0]["values"] == [40, 2]
     assert [d["share"] for d in data["devices"]] == [75, 25]
+    assert data["regions"][0] == {"name": "Ташкент", "values": [25, 1]}
 
 
 def test_summary_cached_and_errors_soft():
@@ -69,7 +72,7 @@ def test_summary_cached_and_errors_soft():
     with mock.patch("apps.core.metrika_api.httpx.get", counting):
         metrika_api.summary()
         metrika_api.summary()
-    assert len(calls) == 5  # ikkinchisi keshdan
+    assert len(calls) == 6  # ikkinchisi keshdan
 
     cache.clear()
     bad = mock.Mock(status_code=403, json=lambda: {"message": "Access denied"})
@@ -88,7 +91,7 @@ def test_panel_view(admin_client):
         response = admin_client.get(reverse("admin_metrika_panel"))
     html = response.content.decode()
     assert response.status_code == 200
-    assert "Tashriflar bugun" in html and "Смартфоны" in html
+    assert "Tashriflar bugun" in html and "Смартфоны" in html and "Ташкент" in html
 
 
 def test_panel_hint_without_token(admin_client, settings):

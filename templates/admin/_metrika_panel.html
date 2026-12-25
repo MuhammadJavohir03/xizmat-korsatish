@@ -88,6 +88,11 @@
       {% empty %}<p class="ym-muted">{% translate "Hali ma'lumot yo'q." %}</p>{% endfor %}
     </div>
     <div class="ym-box">
+      <h3>{% translate "Qaysi shahardan" %}</h3>
+      {% for r in metrika.regions %}<div class="ym-row"><span class="n">{{ r.name }}</span><span class="v">{{ r.values.0 }}{% if metrika.has_goal %} · {% blocktranslate with n=r.values.1 %}{{ n }} ariza{% endblocktranslate %}{% endif %}</span></div>
+      {% empty %}<p class="ym-muted">{% translate "Hali ma'lumot yo'q." %}</p>{% endfor %}
+    </div>
+    <div class="ym-box">
       <h3>{% translate "Qurilmalar" %}</h3>
       {% for r in metrika.devices %}<div class="ym-row" style="display:block"><div style="display:flex;justify-content:space-between"><span class="n">{{ r.name }}</span><span class="v">{{ r.share }}%</span></div><div class="ym-bar"><i style="width:{{ r.share }}%"></i></div></div>
       {% empty %}<p class="ym-muted">{% translate "Hali ma'lumot yo'q." %}</p>{% endfor %}

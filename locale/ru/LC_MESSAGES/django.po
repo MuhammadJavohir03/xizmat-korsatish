@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 01:28+0500\n"
+"POT-Creation-Date: 2026-12-26 01:42+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4056,6 +4056,7 @@ msgid "Qayerdan kelishdi"
 msgstr "Источники"
 
 #: .\templates\admin\_metrika_panel.html:82
+#: .\templates\admin\_metrika_panel.html:92
 #, python-format
 msgid "%(n)s ariza"
 msgstr "заявок: %(n)s"
@@ -4063,6 +4064,7 @@ msgstr "заявок: %(n)s"
 #: .\templates\admin\_metrika_panel.html:83
 #: .\templates\admin\_metrika_panel.html:88
 #: .\templates\admin\_metrika_panel.html:93
+#: .\templates\admin\_metrika_panel.html:98
 msgid "Hali ma'lumot yo'q."
 msgstr "Пока нет данных."
 
@@ -4071,6 +4073,10 @@ msgid "Ko'p ko'rilgan sahifalar"
 msgstr "Популярные страницы"
 
 #: .\templates\admin\_metrika_panel.html:91
+msgid "Qaysi shahardan"
+msgstr "Города"
+
+#: .\templates\admin\_metrika_panel.html:96
 msgid "Qurilmalar"
 msgstr "Устройства"
 

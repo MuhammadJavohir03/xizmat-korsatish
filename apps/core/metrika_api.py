@@ -142,6 +142,15 @@ def fetch(today: dt.date | None = None) -> dict:
         **period,
         **base,
     )
+    regions = _get(
+        "/stat/v1/data",
+        metrics=visit_metrics,
+        dimensions="ym:s:regionCity",
+        sort="-ym:s:visits",
+        limit=8,
+        **period,
+        **base,
+    )
     devices = _get(
         "/stat/v1/data",
         metrics="ym:s:visits",
@@ -195,6 +204,7 @@ def fetch(today: dt.date | None = None) -> dict:
         "chart_peak": peak,
         "sources": _rows(sources),
         "pages": _rows(pages),
+        "regions": _rows(regions),
         "devices": [
             {**r, "share": round(r["values"][0] * 100 / device_total)} for r in device_rows
         ],
