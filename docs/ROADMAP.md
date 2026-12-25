@@ -56,6 +56,27 @@ Server: O'zbekiston hududida (README: "Serverga o'rnatish"). `SITE_DOMAIN` aniq 
 5. **Sayt uchun qo'shimchalar** (PLAN.md, "Keyinroq"): uskunalar davriylik jadvali, ikki xizmatni solishtirish,
    PDF taqdimot yuklab olish.
 
+### Tashqi xizmatlar (API) — birma-bir qilinadi
+
+Tartib foydasi va ish hajmiga qarab. Har biri alohida commit, kalitlar faqat serverdagi `.env` ga yoziladi
+(kodda va gitda kalit bo'lmaydi). Kalit berilmasa xizmat o'chiq turadi, sayt ishlashda davom etadi.
+
+**0-qadam (hammasidan oldin):** serverdan tashqi API'larga chiqish bor-yo'qligini tekshirish. TAS-IX hostingda
+cheklov bo'lishi mumkin. Telegram'ga ariza kelayotgan bo'lsa, chiqish bor.
+
+| # | Xizmat | Nima beradi | Narx | Kerak bo'ladi | Holat |
+|---|---|---|---|---|---|
+| 1 | **SMS: Eskiz.uz** (yoki Play Mobile) | Sertifikat berilganda tinglovchiga SMS (raqam + tekshirish havolasi); muddati tugashidan 30 kun oldin korxonaga eslatma (yuqoridagi 1-band "Eslatmalar" bilan birga) | Har SMS pullik | Eskiz akkaunti, SMS shablonlarini tasdiqlatish, `.env`: login/parol | Rejada |
+| 2 | **Cloudflare Turnstile** (yoki Google reCAPTCHA) | Ariza va sertifikat tekshirish formalarini botlardan himoya (hozir faqat so'rovlar soni cheklangan) | Bepul | Cloudflare akkaunti, `.env`: site key + secret | Rejada |
+| 3 | **Yandex Metrika** (va/yoki Google Analytics) | Tashriflar, qaysi xizmatga qiziqish, arizalar manbasi | Bepul | Hisoblagich ID; CSP'ga ruxsat; cookie haqida maxfiylik siyosatiga yozish | Rejada |
+| 4 | **Telegram bot (mijoz uchun)** | Sertifikat raqamini yozsa haqiqiyligini javob qiladi; muddat eslatmalari botga ham | Bepul | Hozirgi bot tokeni yoki yangi bot; webhook uchun HTTPS | Rejada |
+| 5 | **Markaziy bank kursi (cbu.uz)** | Narxlar dollarga bog'langan bo'lsa, kalkulyator so'mda hisoblaydi (kursi kuniga bir marta keshlanadi) | Bepul, kalitsiz | Narxlar valyutada bo'lsagina kerak | Kerakmi — aniqlash |
+| 6 | **To'lov: Click / Payme / Uzum** | O'quv kurslari uchun saytda onlayn to'lov | Komissiya | Tadbirkor shartnomasi, merchant ID/kalitlar, oferta matni | Kurslar onlayn sotilsa |
+| 7 | **E-IMZO (ERI)** | Sertifikat PDF fayliga rasmiy elektron imzo (blanka ko'rinishi o'zgarmaydi) | Kalit/sertifikat pullik | Tashkilot ERI kaliti, imzolash xizmati | Murakkab, oxirida |
+| 8 | **Sanoat xavfsizligi qo'mitasi reestri** | Berilgan sertifikatlarni avtomatik yuborish (yuqoridagi 4-band) | — | Qo'mitadan API bor-yo'qligini so'rash | So'rash kerak |
+
+Ochiq API'si yo'q: **lex.uz** (qonunchilik qo'lda kiritiladi).
+
 ---
 
 ## 3. Texnik qarz va yaxshilanishlar
