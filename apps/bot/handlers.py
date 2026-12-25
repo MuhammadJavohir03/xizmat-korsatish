@@ -436,9 +436,55 @@ def notify_staff_new_subscriber(chat: Chat, organizations, busy=()) -> None:
         )
         if busy:
             text += "\n" + _(
-                "⚠️ Bog'lanmadi, boshqa obunachi bor: {orgs}. Kerak bo'lsa eskisini uzib, "
-                "bunisini bog'lang."
+                "⚠️ Avtomatik bog'lanmadi, korxonada boshqa obunachi bor: {orgs}. Kerak bo'lsa "
+                "admin panelda bunisini ham bog'lang."
             ).format(orgs=", ".join(escape(o.name) for o in busy))
+    for chat_id in api.staff_chat_ids():
+        if chat_id != chat.chat_id:
+            api.send(chat_id, text)
+
+
+def notify_staff_change(
+    chat: Chat,
+    user,
+    added=(),
+    removed=(),
+    filled=(),
+    cleared=(),
+    staff_changed=False,
+    deleted=False,
+) -> None:
+    """Admin panelda obunachi bo'yicha har o'zgarish xodimlar guruhiga: kim, kimni, qaysi korxona."""
+
+    def names(orgs):
+        return ", ".join(escape(o.name) for o in orgs)
+
+    with translation.override("uz"):
+        who = escape(chat.title or str(chat.chat_id))
+        if chat.username:
+            who += f" (@{escape(chat.username)})"
+        if chat.phone:
+            who += f", {format_phone(chat.phone)}"
+        admin_name = escape(user.get_full_name() or user.get_username()) if user else "—"
+        lines = [_("👤 Obunachi: {who}").format(who=who)]
+        if deleted:
+            lines.append(_("🗑 Obunachi o'chirildi"))
+        if added:
+            lines.append(_("➕ Bog'landi: {orgs}").format(orgs=names(added)))
+        if removed:
+            lines.append(_("➖ Uzildi: {orgs}").format(orgs=names(removed)))
+        if filled:
+            lines.append(_("📇 Raqam korxona kartasiga yozildi: {orgs}").format(orgs=names(filled)))
+        if cleared:
+            lines.append(
+                _("📇 Raqam korxona kartasidan o'chirildi: {orgs}").format(orgs=names(cleared))
+            )
+        if staff_changed:
+            lines.append(_("🛡 Endi xodim") if chat.is_staff else _("🛡 Endi xodim emas"))
+        lines.append(_("Kim o'zgartirdi: {admin}").format(admin=admin_name))
+        if not deleted:
+            lines.append(admin_change_url(chat))
+        text = "\n".join(lines)
     for chat_id in api.staff_chat_ids():
         if chat_id != chat.chat_id:
             api.send(chat_id, text)

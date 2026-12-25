@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:30+0500\n"
+"POT-Creation-Date: 2026-12-26 00:33+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -44,7 +44,7 @@ msgstr ""
 msgid "otasining ismi"
 msgstr ""
 
-#: .\apps\accounts\models.py:14 .\apps\bot\admin.py:88 .\apps\bot\models.py:27
+#: .\apps\accounts\models.py:14 .\apps\bot\admin.py:65 .\apps\bot\models.py:27
 #: .\apps\core\models.py:74 .\apps\leads\models.py:28
 #: .\apps\regions\models.py:18 .\apps\registry\models.py:27
 msgid "telefon"
@@ -199,39 +199,38 @@ msgctxt "url"
 msgid "teg/<slug:slug>/"
 msgstr ""
 
-#: .\apps\bot\admin.py:28
-#, python-format
+#: .\apps\bot\admin.py:54
 msgid ""
-"Bitta korxonaga faqat bitta obunachi bog'lanadi. Bu korxonada boshqa "
-"obunachi bor: %(names)s. Avval o'sha obunachidan korxonani olib tashlang."
+"Obunachi korxonaning barcha sertifikatlari va tekshiruvlarini ko'radi va "
+"eslatma oladi. Mijoz o'zi raqam yuborganda korxonaga faqat bitta obunachi "
+"avtomatik bog'lanadi; admin bu yerda xohlagancha bog'lay oladi. Korxona "
+"kartasida telefon bo'sh bo'lsa, obunachi raqami u yerga yoziladi va bog'lash "
+"bekor qilinsa o'chadi. Har o'zgarish xodimlar guruhiga yuboriladi."
 msgstr ""
 
-#: .\apps\bot\admin.py:78
-msgid ""
-"Bitta korxonaga faqat bitta obunachi. Obunachi korxonaning barcha "
-"sertifikatlari va tekshiruvlarini ko'radi va eslatma oladi: faqat "
-"korxonaning mas'ul xodimini bog'lang. Korxona kartasida telefon bo'sh "
-"bo'lsa, obunachi raqami u yerga yoziladi va bog'lash bekor qilinsa o'chadi."
-msgstr ""
-
-#: .\apps\bot\admin.py:92 .\apps\bot\models.py:35
+#: .\apps\bot\admin.py:69 .\apps\bot\models.py:35
 msgid "korxonalar"
 msgstr ""
 
-#: .\apps\bot\admin.py:106
+#: .\apps\bot\admin.py:92
+#, python-brace-format
+msgid "Diqqat: bu korxonalarda boshqa obunachi ham bor: {names}."
+msgstr ""
+
+#: .\apps\bot\admin.py:100
 msgid "Foydalanuvchiga korxonaga bog'langani haqida xabar yuborildi."
 msgstr ""
 
-#: .\apps\bot\admin.py:119
+#: .\apps\bot\admin.py:143
 msgid "qoldi"
 msgstr ""
 
-#: .\apps\bot\admin.py:122
+#: .\apps\bot\admin.py:146
 #, python-brace-format
 msgid "{n} kun"
 msgstr ""
 
-#: .\apps\bot\admin.py:122
+#: .\apps\bot\admin.py:146
 msgid "o'tib ketgan"
 msgstr ""
 
@@ -411,11 +410,53 @@ msgstr ""
 #: .\apps\bot\handlers.py:439
 #, python-brace-format
 msgid ""
-"⚠️ Bog'lanmadi, boshqa obunachi bor: {orgs}. Kerak bo'lsa eskisini uzib, "
-"bunisini bog'lang."
+"⚠️ Avtomatik bog'lanmadi, korxonada boshqa obunachi bor: {orgs}. Kerak bo'lsa "
+"admin panelda bunisini ham bog'lang."
 msgstr ""
 
-#: .\apps\bot\handlers.py:456
+#: .\apps\bot\handlers.py:469
+#, python-brace-format
+msgid "👤 Obunachi: {who}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:471
+msgid "🗑 Obunachi o'chirildi"
+msgstr ""
+
+#: .\apps\bot\handlers.py:473
+#, python-brace-format
+msgid "➕ Bog'landi: {orgs}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:475
+#, python-brace-format
+msgid "➖ Uzildi: {orgs}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:477
+#, python-brace-format
+msgid "📇 Raqam korxona kartasiga yozildi: {orgs}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:480
+#, python-brace-format
+msgid "📇 Raqam korxona kartasidan o'chirildi: {orgs}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:483
+msgid "🛡 Endi xodim"
+msgstr ""
+
+#: .\apps\bot\handlers.py:483
+msgid "🛡 Endi xodim emas"
+msgstr ""
+
+#: .\apps\bot\handlers.py:484
+#, python-brace-format
+msgid "Kim o'zgartirdi: {admin}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:502
 #, python-brace-format
 msgid ""
 "Siz quyidagi korxonaga bog'landingiz:\n"
@@ -425,34 +466,34 @@ msgid ""
 "{command}"
 msgstr ""
 
-#: .\apps\bot\handlers.py:469
+#: .\apps\bot\handlers.py:515
 msgid ""
 "Siz hali biror korxonaga bog'lanmagansiz. Telefon raqamingizni pastdagi "
 "\"Telefon raqamni yuborish\" tugmasi orqali yuboring."
 msgstr ""
 
-#: .\apps\bot\handlers.py:487
+#: .\apps\bot\handlers.py:533
 msgid "Amaldagi sertifikatlar va rejalashtirilgan tekshiruvlar yo'q."
 msgstr ""
 
-#: .\apps\bot\handlers.py:494
+#: .\apps\bot\handlers.py:540
 msgid "<b>Sertifikatlar</b> (amal qilish muddati):"
 msgstr ""
 
-#: .\apps\bot\handlers.py:501 .\apps\bot\handlers.py:510
+#: .\apps\bot\handlers.py:547 .\apps\bot\handlers.py:556
 msgid "… va boshqalar"
 msgstr ""
 
-#: .\apps\bot\handlers.py:503
+#: .\apps\bot\handlers.py:549
 msgid "<b>Navbatdagi tekshiruvlar:</b>"
 msgstr ""
 
-#: .\apps\bot\handlers.py:513
+#: .\apps\bot\handlers.py:559
 #, python-brace-format
 msgid "⚠️ — 30 kundan kam qoldi. Ariza: {url}"
 msgstr ""
 
-#: .\apps\bot\handlers.py:532
+#: .\apps\bot\handlers.py:578
 #, python-brace-format
 msgid ""
 "<b>Qisqa hisobot</b> ({date})\n"

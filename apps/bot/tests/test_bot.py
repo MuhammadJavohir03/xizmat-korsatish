@@ -284,17 +284,38 @@ def test_one_subscriber_per_organization(client, tg, organization):
     assert "boshqa obunachi bor" in tg.sent(ADMIN_GROUP)[0]["text"]
 
 
-def test_admin_refuses_second_subscriber(admin_client, tg, organization):
+def test_admin_may_link_second_subscriber(admin_client, tg, organization):
     Chat.objects.create(chat_id=555, title="Birinchi").organizations.add(organization)
-    chat = Chat.objects.create(chat_id=USER_ID, title="Aziz")
+    chat = Chat.objects.create(chat_id=USER_ID, title="Aziz", phone="+998901234567")
     response = admin_client.post(
         reverse("admin:bot_chat_change", args=[chat.pk]),
         {"organizations": [organization.pk], "language": "uz", "is_active": "on"},
+        follow=True,
     )
-    assert response.status_code == 200
-    assert "faqat bitta obunachi" in response.content.decode()
-    assert not chat.organizations.exists()
-    assert tg.sent() == []
+    assert "boshqa obunachi ham bor" in response.content.decode()
+    assert list(chat.organizations.all()) == [organization]
+    (log,) = tg.sent(ADMIN_GROUP)
+    assert "Bog'landi" in log["text"] and organization.name in log["text"]
+    assert "+998 90 123-45-67" in log["text"] and "Kim o'zgartirdi" in log["text"]
+
+
+def test_admin_unlink_and_delete_are_logged(admin_client, tg, organization):
+    organization.phone = ""
+    organization.save()
+    chat = Chat.objects.create(chat_id=USER_ID, title="Aziz", phone="+998901234567")
+    chat.organizations.add(organization)
+    url = reverse("admin:bot_chat_change", args=[chat.pk])
+    admin_client.post(url, {"organizations": [], "language": "uz", "is_active": "on"})
+    text = tg.sent(ADMIN_GROUP)[-1]["text"]
+    assert "Uzildi" in text and "kartasidan o'chirildi" in text
+
+    chat.organizations.add(organization)
+    admin_client.post(reverse("admin:bot_chat_delete", args=[chat.pk]), {"post": "yes"})
+    assert not Chat.objects.exists()
+    text = tg.sent(ADMIN_GROUP)[-1]["text"]
+    assert "o'chirildi" in text and organization.name in text
+    organization.refresh_from_db()
+    assert organization.phone == ""
 
 
 def test_admin_resave_own_organization_ok(admin_client, tg, organization):

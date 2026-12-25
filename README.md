@@ -198,8 +198,9 @@ Bitta bot ham xodimlar, ham mijozlar uchun. Kim ekanini chat ID aniqlaydi: `TELE
   qo'lda tekshirish bilan bir xil qoida, daqiqasiga 10 urinish, jurnalda "Telegram bot"). "Telefon raqamni yuborish"
   tugmasi bilan raqam yuborsa, korxona kartasidagi telefon yoki shu raqamdan kelgan ariza bo'yicha korxonaga
   bog'lanadi; topilmasa xodimlar guruhiga xabar keladi va admin → "Telegram obunachilar"da qo'lda bog'lanadi
-  (foydalanuvchiga xabar boradi). Bitta korxonaga faqat bitta obunachi (mas'ul xodim): korxona band bo'lsa
-  avtomatik bog'lanmaydi, admin formasi ham rad etadi. Telefoni bo'sh korxonaga bog'lansa, obunachi raqami
+  (foydalanuvchiga xabar boradi). Telefon bo'yicha korxonaga faqat bitta obunachi avtomatik bog'lanadi
+  (korxona band bo'lsa bog'lanmaydi); admin xohlagancha bog'lay oladi (ogohlantirish bilan). Admin paneldagi har
+  bog'lash, uzish, o'chirish va "xodim" belgisi xodimlar guruhiga yoziladi (kim o'zgartirdi). Telefoni bo'sh korxonaga bog'lansa, obunachi raqami
   kartaga yoziladi; bog'lash bekor qilinsa yoki obunachi o'chirilsa, faqat bot yozgan raqam o'chadi. `/muddatlar`: korxona sertifikatlari va navbatdagi tekshiruvlar.
 - **Xodimlar:** `/holat` (arizalar, 30 kunlik muddatlar, obunachilar), `/id` (chat raqami).
 - **Eslatmalar** (kuniga bir marta, 09:00 dan keyin): sertifikat va navbatdagi tekshiruv muddatiga 30, 7 va 1 kun

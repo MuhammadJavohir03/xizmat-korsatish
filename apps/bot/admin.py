@@ -1,4 +1,3 @@
-from django import forms
 from django.contrib import admin, messages
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -11,31 +10,8 @@ from . import handlers
 from .models import Chat, Reminder, ReminderLog
 
 
-class ChatForm(forms.ModelForm):
-    class Meta:
-        model = Chat
-        fields = ["organizations", "language", "is_staff", "is_active"]
-
-    def clean_organizations(self):
-        organizations = self.cleaned_data.get("organizations")
-        if not organizations or self.instance.kind != Chat.Kind.PRIVATE:
-            return organizations
-        taken = self.instance.taken_organizations(organizations)
-        if taken:
-            names = ", ".join(org.name for org in taken)
-            raise forms.ValidationError(
-                _(
-                    "Bitta korxonaga faqat bitta obunachi bog'lanadi. Bu korxonada boshqa obunachi "
-                    "bor: %(names)s. Avval o'sha obunachidan korxonani olib tashlang."
-                ),
-                params={"names": names},
-            )
-        return organizations
-
-
 @admin.register(Chat)
 class ChatAdmin(ModelAdmin):
-    form = ChatForm
     list_display = [
         "__str__",
         "phone_display",
@@ -75,10 +51,11 @@ class ChatAdmin(ModelAdmin):
         field = form.base_fields.get("organizations")
         if field is not None:
             field.help_text = _(
-                "Bitta korxonaga faqat bitta obunachi. Obunachi korxonaning barcha sertifikatlari va "
-                "tekshiruvlarini ko'radi va eslatma oladi: faqat korxonaning mas'ul xodimini bog'lang. "
-                "Korxona kartasida telefon bo'sh bo'lsa, obunachi raqami u yerga yoziladi va bog'lash "
-                "bekor qilinsa o'chadi."
+                "Obunachi korxonaning barcha sertifikatlari va tekshiruvlarini ko'radi va eslatma "
+                "oladi. Mijoz o'zi raqam yuborganda korxonaga faqat bitta obunachi avtomatik bog'lanadi; "
+                "admin bu yerda xohlagancha bog'lay oladi. Korxona kartasida telefon bo'sh bo'lsa, "
+                "obunachi raqami u yerga yoziladi va bog'lash bekor qilinsa o'chadi. Har o'zgarish "
+                "xodimlar guruhiga yuboriladi."
             )
         return form
 
@@ -97,14 +74,61 @@ class ChatAdmin(ModelAdmin):
         return super().get_queryset(request).prefetch_related("organizations")
 
     def save_related(self, request, form, formsets, change):
-        before = set(form.instance.organizations.values_list("pk", flat=True)) if change else set()
+        chat = form.instance
+        before = set(chat.organizations.values_list("pk", flat=True)) if change else set()
+        filled_before = set(chat.phone_filled.values_list("pk", flat=True)) if change else set()
+        removed = list(chat.organizations.model.objects.filter(pk__in=before))
         super().save_related(request, form, formsets, change)
-        added = [org for org in form.instance.organizations.all() if org.pk not in before]
-        if added and handlers.notify_linked(form.instance, added):
+        after = list(chat.organizations.all())
+        added = [org for org in after if org.pk not in before]
+        removed = [org for org in removed if org.pk not in {o.pk for o in after}]
+        filled_after = set(chat.phone_filled.values_list("pk", flat=True))
+        staff_changed = "is_staff" in form.changed_data
+
+        others = chat.taken_organizations(added) if chat.kind == Chat.Kind.PRIVATE else []
+        if others:
+            self.message_user(
+                request,
+                _("Diqqat: bu korxonalarda boshqa obunachi ham bor: {names}.").format(
+                    names=", ".join(org.name for org in others)
+                ),
+                messages.WARNING,
+            )
+        if added and handlers.notify_linked(chat, added):
             self.message_user(
                 request,
                 _("Foydalanuvchiga korxonaga bog'langani haqida xabar yuborildi."),
                 messages.INFO,
+            )
+        if added or removed or staff_changed:
+            handlers.notify_staff_change(
+                chat,
+                request.user,
+                added=added,
+                removed=removed,
+                filled=[o for o in added if o.pk in filled_after - filled_before],
+                cleared=[o for o in removed if o.pk in filled_before - filled_after],
+                staff_changed=staff_changed,
+            )
+
+    def delete_model(self, request, obj):
+        self._notify_deleted(request, [obj])
+        super().delete_model(request, obj)
+
+    def delete_queryset(self, request, queryset):
+        self._notify_deleted(request, list(queryset))
+        super().delete_queryset(request, queryset)
+
+    def _notify_deleted(self, request, chats):
+        for chat in chats:
+            organizations = list(chat.organizations.all())
+            filled = set(chat.phone_filled.values_list("pk", flat=True))
+            handlers.notify_staff_change(
+                chat,
+                request.user,
+                removed=organizations,
+                cleared=[o for o in organizations if o.pk in filled],
+                deleted=True,
             )
 
 
