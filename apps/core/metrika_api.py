@@ -32,6 +32,12 @@ def token() -> str:
     return getattr(settings, "YANDEX_METRIKA_TOKEN", "")
 
 
+def token_hint() -> str:
+    """Xatoni tushunish uchun: tokenning boshi va uzunligi (tokenning o'zi ko'rsatilmaydi)."""
+    value = token()
+    return f"{value[:4]}… ({len(value)})" if value else ""
+
+
 def counter_id() -> str:
     return SiteSettings.load().yandex_metrika_id
 

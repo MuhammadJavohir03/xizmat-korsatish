@@ -28,5 +28,6 @@ def metrika_panel(request):
             "metrika": data,
             "has_token": bool(metrika_api.token()),
             "has_counter": bool(metrika_api.counter_id()),
+            "token_hint": metrika_api.token_hint(),
         },
     )

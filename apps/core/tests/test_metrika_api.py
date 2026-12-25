@@ -105,3 +105,10 @@ def test_panel_requires_staff(client):
 def test_dashboard_has_placeholder(admin_client):
     html = admin_client.get(reverse("admin:index")).content.decode()
     assert 'id="dash-metrika"' in html
+
+
+def test_error_shows_masked_token_length(admin_client):
+    bad = mock.Mock(status_code=403, json=lambda: {"message": "Invalid oauth_token"})
+    with mock.patch("apps.core.metrika_api.httpx.get", return_value=bad):
+        html = admin_client.get(reverse("admin_metrika_panel")).content.decode()
+    assert "y0_t… (7)" in html and "y0_test" not in html

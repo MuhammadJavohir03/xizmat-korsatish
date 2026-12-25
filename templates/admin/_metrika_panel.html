@@ -42,6 +42,7 @@
   </div>
 {% elif metrika.error %}
   <div class="ym-box ym-muted">{% translate "Metrika javob bermadi, birozdan keyin qayta urinib ko'ring." %} <code>{{ metrika.error }}</code>
+    {% if token_hint %}<br>{% blocktranslate with hint=token_hint %}Serverdagi kalit: {{ hint }} belgi. To'liq kalit odatda 50–60 belgi bo'ladi.{% endblocktranslate %}{% endif %}
     · <a href="#" data-refresh>{% translate "Qayta urinish" %}</a></div>
 {% else %}
   <div class="ym-cards">
