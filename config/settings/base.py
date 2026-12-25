@@ -89,6 +89,7 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django_htmx.middleware.HtmxMiddleware",
     "csp.middleware.CSPMiddleware",
+    "apps.core.metrika.MetrikaCheckMiddleware",  # Metrika "Проверить счётчик" oynasi uchun
     "django_ratelimit.middleware.RatelimitMiddleware",  # blokda RATELIMIT_VIEW (429)
     "apps.leads.middleware.UTMMiddleware",
     "apps.bot.autopilot.AutopilotMiddleware",  # webhook + kunlik eslatmalar, cron'siz

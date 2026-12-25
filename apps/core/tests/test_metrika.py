@@ -41,3 +41,16 @@ def test_privacy_mentions_metrika_only_when_enabled(client):
     assert "Yandex Metrika" not in client.get(url).content.decode()
     _set_counter("98765432")
     assert "Yandex Metrika" in client.get(url).content.decode()
+
+
+def test_status_check_relaxes_only_styles(client):
+    _set_counter("115750376")
+    normal = client.get("/uz/").headers["Content-Security-Policy"]
+    assert "unsafe-inline" not in normal
+    check = client.get("/uz/?_ym_status-check=115750376&_ym_lang=ru").headers[
+        "Content-Security-Policy"
+    ]
+    style = next(d for d in check.split(";") if d.strip().startswith("style-src"))
+    script = next(d for d in check.split(";") if d.strip().startswith("script-src"))
+    assert "'unsafe-inline'" in style
+    assert "unsafe-inline" not in script

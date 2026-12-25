@@ -119,7 +119,7 @@ class SiteSettings(TimeStampedModel):
         validators=[RegexValidator(r"^\d{6,12}$", _("Faqat raqamlar, masalan 98765432."))],
         help_text=_(
             "metrika.yandex.uz dagi hisoblagich raqami. Bo'sh bo'lsa Metrika o'chiq. "
-            "Saytdan ariza yuborilsa \"lead\" maqsadi (goal) yoziladi."
+            'Saytdan ariza yuborilsa "lead" maqsadi (goal) yoziladi.'
         ),
     )
 
