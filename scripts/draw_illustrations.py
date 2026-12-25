@@ -1,6 +1,6 @@
 """static/illustrations/*.svg ni yaratadi (logo mijozdan: static/img/brand/).
 
-Yagona uslub: yassi, 1.5px grafit chiziq, ikki rangli palitra (logo ko'ki + firuza).
+Yagona uslub: zamonaviy yassi (kontursiz, gradient va yumshoq soyali), ikki rangli palitra (logo ko'ki + firuza).
 Rasmlar "jonli": SVG ichidagi CSS animatsiyalar (strelka tebranadi, ilmoq chayqaladi, tutun ko'tariladi,
 odamlar sekin nafas oladi). <img> ichida ham ishlaydi; "harakatni kamaytirish" yoqilgan bo'lsa to'xtaydi. Odam figuralari, setka, shkala
 va QR naqshi umumiy yordamchi funksiyalardan chiziladi, shuning uchun hamma rasm bir xil ko'rinadi.
@@ -10,6 +10,7 @@ va QR naqshi umumiy yordamchi funksiyalardan chiziladi, shuning uchun hamma rasm
 
 import math
 import random
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,11 +74,67 @@ DEFS = (
     "<defs>"
     f'<radialGradient id="blob" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="{TEAL_S}"/>'
     f'<stop offset=".55" stop-color="{ASOFT}" stop-opacity=".9"/><stop offset="1" stop-color="{ASOFT}" stop-opacity="0"/></radialGradient>'
-    f'<linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2D5AA0"/><stop offset="1" stop-color="{ACCENT_D}"/></linearGradient>'
-    f'<linearGradient id="teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{TEAL_B}"/><stop offset="1" stop-color="{SIGNAL}"/></linearGradient>'
+    f'<radialGradient id="sun" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="{TEAL_B}" stop-opacity=".55"/>'
+    f'<stop offset="1" stop-color="{TEAL_S}" stop-opacity=".25"/></radialGradient>'
+    f'<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE5F1"/><stop offset="1" stop-color="#DCE5F1" stop-opacity="0"/></linearGradient>'
+    f'<linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A6BB5"/><stop offset="1" stop-color="{ACCENT_D}"/></linearGradient>'
+    f'<linearGradient id="navyDeep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#284A7E"/><stop offset="1" stop-color="#13233F"/></linearGradient>'
+    f'<linearGradient id="pants" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22406E"/><stop offset="1" stop-color="#162B4D"/></linearGradient>'
+    f'<linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{TEAL_B}"/><stop offset="1" stop-color="#0EA294"/></linearGradient>'
+    f'<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFE0F6"/><stop offset="1" stop-color="#86A8DC"/></linearGradient>'
+    f'<linearGradient id="light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D3DEED"/></linearGradient>'
+    f'<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C5D1E0"/><stop offset=".45" stop-color="#EEF3F8"/><stop offset="1" stop-color="#B4C3D6"/></linearGradient>'
     f'<linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="{ACCENT}"/><stop offset=".5" stop-color="{SIGNAL}"/><stop offset="1" stop-color="{TEAL_B}"/></linearGradient>'
+    '<filter id="sh" x="-20%" y="-20%" width="140%" height="150%">'
+    '<feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#244579" flood-opacity=".18"/></filter>'
     "</defs>"
 )
+
+# Eski konturli chizmalarni zamonaviy uslubga o'tkazish: rangli shakllardan qora kontur olinadi,
+# yorug' shakllarga yumshoq kontur, tekis ranglar o'rniga hajm beruvchi gradientlar, kartochkalarga soya.
+FILLS = {
+    ACCENT: "url(#navy)",
+    INK2: "url(#navyDeep)",
+    SIGNAL: "url(#teal)",
+    ASOFT: "url(#light)",
+    LINE: "url(#steel)",
+    ABRIGHT: "url(#sky)",
+}
+LIGHT = {ASOFT, LINE, WHITE, PAPER, TEAL_S}
+TAG = re.compile(r"<(rect|path|circle|ellipse|polygon)\b[^>]*>")
+STROKE_ATTRS = re.compile(r'\s(?:stroke|stroke-width|stroke-opacity)="[^"]*"')
+
+
+def _restyle_tag(m):
+    tag = m.group(0)
+    fill = re.search(r'\sfill="([^"]+)"', tag)
+    fill = fill.group(1) if fill else None
+    if f'stroke="{INK}"' in tag:
+        if fill and fill != "none" and not fill.startswith("url("):
+            if fill in LIGHT:
+                tag = STROKE_ATTRS.sub("", tag).replace(
+                    "<" + m.group(1), "<" + m.group(1) + ' stroke="#B3C2D7" stroke-width="1.3"', 1
+                )
+            else:
+                tag = STROKE_ATTRS.sub("", tag)
+        else:
+            tag = tag.replace(f'stroke="{INK}"', 'stroke="#2B4A7A"')
+    if fill in FILLS and not (m.group(1) == "rect" and 'height="' in tag and _thin(tag)):
+        tag = tag.replace(f'fill="{fill}"', f'fill="{FILLS[fill]}"', 1)
+    if m.group(1) == "rect" and re.search(r'\srx="(?:[89]|\d\d)"', tag) and "filter=" not in tag:
+        tag = tag.replace("<rect", '<rect filter="url(#sh)"', 1)
+    return tag
+
+
+def _thin(tag):
+    h = re.search(r'\sheight="([\d.]+)"', tag)
+    w = re.search(r'\swidth="([\d.]+)"', tag)
+    return (h and float(h.group(1)) < 1) or (w and float(w.group(1)) < 1)
+
+
+def restyle(body: str) -> str:
+    body = TAG.sub(_restyle_tag, body)
+    return body.replace(f'<g stroke="{INK}"', '<g stroke="#8EA2BF"')
 
 
 def sparkle(x, y, r=6, delay=0.0, color=SIGNAL):
@@ -103,37 +160,62 @@ def svg(body: str, title: str, sparkles=((52, 40, 0), (440, 70, 1.2), (420, 250,
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
         f'fill="none" stroke-linejoin="round" stroke-linecap="round">\n'
-        f"<title>{title}</title>\n{STYLE}\n{DEFS}\n{deco}\n{body}\n</svg>\n"
+        f"<title>{title}</title>\n{STYLE}\n{DEFS}\n{deco}\n{restyle(body)}\n</svg>\n"
     )
 
 
 def grid(step=40, opacity=0.06):
-    lines = [f'<path d="M{x} 16V{GROUND}"/>' for x in range(step, W, step)]
-    lines += [f'<path d="M16 {y}H{W - 16}"/>' for y in range(step, GROUND, step)]
-    return f'<g stroke="{INK}" stroke-opacity="{opacity}">' + "".join(lines) + "</g>"
+    """Fon: katta firuza "quyosh", nuqtali naqsh va yengil gorizont (eski setka o'rniga)."""
+    dots = "".join(
+        f'<circle cx="{x}" cy="{y}" r="1.6"/>'
+        for x in range(352, 452, 14)
+        for y in range(26, 96, 14)
+    )
+    return (
+        f'<circle cx="360" cy="118" r="86" fill="url(#sun)"/>'
+        f'<g fill="{ACCENT}" fill-opacity=".14">{dots}</g>'
+        f'<path d="M24 {GROUND - 70}h70M60 {GROUND - 92}h46" stroke="{WHITE}" stroke-width="10" stroke-opacity=".7"/>'
+    )
 
 
 def ground(x0=24, x1=W - 24):
-    ticks = []
-    for x in range(x0, x1 + 1, 8):
-        h = 8 if (x - x0) % 40 == 0 else 4
-        ticks.append(f"M{x} {GROUND}v{h}")
+    """Pol: yumshoq gradient tasma va yumaloq chiziq."""
     return (
-        f'<path d="M{x0} {GROUND}H{x1}" stroke="{INK}" stroke-width="1.5"/>'
-        f'<path d="{" ".join(ticks)}" stroke="{INK}" stroke-opacity=".35"/>'
+        f'<rect filter="none" x="{x0 - 8}" y="{GROUND}" width="{x1 - x0 + 16}" height="{H - GROUND - 8}" rx="14" fill="url(#floor)"/>'
+        f'<path d="M{x0} {GROUND}H{x1}" stroke="#B9C8DC" stroke-width="2.5"/>'
+        f'<path d="M{x0 + 30} {GROUND + 14}h40M{x0 + 120} {GROUND + 14}h18M{x1 - 90} {GROUND + 14}h50" '
+        f'stroke="#C9D6E7" stroke-width="3"/>'
     )
 
 
 def pipe(d, width=8, color=LINE):
-    """Quvur: tashqi chiziq va ichki rang."""
+    """Quvur: to'q chekka, asosiy rang va o'rtada yorug' chiziq (hajm beradi)."""
+    edge = {LINE: "#9FB1C9", TEAL_B: TEAL_D, SIGNAL: TEAL_D}.get(color, ACCENT_D)
     return (
-        f'<path d="{d}" stroke="{INK}" stroke-width="{width + 3}"/>'
+        f'<path d="{d}" stroke="{edge}" stroke-width="{width + 3}"/>'
         f'<path d="{d}" stroke="{color}" stroke-width="{width}"/>'
+        f'<path d="{d}" stroke="{WHITE}" stroke-opacity=".55" stroke-width="{max(1.2, width / 4)}"/>'
     )
 
 
 def limb(d, color, width=7):
     return pipe(d, width, color)
+
+
+SHADE = {
+    ACCENT: ACCENT_D,
+    ACCENT_D: INK2,
+    INK2: INK,
+    SIGNAL: TEAL_D,
+    WHITE: "#D5DEEA",
+    ABRIGHT: "#7698CB",
+    LINE: "#AEBBCD",
+}
+
+
+def _end(d):
+    nums = [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", d)]
+    return nums[-2], nums[-1]
 
 
 def person(
@@ -148,44 +230,63 @@ def person(
     arm_r=None,
     pants=INK2,
 ):
-    """Old tomondan turgan odam. arm_l / arm_r: yelkadan qo'lgacha path (bo'lsa)."""
+    """Zamonaviy yassi uslubdagi odam (kontursiz, hajmli). arm_l / arm_r: yelkadan qo'lgacha path."""
     y = feet
-    sh_l, sh_r = (cx - 16, y - 116), (cx + 16, y - 116)
-    arm_l = arm_l or f"M{sh_l[0]} {sh_l[1]} L{cx - 23} {y - 72}"
-    arm_r = arm_r or f"M{sh_r[0]} {sh_r[1]} L{cx + 23} {y - 72}"
+    sh_l, sh_r = (cx - 16, y - 112), (cx + 16, y - 112)
+    arm_l = arm_l or f"M{sh_l[0]} {sh_l[1]} L{cx - 24} {y - 70}"
+    arm_r = arm_r or f"M{sh_r[0]} {sh_r[1]} L{cx + 24} {y - 70}"
+    shade = SHADE.get(shirt, ACCENT_D)
     parts = [
-        # oyoqlar va poyabzal
-        f'<rect x="{cx - 14}" y="{y - 62}" width="12" height="58" rx="3" fill="{pants}" stroke="{INK}" stroke-width="1.5"/>',
-        f'<rect x="{cx + 2}" y="{y - 62}" width="12" height="58" rx="3" fill="{pants}" stroke="{INK}" stroke-width="1.5"/>',
-        f'<rect x="{cx - 17}" y="{y - 7}" width="16" height="7" rx="2" fill="{INK}"/>',
-        f'<rect x="{cx + 1}" y="{y - 7}" width="16" height="7" rx="2" fill="{INK}"/>',
-        # qo'llar (tana orqasida)
-        limb(arm_l, shirt),
-        limb(arm_r, shirt),
-        # tana
-        f'<rect x="{cx - 20}" y="{y - 126}" width="40" height="70" rx="11" fill="{shirt}" stroke="{INK}" stroke-width="1.5"/>',
+        # oyoqlar
+        f'<path d="M{cx - 15} {y - 64}h13v58h-13z" fill="url(#pants)"/>',
+        f'<path d="M{cx + 2} {y - 64}h13v58h-13z" fill="url(#pants)"/>',
+        f'<path d="M{cx - 3} {y - 64}v58" stroke="{INK}" stroke-opacity=".25" stroke-width="2"/>',
+        # poyabzal
+        f'<path d="M{cx - 15} {y - 8}h13v8h-17a4 4 0 0 1 4-8z" fill="{INK}"/>',
+        f'<path d="M{cx + 2} {y - 8}h13a4 4 0 0 1 4 8h-17z" fill="{INK}"/>',
+        # qo'llar (tana orqasida) va kaftlar
+        f'<path d="{arm_l}" stroke="{shade}" stroke-width="10"/>',
+        f'<path d="{arm_r}" stroke="{shade}" stroke-width="10"/>',
     ]
+    for d in (arm_l, arm_r):
+        hx, hy = _end(d)
+        parts.append(f'<circle cx="{hx}" cy="{hy}" r="5.5" fill="{skin}"/>')
+    # tana: yumaloq yelkalar
+    parts.append(
+        f'<path d="M{cx - 22} {y - 58}V{y - 108}a16 16 0 0 1 16-16h12a16 16 0 0 1 16 16V{y - 58}z" fill="{shirt}"/>'
+    )
+    parts.append(
+        f'<path d="M{cx + 10} {y - 122}a16 16 0 0 1 12 14V{y - 58}h-8z" fill="{shade}" fill-opacity=".45"/>'
+    )
     if vest:
         parts.append(
-            f'<path d="M{cx - 20} {y - 86}H{cx + 20}M{cx - 8} {y - 124}V{y - 57}M{cx + 8} {y - 124}V{y - 57}" '
-            f'stroke="{SIGNAL}" stroke-width="3"/>'
+            f'<path d="M{cx - 22} {y - 104}l12-18 10 20 10-20 12 18V{y - 58}H{cx - 22}z" fill="url(#teal)"/>'
+            f'<path d="M{cx - 22} {y - 84}h44M{cx - 22} {y - 72}h44" stroke="{WHITE}" stroke-opacity=".85" stroke-width="3.5"/>'
+            f'<path d="M{cx} {y - 102}V{y - 58}" stroke="{TEAL_D}" stroke-opacity=".5" stroke-width="1.5"/>'
         )
+    else:
+        parts.append(f'<path d="M{cx - 6} {y - 123}l6 10 6-10z" fill="{WHITE}" fill-opacity=".9"/>')
     # bo'yin va bosh
     parts += [
-        f'<rect x="{cx - 5}" y="{y - 132}" width="10" height="8" fill="{skin}" stroke="{INK}" stroke-width="1.5"/>',
-        f'<circle cx="{cx}" cy="{y - 142}" r="13" fill="{skin}" stroke="{INK}" stroke-width="1.5"/>',
+        f'<rect x="{cx - 5}" y="{y - 132}" width="10" height="10" rx="3" fill="{SKIN2}"/>',
+        f'<circle cx="{cx}" cy="{y - 144}" r="14" fill="{skin}"/>',
+        f'<circle cx="{cx + 13}" cy="{y - 143}" r="3.5" fill="{skin}"/>',
+        f'<path d="M{cx + 3} {y - 138}a8 8 0 0 0 7-3" stroke="{SKIN2}" stroke-width="2"/>',
+        f'<circle cx="{cx + 6}" cy="{y - 145}" r="1.8" fill="{INK}"/>',
     ]
     if helmet:
         parts.append(
-            f'<path d="M{cx - 14} {y - 143}a14 14 0 0 1 28 0z" fill="{SIGNAL}" stroke="{INK}" stroke-width="1.5"/>'
-            f'<path d="M{cx - 18} {y - 143}H{cx + 18}" stroke="{INK}" stroke-width="2.5"/>'
-            f'<path d="M{cx} {y - 157}v6" stroke="{INK}" stroke-width="1.5" stroke-opacity=".5"/>'
+            f'<path d="M{cx - 15} {y - 146}a15 15 0 0 1 30 0z" fill="url(#teal)"/>'
+            f'<rect x="{cx - 19}" y="{y - 148}" width="38" height="5" rx="2.5" fill="{TEAL_D}"/>'
+            f'<path d="M{cx - 8} {y - 156}a10 10 0 0 1 7-4" stroke="{WHITE}" stroke-opacity=".7" stroke-width="2.5"/>'
+            f'<path d="M{cx} {y - 160}v12" stroke="{TEAL_D}" stroke-opacity=".5" stroke-width="2"/>'
         )
     else:
         parts.append(
-            f'<path d="M{cx - 13} {y - 143}a13 13 0 0 1 26 0c-6-4-18-5-26 0z" fill="{hair}" stroke="{INK}" stroke-width="1.5"/>'
+            f'<path d="M{cx - 14} {y - 144}a14 14 0 0 1 28 -2c-4-6-12-6-18-3-4 2-7 4-10 5z" fill="{hair}"/>'
         )
-    return anim("br", "".join(parts), delay=round(-(cx % 7) * 0.6, 1))
+    shadow = f'<ellipse cx="{cx}" cy="{y + 2}" rx="30" ry="5" fill="{INK}" fill-opacity=".12"/>'
+    return shadow + anim("br", "".join(parts), delay=round(-(cx % 7) * 0.6, 1))
 
 
 def seated_back(cx, top, shirt, hair=INK, skin=SKIN):
