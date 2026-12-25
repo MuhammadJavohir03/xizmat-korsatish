@@ -219,16 +219,19 @@ MAP_FRAME_SOURCES = env.list(
     "CSP_FRAME_SRC",
     default=["https://yandex.uz", "https://yandex.ru", "https://www.google.com"],
 )
+# Yandex Metrika (hisoblagich admin'da yoqiladi; manbalar doim ruxsat etilgan, kodi bo'lmasa yuklanmaydi).
+METRIKA_SOURCES = ["https://mc.yandex.ru", "https://mc.yandex.uz", "https://mc.yandex.com"]
 CONTENT_SECURITY_POLICY = {
     "EXCLUDE_URL_PREFIXES": [f"/{ADMIN_URL}"],
     "DIRECTIVES": {
         "default-src": [SELF],
-        "script-src": [SELF],
+        "script-src": [SELF, "https://mc.yandex.ru", "https://yastatic.net"],
         "style-src": [SELF],
-        "img-src": [SELF, "data:"],
+        "img-src": [SELF, "data:", *METRIKA_SOURCES],
         "font-src": [SELF],
-        "connect-src": [SELF],
-        "frame-src": MAP_FRAME_SOURCES or [NONE],
+        "connect-src": [SELF, *METRIKA_SOURCES],
+        "frame-src": [*MAP_FRAME_SOURCES, "blob:", "https://mc.yandex.ru"],
+        "child-src": ["blob:", "https://mc.yandex.ru"],
         "frame-ancestors": [NONE],
         "form-action": [SELF],
         "base-uri": [SELF],

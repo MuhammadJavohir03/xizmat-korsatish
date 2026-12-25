@@ -58,6 +58,7 @@ class SiteSettingsAdmin(TranslatedAdmin):
             },
         ),
         (_("SEO"), {"fields": ["seo_title", "seo_description", "og_image"]}),
+        (_("Statistika"), {"fields": ["yandex_metrika_id"]}),
     ]
 
     def has_add_permission(self, request):

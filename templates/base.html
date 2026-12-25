@@ -21,6 +21,7 @@
   <script src="{% asset 'js/app.js' %}" defer></script>
   <script src="{% static 'js/vendor/alpine-csp.min.js' %}" defer></script>
   <script src="{% static 'js/vendor/htmx.min.js' %}" defer></script>
+  {% if company.yandex_metrika_id %}<script src="{% asset 'js/metrika.js' %}" data-counter="{{ company.yandex_metrika_id }}" defer></script>{% endif %}
 </head>
 <body class="min-h-dvh flex flex-col pb-24 lg:pb-0 {% block body_class %}{% endblock %}">
   <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] btn btn-primary">{% translate "Asosiy mazmunga o'tish" %}</a>

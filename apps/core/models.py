@@ -6,6 +6,7 @@ Bo'sh "oz" maydonlari saqlashda "uz" matnidan avtomatik kirillga o'giriladi (app
 
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
+from django.core.validators import RegexValidator
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
@@ -111,6 +112,16 @@ class SiteSettings(TimeStampedModel):
         _("SEO tavsif (standart)"), max_length=300, blank=True
     )  # [T]
     og_image = models.ImageField(_("OpenGraph rasmi (standart)"), upload_to="og/", blank=True)
+    yandex_metrika_id = models.CharField(
+        _("Yandex Metrika hisoblagich raqami"),
+        max_length=12,
+        blank=True,
+        validators=[RegexValidator(r"^\d{6,12}$", _("Faqat raqamlar, masalan 98765432."))],
+        help_text=_(
+            "metrika.yandex.uz dagi hisoblagich raqami. Bo'sh bo'lsa Metrika o'chiq. "
+            "Saytdan ariza yuborilsa \"lead\" maqsadi (goal) yoziladi."
+        ),
+    )
 
     class Meta:
         verbose_name = _("sayt sozlamalari")

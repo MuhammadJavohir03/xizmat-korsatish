@@ -1,5 +1,5 @@
 {% load i18n ui %}{# Ariza formasi. variant: page (/ariza/), calc (kalkulyator natijasi ostida) #}
-<div id="lead-form-{{ variant }}" class="lead-form">
+<div id="lead-form-{{ variant }}" class="lead-form ym-hide-content ym-disable-keys">
   <form method="post" action="{% url 'leads:submit' %}" novalidate
         hx-post="{% url 'leads:submit' %}" hx-target="#lead-form-{{ variant }}" hx-swap="outerHTML"
         hx-disabled-elt="find button[type='submit']" class="space-y-4">

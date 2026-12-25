@@ -7,6 +7,10 @@
   <div class="container-page">
     <article class="prose-content mx-auto max-w-3xl leading-8">
       {% if page.body %}{{ page.body|rich }}{% else %}<p class="text-muted">{% translate "Sahifa matni tayyorlanmoqda." %}</p>{% endif %}
+      {% if page.kind == "privacy" and company.yandex_metrika_id %}
+      <h2>{% translate "Tashriflar statistikasi va cookie" %}</h2>
+      <p>{% blocktranslate trimmed %}Saytda Yandex Metrika xizmati ishlaydi: u tashriflar soni, qaysi sahifalar ko'rilgani va qayerdan kelinganini cookie fayllar yordamida anonim hisoblaydi. Ariza va sertifikat tekshirish formalariga kiritilgan ma'lumotlar Metrika'ga yozilmaydi. Cookie'ni brauzer sozlamalarida o'chirib qo'yishingiz mumkin, sayt baribir ishlaydi. Batafsil: <a href="https://yandex.ru/legal/confidential/">Yandex maxfiylik siyosati</a>.{% endblocktranslate %}</p>
+      {% endif %}
     </article>
     {% if page.updated_at %}<p class="mx-auto mt-10 max-w-3xl text-sm text-muted">{% translate "Oxirgi o'zgarish:" %} <span class="readout">{{ page.updated_at|date:"d.m.Y" }}</span></p>{% endif %}
   </div>
