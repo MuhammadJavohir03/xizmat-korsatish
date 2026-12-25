@@ -75,11 +75,31 @@ class CourseAdmin(TranslatedAdmin):
     ]
 
 
+class ParticipationForm(forms.ModelForm):
+    """Bo'sh "korxona"/"lavozim" xodim kartasidan olinadi: buni placeholder'da ko'rsatamiz."""
+
+    class Meta:
+        model = TrainingParticipation
+        fields = ["person", "organization", "position", "exam_score", "exam_date", "passed"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        person = getattr(self.instance, "person", None) if self.instance.pk else None
+        if "position" in self.fields:
+            self.fields["position"].label = _("Lavozimi (boshqa bo'lsa)")
+            if person and person.position:
+                self.fields["position"].widget.attrs["placeholder"] = person.position
+        if "organization" in self.fields:
+            self.fields["organization"].label = _("Korxona (boshqa bo'lsa)")
+
+
 class ParticipationInline(TabularInline):
     model = TrainingParticipation
+    form = ParticipationForm
     extra = 0
     fields = [
         "person",
+        "on_certificate",
         "organization",
         "position",
         "exam_score",
@@ -87,7 +107,21 @@ class ParticipationInline(TabularInline):
         "passed",
         "certificate_link",
     ]
-    readonly_fields = ["certificate_link"]
+    readonly_fields = ["on_certificate", "certificate_link"]
+
+    @display(description=_("Sertifikatga tushadi"))
+    def on_certificate(self, obj):
+        from django.utils.html import format_html
+
+        if not obj.pk:
+            return "—"
+        org = obj.effective_organization
+        return format_html(
+            "<strong>{}</strong><br><span style='opacity:.7'>{}</span>",
+            org.name if org else "—",
+            obj.effective_position or "—",
+        )
+
     autocomplete_fields = ["person", "organization"]
     tab = True
 
@@ -110,6 +144,33 @@ class ImportForm(forms.Form):
     file = forms.FileField(label=_("Excel fayl (.xlsx)"))
 
 
+class AddPersonForm(forms.Form):
+    """Guruhga bitta tinglovchi: xodim kartasi va korxona shu yerning o'zida yaratiladi."""
+
+    last_name = forms.CharField(label=_("Familiya"), max_length=80)
+    first_name = forms.CharField(label=_("Ism"), max_length=80)
+    middle_name = forms.CharField(label=_("Otasining ismi"), max_length=80, required=False)
+    birth_date = forms.DateField(
+        label=_("Tug'ilgan sana"),
+        required=False,
+        widget=forms.DateInput(attrs={"type": "date"}),
+    )
+    organization = forms.CharField(
+        label=_("Korxona"),
+        max_length=255,
+        help_text=_("Ro'yxatdan tanlang yoki yangi nom yozing: korxona o'zi yaratiladi."),
+        widget=forms.TextInput(attrs={"list": "org-list", "autocomplete": "off"}),
+    )
+    position = forms.CharField(label=_("Lavozimi"), max_length=200, required=False)
+    exam_score = forms.IntegerField(label=_("Imtihon bali"), required=False, min_value=0)
+    exam_date = forms.DateField(
+        label=_("Imtihon sanasi"),
+        required=False,
+        widget=forms.DateInput(attrs={"type": "date"}),
+    )
+    passed = forms.BooleanField(label=_("Imtihondan o'tdi"), required=False, initial=True)
+
+
 @admin.register(TrainingGroup)
 class TrainingGroupAdmin(TranslatedAdmin):
     inlines = [ParticipationInline]
@@ -126,6 +187,7 @@ class TrainingGroupAdmin(TranslatedAdmin):
     search_fields = ["code", "course__title"]
     date_hierarchy = "start_date"
     actions_detail = [
+        "add_person",
         "import_excel",
         "download_template",
         "issue_all",
@@ -158,11 +220,34 @@ class TrainingGroupAdmin(TranslatedAdmin):
                     ("inspector_position", "inspector_name"),
                 ],
                 "description": _(
-                    'Bo\'sh qoldirilsa "Sertifikat sozlamalari"dagi qiymatlar olinadi.'
+                    "Bo'sh qoldirilsa blanka sozlamasidagi qiymat olinadi (maydonda och rangda "
+                    "ko'rinib turadi). Faqat shu guruh uchun boshqacha bo'lsa yozing."
                 ),
             },
         ),
     ]
+
+    SIGNATURE_FIELDS = (
+        "chairman_position",
+        "chairman_name",
+        "head_position",
+        "head_name",
+        "inspector_position",
+        "inspector_name",
+    )
+
+    def get_form(self, request, obj=None, change=False, **kwargs):
+        """Bo'sh imzo maydonida blanka sozlamasidagi qiymat ko'rinadi: qayta yozish shart emas."""
+        from apps.certificates.models import CertificateSettings
+
+        form = super().get_form(request, obj, change=change, **kwargs)
+        settings = CertificateSettings.load()
+        for name in self.SIGNATURE_FIELDS:
+            field = form.base_fields.get(name)
+            value = getattr(settings, name, "")
+            if field is not None and value:
+                field.widget.attrs["placeholder"] = value
+        return form
 
     @display(description=_("Tinglovchilar"))
     def participants(self, obj):
@@ -177,6 +262,46 @@ class TrainingGroupAdmin(TranslatedAdmin):
 
     def _change_url(self, object_id):
         return reverse("admin:training_traininggroup_change", args=[object_id])
+
+    @action(
+        description=_("Tinglovchi qo'shish"),
+        url_path="add-person",
+        icon="person_add",
+        permissions=["import"],
+    )
+    def add_person(self, request, object_id):
+        from apps.registry.models import Organization
+
+        group = get_object_or_404(TrainingGroup, pk=object_id)
+        form = AddPersonForm(request.POST or None)
+        if request.method == "POST" and form.is_valid():
+            participation, created = importer.add_person(group, form.cleaned_data)
+            name = participation.person.full_name
+            if created:
+                msg = _("{name} guruhga qo'shildi (yangi xodim kartasi yaratildi).")
+            else:
+                msg = _("{name} guruhga qo'shildi (mavjud xodim kartasi ishlatildi).")
+            messages.success(request, msg.format(name=name))
+            if "another" in request.POST:
+                # Keyingi tinglovchi ko'pincha shu korxonadan: korxona, lavozim va natija eslab qolinadi.
+                keep = ("organization", "position", "exam_date", "passed")
+                form = AddPersonForm(initial={k: form.cleaned_data[k] for k in keep})
+            else:
+                return redirect(self._change_url(object_id) + "#participations-group")
+        context = {
+            **self.admin_site.each_context(request),
+            "title": _("Tinglovchi qo'shish: {code}").format(code=group.code),
+            "group": group,
+            "form": form,
+            "organizations": Organization.objects.filter(is_active=True)
+            .order_by("name")
+            .values_list("name", flat=True)[:500],
+            "members": group.participations.select_related("person", "person__organization"),
+            "opts": self.model._meta,
+            "back_url": self._change_url(object_id),
+            "import_url": reverse("admin:training_traininggroup_import_excel", args=[object_id]),
+        }
+        return render(request, "admin/training/add_person.html", context)
 
     @action(description=_("Excel shablon"), url_path="import-template", icon="description")
     def download_template(self, request, object_id):

@@ -205,6 +205,7 @@ Guruh sahifasining yuqorisidagi tugmalar:
 
 | Tugma | Nima qiladi |
 |---|---|
+| **Tinglovchi qo'shish** | bitta tinglovchini qo'lda qo'shadi: xodim kartasi va korxona shu yerda o'zi yaratiladi |
 | **Excel shablon** | tinglovchilar ro'yxati uchun bo'sh Excel faylni yuklab beradi |
 | **Excel import** | to'ldirilgan Excel faylni guruhga yuklaydi |
 | **O'tganlarga sertifikat berish** | imtihondan o'tganlarga birdaniga sertifikat beradi ([5-bo'lim](#5-oquv-sertifikatini-berish)) |
@@ -213,6 +214,21 @@ Guruh sahifasining yuqorisidagi tugmalar:
 
 **O'qish natijalari** yorlig'ida har bir tinglovchining bali va "o'tdi / o'tmadi" belgisi bor. Ularni shu
 yerda qo'lda ham o'zgartirish mumkin.
+
+**Korxona va lavozim bir marta kiritiladi.** Ular xodim kartasida saqlanadi va sertifikatga o'zi tushadi.
+"Sertifikatga tushadi" ustunida aynan nima yozilishi ko'rinib turadi. "Korxona (boshqa bo'lsa)" va
+"Lavozimi (boshqa bo'lsa)" ustunlari bo'sh qoladi; faqat shu o'qishda xodim boshqa korxonadan yoki boshqa
+lavozimda bo'lsa to'ldiriladi. Bo'sh maydonda kartadagi qiymat och rangda ko'rinadi.
+
+Xuddi shunday, guruhning **Sertifikatdagi imzolar** maydonlari bo'sh qolsa blanka sozlamasidagi imzolar
+olinadi (ular maydonda och rangda ko'rinadi). Faqat shu guruhda imzo boshqacha bo'lsa yozing.
+
+### Bitta tinglovchini qo'shish
+
+Guruh sahifasida **Tinglovchi qo'shish**ni bosing. F.I.Sh., korxona (ro'yxatdan tanlang yoki yangi nom
+yozing), lavozim va natijani kiriting. **Qo'shish va yana qo'shish** bosilsa, korxona, lavozim va natija
+keyingi tinglovchi uchun eslab qolinadi: bir korxonadan bir nechta odamni tez kiritish mumkin.
+Xodimlar bo'limiga alohida kirish shart emas.
 
 ### Excel orqali tinglovchilarni yuklash
 

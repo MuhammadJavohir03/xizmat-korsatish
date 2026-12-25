@@ -1,0 +1,58 @@
+{% extends "admin/base_site.html" %}{% load i18n %}
+{% block content %}
+{% include "admin/_tool_styles.html" %}
+<style>
+  .ap-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:4px 16px; }
+  .ap-grid .wide { grid-column:1 / -1; }
+  .ap-check { display:flex; align-items:center; gap:8px; margin-top:28px; font-weight:600; font-size:13px; }
+  .ap-help { font-size:12px; opacity:.7; margin-top:4px; }
+  .ap-note { display:flex; gap:10px; align-items:flex-start; padding:12px 14px; border-radius:12px; font-size:13px;
+             background:rgba(20,184,166,.1); border:1px solid rgba(20,184,166,.3); }
+  .ap-note .material-symbols-outlined { color:#0f766e; }
+</style>
+<div class="tool-card">
+  <div class="ap-note">
+    <span class="material-symbols-outlined">info</span>
+    <span>{% translate "Xodim kartasi va korxona shu yerda o'zi yaratiladi (yoki mavjudi topiladi). Korxona va lavozim bir marta kiritiladi: sertifikatga xodim kartasidan o'zi tushadi. Ko'p odam bo'lsa Excel import qulayroq." %}</span>
+  </div>
+  <div class="tool-row"><a class="tool-btn" href="{{ back_url }}">← {{ group.code }}</a><a class="tool-btn" href="{{ import_url }}">{% translate "Excel import" %}</a></div>
+</div>
+
+<form method="post" class="tool-card" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}{% for e in form.non_field_errors %}<p class="tool-err-text">{{ e }}</p>{% endfor %}{% endif %}
+  <div class="ap-grid">
+    {% for field in form %}
+      {% if field.name == "passed" %}
+        <label class="ap-check">{{ field }} {{ field.label }}</label>
+      {% else %}
+        <div class="{% if field.name == 'organization' %}wide{% endif %}">
+          <label class="tool-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span style="color:#dc2626">*</span>{% endif %}</label>
+          <input class="tool-input" type="{% firstof field.field.widget.attrs.type field.field.widget.input_type 'text' %}" name="{{ field.html_name }}" id="{{ field.id_for_label }}"
+                 value="{{ field.value|default_if_none:''|stringformat:'s' }}"{% for k, v in field.field.widget.attrs.items %}{% if k != "type" %} {{ k }}="{{ v }}"{% endif %}{% endfor %}>
+          {% if field.help_text %}<p class="ap-help">{{ field.help_text }}</p>{% endif %}
+          {% for e in field.errors %}<p class="tool-err-text">{{ e }}</p>{% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <datalist id="org-list">{% for name in organizations %}<option value="{{ name }}">{% endfor %}</datalist>
+  <div class="tool-row">
+    <button class="tool-btn primary" type="submit" name="another" value="1">{% translate "Qo'shish va yana qo'shish" %}</button>
+    <button class="tool-btn" type="submit">{% translate "Qo'shish va guruhga qaytish" %}</button>
+  </div>
+</form>
+
+{% if members %}
+<div class="tool-card">
+  <p><strong>{% blocktranslate count n=members|length %}Guruhda {{ n }} ta tinglovchi{% plural %}Guruhda {{ n }} ta tinglovchi{% endblocktranslate %}</strong></p>
+  <table class="tool-table" style="margin-top:10px">
+    <thead><tr><th>#</th><th>{% translate "F.I.Sh." %}</th><th>{% translate "Korxona" %}</th><th>{% translate "Lavozimi" %}</th><th>{% translate "O'tdi" %}</th></tr></thead>
+    <tbody>
+    {% for p in members %}
+      <tr><td>{{ forloop.counter }}</td><td>{{ p.person.full_name }}</td><td>{{ p.effective_organization.name|default:"—" }}</td><td>{{ p.effective_position|default:"—" }}</td><td>{% if p.passed %}✔{% else %}—{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

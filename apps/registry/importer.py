@@ -228,8 +228,9 @@ def apply(batch: ImportBatch) -> int:
             group=batch.group,
             person=person,
             defaults={
-                "organization": organization,
-                "position": row["position"],
+                # Korxona va lavozim xodim kartasida (yuqorida yangilandi): bu yerda takrorlanmaydi.
+                "organization": None,
+                "position": "",
                 "exam_score": row["exam_score"],
                 "passed": row["passed"],
             },
@@ -246,3 +247,57 @@ def apply(batch: ImportBatch) -> int:
     group.seats_taken = group.participations.count()
     group.save(update_fields=["seats_taken"])
     return count
+
+
+@transaction.atomic
+def add_person(group, data: dict) -> tuple[TrainingParticipation, bool]:
+    """Bitta tinglovchini guruhga qo'shadi (guruh sahifasidagi tezkor forma).
+
+    Korxona nomi bo'yicha topiladi yoki yaratiladi. Xodim F.I.Sh. va korxona bo'yicha topiladi,
+    bo'lmasa yaratiladi. Korxona va lavozim faqat xodim kartasiga yoziladi: o'qish natijasida
+    takror saqlanmaydi, sertifikat ularni xodim kartasidan oladi.
+    Qaytaradi: (o'qish natijasi, yangi xodim yaratildimi).
+    """
+    org_name = data["organization"].strip()
+    organization = Organization.objects.filter(name__iexact=org_name).first()
+    if organization is None:
+        organization = Organization.objects.create(name=org_name)
+
+    people = Person.objects.filter(
+        last_name__iexact=data["last_name"].strip(),
+        first_name__iexact=data["first_name"].strip(),
+        middle_name__iexact=(data.get("middle_name") or "").strip(),
+        organization=organization,
+    )
+    if data.get("birth_date"):
+        people = people.filter(birth_date=data["birth_date"])
+    person = people.first()
+    created = person is None
+    if created:
+        person = Person(
+            last_name=data["last_name"].strip(),
+            first_name=data["first_name"].strip(),
+            middle_name=(data.get("middle_name") or "").strip(),
+            organization=organization,
+        )
+    if data.get("birth_date"):
+        person.birth_date = data["birth_date"]
+    if data.get("position"):
+        person.position = data["position"].strip()
+    person.save()
+
+    participation, _created = TrainingParticipation.objects.update_or_create(
+        group=group,
+        person=person,
+        defaults={
+            # bo'sh = xodim kartasidagi korxona va lavozim olinadi (yuqorida yangilandi)
+            "organization": None,
+            "position": "",
+            "exam_score": data.get("exam_score"),
+            "exam_date": data.get("exam_date"),
+            "passed": bool(data.get("passed")),
+        },
+    )
+    group.seats_taken = group.participations.count()
+    group.save(update_fields=["seats_taken"])
+    return participation, created
