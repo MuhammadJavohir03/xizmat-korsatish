@@ -442,6 +442,10 @@ def test_token_from_env_is_sanitized(monkeypatch):
 
     monkeypatch.setenv("TELEGRAM_BOT_TOKEN", ' "123:AbC-d_e\u200b "\n')
     assert importlib.reload(base).TELEGRAM_BOT_TOKEN == "123:AbC-d_e"
+    good = "9263608536:AAH" + "x" * 32
+    for raw in (f"{good}\n02:11", f"{good} 02:11", f"{good}02:11", f'"{good}"'):
+        monkeypatch.setenv("TELEGRAM_BOT_TOKEN", raw)
+        assert good == importlib.reload(base).TELEGRAM_BOT_TOKEN, raw
     monkeypatch.delenv("TELEGRAM_BOT_TOKEN")
     importlib.reload(base)
 

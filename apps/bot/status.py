@@ -21,7 +21,7 @@ def _from_ts(value):
 
 
 def _problem(exc: api.TelegramError) -> str:
-    if exc.status == 401:
+    if exc.status in (401, 404):
         return _(
             "Token noto'g'ri yoki BotFather'da bekor qilingan (Revoke). BotFather → bot → "
             "API Token'dagi hozirgi tokenni serverdagi .env faylidagi TELEGRAM_BOT_TOKEN'ga "

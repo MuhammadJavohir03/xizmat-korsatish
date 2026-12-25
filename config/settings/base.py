@@ -202,9 +202,23 @@ globals().update(EMAIL_CONFIG)
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@localhost")
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 LEAD_NOTIFY_EMAILS = env.list("LEAD_NOTIFY_EMAILS", default=[])
-# Tokenda faqat harf, raqam, ":", "_", "-" bo'ladi: nusxa olishda qo'shilib qolgan bo'sh joy,
-# qo'shtirnoq va ko'rinmas belgilar olib tashlanadi.
-TELEGRAM_BOT_TOKEN = re.sub(r"[^A-Za-z0-9:_-]", "", env("TELEGRAM_BOT_TOKEN", default=""))
+
+
+def _telegram_token(raw: str) -> str:
+    """Token "<bot ID>:<35 belgi>". Nusxa olishda qo'shilib qolgan narsalar tashlanadi: bo'sh joy,
+    qo'shtirnoq, ko'rinmas belgilar va BotFather xabarining vaqti (masalan, "... 02:11")."""
+    raw = re.sub(r"[^\x21-\x7e\s]", "", raw)  # ko'rinmas belgilar (zero-width va h.k.)
+    match = re.search(r"(\d{5,}):([A-Za-z0-9_-]{30,})", raw)
+    if not match:
+        return re.sub(r"[^A-Za-z0-9:_-]", "", raw)
+    secret = match[2]
+    # "...xyz02:11": vaqt bo'sh joysiz yopishgan bo'lsa, ortiqcha raqamlar tokenga kirib qoladi.
+    if raw[match.end() : match.end() + 1] == ":" and len(secret) > 35:
+        secret = secret[:35]
+    return f"{match[1]}:{secret}"
+
+
+TELEGRAM_BOT_TOKEN = _telegram_token(env("TELEGRAM_BOT_TOKEN", default=""))
 # Admin guruhi: arizalar, ogohlantirishlar va /holat buyrug'i.
 TELEGRAM_CHAT_ID = env("TELEGRAM_CHAT_ID", default="").strip()
 # Webhook maxfiy kaliti. Bo'sh bo'lsa SECRET_KEY'dan hosil qilinadi (apps/bot/api.py).
