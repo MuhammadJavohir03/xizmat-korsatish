@@ -283,12 +283,10 @@ npm run build     # yakuniy minify build va vendor fayllarni ko'chirish
 - **JS:** htmx va Alpine.js'ning **CSP build**i. Komponentlar `static/js/app.js` da ro'yxatdan o'tadi, shablonlarda inline JS yozilmaydi.
 - **Ikonkalar:** Lucide. Kerakli nomlarni `templates/icons/_list.txt` ga yozing, `npm run build` ularni ko'chiradi.
   Shablonda: `{% load ui %}{% icon "phone" "size-5" %}`.
-- **Illyustratsiyalar:** `static/illustrations/*.svg`. Ular `scripts/draw_illustrations.py` skripti bilan yaratiladi:
-  `python scripts\draw_illustrations.py`. Uslub: izometrik sahnalar (ko'k + to'q sariq), o'zimiz chizganmiz.
-  SVG sahifaga ichki joylanadi va faqat klasslar beradi; animatsiyalar `frontend/illustrations.css` da:
-  tinch holatda "kutish" harakati, kursor kartochka ustiga borganda sahna o'ynaydi (kran yukni tushiradi,
-  inspektor tekshiradi, keyin qo'l cho'zib taklif qiladi). Telefonda rasm ekranga chiqqanda o'ynaydi
-  (`static/js/app.js`). "Harakatni kamaytirish" yoqilganda animatsiya yo'q.
+- **Illyustratsiyalar:** `static/illustrations/*.svg`. Manba: [Storyset](https://storyset.com) (izometrik "amico"
+  uslubi). Bepul litsenziya sharti: footer'da "Illustrations by Storyset" havolasi turadi, uni olib tashlamang.
+  Rasmni almashtirish: `scripts/fetch_illustrations.py` dagi ro'yxatni o'zgartirib, `python scripts\fetch_illustrations.py`
+  ni ishga tushiring (binafsha rang logo ko'kiga almashtiriladi, `style=""` atributlari CSP uchun olib tashlanadi).
   Shablonda: `{% illustration "classroom" image=obj.image %}`. Rasm yuklangan bo'lsa WebP thumbnail chiqadi, bo'lmasa SVG.
 - **Komponentlar:** `templates/components/`. Ular: button, card, section_header, stat, form_field, breadcrumb, pagination,
   status_badge, accordion, page_hero, language_switcher.

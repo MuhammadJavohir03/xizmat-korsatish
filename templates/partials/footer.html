@@ -62,6 +62,8 @@
       <p>© {% now "Y" %} {{ company.name }}. {% translate "Barcha huquqlar himoyalangan." %}</p>
       <ul class="flex flex-wrap items-center gap-x-5 gap-y-2">
         {% for link in legal_links %}<li><a href="{{ link.url }}" class="hover:text-white">{{ link.label }}</a></li>{% endfor %}
+        {# Storyset bepul litsenziyasi sharti: havola saytda turishi kerak #}
+        <li><a href="https://storyset.com/" target="_blank" rel="noopener" class="hover:text-white">Illustrations by Storyset</a></li>
         <li><a href="{% url 'admin:index' %}" rel="nofollow" class="inline-flex items-center gap-1 hover:text-white">{% icon "log-in" "size-3.5" %}{% translate "Kirish" %}</a></li>
       </ul>
     </div>

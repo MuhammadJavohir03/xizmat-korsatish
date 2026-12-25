@@ -16,21 +16,21 @@ register = template.Library()
 _ICON_NAME = re.compile(r"^[a-z0-9-]+$")
 _SVG_OPEN = re.compile(r"<svg\b[^>]*>", re.S)
 _COMMENT = re.compile(r"<!--.*?-->", re.S)
-_TITLE = re.compile(r"<title>.*?</title>", re.S)
 
 ILLUSTRATIONS = {
-    # nomi: (kenglik, balandlik) — CLS bo'lmasligi uchun o'lchamlar oldindan ma'lum
-    "inspector-column": (480, 360),
-    "pressure-vessel": (480, 360),
-    "classroom": (480, 360),
-    "certificate-qr": (480, 360),
-    "factory": (480, 360),
-    "team": (480, 360),
-    "gauge-dial": (480, 360),
-    "document-audit": (480, 360),
-    "qualification": (480, 360),
-    "boiler": (480, 360),
-    "crane": (480, 360),
+    # nomi: (kenglik, balandlik) — CLS bo'lmasligi uchun o'lchamlar oldindan ma'lum.
+    # Rasmlar: Storyset (scripts/fetch_illustrations.py)
+    "inspector-column": (500, 500),
+    "pressure-vessel": (500, 500),
+    "classroom": (500, 500),
+    "certificate-qr": (500, 500),
+    "factory": (500, 500),
+    "team": (500, 500),
+    "gauge-dial": (500, 500),
+    "document-audit": (500, 500),
+    "qualification": (500, 500),
+    "boiler": (500, 500),
+    "crane": (500, 500),
 }
 
 
@@ -105,26 +105,18 @@ def illustration(
             return html
     if name not in ILLUSTRATIONS:
         raise template.TemplateSyntaxError(f"Noma'lum illyustratsiya: {name!r}")
-    svg = _illustration_svg(name)
-    if alt:
-        svg = _TITLE.sub(format_html("<title>{}</title>", alt), svg, count=1)
-        a11y = format_html(' role="img" aria-label="{}"', alt)
-    else:
-        svg = _TITLE.sub("", svg, count=1).replace(
-            ' role="img"', ' aria-hidden="true" focusable="false"', 1
-        )
-        a11y = ""
     w, h = ILLUSTRATIONS[name]
-    svg = svg.replace("<svg ", f'<svg width="{w}" height="{h}" ', 1)
-    # SVG ichki joylanadi: animatsiya kursorga javob berishi uchun (frontend/illustrations.css)
-    return format_html('<span class="ill {}"{}>{}</span>', cls, a11y, mark_safe(svg))  # noqa: S308
-
-
-@lru_cache(maxsize=32)
-def _illustration_svg(name: str) -> str:
-    """static/illustrations/<name>.svg matni (scripts/draw_illustrations.py yaratadi, ishonchli fayl)."""
-    path = settings.BASE_DIR / "static" / "illustrations" / f"{name}.svg"
-    return path.read_text(encoding="utf-8").strip()
+    hidden = mark_safe(' aria-hidden="true"') if not alt else ""  # noqa: S308
+    return format_html(
+        '<img src="{}" width="{}" height="{}" alt="{}" class="{}" loading="{}" decoding="async"{}>',
+        static(f"illustrations/{name}.svg"),
+        w,
+        h,
+        alt,
+        cls,
+        "eager" if eager else "lazy",
+        hidden,
+    )
 
 
 @register.filter
