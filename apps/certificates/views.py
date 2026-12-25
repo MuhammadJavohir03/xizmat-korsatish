@@ -145,7 +145,8 @@ class ManualVerifyForm(forms.Form):
     website = forms.CharField(required=False, label="", widget=forms.HiddenInput)  # honeypot
 
 
-def _find(number: str, secret: str):
+def find_certificate(number: str, secret: str):
+    """Raqam va maxfiy qism (familiya yoki zavod raqami) bo'yicha berilgan sertifikat. Sayt va bot uchun."""
     wanted = normalize(number)
     if not wanted:
         return None
@@ -171,7 +172,7 @@ def manual(request):
         if form.cleaned_data["website"]:  # bot
             not_found = True
         else:
-            certificate = _find(form.cleaned_data["number"], form.cleaned_data["secret"])
+            certificate = find_certificate(form.cleaned_data["number"], form.cleaned_data["secret"])
             if certificate is not None:
                 # Natija QR bilan bir xil sahifada; jurnalga "qo'lda" deb yozilishi uchun belgi qoldiramiz.
                 request.session["verify_manual"] = certificate.verify_token

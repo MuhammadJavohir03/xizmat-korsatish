@@ -184,8 +184,37 @@ tabida. Sozlamani tuzatgach: ro'yxatda belgilab → "Xabarnomani qayta yuborish"
 
 Telegram'ni ulash:
 1. @BotFather'da bot yarating, tokenni `.env` ga `TELEGRAM_BOT_TOKEN` qilib yozing.
-2. Botni xodimlar guruhiga qo'shing va guruhga istalgan xabar yozing.
-3. `https://api.telegram.org/bot<TOKEN>/getUpdates` ni oching, `"chat":{"id":-100...}` qiymatini `TELEGRAM_CHAT_ID` ga yozing.
+2. Botni xodimlar guruhiga qo'shing va guruhga `/start@<bot_username>` deb yozing.
+3. `https://api.telegram.org/bot<TOKEN>/getUpdates` ni oching, `"chat":{"id":-...}` qiymatini `TELEGRAM_CHAT_ID` ga yozing
+   (webhook ulangandan keyin `getUpdates` ishlamaydi: guruhda `/id` buyrug'ini yozing).
+4. Saytni qayta ishga tushiring (`.env` faqat ishga tushganda o'qiladi).
+
+### Telegram bot (`apps/bot`)
+
+Bitta bot ham xodimlar, ham mijozlar uchun. Kim ekanini chat ID aniqlaydi: `TELEGRAM_CHAT_ID` guruhi va admin'da
+"xodim" belgilangan chatlar xodim, qolganlar mijoz. Javoblar chat tilida (uz, oz, ru; `/til`).
+
+- **Mijoz:** sertifikat raqami va familiyani (uskuna uchun zavod raqamini) yozsa, holatini javob qiladi (saytdagi
+  qo'lda tekshirish bilan bir xil qoida, daqiqasiga 10 urinish, jurnalda "Telegram bot"). "Telefon raqamni yuborish"
+  tugmasi bilan raqam yuborsa, korxona kartasidagi telefon yoki shu raqamdan kelgan ariza bo'yicha korxonaga
+  bog'lanadi; topilmasa xodimlar guruhiga xabar keladi va admin → "Telegram obunachilar"da qo'lda bog'lanadi
+  (foydalanuvchiga xabar boradi). `/muddatlar`: korxona sertifikatlari va navbatdagi tekshiruvlar.
+- **Xodimlar:** `/holat` (arizalar, 30 kunlik muddatlar, obunachilar), `/id` (chat raqami).
+- **Eslatmalar** (`bot_reminders`, kuniga bir marta): sertifikat va navbatdagi tekshiruv muddatiga 30, 7 va 1 kun
+  qolganda korxona obunachilariga va xodimlar guruhiga (obunachisi yo'q korxonalar "qo'ng'iroq qiling" deb
+  belgilanadi). Admin → "Eslatmalar (xodimlar uchun)": SMS balansi, domen, hosting, ruxsatnoma muddati va hokazo,
+  takrorlanishi bilan (12 = har yili). Har eslatma bir marta yuboriladi ("Yuborilgan eslatmalar").
+
+Webhook (bir marta, sayt HTTPS'da ishlayotganda; `.env` da `SITE_DOMAIN` haqiqiy domen bo'lsin):
+
+```bash
+python manage.py bot_webhook --set     # ulash va buyruqlar menyusi
+python manage.py bot_webhook           # holat: bot nomi, webhook manzili, oxirgi xato
+python manage.py bot_reminders --dry-run   # eslatmalarni yubormasdan ko'rish
+```
+
+Webhook manzili `/telegram/webhook/`. Telegram har so'rovda maxfiy kalitni sarlavhada yuboradi
+(`TELEGRAM_WEBHOOK_SECRET`, bo'sh bo'lsa `SECRET_KEY`dan hosil qilinadi: `SECRET_KEY` o'zgarsa `--set` ni qayta bajaring).
 
 **Kalkulyator** (`/uz/narx-kalkulyatori/`): Admin → "Kalkulyator: narx qoidalari". Har xizmat uchun bitta qoida:
 hisob birligi (uskuna / xodim / ish joyi), bir birlik narxi, eng kam summa, natija oralig'i (±%),
@@ -417,6 +446,7 @@ Node.js va gettext kerak emas: `static/css/main.css`, `static/js/vendor/` va `.m
    ```bash
    cd /home/<user>/<loyiha> && <venv>/bin/python manage.py backup_db --dest /home/<user>/backups --with-files
    cd /home/<user>/<loyiha> && <venv>/bin/python manage.py purge_ip_hashes
+   cd /home/<user>/<loyiha> && <venv>/bin/python manage.py bot_reminders   # 09:00 da
    ```
    `backup_db` ishlab turgan bazadan ham butun nusxa oladi (faylni oddiy nusxalash yozish paytida buzilgan nusxa
    beradi), 30 kundan eskisini o'chiradi (`--keep`). Tiklash: `gunzip` qilib, `db.sqlite3` o'rniga qo'yish.

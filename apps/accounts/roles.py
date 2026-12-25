@@ -38,6 +38,7 @@ ROLES: dict[str, list[str] | str] = {
     ADMIN: ALL,
     MANAGER: [
         "leads.*",
+        "bot.*",
         "registry.view_*",
         "certificates.view_*",
         "training.view_*",

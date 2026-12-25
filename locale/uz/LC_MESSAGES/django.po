@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 21:45+0500\n"
+"POT-Creation-Date: 2026-12-25 23:51+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -44,9 +44,9 @@ msgstr ""
 msgid "otasining ismi"
 msgstr ""
 
-#: .\apps\accounts\models.py:14 .\apps\core\models.py:74
-#: .\apps\leads\models.py:28 .\apps\regions\models.py:18
-#: .\apps\registry\models.py:27
+#: .\apps\accounts\models.py:14 .\apps\bot\admin.py:52 .\apps\bot\models.py:27
+#: .\apps\core\models.py:74 .\apps\leads\models.py:28
+#: .\apps\regions\models.py:18 .\apps\registry\models.py:27
 msgid "telefon"
 msgstr ""
 
@@ -154,8 +154,8 @@ msgstr ""
 msgid "Ro'yxatda va SEO'da."
 msgstr ""
 
-#: .\apps\blog\models.py:80 .\apps\core\models.py:222 .\apps\core\models.py:249
-#: .\apps\services\models.py:160
+#: .\apps\blog\models.py:80 .\apps\bot\models.py:93 .\apps\core\models.py:222
+#: .\apps\core\models.py:249 .\apps\services\models.py:160
 msgid "matn"
 msgstr ""
 
@@ -199,6 +199,429 @@ msgctxt "url"
 msgid "teg/<slug:slug>/"
 msgstr ""
 
+#: .\apps\bot\admin.py:56 .\apps\bot\models.py:35
+msgid "korxonalar"
+msgstr ""
+
+#: .\apps\bot\admin.py:70
+msgid "Foydalanuvchiga korxonaga bog'langani haqida xabar yuborildi."
+msgstr ""
+
+#: .\apps\bot\admin.py:83
+msgid "qoldi"
+msgstr ""
+
+#: .\apps\bot\admin.py:86
+#, python-brace-format
+msgid "{n} kun"
+msgstr ""
+
+#: .\apps\bot\admin.py:86
+msgid "o'tib ketgan"
+msgstr ""
+
+#: .\apps\bot\apps.py:8 .\apps\certificates\models.py:367
+#: .\apps\core\admin_menu.py:27
+msgid "Telegram bot"
+msgstr ""
+
+#: .\apps\bot\handlers.py:40
+msgid "🔎 Sertifikatni tekshirish"
+msgstr ""
+
+#: .\apps\bot\handlers.py:41
+msgid "📱 Telefon raqamni yuborish"
+msgstr ""
+
+#: .\apps\bot\handlers.py:42
+msgid "📋 Muddatlar"
+msgstr ""
+
+#: .\apps\bot\handlers.py:43
+msgid "🌐 Til"
+msgstr ""
+
+#: .\apps\bot\handlers.py:208
+#, python-brace-format
+msgid "Chat ID: <code>{id}</code>"
+msgstr ""
+
+#: .\apps\bot\handlers.py:213
+msgid "Bu buyruq faqat xodimlar uchun."
+msgstr ""
+
+#: .\apps\bot\handlers.py:232
+#, python-brace-format
+msgid ""
+"Assalomu alaykum! Bu {company} boti.\n"
+"\n"
+"Nima qila olaman:\n"
+"• sertifikat haqiqiyligini tekshiraman: raqami va egasining familiyasini "
+"yozing;\n"
+"• telefon raqamingizni yuborsangiz, korxonangiz sertifikatlari va uskunalari "
+"tekshiruvi muddati tugashidan oldin eslatib turaman.\n"
+"\n"
+"Pastdagi tugmalardan foydalaning."
+msgstr ""
+
+#: .\apps\bot\handlers.py:240
+#, python-brace-format
+msgid "Xodimlar uchun: {command} — qisqa hisobot."
+msgstr ""
+
+#: .\apps\bot\handlers.py:247
+#, python-brace-format
+msgid ""
+"Bu guruhga saytdan kelgan arizalar va muddat ogohlantirishlari tushadi.\n"
+"Buyruqlar: {status} — qisqa hisobot, {id} — chat raqami."
+msgstr ""
+
+#: .\apps\bot\handlers.py:250
+msgid "Men shaxsiy chatda ishlayman: menga to'g'ridan-to'g'ri yozing."
+msgstr ""
+
+#: .\apps\bot\handlers.py:255
+msgid ""
+"Sertifikat raqamini va egasining familiyasini bitta xabarda yozing. Uskuna "
+"sertifikati uchun familiya o'rniga zavod raqamini yozing.\n"
+"\n"
+"Masalan: <code>00015 Karimov</code>"
+msgstr ""
+
+#: .\apps\bot\handlers.py:267
+msgid "Tilni tanlang:"
+msgstr ""
+
+#: .\apps\bot\handlers.py:293
+msgid "Juda ko'p urinish. Bir daqiqadan keyin qayta urinib ko'ring."
+msgstr ""
+
+#: .\apps\bot\handlers.py:306
+#, python-brace-format
+msgid ""
+"Bunday sertifikat topilmadi. Raqam va familiyani (zavod raqamini) tekshirib, "
+"qayta yozing.\n"
+"\n"
+"Saytda ham tekshirish mumkin: {url}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:323
+#, python-brace-format
+msgid "Sertifikat № {number}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:332
+#, python-brace-format
+msgid "Egasi: {value}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:334
+#, python-brace-format
+msgid "Dastur: {value}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:337
+#, python-brace-format
+msgid "Uskuna: {value}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:340
+#, python-brace-format
+msgid "Korxona: {value}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:342
+#, python-brace-format
+msgid "Berilgan: {value}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:345
+#, python-brace-format
+msgid "Amal qilish muddati: {value}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:350
+#, python-brace-format
+msgid "O'rniga berilgan: № {number}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:351
+#, python-brace-format
+msgid "Batafsil: {url}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:377
+msgid ""
+"Iltimos, o'zingizning raqamingizni \"Telefon raqamni yuborish\" tugmasi "
+"orqali yuboring."
+msgstr ""
+
+#: .\apps\bot\handlers.py:394
+#, python-brace-format
+msgid ""
+"Rahmat! Siz quyidagi korxona nomidan obuna bo'ldingiz:\n"
+"{names}\n"
+"\n"
+"Sertifikat va tekshiruv muddatlari tugashidan 30, 7 va 1 kun oldin shu yerga "
+"eslatma keladi. Hozirgi muddatlar: {command}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:403
+msgid ""
+"Rahmat, raqamingiz qabul qilindi. U bazamizdagi korxonalar orasida "
+"topilmadi. Mutaxassisimiz tekshirib, sizni korxonangizga bog'laydi va shu "
+"yerga xabar beramiz."
+msgstr ""
+
+#: .\apps\bot\handlers.py:420
+msgid "topilmadi: admin panelda korxonaga bog'lang"
+msgstr ""
+
+#: .\apps\bot\handlers.py:422
+#, python-brace-format
+msgid ""
+"📱 Botga yangi obunachi: {who}\n"
+"Telefon: {phone}\n"
+"Korxona: {orgs}\n"
+"{url}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:439
+#, python-brace-format
+msgid ""
+"Siz quyidagi korxonaga bog'landingiz:\n"
+"{names}\n"
+"\n"
+"Endi muddatlar haqida eslatmalar shu yerga keladi. Hozirgi muddatlar: "
+"{command}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:452
+msgid ""
+"Siz hali biror korxonaga bog'lanmagansiz. Telefon raqamingizni pastdagi "
+"\"Telefon raqamni yuborish\" tugmasi orqali yuboring."
+msgstr ""
+
+#: .\apps\bot\handlers.py:470
+msgid "Amaldagi sertifikatlar va rejalashtirilgan tekshiruvlar yo'q."
+msgstr ""
+
+#: .\apps\bot\handlers.py:477
+msgid "<b>Sertifikatlar</b> (amal qilish muddati):"
+msgstr ""
+
+#: .\apps\bot\handlers.py:484 .\apps\bot\handlers.py:493
+msgid "… va boshqalar"
+msgstr ""
+
+#: .\apps\bot\handlers.py:486
+msgid "<b>Navbatdagi tekshiruvlar:</b>"
+msgstr ""
+
+#: .\apps\bot\handlers.py:496
+#, python-brace-format
+msgid "⚠️ — 30 kundan kam qoldi. Ariza: {url}"
+msgstr ""
+
+#: .\apps\bot\handlers.py:515
+#, python-brace-format
+msgid ""
+"<b>Qisqa hisobot</b> ({date})\n"
+"\n"
+"Arizalar: bugun {leads_today}, ko'rib chiqilmagan {leads_new}\n"
+"30 kun ichida tugaydigan sertifikatlar: {certificates}\n"
+"30 kun ichidagi tekshiruvlar: {inspections}\n"
+"30 kun ichidagi eslatmalar: {tasks}\n"
+"Bot obunachilari: {subscribers} (korxonaga bog'lanmagan: {unlinked})"
+msgstr ""
+
+#: .\apps\bot\models.py:19
+msgid "Shaxsiy"
+msgstr ""
+
+#: .\apps\bot\models.py:20
+msgid "Guruh"
+msgstr ""
+
+#: .\apps\bot\models.py:22
+msgid "chat ID"
+msgstr ""
+
+#: .\apps\bot\models.py:23 .\apps\certificates\models.py:214
+#: .\apps\core\models.py:276 .\apps\leads\models.py:265
+#: .\apps\legislation\models.py:47 .\apps\registry\models.py:105
+#: .\apps\registry\models.py:162
+msgid "turi"
+msgstr ""
+
+#: .\apps\bot\models.py:24
+msgid "ismi / nomi"
+msgstr ""
+
+#: .\apps\bot\models.py:25
+msgid "username"
+msgstr ""
+
+#: .\apps\bot\models.py:31
+msgid ""
+"Foydalanuvchi o'zi \"Telefon raqamni yuborish\" tugmasi bilan yuborgan raqam."
+msgstr ""
+
+#: .\apps\bot\models.py:38
+msgid ""
+"Shu korxonalarning sertifikat va tekshiruv muddatlari haqida eslatma keladi."
+msgstr ""
+
+#: .\apps\bot\models.py:41
+msgid "tili"
+msgstr ""
+
+#: .\apps\bot\models.py:44 .\apps\leads\models.py:192
+msgid "xodim"
+msgstr ""
+
+#: .\apps\bot\models.py:47
+msgid ""
+"Xodimlar buyruqlari ishlaydi va xodimlar uchun eslatmalar shu chatga ham "
+"keladi."
+msgstr ""
+
+#: .\apps\bot\models.py:51 .\apps\bot\models.py:78 .\apps\core\models.py:48
+#: .\apps\leads\models.py:222 .\apps\legislation\models.py:76
+#: .\apps\registry\models.py:30
+msgid "faol"
+msgstr ""
+
+#: .\apps\bot\models.py:51
+msgid "Foydalanuvchi botni bloklasa o'chadi."
+msgstr ""
+
+#: .\apps\bot\models.py:53
+msgid "oxirgi faollik"
+msgstr ""
+
+#: .\apps\bot\models.py:56
+msgid "Telegram obunachi"
+msgstr ""
+
+#: .\apps\bot\models.py:57
+msgid "Telegram obunachilar"
+msgstr ""
+
+#: .\apps\bot\models.py:68
+msgid "nima haqida"
+msgstr ""
+
+#: .\apps\bot\models.py:69 .\apps\certificates\admin.py:149
+msgid "muddat"
+msgstr ""
+
+#: .\apps\bot\models.py:71
+msgid "har necha oyda takrorlanadi"
+msgstr ""
+
+#: .\apps\bot\models.py:73
+msgid "0: bir marta. 12: har yili (domen, hosting, ruxsatnoma). 1: har oy."
+msgstr ""
+
+#: .\apps\bot\models.py:76 .\apps\core\models.py:184 .\apps\leads\models.py:150
+#: .\apps\leads\models.py:154 .\apps\legislation\models.py:130
+#: .\apps\registry\models.py:29 .\apps\registry\models.py:168
+#: .\apps\services\models.py:187 .\apps\services\models.py:216
+msgid "izoh"
+msgstr ""
+
+#: .\apps\bot\models.py:76
+msgid "Masalan: qayerda to'lanadi, kim mas'ul."
+msgstr ""
+
+#: .\apps\bot\models.py:81
+msgid "eslatma"
+msgstr ""
+
+#: .\apps\bot\models.py:82
+msgid "eslatmalar (xodimlar uchun)"
+msgstr ""
+
+#: .\apps\bot\models.py:94
+msgid "qabul qiluvchilar"
+msgstr ""
+
+#: .\apps\bot\models.py:95
+msgid "yuborilgan"
+msgstr ""
+
+#: .\apps\bot\models.py:98
+msgid "yuborilgan eslatma"
+msgstr ""
+
+#: .\apps\bot\models.py:99
+msgid "yuborilgan eslatmalar"
+msgstr ""
+
+#: .\apps\bot\reminders.py:136
+msgid "bugun"
+msgstr ""
+
+#: .\apps\bot\reminders.py:138
+msgid "ertaga"
+msgstr ""
+
+#: .\apps\bot\reminders.py:139
+#, python-brace-format
+msgid "{n} kun qoldi"
+msgid_plural "{n} kun qoldi"
+msgstr[0] ""
+
+#: .\apps\bot\reminders.py:145
+msgid "⏰ <b>Muddat yaqinlashmoqda</b>"
+msgstr ""
+
+#: .\apps\bot\reminders.py:150
+#, python-brace-format
+msgid ""
+"Sertifikat № {number}: {label}\n"
+"Amal qilish muddati: {when}"
+msgstr ""
+
+#: .\apps\bot\reminders.py:156
+#, python-brace-format
+msgid ""
+"Uskuna tekshiruvi: {label}\n"
+"Keyingi tekshiruv: {when}"
+msgstr ""
+
+#: .\apps\bot\reminders.py:162
+#, python-brace-format
+msgid "Qayta o'qish yoki tekshiruvga ariza qoldiring: {url}"
+msgstr ""
+
+#: .\apps\bot\reminders.py:166
+#, python-brace-format
+msgid "Telefon: {phone}"
+msgstr ""
+
+#: .\apps\bot\reminders.py:173
+#, python-brace-format
+msgid "🔔 <b>Muddat eslatmalari</b> ({date})"
+msgstr ""
+
+#: .\apps\bot\reminders.py:175
+msgid "<b>Sertifikatlar:</b>"
+msgstr ""
+
+#: .\apps\bot\reminders.py:176
+msgid "<b>Uskunalar tekshiruvi:</b>"
+msgstr ""
+
+#: .\apps\bot\reminders.py:177
+msgid "<b>Xodimlar uchun:</b>"
+msgstr ""
+
+#: .\apps\bot\reminders.py:193
+msgid "(botda obunachi yo'q, qo'ng'iroq qiling)"
+msgstr ""
+
 #: .\apps\certificates\admin.py:24
 msgid "Raqamlash"
 msgstr ""
@@ -233,10 +656,6 @@ msgstr ""
 #: .\apps\certificates\admin.py:94
 #, python-brace-format
 msgid "№ {number}: {error}"
-msgstr ""
-
-#: .\apps\certificates\admin.py:149
-msgid "muddat"
 msgstr ""
 
 #: .\apps\certificates\admin.py:153 .\apps\core\admin.py:153
@@ -513,12 +932,6 @@ msgstr ""
 msgid "Uskuna sertifikati"
 msgstr ""
 
-#: .\apps\certificates\models.py:214 .\apps\core\models.py:276
-#: .\apps\leads\models.py:265 .\apps\legislation\models.py:47
-#: .\apps\registry\models.py:105 .\apps\registry\models.py:162
-msgid "turi"
-msgstr ""
-
 #: .\apps\certificates\models.py:217 .\apps\registry\models.py:252
 msgid "o'qish natijasi"
 msgstr ""
@@ -607,45 +1020,45 @@ msgstr ""
 msgid "PDF yuklab olish"
 msgstr ""
 
-#: .\apps\certificates\models.py:369 .\apps\core\forms.py:10
+#: .\apps\certificates\models.py:370 .\apps\core\forms.py:10
 #: .\apps\leads\admin.py:130 .\apps\leads\forms.py:49
 #: .\templates\core\contacts.html:13 .\templates\regions\detail.html:26
 msgid "Telefon"
 msgstr ""
 
-#: .\apps\certificates\models.py:370
+#: .\apps\certificates\models.py:371
 msgid "Planshet"
 msgstr ""
 
-#: .\apps\certificates\models.py:371
+#: .\apps\certificates\models.py:372
 msgid "Kompyuter"
 msgstr ""
 
-#: .\apps\certificates\models.py:372
+#: .\apps\certificates\models.py:373
 msgid "Bot"
 msgstr ""
 
-#: .\apps\certificates\models.py:377
+#: .\apps\certificates\models.py:378
 msgid "usul"
 msgstr ""
 
-#: .\apps\certificates\models.py:378
+#: .\apps\certificates\models.py:379
 msgid "topildi"
 msgstr ""
 
-#: .\apps\certificates\models.py:381
+#: .\apps\certificates\models.py:382
 msgid "qurilma"
 msgstr ""
 
-#: .\apps\certificates\models.py:383
+#: .\apps\certificates\models.py:384
 msgid "vaqti"
 msgstr ""
 
-#: .\apps\certificates\models.py:386
+#: .\apps\certificates\models.py:387
 msgid "tekshirish"
 msgstr ""
 
-#: .\apps\certificates\models.py:387
+#: .\apps\certificates\models.py:388
 msgid "tekshirishlar jurnali"
 msgstr ""
 
@@ -710,7 +1123,7 @@ msgid ""
 "raqami."
 msgstr ""
 
-#: .\apps\certificates\views.py:185 .\apps\core\models.py:174
+#: .\apps\certificates\views.py:186 .\apps\core\models.py:174
 #: .\apps\core\navigation.py:102 .\templates\404.html:13
 #: .\templates\certificates\verify.html:2
 #: .\templates\certificates\verify.html:5 .\templates\core\home.html:19
@@ -776,7 +1189,7 @@ msgstr ""
 msgid "mijozlar fikrlari"
 msgstr ""
 
-#: .\apps\core\admin.py:12 .\apps\core\admin_menu.py:142 .\apps\core\seo.py:139
+#: .\apps\core\admin.py:12 .\apps\core\admin_menu.py:151 .\apps\core\seo.py:139
 #: .\templates\components\breadcrumb.html:4 .\templates\partials\logo.html:2
 msgid "Bosh sahifa"
 msgstr ""
@@ -844,31 +1257,31 @@ msgstr ""
 msgid "Arizalar va mijozlar"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:27
+#: .\apps\core\admin_menu.py:36
 msgid "O'qitish va sertifikatlar"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:41
+#: .\apps\core\admin_menu.py:50
 msgid "Tekshiruvlar va uskunalar"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:50
+#: .\apps\core\admin_menu.py:59
 msgid "Sayt sahifalari"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:67
+#: .\apps\core\admin_menu.py:76
 msgid "Blog, qonunchilik, savollar"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:83 .\apps\core\dashboard.py:111
+#: .\apps\core\admin_menu.py:92 .\apps\core\dashboard.py:111
 msgid "Sozlamalar"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:95
+#: .\apps\core\admin_menu.py:104
 msgid "Rollar (huquq guruhlari)"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:96 .\apps\core\dashboard.py:122
+#: .\apps\core\admin_menu.py:105 .\apps\core\dashboard.py:122
 msgid "Sertifikat blankasi"
 msgstr ""
 
@@ -1291,11 +1704,6 @@ msgstr ""
 msgid "tartib"
 msgstr ""
 
-#: .\apps\core\models.py:48 .\apps\leads\models.py:222
-#: .\apps\legislation\models.py:76 .\apps\registry\models.py:30
-msgid "faol"
-msgstr ""
-
 #: .\apps\core\models.py:61
 msgid "kompaniya nomi"
 msgstr ""
@@ -1489,13 +1897,6 @@ msgstr ""
 
 #: .\apps\core\models.py:182
 msgid "ustki yozuv"
-msgstr ""
-
-#: .\apps\core\models.py:184 .\apps\leads\models.py:150
-#: .\apps\leads\models.py:154 .\apps\legislation\models.py:130
-#: .\apps\registry\models.py:29 .\apps\registry\models.py:168
-#: .\apps\services\models.py:187 .\apps\services\models.py:216
-msgid "izoh"
 msgstr ""
 
 #: .\apps\core\models.py:186 .\apps\core\models.py:251
@@ -2201,10 +2602,6 @@ msgstr ""
 #: .\apps\leads\models.py:191 .\apps\registry\models.py:124
 #: .\apps\registry\models.py:151
 msgid "uskuna"
-msgstr ""
-
-#: .\apps\leads\models.py:192
-msgid "xodim"
 msgstr ""
 
 #: .\apps\leads\models.py:193
@@ -3280,41 +3677,41 @@ msgstr ""
 msgid "O'qituvchilar korxonangizga chiqib, ish joyida o'qitadi."
 msgstr ""
 
-#: .\config\settings\base.py:233 .\config\settings\base.py:235
+#: .\config\settings\base.py:240 .\config\settings\base.py:242
 msgid "Boshqaruv paneli"
-msgstr ""
-
-#: .\config\urls.py:37
-msgctxt "url"
-msgid "xizmatlar/"
-msgstr ""
-
-#: .\config\urls.py:38
-msgctxt "url"
-msgid "sohalar/"
 msgstr ""
 
 #: .\config\urls.py:39
 msgctxt "url"
-msgid "kurslar/"
+msgid "xizmatlar/"
 msgstr ""
 
 #: .\config\urls.py:40
 msgctxt "url"
-msgid "qonunchilik/"
+msgid "sohalar/"
+msgstr ""
+
+#: .\config\urls.py:41
+msgctxt "url"
+msgid "kurslar/"
 msgstr ""
 
 #: .\config\urls.py:42
 msgctxt "url"
+msgid "qonunchilik/"
+msgstr ""
+
+#: .\config\urls.py:44
+msgctxt "url"
 msgid "savol-javob/"
 msgstr ""
 
-#: .\config\urls.py:43
+#: .\config\urls.py:45
 msgctxt "url"
 msgid "hududlar/"
 msgstr ""
 
-#: .\config\urls.py:44
+#: .\config\urls.py:46
 msgctxt "url"
 msgid "mijozlar/"
 msgstr ""
@@ -3624,7 +4021,7 @@ msgstr ""
 
 #: .\templates\admin\training\import.html:13
 #: .\templates\certificates\verify.html:21
-#: .\templates\partials\mobile_bar.html:9
+#: .\templates\partials\mobile_bar.html:10
 msgid "Tekshirish"
 msgstr ""
 
@@ -4424,7 +4821,7 @@ msgstr ""
 msgid "Xodimlar, loyihalar va hisobotlar bo'limi tez orada ishga tushadi."
 msgstr ""
 
-#: .\templates\partials\footer.html:7 .\templates\partials\mobile_bar.html:12
+#: .\templates\partials\footer.html:7 .\templates\partials\mobile_bar.html:13
 msgid "Ariza"
 msgstr ""
 
@@ -4448,7 +4845,7 @@ msgstr ""
 msgid "Barcha huquqlar himoyalangan."
 msgstr ""
 
-#: .\templates\partials\footer.html:65
+#: .\templates\partials\footer.html:67
 msgid "Kirish"
 msgstr ""
 
@@ -4468,7 +4865,7 @@ msgstr ""
 msgid "Tezkor amallar"
 msgstr ""
 
-#: .\templates\partials\mobile_bar.html:6
+#: .\templates\partials\mobile_bar.html:7
 msgid "Qo‘ng‘iroq"
 msgstr ""
 

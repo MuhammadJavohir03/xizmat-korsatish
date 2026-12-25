@@ -1,5 +1,6 @@
 """Umumiy sozlamalar. Muhitga bog'liq qiymatlar .env dan o'qiladi (qarang: .env.example)."""
 
+import re
 from pathlib import Path
 
 import django.conf.locale
@@ -70,6 +71,7 @@ LOCAL_APPS = [
     "apps.registry",
     "apps.certificates",
     "apps.leads",
+    "apps.bot",
     "apps.panel",
     # Kelajakdagi ichki tizim: apps.staff, apps.payroll, apps.projects, apps.attendance
 ]
@@ -194,8 +196,13 @@ globals().update(EMAIL_CONFIG)
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@localhost")
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 LEAD_NOTIFY_EMAILS = env.list("LEAD_NOTIFY_EMAILS", default=[])
-TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN", default="")
-TELEGRAM_CHAT_ID = env("TELEGRAM_CHAT_ID", default="")
+# Tokenda faqat harf, raqam, ":", "_", "-" bo'ladi: nusxa olishda qo'shilib qolgan bo'sh joy,
+# qo'shtirnoq va ko'rinmas belgilar olib tashlanadi.
+TELEGRAM_BOT_TOKEN = re.sub(r"[^A-Za-z0-9:_-]", "", env("TELEGRAM_BOT_TOKEN", default=""))
+# Admin guruhi: arizalar, ogohlantirishlar va /holat buyrug'i.
+TELEGRAM_CHAT_ID = env("TELEGRAM_CHAT_ID", default="").strip()
+# Webhook maxfiy kaliti. Bo'sh bo'lsa SECRET_KEY'dan hosil qilinadi (apps/bot/api.py).
+TELEGRAM_WEBHOOK_SECRET = env("TELEGRAM_WEBHOOK_SECRET", default="").strip()
 # Bitta IP'dan ariza yuborish chegarasi (django-ratelimit formati: 5/10m = 10 daqiqada 5 ta)
 LEAD_RATELIMIT = env("LEAD_RATELIMIT", default="5/10m")
 

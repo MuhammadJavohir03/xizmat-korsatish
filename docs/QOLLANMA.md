@@ -415,6 +415,30 @@ Qo'shimcha yorliqlar:
 
 **Faol** belgisi olib tashlansa, xizmat kalkulyatordan yo'qoladi.
 
+### Telegram bot
+
+Bot: **@magrurtexnazoratbot**. Saytdan kelgan arizalar va muddat eslatmalari xodimlar guruhiga tushadi.
+Guruhda `/holat` deb yozsangiz, qisqa hisobot keladi: bugungi arizalar, 30 kun ichida tugaydigan sertifikatlar
+va tekshiruvlar, bot obunachilari.
+
+Mijoz botda nima qila oladi:
+
+- sertifikat raqami va familiyani (uskuna uchun zavod raqamini) yozib, sertifikatni tekshiradi;
+- **Telefon raqamni yuborish** tugmasini bosadi. Raqam korxona kartasidagi telefonga mos kelsa, bot uni o'sha
+  korxonaga o'zi bog'laydi. Shundan keyin korxonaning sertifikat va tekshiruv muddatlari tugashidan 30, 7 va 1 kun
+  oldin mijozga eslatma boradi.
+
+**Telegram bot → Telegram obunachilar.** Raqami topilmagan mijoz haqida guruhga xabar keladi. Uni ochib,
+**Korxonalar** maydonida korxonani tanlang va saqlang: mijozga "korxonaga bog'landingiz" degan xabar boradi.
+O'z xodimingizga **Xodim** belgisini qo'ysangiz, `/holat` uning shaxsiy chatida ham ishlaydi va eslatmalar
+unga ham keladi.
+
+**Telegram bot → Eslatmalar (xodimlar uchun).** O'zingizga eslatma: SMS balansini to'ldirish, domen yoki hosting
+to'lovi, ruxsatnoma muddati. **Muddat** va **har necha oyda takrorlanadi** (12 = har yili, 0 = bir marta) ni yozing.
+Muddatga 30, 7 va 1 kun qolganda xodimlar guruhiga xabar keladi.
+
+Eslatmalarda botga obuna bo'lmagan korxonalar "botda obunachi yo'q, qo'ng'iroq qiling" deb belgilanadi.
+
 ---
 
 ## 10. Korxonalar va hisobot
@@ -522,7 +546,8 @@ Raqamni **Sertifikatlar** ro'yxatida qidiring. Holati "Qoralama" bo'lsa, u hali 
 
 **Ariza keldi, lekin Telegram'ga xabar kelmadi.**
 Arizalar ro'yxatidagi **Xabarnoma** ustuniga qarang. Telegram bot sozlamalari dasturchi tomonidan server
-sozlamalarida (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) kiritiladi.
+sozlamalarida (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) kiritiladi. Ular o'zgartirilgandan keyin sayt qayta ishga
+tushirilishi kerak, keyin arizani belgilab **Xabarnomani qayta yuborish** ni bosing.
 
 **Biror narsani tasodifan o'zgartirib yubordim.**
 O'sha yozuvni oching va **History** tugmasini bosing: kim, qachon va nimani o'zgartirgani ko'rinadi.

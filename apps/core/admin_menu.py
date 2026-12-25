@@ -24,6 +24,15 @@ GROUPS = [
         ],
     ),
     (
+        _("Telegram bot"),
+        False,
+        [
+            ("bot.Chat", "send"),
+            ("bot.Reminder", "alarm"),
+            ("bot.ReminderLog", "history"),
+        ],
+    ),
+    (
         _("O'qitish va sertifikatlar"),
         False,
         [

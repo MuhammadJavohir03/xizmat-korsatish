@@ -10,6 +10,7 @@ from django.utils.translation import pgettext_lazy
 from django.views.decorators.cache import cache_page
 from django.views.static import serve
 
+from apps.bot import views as bot_views
 from apps.certificates import views as certificate_views
 from apps.core import views as core_views
 from apps.core.sitemaps import SITEMAPS
@@ -20,6 +21,7 @@ urlpatterns = [
     path("i18n/", include("django.conf.urls.i18n")),
     path("panel/", include("apps.panel.urls")),
     path("healthz/", core_views.healthz, name="healthz"),
+    path("telegram/webhook/", bot_views.webhook, name="telegram_webhook"),
     path("robots.txt", core_views.robots_txt, name="robots_txt"),
     path(
         "sitemap.xml",

@@ -364,6 +364,7 @@ class VerificationLog(models.Model):
         QR = "qr", _("QR / havola")
         MANUAL = "manual", _("Qo'lda")
         PDF = "pdf", _("PDF yuklab olish")
+        TELEGRAM = "telegram", _("Telegram bot")
 
     class Device(models.TextChoices):
         MOBILE = "mobile", _("Telefon")
