@@ -18,8 +18,11 @@ from apps.core.sitemaps import SITEMAPS
 
 # Tilsiz manzillar: admin, til almashtirish, ichki panel, texnik endpointlar.
 urlpatterns = [
+    path(f"{settings.ADMIN_URL}statistika/", core_admin_views.metrika_page, name="admin_metrika"),
     path(
-        f"{settings.ADMIN_URL}metrika/", core_admin_views.metrika_panel, name="admin_metrika_panel"
+        f"{settings.ADMIN_URL}statistika/data/",
+        core_admin_views.metrika_data,
+        name="admin_metrika_data",
     ),
     path(settings.ADMIN_URL, admin.site.urls),
     path("i18n/", include("django.conf.urls.i18n")),

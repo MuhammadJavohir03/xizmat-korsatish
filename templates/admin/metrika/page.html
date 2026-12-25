@@ -1,0 +1,83 @@
+{% extends "admin/base_site.html" %}{% load i18n %}
+{% comment %}Sayt statistikasi (Yandex Metrika). Hisobot _report.html, fetch bilan yuklanadi.{% endcomment %}
+{% block content %}{% translate "Hisobotni yuklab bo'lmadi." as failed_text %}
+<style>
+  .ym { --navy:#244579; --warm:#f97316; --warm-d:#c2410c; --navy-soft:#e7edf6; --card:#fff; --line:#e2e8f0; --text:#16223a; --muted:#5b6678;
+        display:flex; flex-direction:column; gap:18px; color:var(--text); }
+  .dark .ym { --navy-soft:rgba(159,187,230,.12); --card:#111a2b; --line:#24324a; --text:#e6ebf2; --muted:#98a3b6; --navy:#9fbbe6; }
+  .ym a { color:var(--navy); text-decoration:none; font-weight:600; }
+  .ym-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+  .ym-tabs { display:flex; flex-wrap:wrap; gap:6px; }
+  .ym-tabs a { padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:13px; }
+  .ym-tabs a.on { background:#244579; border-color:#244579; color:#fff; }
+  .ym-meta { font-size:13px; color:var(--muted); }
+  .ym-box { border-radius:16px; background:var(--card); border:1px solid var(--line); padding:18px;
+            box-shadow:0 1px 2px rgba(22,34,58,.04),0 6px 18px -12px rgba(36,69,121,.25); }
+  .ym-muted { color:var(--muted); font-size:13px; }
+  .ym h2 { font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:8px 0 0; }
+  .ym h3 { font-size:14px; font-weight:700; margin:0 0 10px; }
+  .ym-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
+  .ym-card .num { font-size:26px; font-weight:800; letter-spacing:-.02em; line-height:1.1; }
+  .ym-card .lbl { font-size:13px; font-weight:600; margin-top:2px; }
+  .ym-card .sub { font-size:12px; color:var(--muted); margin-top:4px; }
+  .ym-card.lead { background:linear-gradient(135deg,#244579,#2d5aa0); color:#fff; border-color:transparent; }
+  .ym-card.lead .sub { color:rgba(255,255,255,.75); }
+  .ym-up { color:#15803d; font-weight:700; } .ym-down { color:#b91c1c; font-weight:700; } .ym-flat { color:var(--muted); font-weight:700; }
+  .ym-chart { display:flex; align-items:flex-end; gap:2px; height:160px; padding-top:8px; }
+  .ym-chart span { flex:1; min-width:2px; border-radius:4px 4px 0 0; background:linear-gradient(180deg,#2d5aa0,#244579); }
+  .ym-chart span:hover { background:linear-gradient(180deg,#f97316,#c2410c); }
+  .ym-chart span.zero { background:var(--line); }
+  .ym-chart.small { height:90px; }
+  .ym-axis { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:6px; gap:2px; }
+  .ym-axis.full span { flex:1; text-align:center; }
+  .ym-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; }
+  .ym-row { display:block; font-size:13px; padding:7px 0; border-top:1px solid var(--line); }
+  .ym-row:first-of-type { border-top:0; }
+  .ym-row .line { display:flex; justify-content:space-between; gap:10px; }
+  .ym-row .n { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ym-row .v { font-variant-numeric:tabular-nums; color:var(--muted); white-space:nowrap; }
+  .ym-bar { height:5px; border-radius:99px; background:var(--navy-soft); margin-top:4px; overflow:hidden; }
+  .ym-bar i { display:block; height:100%; background:#244579; border-radius:99px; }
+  .ym-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .ym-table th, .ym-table td { text-align:left; padding:8px 6px; border-top:1px solid var(--line); }
+  .ym-table th { color:var(--muted); font-weight:600; border-top:0; }
+  .ym-table td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .ym-links { display:flex; flex-wrap:wrap; gap:8px; }
+  .ym-links a { padding:8px 12px; border-radius:10px; border:1px solid var(--line); background:var(--card); font-size:13px; }
+  .ym-loading { display:flex; align-items:center; gap:10px; }
+  .ym-spin { width:18px; height:18px; border-radius:50%; border:3px solid var(--line); border-top-color:#244579; animation:ym-spin 1s linear infinite; }
+  @keyframes ym-spin { to { transform:rotate(360deg) } }
+</style>
+<div class="ym">
+  <div class="ym-top">
+    <nav class="ym-tabs" aria-label="{% translate 'Davr' %}">
+      {% for key, label in periods %}<a href="?period={{ key }}" class="{% if key == period %}on{% endif %}">{{ label }}</a>{% endfor %}
+    </nav>
+    {% if counter %}<span class="ym-meta"><a href="https://metrika.yandex.uz/dashboard?id={{ counter }}" target="_blank" rel="noopener">{% translate "Metrika'da ochish" %} ↗</a></span>{% endif %}
+  </div>
+  <div id="ym-report" data-src="{% url 'admin_metrika_data' %}?period={{ period }}">
+    <div class="ym-box ym-loading ym-muted"><span class="ym-spin"></span>{% translate "Hisobot Yandex Metrika'dan olinmoqda… Birinchi marta 10–20 soniya ketishi mumkin." %}</div>
+  </div>
+</div>
+<script>
+  (function () {
+    var box = document.getElementById("ym-report");
+    function load(url) {
+      fetch(url, { credentials: "same-origin" })
+        .then(function (r) { return r.text(); })
+        .then(function (html) {
+          box.innerHTML = html;
+          box.querySelectorAll("[data-refresh]").forEach(function (a) {
+            a.addEventListener("click", function (e) {
+              e.preventDefault();
+              box.innerHTML = '<div class="ym-box ym-loading ym-muted"><span class="ym-spin"></span>…</div>';
+              load(box.dataset.src + "&refresh=1");
+            });
+          });
+        })
+        .catch(function () { box.innerHTML = '<div class="ym-box ym-muted">' + "{{ failed_text|escapejs }}" + "</div>"; });
+    }
+    load(box.dataset.src);
+  })();
+</script>
+{% endblock %}

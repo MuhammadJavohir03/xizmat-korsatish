@@ -299,7 +299,7 @@ def dashboard_callback(request, context):
             "dash_certs": recent_certs,
             "dash_certs_url": _changelist(Certificate) if _can_view(user, Certificate) else None,
             "dash_greeting": user.get_short_name() or user.get_username(),
-            "dash_metrika_url": reverse("admin_metrika_panel") if can_see_metrika(user) else None,
+            "dash_metrika_url": reverse("admin_metrika") if can_see_metrika(user) else None,
         }
     )
     return context

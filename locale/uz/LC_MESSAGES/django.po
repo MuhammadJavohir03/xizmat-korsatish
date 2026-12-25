@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 01:42+0500\n"
+"POT-Creation-Date: 2026-12-26 01:48+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -63,7 +63,7 @@ msgid ""
 "Belgilangan xodimlar uskuna tekshiruvlarida inspektor sifatida tanlanadi."
 msgstr ""
 
-#: .\apps\accounts\models.py:23
+#: .\apps\accounts\models.py:23 .\templates\admin\metrika\_report.html:39
 msgid "foydalanuvchi"
 msgstr ""
 
@@ -235,7 +235,7 @@ msgid "o'tib ketgan"
 msgstr ""
 
 #: .\apps\bot\apps.py:8 .\apps\certificates\models.py:367
-#: .\apps\core\admin_menu.py:27
+#: .\apps\core\admin_menu.py:29
 msgid "Telegram bot"
 msgstr ""
 
@@ -629,7 +629,7 @@ msgstr ""
 msgid "yuborilgan eslatmalar"
 msgstr ""
 
-#: .\apps\bot\reminders.py:136 .\templates\admin\_metrika_panel.html:76
+#: .\apps\bot\reminders.py:136
 msgid "bugun"
 msgstr ""
 
@@ -1259,7 +1259,7 @@ msgstr ""
 msgid "mijozlar fikrlari"
 msgstr ""
 
-#: .\apps\core\admin.py:12 .\apps\core\admin_menu.py:151 .\apps\core\seo.py:139
+#: .\apps\core\admin.py:12 .\apps\core\admin_menu.py:153 .\apps\core\seo.py:139
 #: .\templates\components\breadcrumb.html:4 .\templates\partials\logo.html:2
 msgid "Bosh sahifa"
 msgstr ""
@@ -1272,7 +1272,7 @@ msgstr ""
 msgid "Aloqa"
 msgstr ""
 
-#: .\apps\core\admin.py:37
+#: .\apps\core\admin.py:37 .\apps\core\metrika_api.py:58
 msgid "Ijtimoiy tarmoqlar"
 msgstr ""
 
@@ -1295,7 +1295,7 @@ msgstr ""
 msgid "Jarimalar jadvalida so'mdagi miqdor shu qiymatdan hisoblanadi."
 msgstr ""
 
-#: .\apps\core\admin.py:61
+#: .\apps\core\admin.py:61 .\templates\admin\index.html:116
 msgid "Statistika"
 msgstr ""
 
@@ -1327,36 +1327,40 @@ msgstr ""
 msgid "Muddati tugagan"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:17
+#: .\apps\core\admin_menu.py:19
 msgid "Arizalar va mijozlar"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:36
+#: .\apps\core\admin_menu.py:38
 msgid "O'qitish va sertifikatlar"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:50
+#: .\apps\core\admin_menu.py:52
 msgid "Tekshiruvlar va uskunalar"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:59
+#: .\apps\core\admin_menu.py:61
 msgid "Sayt sahifalari"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:76
+#: .\apps\core\admin_menu.py:78
 msgid "Blog, qonunchilik, savollar"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:92 .\apps\core\dashboard.py:113
+#: .\apps\core\admin_menu.py:94 .\apps\core\dashboard.py:113
 msgid "Sozlamalar"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:104
+#: .\apps\core\admin_menu.py:106
 msgid "Rollar (huquq guruhlari)"
 msgstr ""
 
-#: .\apps\core\admin_menu.py:105 .\apps\core\dashboard.py:124
+#: .\apps\core\admin_menu.py:107 .\apps\core\dashboard.py:124
 msgid "Sertifikat blankasi"
+msgstr ""
+
+#: .\apps\core\admin_menu.py:155 .\apps\core\admin_views.py:36
+msgid "Sayt statistikasi"
 msgstr ""
 
 #: .\apps\core\admin_strings.py:11
@@ -1595,7 +1599,7 @@ msgstr ""
 msgid "Blanka matnlari, raqam formati, imzo, muhr, gerb va fon."
 msgstr ""
 
-#: .\apps\core\dashboard.py:130
+#: .\apps\core\dashboard.py:130 .\apps\core\metrika_api.py:270
 msgid "Foydalanuvchilar"
 msgstr ""
 
@@ -1603,7 +1607,7 @@ msgstr ""
 msgid "Xodimlar uchun login, parol va huquqlar."
 msgstr ""
 
-#: .\apps\core\dashboard.py:166 .\templates\admin\index.html:185
+#: .\apps\core\dashboard.py:166 .\templates\admin\index.html:163
 msgid "Yangi arizalar"
 msgstr ""
 
@@ -1708,6 +1712,154 @@ msgstr ""
 
 #: .\apps\core\forms.py:24 .\apps\leads\forms.py:106
 msgid "Shaxsiy ma'lumotlarimni qayta ishlashga roziman"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:33
+msgid "Bugun"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:34
+msgid "Kecha"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:35
+msgid "7 kun"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:36
+msgid "30 kun"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:37
+msgid "90 kun"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:38
+msgid "1 yil"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:54
+msgid "Trafik manbalari"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:55
+msgid "Qidiruv tizimlari"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:56
+msgid "Qidiruv so'zlari"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:57
+msgid "Qaysi saytlardan o'tishdi"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:59
+msgid "Messenjerlar"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:60
+msgid "UTM manba (reklama)"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:61
+msgid "UTM kampaniya"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:62
+msgid "Davlatlar"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:63
+msgid "Viloyatlar"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:64
+msgid "Shaharlar"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:65
+msgid "Jinsi"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:66
+msgid "Yoshi"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:67
+msgid "Qurilma turi"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:68
+msgid "Operatsion tizim"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:69
+msgid "Brauzer"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:70
+msgid "Kirish sahifalari"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:71
+msgid "Chiqish sahifalari"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:74
+msgid "Ko'p ko'rilgan sahifalar"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:75
+msgid "Sahifa sarlavhalari"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:79
+msgid "Qayerdan kelishdi"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:80
+msgid "Geografiya"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:81
+msgid "Auditoriya"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:82
+msgid "Qurilmalar va texnika"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:83 .\templates\components\pagination.html:3
+msgid "Sahifalar"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:157
+msgid "(aniqlanmagan)"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:269
+msgid "Tashriflar"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:271
+msgid "Sahifa ko'rishlar"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:272
+msgid "Rad etishlar"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:273
+msgid "Ko'rish chuqurligi"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:274
+msgid "O'rtacha vaqt"
+msgstr ""
+
+#: .\apps\core\metrika_api.py:275
+msgid "Yangi tashrif buyuruvchilar"
 msgstr ""
 
 #: .\apps\core\models.py:16
@@ -2651,7 +2803,7 @@ msgstr ""
 msgid "korxona (reyestrda)"
 msgstr ""
 
-#: .\apps\leads\models.py:102
+#: .\apps\leads\models.py:102 .\templates\admin\metrika\_report.html:39
 msgid "ariza"
 msgstr ""
 
@@ -3769,37 +3921,37 @@ msgstr ""
 msgid "Boshqaruv paneli"
 msgstr ""
 
-#: .\config\urls.py:43
+#: .\config\urls.py:46
 msgctxt "url"
 msgid "xizmatlar/"
 msgstr ""
 
-#: .\config\urls.py:44
+#: .\config\urls.py:47
 msgctxt "url"
 msgid "sohalar/"
 msgstr ""
 
-#: .\config\urls.py:45
+#: .\config\urls.py:48
 msgctxt "url"
 msgid "kurslar/"
 msgstr ""
 
-#: .\config\urls.py:46
+#: .\config\urls.py:49
 msgctxt "url"
 msgid "qonunchilik/"
 msgstr ""
 
-#: .\config\urls.py:48
+#: .\config\urls.py:51
 msgctxt "url"
 msgid "savol-javob/"
 msgstr ""
 
-#: .\config\urls.py:49
+#: .\config\urls.py:52
 msgctxt "url"
 msgid "hududlar/"
 msgstr ""
 
-#: .\config\urls.py:50
+#: .\config\urls.py:53
 msgctxt "url"
 msgid "mijozlar/"
 msgstr ""
@@ -3850,126 +4002,6 @@ msgstr ""
 
 #: .\templates\429.html:9
 msgid "Bir daqiqadan keyin qayta urinib ko'ring."
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:30 .\templates\admin\index.html:137
-msgid "Sayt statistikasi (Yandex Metrika)"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:32
-#, python-format
-msgid "%(t)s holati"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:33
-msgid "Yangilash"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:34
-msgid "Metrika'da ochish"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:40
-msgid "Hisoblagich raqami kiritilmagan: Sayt sozlamalari → Statistika."
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:41
-msgid ""
-"Statistikani shu yerda ko'rish uchun serverdagi .env ga YANDEX_METRIKA_TOKEN "
-"yozing va ilovani qayta ishga tushiring (Restart)."
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:44
-msgid "Metrika javob bermadi, birozdan keyin qayta urinib ko'ring."
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:45
-#, python-format
-msgid ""
-"Serverdagi kalit: %(hint)s belgi. To'liq kalit odatda 50–60 belgi bo'ladi."
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:46
-msgid "Qayta urinish"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:52
-msgid "Tashriflar bugun"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:52
-msgid "Tashriflar, 7 kun"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:52
-msgid "Tashriflar, 30 kun"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:54
-msgid "oldingi davrga nisbatan"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:55
-#, python-format
-msgid "Arizalar: %(n)s"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:62
-msgid "Konversiya, 30 kun"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:63
-msgid "tashriflarning necha foizi ariza qoldirgan"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:65
-msgid "Konversiya"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:66
-msgid "Metrikada \"lead\" identifikatorli maqsad topilmadi."
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:72
-msgid "Kunlik tashriflar, 30 kun"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:73
-msgid "Kunlik tashriflar grafigi"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:76
-#, python-format
-msgid "eng ko'p: %(n)s"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:81
-msgid "Qayerdan kelishdi"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:82
-#: .\templates\admin\_metrika_panel.html:92
-#, python-format
-msgid "%(n)s ariza"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:83
-#: .\templates\admin\_metrika_panel.html:88
-#: .\templates\admin\_metrika_panel.html:93
-#: .\templates\admin\_metrika_panel.html:98
-msgid "Hali ma'lumot yo'q."
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:86
-msgid "Ko'p ko'rilgan sahifalar"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:91
-msgid "Qaysi shahardan"
-msgstr ""
-
-#: .\templates\admin\_metrika_panel.html:96
-msgid "Qurilmalar"
 msgstr ""
 
 #: .\templates\admin\certificates\certificate.html:27
@@ -4158,44 +4190,202 @@ msgid ""
 "menyuda ham bor."
 msgstr ""
 
-#: .\templates\admin\index.html:116
+#: .\templates\admin\index.html:117
 msgid "Saytni ochish"
 msgstr ""
 
-#: .\templates\admin\index.html:138
-msgid "Yuklanmoqda…"
-msgstr ""
-
-#: .\templates\admin\index.html:161
+#: .\templates\admin\index.html:139
 msgid "Sertifikat berish: 4 qadam"
 msgstr ""
 
-#: .\templates\admin\index.html:162
+#: .\templates\admin\index.html:140
 msgid ""
 "Ma'lumot bir marta kiritiladi: xodimning korxonasi va lavozimi sertifikatga "
 "o'zi tushadi."
 msgstr ""
 
-#: .\templates\admin\index.html:197
+#: .\templates\admin\index.html:175
 msgid "Oxirgi arizalar"
 msgstr ""
 
-#: .\templates\admin\index.html:198 .\templates\admin\index.html:218
+#: .\templates\admin\index.html:176 .\templates\admin\index.html:196
 #: .\templates\blog\list.html:12 .\templates\legislation\list.html:22
 #: .\templates\legislation\list.html:31 .\templates\legislation\list.html:40
 msgid "Hammasi"
 msgstr ""
 
-#: .\templates\admin\index.html:209
+#: .\templates\admin\index.html:187
 msgid "Hozircha ariza yo'q."
 msgstr ""
 
-#: .\templates\admin\index.html:217
+#: .\templates\admin\index.html:195
 msgid "Oxirgi berilgan sertifikatlar"
 msgstr ""
 
-#: .\templates\admin\index.html:229
+#: .\templates\admin\index.html:207
 msgid "Hozircha sertifikat berilmagan."
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:4
+msgid "Hisoblagich raqami kiritilmagan: Sayt sozlamalari → Statistika."
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:5
+msgid ""
+"Statistikani shu yerda ko'rish uchun serverdagi .env ga YANDEX_METRIKA_TOKEN "
+"yozing va ilovani qayta ishga tushiring (Restart)."
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:8
+msgid "Metrika javob bermadi, birozdan keyin qayta urinib ko'ring."
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:9
+#, python-format
+msgid ""
+"Serverdagi kalit: %(hint)s belgi. To'liq kalit odatda 50–60 belgi bo'ladi."
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:10
+msgid "Qayta urinish"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:14
+#, python-format
+msgid "%(t)s holati"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:14
+msgid "Yangilash"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:15
+#, python-format
+msgid "%(n)s ta bo'lim olinmadi"
+msgid_plural "%(n)s ta bo'lim olinmadi"
+msgstr[0] ""
+
+#: .\templates\admin\metrika\_report.html:22
+msgid "Saytdan arizalar"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:23
+#, python-format
+msgid "konversiya %(c)s%%"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:30
+msgid "oldingi davrga nisbatan"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:34
+msgid ""
+"Metrikada lead identifikatorli maqsad topilmadi, shuning uchun arizalar soni "
+"ko'rinmaydi."
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:37
+msgid "Soatlar bo'yicha tashriflar"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:37
+msgid "Kunlar bo'yicha tashriflar"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:38
+msgid "Tashriflar grafigi"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:39
+msgid "tashrif"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:41
+#, python-format
+msgid "eng ko'p: %(n)s"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:46
+msgid "Kun soatlari"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:51
+msgid "Hafta kunlari"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:58
+msgid "Maqsadlar"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:61
+msgid "Maqsad"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:61
+msgid "Bajarildi"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:61
+msgid "Konversiya"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:74
+#, python-format
+msgid "%(n)s ariza"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:75
+msgid "Bu bo'limni olib bo'lmadi."
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:75
+msgid "Hali ma'lumot yo'q."
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:82
+msgid "Faqat Metrika saytida"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:84
+msgid "Bu hisobotlarni Yandex API bermaydi, ular Metrika'ning o'zida ochiladi:"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:86
+msgid "Vebvizor (tashriflar yozuvi)"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:87
+msgid "Klik xaritasi"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:88
+msgid "Skroll xaritasi"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:89
+msgid "Formalar tahlili"
+msgstr ""
+
+#: .\templates\admin\metrika\_report.html:90
+msgid "Hozir saytda"
+msgstr ""
+
+#: .\templates\admin\metrika\page.html:4
+msgid "Hisobotni yuklab bo'lmadi."
+msgstr ""
+
+#: .\templates\admin\metrika\page.html:54
+msgid "Davr"
+msgstr ""
+
+#: .\templates\admin\metrika\page.html:57
+msgid "Metrika'da ochish"
+msgstr ""
+
+#: .\templates\admin\metrika\page.html:60
+msgid ""
+"Hisobot Yandex Metrika'dan olinmoqda… Birinchi marta 10–20 soniya ketishi "
+"mumkin."
 msgstr ""
 
 #: .\templates\admin\training\add_person.html:16
@@ -4508,10 +4698,6 @@ msgstr ""
 
 #: .\templates\components\language_switcher.html:14
 msgid "Tilni tanlash"
-msgstr ""
-
-#: .\templates\components\pagination.html:3
-msgid "Sahifalar"
 msgstr ""
 
 #: .\templates\components\pagination.html:4

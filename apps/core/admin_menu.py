@@ -11,6 +11,8 @@ from django.urls import NoReverseMatch, reverse
 from django.utils.text import capfirst
 from django.utils.translation import gettext_lazy as _
 
+from .admin_views import can_see_metrika
+
 # (guruh nomi, yig'iladimi, [(model, ikonka), ...])
 GROUPS = [
     (
@@ -148,7 +150,13 @@ def sidebar(request):
         {
             "title": None,
             "items": [
-                {"title": _("Bosh sahifa"), "icon": "dashboard", "link": reverse("admin:index")}
+                {"title": _("Bosh sahifa"), "icon": "dashboard", "link": reverse("admin:index")},
+                {
+                    "title": _("Sayt statistikasi"),
+                    "icon": "monitoring",
+                    "link": reverse("admin_metrika"),
+                    "permission": lambda request: can_see_metrika(request.user),
+                },
             ],
         }
     ]

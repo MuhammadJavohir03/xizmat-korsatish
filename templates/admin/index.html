@@ -112,6 +112,7 @@ shuning uchun bezak shu yerdagi <style> da (admin CSP'dan chiqarilgan).{% endcom
     <div class="dash-hero-actions">
       {% if dash_certs_url %}<a class="btn light" href="{{ dash_certs_url }}"><span class="ms">workspace_premium</span>{% translate "Sertifikatlar" %}</a>{% endif %}
       {% if dash_leads_url %}<a class="btn" href="{{ dash_leads_url }}"><span class="ms">inbox</span>{% translate "Arizalar" %}</a>{% endif %}
+      {% if dash_metrika_url %}<a class="btn" href="{{ dash_metrika_url }}"><span class="ms">monitoring</span>{% translate "Statistika" %}</a>{% endif %}
       <a class="btn" href="/" target="_blank" rel="noopener"><span class="ms">open_in_new</span>{% translate "Saytni ochish" %}</a>
     </div>
   </div>
@@ -131,29 +132,6 @@ shuning uchun bezak shu yerdagi <style> da (admin CSP'dan chiqarilgan).{% endcom
   </div>
   {% endif %}
 
-  {% if dash_metrika_url %}
-  <section class="dash-section" id="dash-metrika" data-src="{{ dash_metrika_url }}">
-    <h2>{% translate "Sayt statistikasi (Yandex Metrika)" %}</h2>
-    <p style="font-size:13px;color:var(--muted)">{% translate "Yuklanmoqda…" %}</p>
-  </section>
-  <script>
-    (function () {
-      var box = document.getElementById("dash-metrika");
-      function load(url) {
-        fetch(url, { credentials: "same-origin" })
-          .then(function (r) { return r.ok ? r.text() : ""; })
-          .then(function (html) {
-            if (!html) { box.remove(); return; }
-            box.innerHTML = html;
-            var again = box.querySelector("[data-refresh]");
-            if (again) again.addEventListener("click", function (e) { e.preventDefault(); load(box.dataset.src + "?refresh=1"); });
-          })
-          .catch(function () { box.remove(); });
-      }
-      load(box.dataset.src);
-    })();
-  </script>
-  {% endif %}
 
   {% if dash_guide %}
   <section class="dash-guide">

@@ -1,0 +1,94 @@
+{% load i18n %}{# admin/metrika/page.html dagi #ym-report ichiga yuklanadi #}
+{% if not metrika %}
+  <div class="ym-box ym-muted">
+    {% if not has_counter %}{% translate "Hisoblagich raqami kiritilmagan: Sayt sozlamalari → Statistika." %}
+    {% elif not has_token %}{% translate "Statistikani shu yerda ko'rish uchun serverdagi .env ga YANDEX_METRIKA_TOKEN yozing va ilovani qayta ishga tushiring (Restart)." %}{% endif %}
+  </div>
+{% elif metrika.error %}
+  <div class="ym-box ym-muted">{% translate "Metrika javob bermadi, birozdan keyin qayta urinib ko'ring." %} <code>{{ metrika.error }}</code>{% if metrika.fetched_at %} ({{ metrika.fetched_at|date:"H:i:s" }}){% endif %}
+    {% if token_hint %}<br>{% blocktranslate with hint=token_hint %}Serverdagi kalit: {{ hint }} belgi. To'liq kalit odatda 50–60 belgi bo'ladi.{% endblocktranslate %}{% endif %}
+    · <a href="#" data-refresh>{% translate "Qayta urinish" %}</a></div>
+{% else %}
+<div style="display:flex;flex-direction:column;gap:18px">
+  <div class="ym-meta">{{ metrika.date1|date:"d.m.Y" }}{% if metrika.date1 != metrika.date2 %} — {{ metrika.date2|date:"d.m.Y" }}{% endif %} ·
+    {% blocktranslate with t=metrika.fetched_at|date:"H:i" %}{{ t }} holati{% endblocktranslate %} · <a href="#" data-refresh>{% translate "Yangilash" %}</a>
+    {% if metrika.failed %}· <span title="{{ metrika.failed|join:', ' }}">{% blocktranslate count n=metrika.failed|length %}{{ n }} ta bo'lim olinmadi{% plural %}{{ n }} ta bo'lim olinmadi{% endblocktranslate %}</span>{% endif %}
+  </div>
+
+  <div class="ym-cards">
+    {% if metrika.lead %}
+    <div class="ym-box ym-card lead">
+      <div class="num">{{ metrika.lead_total }}</div>
+      <div class="lbl">{% translate "Saytdan arizalar" %}</div>
+      <div class="sub">{% if metrika.conversion is not None %}{% blocktranslate with c=metrika.conversion %}konversiya {{ c }}%{% endblocktranslate %}{% endif %}</div>
+    </div>
+    {% endif %}
+    {% for c in metrika.totals %}
+    <div class="ym-box ym-card">
+      <div class="num">{{ c.value }}</div>
+      <div class="lbl">{{ c.label }}</div>
+      <div class="sub">{% if c.change is not None %}<span class="{% if c.good_up is None or c.change == 0 %}ym-flat{% elif c.change > 0 and c.good_up or c.change < 0 and not c.good_up %}ym-up{% else %}ym-down{% endif %}">{% if c.change > 0 %}+{% endif %}{{ c.change }}%</span> {% translate "oldingi davrga nisbatan" %}{% else %}&nbsp;{% endif %}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% if not metrika.lead %}<div class="ym-box ym-muted">{% translate "Metrikada lead identifikatorli maqsad topilmadi, shuning uchun arizalar soni ko'rinmaydi." %}</div>{% endif %}
+
+  <div class="ym-box">
+    <h3>{% if metrika.hourly %}{% translate "Soatlar bo'yicha tashriflar" %}{% else %}{% translate "Kunlar bo'yicha tashriflar" %}{% endif %}</h3>
+    <div class="ym-chart" role="img" aria-label="{% translate 'Tashriflar grafigi' %}">
+      {% for d in metrika.chart %}<span class="{% if not d.visits %}zero{% endif %}" style="height:{% if d.visits %}{{ d.height }}{% else %}2{% endif %}%" title="{{ d.label }}: {{ d.visits }} {% translate 'tashrif' %}, {{ d.users }} {% translate 'foydalanuvchi' %}{% if metrika.lead %}, {{ d.leads }} {% translate 'ariza' %}{% endif %}"></span>{% endfor %}
+    </div>
+    <div class="ym-axis"><span>{{ metrika.chart.0.label }}</span><span>{% blocktranslate with n=metrika.chart_peak %}eng ko'p: {{ n }}{% endblocktranslate %}</span>{% with last=metrika.chart|last %}<span>{{ last.label }}</span>{% endwith %}</div>
+  </div>
+
+  <div class="ym-grid">
+    <div class="ym-box">
+      <h3>{% translate "Kun soatlari" %}</h3>
+      <div class="ym-chart small">{% for h in metrika.hours %}<span class="{% if not h.value %}zero{% endif %}" style="height:{% if h.value %}{{ h.height }}{% else %}2{% endif %}%" title="{{ h.label }}:00 — {{ h.value }}"></span>{% endfor %}</div>
+      <div class="ym-axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+    </div>
+    <div class="ym-box">
+      <h3>{% translate "Hafta kunlari" %}</h3>
+      <div class="ym-chart small">{% for w in metrika.weekdays %}<span class="{% if not w.value %}zero{% endif %}" style="height:{% if w.value %}{{ w.height }}{% else %}2{% endif %}%" title="{{ w.label }}: {{ w.value }}"></span>{% endfor %}</div>
+      <div class="ym-axis full">{% for w in metrika.weekdays %}<span>{{ w.label|slice:":2" }}</span>{% endfor %}</div>
+    </div>
+  </div>
+
+  {% if metrika.goals %}
+  <h2>{% translate "Maqsadlar" %}</h2>
+  <div class="ym-box">
+    <table class="ym-table">
+      <thead><tr><th>{% translate "Maqsad" %}</th><th style="text-align:right">{% translate "Bajarildi" %}</th><th style="text-align:right">{% translate "Konversiya" %}</th></tr></thead>
+      <tbody>{% for g in metrika.goals %}<tr><td>{{ g.name }}{% if g.lead %} · <strong>lead</strong>{% endif %}</td><td class="num">{{ g.reaches }}</td><td class="num">{{ g.conversion }}%</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% for section in metrika.sections %}
+  <h2>{{ section.title }}</h2>
+  <div class="ym-grid">
+    {% for box in section.boxes %}
+    <div class="ym-box">
+      <h3>{{ box.title }}</h3>
+      {% for r in box.rows %}
+      <div class="ym-row"><div class="line"><span class="n" title="{{ r.name }}">{{ r.name }}</span><span class="v">{{ r.value }} · {{ r.share }}%{% if box.with_leads and r.leads %} · {% blocktranslate with n=r.leads %}{{ n }} ariza{% endblocktranslate %}{% endif %}</span></div><div class="ym-bar"><i style="width:{{ r.share }}%"></i></div></div>
+      {% empty %}<p class="ym-muted">{% if box.failed %}{% translate "Bu bo'limni olib bo'lmadi." %}{% else %}{% translate "Hali ma'lumot yo'q." %}{% endif %}</p>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+
+  <h2>{% translate "Faqat Metrika saytida" %}</h2>
+  <div class="ym-box">
+    <p class="ym-muted" style="margin:0 0 10px">{% translate "Bu hisobotlarni Yandex API bermaydi, ular Metrika'ning o'zida ochiladi:" %}</p>
+    <div class="ym-links">
+      <a href="https://metrika.yandex.uz/stat/visor?id={{ metrika.counter }}" target="_blank" rel="noopener">{% translate "Vebvizor (tashriflar yozuvi)" %} ↗</a>
+      <a href="https://metrika.yandex.uz/stat/heatmaps/click?id={{ metrika.counter }}" target="_blank" rel="noopener">{% translate "Klik xaritasi" %} ↗</a>
+      <a href="https://metrika.yandex.uz/stat/heatmaps/scroll?id={{ metrika.counter }}" target="_blank" rel="noopener">{% translate "Skroll xaritasi" %} ↗</a>
+      <a href="https://metrika.yandex.uz/stat/form-analysis?id={{ metrika.counter }}" target="_blank" rel="noopener">{% translate "Formalar tahlili" %} ↗</a>
+      <a href="https://metrika.yandex.uz/stat/realtime?id={{ metrika.counter }}" target="_blank" rel="noopener">{% translate "Hozir saytda" %} ↗</a>
+    </div>
+  </div>
+</div>
+{% endif %}
