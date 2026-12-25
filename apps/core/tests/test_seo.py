@@ -163,7 +163,7 @@ def test_robots_txt(client, settings):
     response = client.get("/robots.txt")
     text = response.content.decode()
     assert response["Content-Type"].startswith("text/plain")
-    assert f"Disallow: /{settings.ADMIN_URL}" in text
+    assert settings.ADMIN_URL.strip("/") not in text  # yashirin manzil oshkor qilinmaydi
     assert "Disallow: /verify/" in text
     assert f"Sitemap: {BASE}/sitemap.xml" in text
 

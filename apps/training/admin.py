@@ -256,6 +256,10 @@ class TrainingGroupAdmin(TranslatedAdmin):
     def has_issue_permission(self, request, object_id=None):
         return request.user.has_perm("certificates.issue_certificate")
 
+    def has_certificates_permission(self, request, object_id=None):
+        # Guruh PDF/ZIP: ichida shaxsiy ma'lumotli sertifikatlar, guruhni ko'rish huquqi yetmaydi.
+        return request.user.has_perm("certificates.view_certificate")
+
     def has_import_permission(self, request, object_id=None):
         # Tinglovchilar ro'yxati registry'ga yoziladi: guruhni tahrirlash huquqi shart emas.
         return request.user.has_perm("registry.add_trainingparticipation")
@@ -394,7 +398,12 @@ class TrainingGroupAdmin(TranslatedAdmin):
         )
         return group, certificates
 
-    @action(description=_("Hammasi bitta PDF"), url_path="pdf", icon="picture_as_pdf")
+    @action(
+        description=_("Hammasi bitta PDF"),
+        url_path="pdf",
+        icon="picture_as_pdf",
+        permissions=["certificates"],
+    )
     def download_pdf(self, request, object_id):
         from apps.certificates.bundle import merged_pdf_response
 
@@ -404,7 +413,12 @@ class TrainingGroupAdmin(TranslatedAdmin):
             return redirect(self._change_url(object_id))
         return merged_pdf_response(certificates, f"{group.code}.pdf")
 
-    @action(description=_("PDF'lar (ZIP)"), url_path="zip", icon="folder_zip")
+    @action(
+        description=_("PDF'lar (ZIP)"),
+        url_path="zip",
+        icon="folder_zip",
+        permissions=["certificates"],
+    )
     def download_zip(self, request, object_id):
         group, certificates = self._group_certificates(object_id)
         if not certificates.exists():

@@ -380,6 +380,8 @@ class CertificateAdmin(ModelAdmin):
     def preview_view(self, request, pk):
         """Muharrirdagi jonli ko'rinish: formadagi qiymatlar bilan, bazaga yozmasdan."""
         cert = get_object_or_404(Certificate, pk=pk)
+        if not self.has_view_permission(request, cert):
+            raise PermissionDenied
         if request.method == "POST" and cert.is_draft:
             form = editor_form_class(cert.kind)(request.POST)
             if form.is_valid():

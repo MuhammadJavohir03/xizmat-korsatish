@@ -21,9 +21,14 @@ def test_permissions_policy(client):
     assert "camera=()" in client.get("/uz/").headers["Permissions-Policy"]
 
 
-def test_healthz_proxy_check_has_no_values(client):
-    header = client.get("/healthz/").headers["X-Proxy-Check"]
-    assert "secure=" in header and "127.0.0.1" not in header
+def test_robots_does_not_reveal_admin_url(client):
+    body = client.get("/robots.txt").content.decode()
+    assert settings.ADMIN_URL.strip("/") not in body
+
+
+def test_admin_pages_not_indexed(client):
+    response = client.get(reverse("admin:login"))
+    assert response.headers["X-Robots-Tag"] == "noindex, nofollow"
 
 
 def test_admin_login_limited_per_username(client, settings):
@@ -86,3 +91,24 @@ def test_attachment_rejects_scripts(attachment):
     attachment.file.name = "inspections/2026/evil.html"
     with pytest.raises(ValidationError):
         attachment.full_clean()
+
+
+def test_certificate_preview_requires_view_permission(client, issued, django_user_model):
+    user = django_user_model.objects.create_user(username="begona", password="x", is_staff=True)
+    client.force_login(user)
+    url = reverse("admin:certificates_certificate_preview", args=[issued.pk])
+    assert client.get(url).status_code == 403
+
+
+def test_group_pdf_bundle_requires_certificate_permission(client, issued, django_user_model):
+    from django.contrib.auth.models import Permission
+
+    user = django_user_model.objects.create_user(username="guruhchi", password="x", is_staff=True)
+    user.user_permissions.add(Permission.objects.get(codename="view_traininggroup"))
+    client.force_login(user)
+    group = issued.participation.group
+    for name in ("pdf", "zip"):
+        url = reverse(f"admin:training_traininggroup_download_{name}", args=[group.pk])
+        response = client.get(url)
+        assert response.status_code in (302, 403)
+        assert "application/" not in response.headers.get("Content-Type", "")

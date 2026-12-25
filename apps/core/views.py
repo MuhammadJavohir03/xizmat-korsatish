@@ -219,43 +219,22 @@ def styleguide(request):
 
 @never_cache
 def healthz(request):
-    """Docker/nginx uchun sog'liq tekshiruvi.
-
-    X-Proxy-Check: HTTPS va mijoz IP'si proksi ortida to'g'ri aniqlanayotganini tekshirish uchun
-    (qiymatlar o'zi emas, faqat bor/yo'qligi va turi).
-    """
-    import ipaddress
-
-    meta = request.META
-    try:
-        remote_private = ipaddress.ip_address(meta.get("REMOTE_ADDR", "")).is_private
-    except ValueError:
-        remote_private = None
-    response = HttpResponse("ok", content_type="text/plain")
-    response["X-Proxy-Check"] = ";".join(
-        [
-            f"secure={request.is_secure()}",
-            f"scheme={meta.get('wsgi.url_scheme')}",
-            f"xfp={meta.get('HTTP_X_FORWARDED_PROTO', '-')[:10]}",
-            f"https_env={meta.get('HTTPS', '-')[:5]}",
-            f"xfs={meta.get('HTTP_X_FORWARDED_SSL', '-')[:5]}",
-            f"remote_private={remote_private}",
-            f"xff={'HTTP_X_FORWARDED_FOR' in meta}",
-            f"xreal={'HTTP_X_REAL_IP' in meta}",
-        ]
-    )
-    return response
+    """Docker/nginx uchun sog'liq tekshiruvi."""
+    return HttpResponse("ok", content_type="text/plain")
 
 
 @cache_page(60 * 60)
 def robots_txt(request):
-    """robots.txt: admin, panel va QR yo'naltirish manzillari yopiq, sitemap manzili ko'rsatiladi."""
+    """robots.txt: panel va QR yo'naltirish manzillari yopiq, sitemap manzili ko'rsatiladi.
+
+    Admin manzili bu yerga yozilmaydi: robots.txt ommaviy, yashirin manzil oshkor bo'lardi. Admin
+    sahifalari X-Robots-Tag bilan indekslanmaydi (apps/core/security.py).
+    """
     if not settings.SEO_ALLOW_INDEXING:
         lines = ["User-agent: *", "Disallow: /"]
     else:
         lines = [
             "User-agent: *",
-            f"Disallow: /{settings.ADMIN_URL}",
             "Disallow: /panel/",
             "Disallow: /i18n/",
             "Disallow: /verify/",

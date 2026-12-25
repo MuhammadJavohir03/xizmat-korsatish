@@ -6,6 +6,7 @@
 - Permissions-Policy: sayt kamera, mikrofon, joylashuv va to'lov API'larini ishlatmaydi.
 """
 
+from django.conf import settings
 from django.utils.cache import patch_cache_control, patch_vary_headers
 
 PERMISSIONS_POLICY = (
@@ -25,4 +26,6 @@ class SecurityHeadersMiddleware:
             patch_cache_control(response, private=True, no_cache=True)
             patch_vary_headers(response, ("Cookie",))
         response.setdefault("Permissions-Policy", PERMISSIONS_POLICY)
+        if request.path.startswith(f"/{settings.ADMIN_URL}") or request.path.startswith("/panel/"):
+            response["X-Robots-Tag"] = "noindex, nofollow"
         return response
