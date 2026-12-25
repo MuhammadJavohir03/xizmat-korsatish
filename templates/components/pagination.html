@@ -4,7 +4,7 @@
   {% if page_obj.has_previous %}<a href="{% querystring page=page_obj.previous_page_number %}" class="btn btn-outline" rel="prev">{% icon "chevron-left" "size-4" %}{% translate "Oldingi" %}</a>{% else %}<span></span>{% endif %}
   <ul class="hidden items-center gap-1 sm:flex">
     {% for num in page_obj.paginator.get_elided_page_range %}
-      {% if num == page_obj.number %}<li><span aria-current="page" class="grid size-10 place-items-center rounded-md bg-ink text-sm font-semibold text-white tabular">{{ num }}</span></li>
+      {% if num == page_obj.number %}<li><span aria-current="page" class="grid size-10 place-items-center rounded-md bg-accent text-sm font-semibold text-white tabular">{{ num }}</span></li>
       {% elif num == page_obj.paginator.ELLIPSIS %}<li><span class="grid size-10 place-items-center text-muted">…</span></li>
       {% else %}<li><a href="{% querystring page=num %}" class="grid size-10 place-items-center rounded-md text-sm font-medium tabular hover:bg-ink/5">{{ num }}</a></li>{% endif %}
     {% endfor %}

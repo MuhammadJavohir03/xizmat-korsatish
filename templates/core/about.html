@@ -31,7 +31,7 @@
 </section>
 
 {% if company.stats %}
-<section class="relative overflow-hidden bg-ink" aria-label="{% translate 'Raqamlarda' %}">
+<section class="bg-deep relative overflow-hidden" aria-label="{% translate 'Raqamlarda' %}">
   <div class="bg-grid-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
   <div class="container-page relative grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-4">
     {% for stat in company.stats|slice:":4" %}{% include "components/stat.html" with value=stat.0 suffix=stat.1 label=stat.2 dark=True %}{% endfor %}

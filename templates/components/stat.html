@@ -1,6 +1,6 @@
 {# O'lchov ko'rsatkichi: with value suffix label dark #}
 <div class="relative pb-4">
-  <p class="readout text-4xl sm:text-5xl {% if dark %}text-white{% else %}text-ink{% endif %}">{{ value }}<span class="{% if dark %}text-signal{% else %}text-accent{% endif %}">{{ suffix }}</span></p>
+  <p class="readout text-4xl sm:text-5xl {% if dark %}text-white{% else %}text-ink{% endif %}">{{ value }}<span class="{% if dark %}text-signal-bright{% else %}text-accent{% endif %}">{{ suffix }}</span></p>
   <p class="mt-2 text-sm {% if dark %}text-white/65{% else %}text-muted{% endif %}">{{ label }}</p>
   <div class="scale-ticks absolute inset-x-0 bottom-0 h-3 {% if dark %}text-white/20{% else %}text-ink/20{% endif %}" aria-hidden="true"></div>
 </div>

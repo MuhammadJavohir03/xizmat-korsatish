@@ -45,7 +45,7 @@
             {% for step in steps %}
               <li class="relative flex gap-5 pb-8 last:pb-0">
                 {% if not forloop.last %}<span class="absolute top-10 bottom-0 left-5 w-px bg-line" aria-hidden="true"></span>{% endif %}
-                <span class="readout relative grid size-10 shrink-0 place-items-center rounded-md bg-ink text-white">{{ forloop.counter|stringformat:"02d" }}</span>
+                <span class="readout relative grid size-10 shrink-0 place-items-center icon-tile size-10">{{ forloop.counter|stringformat:"02d" }}</span>
                 <div class="pt-1.5"><h3 class="text-lg">{{ step.title }}</h3>{% if step.text %}<p class="mt-1.5 leading-7 text-muted">{{ step.text }}</p>{% endif %}</div>
               </li>
             {% endfor %}
