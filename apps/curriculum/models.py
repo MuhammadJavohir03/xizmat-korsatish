@@ -215,3 +215,22 @@ class ModuleLesson(models.Model):
 
     def __str__(self):
         return str(self.lesson)
+
+
+class GroupLessonSkip(models.Model):
+    """Guruhda o'tilmaydigan mavzu: reja umumiy, lekin aniq korxona uchun bir-ikki mavzu olib tashlanadi."""
+
+    group = models.ForeignKey(
+        "training.TrainingGroup", on_delete=models.CASCADE, related_name="lesson_skips"
+    )
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="+")
+
+    class Meta:
+        verbose_name = _("guruhda o'tilmaydigan mavzu")
+        verbose_name_plural = _("guruhda o'tilmaydigan mavzular")
+        constraints = [
+            models.UniqueConstraint(fields=["group", "lesson"], name="uniq_group_lesson_skip")
+        ]
+
+    def __str__(self):
+        return f"{self.group} − {self.lesson}"

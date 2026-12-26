@@ -98,6 +98,22 @@ class LessonAdmin(RichTextMixin, ModelAdmin):
             path("<int:pk>/korish/", wrap(views.lesson_view), name="curriculum_lesson_view"),
             path("fayl/<int:pk>/", wrap(views.media_view), name="curriculum_lesson_media"),
             path("pdf/", wrap(views.export_pdf), name="curriculum_lesson_pdf"),
+            path("guruh/<int:group_id>/", wrap(views.group_view), name="curriculum_lesson_group"),
+            path(
+                "guruh/<int:group_id>/dars/",
+                wrap(views.present_group),
+                name="curriculum_lesson_present_group",
+            ),
+            path(
+                "guruh/<int:group_id>/oflayn/",
+                wrap(views.offline_view),
+                name="curriculum_lesson_offline",
+            ),
+            path(
+                "reja/<int:course_id>/dars/",
+                wrap(views.present_course),
+                name="curriculum_lesson_present_course",
+            ),
             *super().get_urls(),
         ]
 

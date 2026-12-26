@@ -232,3 +232,104 @@ def test_admin_pages_open(client, trainer, plan, lesson, admin_client):
         reverse("admin:training_course_change", args=[plan.course_id])
     ).content.decode()
     assert "Umumiy talablar" in body and "O&#x27;quv rejani ko&#x27;rish" in body
+
+
+# --- 2-bosqich: guruh rejasi, dars rejimi, oflayn paket ------------------------------------
+@pytest.fixture
+def youtube(lesson):
+    return LessonMedia.objects.create(
+        lesson=lesson, kind=LessonMedia.Kind.YOUTUBE, url="https://youtu.be/dQw4w9WgXcQ"
+    )
+
+
+@pytest.fixture
+def local_video(lesson):
+    return LessonMedia.objects.create(
+        lesson=lesson, kind=LessonMedia.Kind.LOCAL, local_name="elektr.mp4"
+    )
+
+
+def test_group_skip_saved_and_applied(client, trainer, plan, lesson, group):
+    from apps.curriculum.models import GroupLessonSkip
+    from apps.curriculum.slides import plan as deck_plan
+
+    client.force_login(trainer)
+    url = reverse("admin:curriculum_lesson_group", args=[group.pk])
+    response = client.get(url)
+    assert response.status_code == 200
+    assert "Qonunchilik asoslari" in response.content.decode()
+
+    first = plan.lessons.get(title="Qonunchilik asoslari")
+    response = client.post(url, {"save": "1", "lessons": [str(lesson.pk)]})
+    assert response.status_code == 302
+    assert list(
+        GroupLessonSkip.objects.filter(group=group).values_list("lesson_id", flat=True)
+    ) == [first.pk]
+
+    def titles(*args):
+        return [lesson.title for _module, lessons in deck_plan(*args) for lesson in lessons]
+
+    assert titles(group.course, group) == ["Elektr xavfsizligi"]
+    # Umumiy kurs rejasi o'zgarmaydi.
+    assert titles(group.course) == [
+        "Qonunchilik asoslari",
+        "Elektr xavfsizligi",
+    ]
+
+    # Hammasi qayta tanlansa, chetlatish o'chadi.
+    client.post(url, {"save": "1", "lessons": [str(first.pk), str(lesson.pk)]})
+    assert not GroupLessonSkip.objects.filter(group=group).exists()
+
+
+def test_group_pages_require_permissions(client, django_user_model, plan, group):
+    staff = django_user_model.objects.create_user(username="xodim", password="x", is_staff=True)
+    client.force_login(staff)
+    for name in (
+        "curriculum_lesson_group",
+        "curriculum_lesson_present_group",
+        "curriculum_lesson_offline",
+    ):
+        assert client.get(reverse(f"admin:{name}", args=[group.pk])).status_code == 403
+
+
+def test_present_deck(client, trainer, plan, group, image, youtube, local_video):
+    client.force_login(trainer)
+    response = client.get(reverse("admin:curriculum_lesson_present_group", args=[group.pk]))
+    assert response.status_code == 200
+    assert "no-store" in response["Cache-Control"]
+    html = response.content.decode()
+    for kind in ("cover", "agenda", "title", "image", "youtube", "local", "end"):
+        assert f'class="slide {kind}' in html
+    assert 'data-yt="dQw4w9WgXcQ"' in html
+    assert 'data-local="elektr.mp4"' in html
+    assert reverse("admin:curriculum_lesson_media", args=[image.pk]) in html
+
+    course_url = reverse("admin:curriculum_lesson_present_course", args=[group.course.pk])
+    assert client.get(course_url).status_code == 200
+
+
+def test_offline_zip(client, trainer, plan, group, image, video, local_video):
+    import zipfile
+
+    client.force_login(trainer)
+    url = reverse("admin:curriculum_lesson_offline", args=[group.pk])
+    response = client.get(url)
+    assert response.status_code == 200
+    assert response["Content-Disposition"].startswith("attachment;")
+    archive = zipfile.ZipFile(io.BytesIO(b"".join(response.streaming_content)))
+    names = archive.namelist()
+    assert {"index.html", "OQING.txt"} <= set(names)
+    media = [n for n in names if n.startswith("media/")]
+    assert any(n.endswith(".png") for n in media)
+    assert any(n.endswith(".mp4") for n in media)
+    html = archive.read("index.html").decode()
+    assert "/boshqaruv" not in html  # oflayn sahifa serverga murojaat qilmaydi
+    assert 'data-src="video/elektr.mp4"' in html
+    assert "elektr.mp4" in archive.read("OQING.txt").decode()
+    assert archive.read(next(n for n in media if n.endswith(".png"))) == png_bytes()
+
+    no_video = zipfile.ZipFile(
+        io.BytesIO(b"".join(client.get(url + "?videos=0").streaming_content))
+    )
+    assert not any(n.endswith(".mp4") for n in no_video.namelist() if n.startswith("media/"))
+    assert any(n.endswith(".png") for n in no_video.namelist())

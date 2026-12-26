@@ -6138,3 +6138,477 @@ msgstr "Кўрсатиш"
 #: .\templates\training\schedule.html:23
 msgid "Hozircha ochiq guruh yo'q."
 msgstr "Ҳозирча очиқ гуруҳ ёъқ."
+
+#: .\apps\certificates\models.py:43
+msgid ""
+"{prefix}, {year}, {seq} o'rniga qiymat qo'yiladi. Masalan: {seq:06d} → "
+"000412; {prefix}-{year}-{seq:06d} → OQ-2026-000412"
+msgstr ""
+"{prefix}, {year}, {seq} ўрнига қиймат қўйилади. Масалан: {seq:06d} → 000412;"
+" {prefix}-{year}-{seq:06d} → OQ-2026-000412"
+
+#: .\apps\certificates\models.py:84
+msgid "shahar (tuman)"
+msgstr "шаҳар (туман)"
+
+#: .\apps\certificates\models.py:88
+msgid "O'quv sertifikatining pastida, sana yonida chiqadi."
+msgstr "Ўқув сертификатининг пастида, сана ёнида чиқади."
+
+#: .\apps\curriculum\admin.py:29
+msgid "Rasmlar, videolar va fayllar"
+msgstr "Расмлар, видеолар ва файллар"
+
+#: .\apps\curriculum\admin.py:31
+msgid "ko'rinishi"
+msgstr "кўриниши"
+
+#: .\apps\curriculum\admin.py:75
+msgid "materiallar"
+msgstr "материаллар"
+
+#: .\apps\curriculum\admin.py:79
+msgid "o'quv rejalarda"
+msgstr "ўқув режаларда"
+
+#: .\apps\curriculum\admin.py:83
+msgid "Tanlanganlarni PDF qilish"
+msgstr "Танланганларни PDF қилиш"
+
+#: .\apps\curriculum\admin.py:88
+msgid "O'quv materiallari"
+msgstr "Ўқув материаллари"
+
+#: .\apps\curriculum\admin.py:90
+msgid "Ko'rish"
+msgstr "Кўриш"
+
+#: .\apps\curriculum\admin.py:129
+msgid "Bo'limdagi mavzular (sudrab tartiblang)"
+msgstr "Бўлимдаги мавзулар (судраб тартибланг)"
+
+#: .\apps\curriculum\admin.py:131
+msgid "soat"
+msgstr "соат"
+
+#: .\apps\curriculum\admin.py:154
+msgid "mavzular"
+msgstr "мавзулар"
+
+#: .\apps\curriculum\admin.py:180
+msgid "O'quv reja (bo'limlar)"
+msgstr "Ўқув режа (бўлимлар)"
+
+#: .\apps\curriculum\admin.py:185
+msgid "Saqlangandan keyin mavzu qo'shasiz"
+msgstr "Сақлангандан кейин мавзу қўшасиз"
+
+#: .\apps\curriculum\admin.py:189
+#, python-format
+msgid "%(n)s ta mavzu, %(h)s soat"
+msgstr "%(n)s та мавзу, %(h)s соат"
+
+#: .\apps\curriculum\admin.py:191
+msgid "mavzularni tahrirlash"
+msgstr "мавзуларни таҳрирлаш"
+
+#: .\apps\curriculum\models.py:39
+msgid "mavzu nomi"
+msgstr "мавзу номи"
+
+#: .\apps\curriculum\models.py:41
+msgid "qisqacha"
+msgstr "қисқача"
+
+#: .\apps\curriculum\models.py:41
+msgid "Reja ko'rinishida mavzu nomi tagida chiqadi."
+msgstr "Режа кўринишида мавзу номи тагида чиқади."
+
+#: .\apps\curriculum\models.py:43
+msgid "dars matni"
+msgstr "дарс матни"
+
+#: .\apps\curriculum\models.py:45
+msgid "hajmi (akademik soat)"
+msgstr "ҳажми (академик соат)"
+
+#: .\apps\curriculum\models.py:52
+msgid "trener uchun eslatma"
+msgstr "тренер учун эслатма"
+
+#: .\apps\curriculum\models.py:54
+msgid "Faqat trener ko'radi: nimaga e'tibor berish, savollar, misollar."
+msgstr "Фақат тренер кўради: нимага эътибор бериш, саволлар, мисоллар."
+
+#: .\apps\curriculum\models.py:59
+msgid "mavzu"
+msgstr "мавзу"
+
+#: .\apps\curriculum\models.py:60
+msgid "mavzular (kutubxona)"
+msgstr "мавзулар (кутубхона)"
+
+#: .\apps\curriculum\models.py:69
+msgid "Rasm"
+msgstr "Расм"
+
+#: .\apps\curriculum\models.py:70
+msgid "Video (admin'ga yuklangan)"
+msgstr "Видео (админъга юкланган)"
+
+#: .\apps\curriculum\models.py:71
+msgid "Video (YouTube)"
+msgstr "Видео (ЁуТубе)"
+
+#: .\apps\curriculum\models.py:72
+msgid "Video (trener kompyuterida)"
+msgstr "Видео (тренер компютерида)"
+
+#: .\apps\curriculum\models.py:73
+msgid "Fayl (PDF, taqdimot, hujjat)"
+msgstr "Файл (PDF, тақдимот, ҳужжат)"
+
+#: .\apps\curriculum\models.py:92
+msgid "YouTube havolasi"
+msgstr "ЁуТубе ҳаволаси"
+
+#: .\apps\curriculum\models.py:94
+msgid "\"Ro'yxatsiz\" (unlisted) videoni ham qo'ysa bo'ladi."
+msgstr "\"Рўйхатсиз\" (унлистед) видеони ҳам қўйса бўлади."
+
+#: .\apps\curriculum\models.py:97
+msgid "kompyuterdagi fayl nomi"
+msgstr "компютердаги файл номи"
+
+#: .\apps\curriculum\models.py:101
+msgid ""
+"Katta video saytga yuklanmaydi: trenerning kompyuterida turadi. Fayl nomini "
+"yozing, masalan elektr-xavfsizligi.mp4. Darsda fayl kompyuterdan ochiladi, "
+"oflayn paketda paketning \"video\" papkasidan."
+msgstr ""
+"Катта видео сайтга юкланмайди: тренернинг компютерида туради. Файл номини "
+"ёзинг, масалан электр-хавфсизлиги.мп4. Дарсда файл компютердан очилади, "
+"офлайн пакетда пакетнинг \"видео\" папкасидан."
+
+#: .\apps\curriculum\models.py:109
+msgid "material"
+msgstr "материал"
+
+#: .\apps\curriculum\models.py:139
+msgid "Faqat fayl nomini yozing (papkasiz), masalan dars-1.mp4."
+msgstr "Фақат файл номини ёзинг (папкасиз), масалан дарс-1.мп4."
+
+#: .\apps\curriculum\models.py:142
+msgid "Video fayl: mp4, webm yoki m4v."
+msgstr "Видео файл: мп4, вебм ёки м4в."
+
+#: .\apps\curriculum\models.py:147
+msgid "YouTube video havolasini qo'ying."
+msgstr "ЁуТубе видео ҳаволасини қўйинг."
+
+#: .\apps\curriculum\models.py:150
+msgid "Faylni tanlang."
+msgstr "Файлни танланг."
+
+#: .\apps\curriculum\models.py:155
+#, python-format
+msgid "Bu turga faqat shu fayllar mos: %(ext)s."
+msgstr "Бу турга фақат шу файллар мос: %(ext)s."
+
+#: .\apps\curriculum\models.py:164
+#, python-format
+msgid ""
+"Fayl juda katta (%(mb)s MB dan oshmasin). Katta videoni YouTube'ga "
+"\"ro'yxatsiz\" qilib yuklab, havolasini qo'ying."
+msgstr ""
+"Файл жуда катта (%(mb)s MB дан ошмасин). Катта видеони ЁуТубеъга "
+"\"рўйхатсиз\" қилиб юклаб, ҳаволасини қўйинг."
+
+#: .\apps\curriculum\models.py:177
+msgid "o'quv reja (kurs)"
+msgstr "ўқув режа (курс)"
+
+#: .\apps\curriculum\models.py:181
+msgid "bo'lim nomi"
+msgstr "бўлим номи"
+
+#: .\apps\curriculum\models.py:182
+msgid "tavsif"
+msgstr "тавсиф"
+
+#: .\apps\curriculum\models.py:189
+msgid "o'quv reja bo'limi"
+msgstr "ўқув режа бўлими"
+
+#: .\apps\curriculum\models.py:190
+msgid "o'quv reja bo'limlari"
+msgstr "ўқув режа бўлимлари"
+
+#: .\apps\curriculum\models.py:209
+msgid "bo'limdagi mavzu"
+msgstr "бўлимдаги мавзу"
+
+#: .\apps\curriculum\models.py:210
+msgid "bo'limdagi mavzular"
+msgstr "бўлимдаги мавзулар"
+
+#: .\apps\curriculum\models.py:229
+msgid "guruhda o'tilmaydigan mavzu"
+msgstr "гуруҳда ўтилмайдиган мавзу"
+
+#: .\apps\curriculum\models.py:230
+msgid "guruhda o'tilmaydigan mavzular"
+msgstr "гуруҳда ўтилмайдиган мавзулар"
+
+#: .\apps\curriculum\views.py:62
+#, python-format
+msgid "O'quv reja: %(course)s"
+msgstr "Ўқув режа: %(course)s"
+
+#: .\apps\curriculum\views.py:256
+#, python-format
+msgid "Saqlandi: %(n)s ta mavzu o'tiladi."
+msgstr "Сақланди: %(n)s та мавзу ўтилади."
+
+#: .\apps\curriculum\views.py:268
+#, python-format
+msgid "Dars rejasi: %(code)s"
+msgstr "Дарс режаси: %(code)s"
+
+#: .\apps\training\admin.py:80
+msgid "O'quv rejani ko'rish"
+msgstr "Ўқув режани кўриш"
+
+#: .\apps\training\admin.py:281
+msgid "Dars rejasi"
+msgstr "Дарс режаси"
+
+#: .\apps\training\models.py:142
+msgid "korxona (buyurtmachi)"
+msgstr "корхона (буюртмачи)"
+
+#: .\apps\training\models.py:147
+msgid "Korxonaga chiqib o'qitilsa: qaysi korxona uchun."
+msgstr "Корхонага чиқиб ўқитилса: қайси корхона учун."
+
+#: .\apps\training\models.py:151
+msgid "trener"
+msgstr "тренер"
+
+#: .\templates\admin\curriculum\_modules.html:7
+msgid "tahrirlash"
+msgstr "таҳрирлаш"
+
+#: .\templates\admin\curriculum\_modules.html:16
+msgid "nofaol"
+msgstr "нофаол"
+
+#: .\templates\admin\curriculum\_modules.html:22
+msgid "video"
+msgstr "видео"
+
+#: .\templates\admin\curriculum\_modules.html:30
+msgid "Bo'limda hali mavzu yo'q."
+msgstr "Бўлимда ҳали мавзу ёъқ."
+
+#: .\templates\admin\curriculum\_select_script.html:1
+msgid "Kamida bitta mavzuni tanlang."
+msgstr "Камида битта мавзуни танланг."
+
+#: .\templates\admin\curriculum\group.html:18
+msgid "mavzu o'tiladi"
+msgstr "мавзу ўтилади"
+
+#: .\templates\admin\curriculum\group.html:23
+msgid "Darsni boshlash"
+msgstr "Дарсни бошлаш"
+
+#: .\templates\admin\curriculum\group.html:24
+msgid "Oflayn paket"
+msgstr "Офлайн пакет"
+
+#: .\templates\admin\curriculum\group.html:25
+msgid "Admin panelga yuklangan videolarsiz: kichik fayl"
+msgstr "Админ панелга юкланган видеоларсиз: кичик файл"
+
+#: .\templates\admin\curriculum\group.html:25
+msgid "Oflayn (videolarsiz)"
+msgstr "Офлайн (видеоларсиз)"
+
+#: .\templates\admin\curriculum\group.html:32
+msgid "Bu guruh kursining o'quv rejasi hali bo'sh."
+msgstr "Бу гуруҳ курсининг ўқув режаси ҳали бўш."
+
+#: .\templates\admin\curriculum\group.html:33
+msgid "O'quv rejani ochish"
+msgstr "Ўқув режани очиш"
+
+#: .\templates\admin\curriculum\group.html:40
+msgid "Hammasini tanlash"
+msgstr "Ҳаммасини танлаш"
+
+#: .\templates\admin\curriculum\group.html:41
+msgid "PDF'da trener eslatmalari"
+msgstr "PDF'да тренер эслатмалари"
+
+#: .\templates\admin\curriculum\group.html:43
+msgid "Tanlovni saqlash"
+msgstr "Танловни сақлаш"
+
+#: .\templates\admin\curriculum\group.html:46
+msgid ""
+"Belgidan olingan mavzular shu guruhning dars rejimi, oflayn paketi va "
+"PDF'iga kirmaydi. Umumiy o'quv reja o'zgarmaydi."
+msgstr ""
+"Белгидан олинган мавзулар шу гуруҳнинг дарс режими, офлайн пакети ва PDF'ига"
+" кирмайди. Умумий ўқув режа ўзгармайди."
+
+#: .\templates\admin\curriculum\lesson.html:9
+msgid "Mavzu"
+msgstr "Мавзу"
+
+#: .\templates\admin\curriculum\lesson.html:12
+msgid "O'quv rejalarda:"
+msgstr "Ўқув режаларда:"
+
+#: .\templates\admin\curriculum\lesson.html:16
+msgid "Tahrirlash"
+msgstr "Таҳрирлаш"
+
+#: .\templates\admin\curriculum\lesson.html:41
+#, python-format
+msgid ""
+"Video trener kompyuterida: <b>%(name)s</b>. Ko'rish uchun faylni tanlang:"
+msgstr "Видео тренер компютерида: <b>%(name)s</b>. Кўриш учун файлни танланг:"
+
+#: .\templates\admin\curriculum\lesson.html:49
+msgid "Fayllar"
+msgstr "Файллар"
+
+#: .\templates\admin\curriculum\lesson.html:54
+msgid "Trener uchun eslatma"
+msgstr "Тренер учун эслатма"
+
+#: .\templates\admin\curriculum\plan.html:9
+msgid "O'quv reja"
+msgstr "Ўқув режа"
+
+#: .\templates\admin\curriculum\plan.html:20
+#, python-format
+msgid "Mavzular jami %(total)s soat, kursda esa %(hours)s soat yozilgan."
+msgstr "Мавзулар жами %(total)s соат, курсда эса %(hours)s соат ёзилган."
+
+#: .\templates\admin\curriculum\plan.html:24
+msgid "Dars rejimida ko'rish"
+msgstr "Дарс режимида кўриш"
+
+#: .\templates\admin\curriculum\plan.html:25
+msgid "Rejani tahrirlash"
+msgstr "Режани таҳрирлаш"
+
+#: .\templates\admin\curriculum\plan.html:26
+msgid "Bo'lim qo'shish"
+msgstr "Бўлим қўшиш"
+
+#: .\templates\admin\curriculum\plan.html:32
+msgid "Bu rejada hali bo'lim yo'q."
+msgstr "Бу режада ҳали бўлим ёъқ."
+
+#: .\templates\admin\curriculum\plan.html:33
+msgid ""
+"1) Mavzular kutubxonasiga mavzu qo'shing (matn, rasm, video). 2) Bo'lim "
+"qo'shib, unga mavzularni tanlang."
+msgstr ""
+"1) Мавзулар кутубхонасига мавзу қўшинг (матн, расм, видео). 2) Бўлим қўшиб, "
+"унга мавзуларни танланг."
+
+#: .\templates\admin\curriculum\plan.html:41
+msgid "Trener eslatmalari ham"
+msgstr "Тренер эслатмалари ҳам"
+
+#: .\templates\curriculum\pdf\lessons.html:47
+#, python-format
+msgid "%(n)s ta mavzu · %(hours)s soat · %(date)s"
+msgstr "%(n)s та мавзу · %(hours)s соат · %(date)s"
+
+#: .\templates\curriculum\pdf\lessons.html:58
+msgid "akademik soat"
+msgstr "академик соат"
+
+#: .\templates\curriculum\pdf\lessons.html:71
+msgid "Videolar"
+msgstr "Видеолар"
+
+#: .\templates\curriculum\pdf\lessons.html:77
+msgid "Trener kompyuterida:"
+msgstr "Тренер компютерида:"
+
+#: .\templates\curriculum\pdf\lessons.html:78
+msgid "Admin paneldagi video:"
+msgstr "Админ панелдаги видео:"
+
+#: .\templates\curriculum\present.html:78
+msgid "Sana"
+msgstr "Сана"
+
+#: .\templates\curriculum\present.html:79
+msgid "Joy"
+msgstr "Жой"
+
+#: .\templates\curriculum\present.html:80
+msgid "Trener"
+msgstr "Тренер"
+
+#: .\templates\curriculum\present.html:106
+msgid "Bu video paketga kiritilmagan (paket videolarsiz yuklangan)."
+msgstr "Бу видео пакетга киритилмаган (пакет видеоларсиз юкланган)."
+
+#: .\templates\curriculum\present.html:111
+msgid "YouTube video"
+msgstr "ЁуТубе видео"
+
+#: .\templates\curriculum\present.html:112
+msgid ""
+"Internet bo'lsa tugma orqali oching yoki telefonda QR kodni skanerlang:"
+msgstr "Интернет бўлса тугма орқали очинг ёки телефонда QR кодни сканерланг:"
+
+#: .\templates\curriculum\present.html:113
+msgid "YouTube'da ochish"
+msgstr "ЁуТубеъда очиш"
+
+#: .\templates\curriculum\present.html:120
+#, python-format
+msgid "Video kompyuterda: <b>%(name)s</b>"
+msgstr "Видео компютерда: <b>%(name)s</b>"
+
+#: .\templates\curriculum\present.html:121
+msgid "Videolar papkasini tanlash"
+msgstr "Видеолар папкасини танлаш"
+
+#: .\templates\curriculum\present.html:122
+msgid "yoki"
+msgstr "ёки"
+
+#: .\templates\curriculum\present.html:123
+msgid "Shu faylni tanlash"
+msgstr "Шу файлни танлаш"
+
+#: .\templates\curriculum\present.html:132
+msgid "E'tiboringiz uchun rahmat!"
+msgstr "Эътиборингиз учун раҳмат!"
+
+#: .\templates\curriculum\present.html:133
+msgid "Savollar?"
+msgstr "Саволлар?"
+
+#: .\templates\curriculum\present.html:146
+msgid "Mundarija"
+msgstr "Мундарижа"
+
+#: .\templates\curriculum\present.html:147
+msgid "Eslatma"
+msgstr "Эслатма"
+
+#: .\templates\curriculum\present.html:157
+msgid "Bu mavzuga eslatma yo'q."
+msgstr "Бу мавзуга эслатма ёъқ."

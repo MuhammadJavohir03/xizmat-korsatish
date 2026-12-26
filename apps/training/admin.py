@@ -190,10 +190,12 @@ class TrainingGroupAdmin(TranslatedAdmin):
         "participants",
         "is_public",
     ]
-    list_filter = ["status", "course", "is_public"]
-    search_fields = ["code", "course__title"]
+    list_filter = ["status", "course", "format", "trainer", "is_public"]
+    search_fields = ["code", "course__title", "organization__name"]
+    autocomplete_fields = ["organization"]
     date_hierarchy = "start_date"
     actions_detail = [
+        "open_lessons",
         "add_person",
         "import_excel",
         "download_template",
@@ -213,6 +215,8 @@ class TrainingGroupAdmin(TranslatedAdmin):
                     "status",
                     "format",
                     "location",
+                    "organization",
+                    "trainer",
                 ]
             },
         ),
@@ -273,6 +277,10 @@ class TrainingGroupAdmin(TranslatedAdmin):
 
     def _change_url(self, object_id):
         return reverse("admin:training_traininggroup_change", args=[object_id])
+
+    @action(description=_("Dars rejasi"), url_path="lessons", icon="co_present")
+    def open_lessons(self, request, object_id):
+        return redirect("admin:curriculum_lesson_group", object_id)
 
     @action(
         description=_("Tinglovchi qo'shish"),

@@ -4,10 +4,10 @@ import mimetypes
 import re
 from pathlib import Path
 
-from django.contrib import admin
+from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied
 from django.http import FileResponse, Http404, HttpResponse, StreamingHttpResponse
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 from django.utils import timezone
 from django.utils.safestring import mark_safe
@@ -15,9 +15,10 @@ from django.utils.text import slugify
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
-from apps.training.models import Course
+from apps.training.models import Course, TrainingGroup
 
-from .models import CurriculumModule, Lesson, LessonMedia
+from . import slides
+from .models import CurriculumModule, GroupLessonSkip, Lesson, LessonMedia
 
 RANGE = re.compile(r"bytes=(\d*)-(\d*)$")
 CHUNK = 512 * 1024
@@ -66,6 +67,7 @@ def plan_view(request, course_id):
             "lesson_count": len(lessons),
             "counts": counts,
             "Kind": LessonMedia.Kind,
+            "skipped": set(),
         },
     )
 
@@ -224,3 +226,90 @@ def export_pdf(request):
         else (lessons[0].title if len(lessons) == 1 else _("O'quv materiallari"))
     )
     return pdf_response(lessons, title, with_notes=request.POST.get("notes") == "1")
+
+
+# --- Guruh: dars rejasi, dars rejimi, oflayn paket ------------------------------------------
+def _group(request, group_id):
+    _require(request)
+    if not request.user.has_perm("training.view_traininggroup"):
+        raise PermissionDenied
+    return get_object_or_404(
+        TrainingGroup.objects.select_related("course", "organization", "trainer"), pk=group_id
+    )
+
+
+def group_view(request, group_id):
+    group = _group(request, group_id)
+    modules = plan_modules(group.course)
+    all_ids = {lesson.pk for m in modules for lesson in m.lesson_list}
+    if request.method == "POST" and request.POST.get("save"):
+        if not request.user.has_perm("curriculum.add_grouplessonskip"):
+            raise PermissionDenied
+        chosen = {int(i) for i in request.POST.getlist("lessons") if i.isdigit()}
+        skip = all_ids - chosen
+        GroupLessonSkip.objects.filter(group=group).exclude(lesson_id__in=skip).delete()
+        GroupLessonSkip.objects.bulk_create(
+            [GroupLessonSkip(group=group, lesson_id=pk) for pk in skip], ignore_conflicts=True
+        )
+        messages.success(
+            request,
+            _("Saqlandi: %(n)s ta mavzu o'tiladi.") % {"n": len(all_ids & chosen)},
+        )
+        return redirect("admin:curriculum_lesson_group", group.pk)
+    skipped = slides.skipped_ids(group)
+    included = {
+        lesson.pk: lesson for m in modules for lesson in m.lesson_list if lesson.pk not in skipped
+    }
+    return render(
+        request,
+        "admin/curriculum/group.html",
+        {
+            **admin.site.each_context(request),
+            "title": _("Dars rejasi: %(code)s") % {"code": group.code},
+            "group": group,
+            "course": group.course,
+            "modules": modules,
+            "skipped": skipped,
+            "lesson_count": len(all_ids),
+            "included": len(included),
+            "included_hours": sum((lesson.hours for lesson in included.values()), 0),
+            "Kind": LessonMedia.Kind,
+        },
+    )
+
+
+def _present(deck):
+    response = HttpResponse(slides.render_deck(deck, offline=False))
+    response["Cache-Control"] = "private, no-store"
+    return response
+
+
+def present_group(request, group_id):
+    group = _group(request, group_id)
+    return _present(slides.build_deck(group.course, group))
+
+
+def present_course(request, course_id):
+    _require(request)
+    return _present(slides.build_deck(get_object_or_404(Course, pk=course_id)))
+
+
+def offline_view(request, group_id):
+    group = _group(request, group_id)
+    deck = slides.build_deck(
+        group.course, group, offline=True, with_videos=request.GET.get("videos") != "0"
+    )
+    path = slides.build_offline_zip(deck)
+    handle = path.open("rb")
+    # Windows'da ochiq faylni o'chirib bo'lmaydi: javob yopilganda o'chiriladi.
+    original_close = handle.close
+
+    def close_and_remove():
+        original_close()
+        path.unlink(missing_ok=True)
+
+    handle.close = close_and_remove
+    name = slugify(f"{group.code}-{group.course.title}")[:80] or "dars"
+    response = FileResponse(handle, as_attachment=True, filename=f"{name}-oflayn.zip")
+    response["Cache-Control"] = "private, no-store"
+    return response

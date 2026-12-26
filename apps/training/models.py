@@ -1,5 +1,6 @@
 """Kurslar va o'quv guruhlari. Ommaviy kurs sahifalari d) bosqichida; S bosqichida sertifikat uchun asos."""
 
+from django.conf import settings
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
@@ -136,6 +137,24 @@ class TrainingGroup(TimeStampedModel):
     start_date = models.DateField(_("boshlanishi"))
     end_date = models.DateField(_("tugashi"))
     location = models.CharField(_("o'tkaziladigan joy"), max_length=200, blank=True)  # [T]
+    organization = models.ForeignKey(
+        "registry.Organization",
+        verbose_name=_("korxona (buyurtmachi)"),
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="training_groups",
+        help_text=_("Korxonaga chiqib o'qitilsa: qaysi korxona uchun."),
+    )
+    trainer = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        verbose_name=_("trener"),
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="training_groups",
+        limit_choices_to={"is_staff": True, "is_active": True},
+    )
     format = models.CharField(
         _("format"), max_length=10, choices=Format.choices, default=Format.OFFLINE
     )

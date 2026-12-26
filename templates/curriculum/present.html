@@ -1,0 +1,265 @@
+{% load i18n %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ course.title }}{% if group %} · {{ group.code }}{% endif %}</title>
+{# Dars rejimi: apps/curriculum/slides.py. Tashqi fayl, shrift yoki skript yo'q: oflayn paketda ham shu fayl. #}
+<style>
+  :root { --bg:#0e1626; --panel:#16223a; --text:#eef2f8; --muted:#9fb0c8; --accent:#5b8bd9; --gold:#d4b45a; --line:rgba(255,255,255,.12); }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text);
+               font-family:"Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; overflow:hidden; }
+  .deck { position:fixed; inset:0; }
+  .slide { position:absolute; inset:0; display:none; flex-direction:column; padding:5vh 6vw 9vh; }
+  .slide.on { display:flex; animation:fade .25s ease; }
+  @keyframes fade { from { opacity:0 } to { opacity:1 } }
+  .kicker { color:var(--gold); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:clamp(12px,1.4vw,18px); }
+  h1 { font-size:clamp(28px,4.6vw,64px); line-height:1.12; margin:.3em 0 .2em; }
+  h2 { font-size:clamp(22px,3vw,42px); line-height:1.2; margin:0 0 .6em; }
+  .muted { color:var(--muted); }
+  .center { margin:auto 0; }
+  .cover .meta { display:flex; flex-wrap:wrap; gap:.6em 2.2em; margin-top:1.6em; font-size:clamp(14px,1.6vw,22px); }
+  .cover .meta b { display:block; color:var(--muted); font-weight:500; font-size:.75em; }
+  .brand { font-weight:800; letter-spacing:.06em; color:var(--accent); }
+  .agenda { columns:2; column-gap:4vw; font-size:clamp(16px,1.9vw,30px); overflow:auto; }
+  .agenda section { break-inside:avoid; margin-bottom:1.1em; }
+  .agenda h3 { margin:0 0 .3em; color:var(--gold); font-size:1.05em; }
+  .agenda ol { margin:0; padding-left:1.3em; } .agenda li { margin:.2em 0; }
+  .title-slide .num { font-size:clamp(60px,12vw,180px); font-weight:800; color:rgba(91,139,217,.25); line-height:1; }
+  .text { overflow:auto; font-size:clamp(16px,1.9vw,28px); line-height:1.55; max-width:1400px; padding-right:1em; }
+  .text img { max-width:100%; height:auto; }
+  .text table { border-collapse:collapse; } .text td, .text th { border:1px solid var(--line); padding:.3em .6em; }
+  .media { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
+  .media img { width:100%; height:100%; object-fit:contain; }
+  .media video, .media iframe { width:min(100%, 160vh); aspect-ratio:16/9; max-height:100%; border:0; border-radius:12px; background:#000; }
+  .caption { text-align:center; color:var(--muted); margin-top:1.2vh; font-size:clamp(14px,1.5vw,20px); }
+  .fallback { display:none; gap:3vw; align-items:center; background:var(--panel); padding:3vh 3vw; border-radius:16px; }
+  .fallback svg { width:min(28vh,240px); height:auto; background:#fff; border-radius:8px; padding:8px; }
+  .fallback.show { display:flex; }
+  [hidden] { display:none !important; }
+  .pick { display:flex; flex-direction:column; gap:1em; align-items:center; text-align:center; background:var(--panel); padding:4vh 4vw; border-radius:16px; }
+  button, .btn { font:inherit; cursor:pointer; border:1px solid var(--line); background:var(--panel); color:var(--text);
+                 padding:.55em 1em; border-radius:10px; text-decoration:none; }
+  button.primary { background:var(--accent); border-color:var(--accent); }
+  .files { list-style:none; padding:0; margin:0; display:grid; gap:1em; font-size:clamp(16px,1.8vw,24px); }
+  .files a { color:var(--text); }
+  .end { text-align:center; }
+  .bar { position:fixed; left:0; right:0; bottom:0; height:6.5vh; min-height:44px; display:flex; align-items:center; gap:12px; padding:0 2vw;
+         background:linear-gradient(to top, rgba(0,0,0,.55), transparent); font-size:14px; }
+  .bar .where { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--muted); }
+  .progress { position:fixed; left:0; bottom:0; height:4px; background:var(--accent); transition:width .2s; }
+  .panel { position:fixed; top:0; bottom:0; width:min(440px,90vw); background:var(--panel); border-left:1px solid var(--line);
+           padding:24px; overflow:auto; transform:translateX(100%); transition:transform .2s; right:0; z-index:5; }
+  .panel.open { transform:none; }
+  .panel h3 { margin-top:0; color:var(--gold); }
+  .toc a { display:block; color:var(--text); text-decoration:none; padding:.35em .5em; border-radius:8px; }
+  .toc a:hover, .toc a.cur { background:rgba(91,139,217,.2); }
+  .toc .mod { color:var(--gold); font-weight:700; margin:.8em 0 .2em; }
+  .notes { white-space:pre-wrap; line-height:1.55; font-size:17px; }
+  .hint { position:fixed; top:12px; right:16px; font-size:12px; color:var(--muted); opacity:.7; }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  {% for s in slides %}
+  <section class="slide {{ s.type }}{% if s.type == 'title' %} title-slide{% endif %}" data-i="{{ s.index }}"
+           data-where="{% if s.lesson %}{{ s.module_no }}. {{ s.module.title }} · {{ s.number }}. {{ s.lesson.title }}{% else %}{{ course.title }}{% endif %}"
+           {% if s.lesson %}data-lesson="{{ s.lesson.pk }}"{% endif %}>
+    {% if s.type == "cover" %}
+      <div class="center">
+        <div class="brand">MAG‘RUR TEX NAZORAT</div>
+        <h1>{{ course.title }}</h1>
+        {% if course.short_description %}<div class="muted" style="font-size:clamp(16px,1.8vw,24px)">{{ course.short_description }}</div>{% endif %}
+        <div class="meta">
+          {% if group.organization %}<div><b>{% translate "Korxona" %}</b>{{ group.organization }}</div>{% endif %}
+          {% if group %}<div><b>{% translate "Guruh" %}</b>{{ group.code }}</div>
+          <div><b>{% translate "Sana" %}</b>{{ group.start_date|date:"d.m.Y" }} – {{ group.end_date|date:"d.m.Y" }}</div>{% endif %}
+          {% if group.location %}<div><b>{% translate "Joy" %}</b>{{ group.location }}</div>{% endif %}
+          {% if group.trainer %}<div><b>{% translate "Trener" %}</b>{{ group.trainer.get_full_name|default:group.trainer.username }}</div>{% endif %}
+          {% if course.hours %}<div><b>{% translate "Hajmi" %}</b>{{ course.hours }} {% translate "soat" %}</div>{% endif %}
+        </div>
+      </div>
+    {% elif s.type == "agenda" %}
+      <h2>{% translate "Dars rejasi" %}</h2>
+      <div class="agenda">
+        {% for module, lessons in deck.modules %}<section><h3>{{ forloop.counter }}. {{ module.title }}</h3>
+          <ol>{% for l in lessons %}<li>{{ l.title }} <span class="muted">· {{ l.hours|floatformat:"-1" }} {% translate "soat" %}</span></li>{% endfor %}</ol></section>{% endfor %}
+      </div>
+    {% elif s.type == "title" %}
+      <div class="center">
+        <div class="num">{{ s.number }}</div>
+        <div class="kicker">{{ s.module_no }}. {{ s.module.title }}</div>
+        <h1>{{ s.lesson.title }}</h1>
+        {% if s.lesson.summary %}<div class="muted" style="font-size:clamp(16px,2vw,28px)">{{ s.lesson.summary }}</div>{% endif %}
+        <div class="muted" style="margin-top:1em">{{ s.lesson.hours|floatformat:"-1" }} {% translate "akademik soat" %}</div>
+      </div>
+    {% elif s.type == "text" %}
+      <div class="kicker">{{ s.number }}. {{ s.lesson.title }}</div>
+      <div class="text" style="margin-top:2vh">{{ s.html }}</div>
+    {% elif s.type == "image" %}
+      <div class="media"><img data-src="{{ s.src }}" alt="{{ s.m.title }}"></div>
+      {% if s.m.title %}<div class="caption">{{ s.m.title }}</div>{% endif %}
+    {% elif s.type == "video" %}
+      <div class="kicker">{{ s.m.title|default:s.lesson.title }}</div>
+      <div class="media">{% if s.src %}<video controls preload="none" data-src="{{ s.src }}"></video>{% else %}<div class="pick">{% translate "Bu video paketga kiritilmagan (paket videolarsiz yuklangan)." %}<span class="muted">{{ s.m.filename }}</span></div>{% endif %}</div>
+    {% elif s.type == "youtube" %}
+      <div class="kicker">{{ s.m.title|default:s.lesson.title }}</div>
+      <div class="media">
+        <iframe data-yt="{{ s.m.youtube_id }}" title="{{ s.m.title }}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <div class="fallback">{{ s.qr }}<div><h2 style="margin:0 0 .4em">{% translate "YouTube video" %}</h2>
+          <div class="muted">{% translate "Internet bo'lsa tugma orqali oching yoki telefonda QR kodni skanerlang:" %}</div><div style="word-break:break-all;margin:.5em 0 1em">{{ s.m.url }}</div>
+          <a class="btn" href="{{ s.m.url }}" target="_blank" rel="noopener">{% translate "YouTube'da ochish" %}</a></div></div>
+      </div>
+    {% elif s.type == "local" %}
+      <div class="kicker">{{ s.m.title|default:s.lesson.title }}</div>
+      <div class="media">
+        <video controls preload="none" data-local="{{ s.m.local_name }}"{% if offline %} data-src="video/{{ s.m.local_name }}"{% endif %}></video>
+        <div class="pick" hidden>
+          <div>💻 {% blocktranslate with name=s.m.local_name %}Video kompyuterda: <b>{{ name }}</b>{% endblocktranslate %}</div>
+          <button type="button" class="primary" data-pick-folder>{% translate "Videolar papkasini tanlash" %}</button>
+          <span class="muted">{% translate "yoki" %}</span>
+          <button type="button" data-pick-file>{% translate "Shu faylni tanlash" %}</button>
+        </div>
+      </div>
+    {% elif s.type == "files" %}
+      <div class="kicker">{{ s.number }}. {{ s.lesson.title }}</div>
+      <h2>{% translate "Fayllar" %}</h2>
+      <ul class="files">{% for f in s.files %}<li>📄 <a href="{{ f.src }}" target="_blank">{{ f.m.title|default:f.m.filename }}</a> <span class="muted">{{ f.m.filename }}</span></li>{% endfor %}</ul>
+    {% elif s.type == "end" %}
+      <div class="center end">
+        <h1>{% translate "E'tiboringiz uchun rahmat!" %}</h1>
+        <div class="muted" style="font-size:clamp(18px,2.2vw,30px)">{% translate "Savollar?" %}</div>
+      </div>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+
+<div class="hint">→ ← · F · N · T</div>
+<div class="bar">
+  <button type="button" data-go="-1" aria-label="{% translate 'Oldingi' %}">←</button>
+  <button type="button" data-go="1" aria-label="{% translate 'Keyingi' %}">→</button>
+  <span id="count"></span>
+  <span class="where" id="where"></span>
+  <button type="button" data-toggle="toc">{% translate "Mundarija" %}</button>
+  <button type="button" data-toggle="notes">{% translate "Eslatma" %}</button>
+  <button type="button" data-fullscreen>⛶</button>
+</div>
+<div class="progress" id="progress"></div>
+
+<aside class="panel toc" id="toc"><h3>{% translate "Mundarija" %}</h3>
+  {% for s in slides %}{% if s.type == "cover" %}<a href="#{{ s.index }}" data-i="{{ s.index }}">{{ course.title }}</a>
+  {% elif s.type == "title" %}{% ifchanged s.module.pk %}<div class="mod">{{ s.module_no }}. {{ s.module.title }}</div>{% endifchanged %}<a href="#{{ s.index }}" data-i="{{ s.index }}">{{ s.number }}. {{ s.lesson.title }}</a>{% endif %}{% endfor %}
+</aside>
+<aside class="panel" id="notes"><h3>{% translate "Trener uchun eslatma" %}</h3>
+  {% for s in slides %}{% if s.type == "title" %}<div class="notes" data-notes="{{ s.lesson.pk }}" hidden>{{ s.lesson.notes|default:_("Bu mavzuga eslatma yo'q.") }}</div>{% endif %}{% endfor %}
+</aside>
+<input type="file" id="folder" webkitdirectory multiple hidden>
+<input type="file" id="onefile" accept="video/*" hidden>
+
+<script>
+(function () {
+  "use strict";
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var cur = 0, localFiles = {}, pending = null;
+  var key = "dars:{{ course.pk }}:{{ group.pk|default:0 }}";
+
+  function activate(slide) {
+    slide.querySelectorAll("img[data-src]").forEach(function (img) { if (!img.src) img.src = img.dataset.src; });
+    slide.querySelectorAll("video[data-src]").forEach(function (v) {
+      if (!v.getAttribute("src")) {
+        v.src = v.dataset.src;
+        if (v.dataset.local) {
+          // Fayl bormi-yo'qligi darrov bilinsin: yo'q bo'lsa tanlash tugmasi chiqadi.
+          v.addEventListener("error", function () { showPick(v); }, { once: true });
+          v.preload = "metadata";
+        }
+      }
+    });
+    slide.querySelectorAll("video[data-local]:not([data-src])").forEach(function (v) {
+      var f = localFiles[v.dataset.local.toLowerCase()];
+      if (f) { if (!v.src) v.src = URL.createObjectURL(f); v.hidden = false; v.nextElementSibling.hidden = true; }
+      else showPick(v);
+    });
+    slide.querySelectorAll("iframe[data-yt]").forEach(function (f) {
+      // file:// da YouTube pleyeri ishlamaydi (referrer yo'q) — QR va havola ko'rsatiladi.
+      if (!navigator.onLine || location.protocol === "file:") { f.hidden = true; f.nextElementSibling.classList.add("show"); return; }
+      if (!f.src || f.src === "about:blank") f.src = "https://www.youtube-nocookie.com/embed/" + f.dataset.yt + "?rel=0";
+    });
+  }
+  function deactivate(slide) {
+    slide.querySelectorAll("video").forEach(function (v) { v.pause(); });
+    // YouTube to'xtashi uchun iframe bo'shatiladi, qaytib kelganda qayta yuklanadi.
+    slide.querySelectorAll("iframe[data-yt]").forEach(function (f) { f.src = "about:blank"; });
+  }
+  function showPick(v) { v.hidden = true; v.nextElementSibling.hidden = false; }
+
+  function show(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (slides[cur]) { slides[cur].classList.remove("on"); deactivate(slides[cur]); }
+    cur = i;
+    var s = slides[cur];
+    s.classList.add("on");
+    activate(s);
+    if (slides[cur + 1]) slides[cur + 1].querySelectorAll("img[data-src]").forEach(function (img) { if (!img.src) img.src = img.dataset.src; });
+    document.getElementById("count").textContent = (cur + 1) + " / " + slides.length;
+    document.getElementById("where").textContent = s.dataset.where || "";
+    document.getElementById("progress").style.width = ((cur + 1) / slides.length * 100) + "%";
+    var lesson = s.dataset.lesson;
+    document.querySelectorAll("[data-notes]").forEach(function (n) { n.hidden = n.dataset.notes !== lesson; });
+    document.querySelectorAll(".toc a").forEach(function (a) { a.classList.toggle("cur", +a.dataset.i <= cur + 1); });
+    try { history.replaceState(null, "", "#" + (cur + 1)); localStorage.setItem(key, String(cur)); } catch (e) {}
+  }
+  function toggle(id) {
+    var p = document.getElementById(id), other = document.getElementById(id === "toc" ? "notes" : "toc");
+    other.classList.remove("open"); p.classList.toggle("open");
+  }
+  function fullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {});
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.target.tagName === "INPUT") return;
+    var k = e.key;
+    if (k === "ArrowRight" || k === "PageDown" || k === " ") { e.preventDefault(); show(cur + 1); }
+    else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); show(cur - 1); }
+    else if (k === "Home") show(0);
+    else if (k === "End") show(slides.length - 1);
+    else if (k === "f" || k === "F") fullscreen();
+    else if (k === "n" || k === "N") toggle("notes");
+    else if (k === "t" || k === "T") toggle("toc");
+    else if (k === "Escape") { document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("open"); }); }
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-go],[data-toggle],[data-fullscreen],[data-pick-folder],[data-pick-file],.toc a");
+    if (!t) return;
+    if (t.dataset.go) show(cur + (+t.dataset.go));
+    else if (t.dataset.toggle) toggle(t.dataset.toggle);
+    else if (t.hasAttribute("data-fullscreen")) fullscreen();
+    else if (t.hasAttribute("data-pick-folder")) document.getElementById("folder").click();
+    else if (t.hasAttribute("data-pick-file")) { pending = t.closest(".media").querySelector("video"); document.getElementById("onefile").click(); }
+    else { e.preventDefault(); show(+t.dataset.i - 1); toggle("toc"); }
+  });
+  document.getElementById("folder").addEventListener("change", function () {
+    Array.prototype.forEach.call(this.files, function (f) { localFiles[f.name.toLowerCase()] = f; });
+    document.querySelectorAll("video[data-local]").forEach(function (v) { v.removeAttribute("data-src"); });
+    activate(slides[cur]);
+  });
+  document.getElementById("onefile").addEventListener("change", function () {
+    var f = this.files[0];
+    if (f && pending) { localFiles[pending.dataset.local.toLowerCase()] = f; pending.removeAttribute("data-src"); activate(slides[cur]); }
+  });
+
+  window.addEventListener("hashchange", function () {
+    var n = parseInt(location.hash.slice(1), 10);
+    if (n && n - 1 !== cur) show(n - 1);
+  });
+  var start = parseInt((location.hash || "").slice(1), 10);
+  if (!start) { try { start = parseInt(localStorage.getItem(key), 10) + 1; } catch (e) {} }
+  show((start || 1) - 1);
+})();
+</script>
+</body>
+</html>

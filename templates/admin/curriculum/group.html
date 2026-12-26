@@ -1,0 +1,51 @@
+{% extends "admin/base_site.html" %}{% load i18n %}
+{% comment %}Guruhning dars rejasi (apps/curriculum/views.py:group_view): qaysi mavzular o'tiladi, dars rejimi, oflayn paket, PDF.{% endcomment %}
+{% block content %}
+{% include "admin/curriculum/_styles.html" %}
+<div class="cu">
+  <div class="cu-box cu-head">
+    <div>
+      <div class="cu-muted">{% translate "Guruh" %} {{ group.code }} · {{ group.get_format_display }}</div>
+      <h2 class="cu-title">{{ course.title }}</h2>
+      <div class="cu-stats">
+        {% if group.organization %}<span>🏭 <b>{{ group.organization }}</b></span>{% endif %}
+        <span>📅 {{ group.start_date|date:"d.m.Y" }} – {{ group.end_date|date:"d.m.Y" }}</span>
+        {% if group.location %}<span>📍 {{ group.location }}</span>{% endif %}
+        {% if group.trainer %}<span>👤 {{ group.trainer.get_full_name|default:group.trainer.username }}</span>{% endif %}
+      </div>
+      <div class="cu-stats" style="margin-top:8px">
+        <span><b>{{ included }}</b> / {{ lesson_count }} {% translate "mavzu o'tiladi" %}</span>
+        <span><b>{{ included_hours|floatformat:"-1" }}</b> {% translate "soat" %}</span>
+      </div>
+    </div>
+    <div class="cu-actions">
+      <a class="cu-btn primary" href="{% url 'admin:curriculum_lesson_present_group' group.pk %}" target="_blank">▶ {% translate "Darsni boshlash" %}</a>
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_offline' group.pk %}">⬇ {% translate "Oflayn paket" %}</a>
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_offline' group.pk %}?videos=0" title="{% translate 'Admin panelga yuklangan videolarsiz: kichik fayl' %}">⬇ {% translate "Oflayn (videolarsiz)" %}</a>
+      <a class="cu-btn" href="{% url 'admin:training_traininggroup_change' group.pk %}">✎ {% translate "Guruh" %}</a>
+    </div>
+  </div>
+
+  {% if not modules %}
+    <div class="cu-box">
+      <p>{% translate "Bu guruh kursining o'quv rejasi hali bo'sh." %}</p>
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_plan' course.pk %}">{% translate "O'quv rejani ochish" %}</a>
+    </div>
+  {% else %}
+  <form method="post" class="cu-form" data-cu-select>
+    {% csrf_token %}
+    <input type="hidden" name="course" value="{{ course.pk }}">
+    <div class="cu-box cu-pdfbar">
+      <label class="cu-check"><input type="checkbox" data-cu-all> {% translate "Hammasini tanlash" %}</label>
+      <label class="cu-check"><input type="checkbox" name="notes" value="1"> {% translate "PDF'da trener eslatmalari" %}</label>
+      <span class="cu-muted" data-cu-count></span>
+      <button type="submit" name="save" value="1" class="cu-btn primary" style="margin-left:auto">✓ {% translate "Tanlovni saqlash" %}</button>
+      <button type="submit" formaction="{% url 'admin:curriculum_lesson_pdf' %}" class="cu-btn">⬇ PDF</button>
+    </div>
+    <p class="cu-muted" style="margin:0 4px">{% translate "Belgidan olingan mavzular shu guruhning dars rejimi, oflayn paketi va PDF'iga kirmaydi. Umumiy o'quv reja o'zgarmaydi." %}</p>
+    {% include "admin/curriculum/_modules.html" %}
+  </form>
+  {% endif %}
+</div>
+{% include "admin/curriculum/_select_script.html" %}
+{% endblock %}
