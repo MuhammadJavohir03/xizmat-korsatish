@@ -24,6 +24,13 @@
       <a class="cu-btn" href="{% url 'admin:curriculum_lesson_offline' group.pk %}?videos=0" title="{% translate 'Admin panelga yuklangan videolarsiz: kichik fayl' %}">⬇ {% translate "Oflayn (videolarsiz)" %}</a>
       <a class="cu-btn" href="{% url 'admin:training_traininggroup_change' group.pk %}">✎ {% translate "Guruh" %}</a>
     </div>
+    <div class="cu-actions" style="flex-basis:100%">
+      <span class="cu-muted">{% translate "Guruh hujjatlari:" %}</span>
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_attendance' group.pk %}">☑ {% translate "Davomat" %}</a>
+      <a class="cu-btn" href="{% url 'admin:curriculum_exam_group' group.pk %}">▣ {% translate "Test (QR)" %}</a>
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_protocol_pdf' group.pk %}">⬇ {% translate "Imtihon bayonnomasi" %}</a>
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_package' group.pk %}" title="{% translate 'Bayonnoma, davomat, o‘quv reja va sertifikatlar bitta ZIP faylda' %}">📦 {% translate "Korxona uchun paket (ZIP)" %}</a>
+    </div>
   </div>
 
   {% if not modules %}

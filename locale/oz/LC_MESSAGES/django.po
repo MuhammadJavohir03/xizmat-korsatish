@@ -7144,3 +7144,132 @@ msgstr "Тест якунланган"
 #: .\templates\quiz\wait.html:14
 msgid "Bu testga endi javob qabul qilinmaydi."
 msgstr "Бу тестга энди жавоб қабул қилинмайди."
+
+#: .\apps\curriculum\documents.py:99
+msgid "Davomat saqlandi."
+msgstr "Давомат сақланди."
+
+#: .\apps\curriculum\documents.py:106
+#, python-format
+msgid "Davomat: %(code)s"
+msgstr "Давомат: %(code)s"
+
+#: .\apps\curriculum\models.py:417
+msgid "davomat"
+msgstr "давомат"
+
+#: .\apps\training\admin.py:287
+msgid "Davomat"
+msgstr "Давомат"
+
+#: .\templates\admin\curriculum\attendance.html:11
+msgid "kun"
+msgstr "кун"
+
+#: .\templates\admin\curriculum\attendance.html:14
+msgid "Davomat PDF"
+msgstr "Давомат PDF"
+
+#: .\templates\admin\curriculum\attendance.html:15
+msgid "Qo‘lda to‘ldirish va imzo uchun"
+msgstr "Қўлда тўлдириш ва имзо учун"
+
+#: .\templates\admin\curriculum\attendance.html:15
+msgid "Bo'sh varaq"
+msgstr "Бўш варақ"
+
+#: .\templates\admin\curriculum\attendance.html:21
+msgid "Guruhda hali tinglovchi yo'q."
+msgstr "Гуруҳда ҳали тингловчи ёъқ."
+
+#: .\templates\admin\curriculum\attendance.html:32
+msgid "Hammasi keldi"
+msgstr "Ҳаммаси келди"
+
+#: .\templates\admin\curriculum\attendance.html:35
+msgid "Jami"
+msgstr "Жами"
+
+#: .\templates\admin\curriculum\attendance.html:52
+msgid "Testga kirgan tinglovchi o'sha kuni avtomatik «keldi» deb belgilanadi."
+msgstr "Тестга кирган тингловчи ўша куни автоматик «келди» деб белгиланади."
+
+#: .\templates\admin\curriculum\group.html:29
+msgid "Guruh hujjatlari:"
+msgstr "Гуруҳ ҳужжатлари:"
+
+#: .\templates\admin\curriculum\group.html:33
+msgid "Bayonnoma, davomat, o‘quv reja va sertifikatlar bitta ZIP faylda"
+msgstr "Баённома, давомат, ўқув режа ва сертификатлар битта ZIP файлда"
+
+#: .\templates\admin\curriculum\group.html:33
+msgid "Korxona uchun paket (ZIP)"
+msgstr "Корхона учун пакет (ZIP)"
+
+#: .\templates\curriculum\pdf\attendance.html:29
+msgid "Tinglovchilar davomati"
+msgstr "Тингловчилар давомати"
+
+#: .\templates\curriculum\pdf\attendance.html:45
+msgid "+ keldi, – kelmadi"
+msgstr "+ келди, – келмади"
+
+#: .\templates\curriculum\pdf\protocol.html:34
+msgid "IMTIHON BAYONNOMASI"
+msgstr "IMTIHON BAYONNOMASI"
+
+#: .\templates\curriculum\pdf\protocol.html:38
+msgid "O'quv kursi"
+msgstr "Ўқув курси"
+
+#: .\templates\curriculum\pdf\protocol.html:39
+msgid "O'qish muddati"
+msgstr "Ўқиш муддати"
+
+#: .\templates\curriculum\pdf\protocol.html:39
+msgid "buyurtmachi"
+msgstr "буюртмачи"
+
+#: .\templates\curriculum\pdf\protocol.html:41
+msgid "Komissiya tarkibi"
+msgstr "Комиссия таркиби"
+
+#: .\templates\curriculum\pdf\protocol.html:44
+msgid ""
+"Komissiya quyidagi tinglovchilarning mehnat muhofazasi bo'yicha bilimini "
+"tekshirdi:"
+msgstr ""
+"Комиссия қуйидаги тингловчиларнинг меҳнат муҳофазаси бўйича билимини "
+"текширди:"
+
+#: .\templates\curriculum\pdf\protocol.html:47
+msgid "Sertifikat №"
+msgstr "Сертификат №"
+
+#: .\templates\curriculum\pdf\protocol.html:62
+#, python-format
+msgid ""
+"Jami tinglovchilar: %(total)s. Imtihondan o'tdi: %(passed)s. O'tmadi: "
+"%(failed)s."
+msgstr ""
+"Жами тингловчилар: %(total)s. Имтиҳондан ўтди: %(passed)s. Ўтмади: "
+"%(failed)s."
+
+#: .\templates\curriculum\pdf\protocol.html:63
+msgid "Komissiya qarori"
+msgstr "Комиссия қарори"
+
+#: .\templates\curriculum\pdf\protocol.html:63
+msgid ""
+"imtihondan o'tgan tinglovchilarga belgilangan namunadagi sertifikat "
+"berilsin."
+msgstr ""
+"имтиҳондан ўтган тингловчиларга белгиланган намунадаги сертификат берилсин."
+
+#: .\templates\curriculum\pdf\protocol.html:67
+msgid "Komissiya raisi"
+msgstr "Комиссия раиси"
+
+#: .\templates\curriculum\pdf\protocol.html:67
+msgid "Komissiya a'zosi"
+msgstr "Комиссия аъзоси"

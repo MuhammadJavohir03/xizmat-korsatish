@@ -393,3 +393,33 @@ class ExamAttempt(models.Model):
         if not self.exam.duration_minutes:
             return None
         return self.started_at + timedelta(minutes=self.exam.duration_minutes)
+
+
+# --- Davomat ---------------------------------------------------------------------------------
+class Attendance(models.Model):
+    """Tinglovchi shu kuni darsda bo'lgan. Yozuv yo'q bo'lsa — kelmagan (yoki hali belgilanmagan)."""
+
+    group = models.ForeignKey(
+        "training.TrainingGroup",
+        verbose_name=_("guruh"),
+        on_delete=models.CASCADE,
+        related_name="attendance",
+    )
+    participation = models.ForeignKey(
+        "registry.TrainingParticipation",
+        verbose_name=_("tinglovchi"),
+        on_delete=models.CASCADE,
+        related_name="attendance",
+    )
+    date = models.DateField(_("sana"))
+
+    class Meta:
+        verbose_name = _("davomat")
+        verbose_name_plural = _("davomat")
+        ordering = ["date"]
+        constraints = [
+            models.UniqueConstraint(fields=["participation", "date"], name="uniq_attendance_day")
+        ]
+
+    def __str__(self):
+        return f"{self.participation} — {self.date:%d.%m.%Y}"

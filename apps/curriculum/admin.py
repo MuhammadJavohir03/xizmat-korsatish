@@ -11,7 +11,7 @@ from unfold.decorators import action, display
 
 from apps.core.admin_base import RichTextMixin
 
-from . import quiz, quiz_admin, views
+from . import documents, quiz, quiz_admin, views
 from .models import (
     Choice,
     CurriculumModule,
@@ -130,6 +130,26 @@ class LessonAdmin(RichTextMixin, ModelAdmin):
                 "guruh/<int:group_id>/oflayn/",
                 wrap(views.offline_view),
                 name="curriculum_lesson_offline",
+            ),
+            path(
+                "guruh/<int:group_id>/davomat/",
+                wrap(documents.attendance_view),
+                name="curriculum_lesson_attendance",
+            ),
+            path(
+                "guruh/<int:group_id>/davomat.pdf",
+                wrap(documents.attendance_pdf),
+                name="curriculum_lesson_attendance_pdf",
+            ),
+            path(
+                "guruh/<int:group_id>/bayonnoma.pdf",
+                wrap(documents.protocol_pdf),
+                name="curriculum_lesson_protocol_pdf",
+            ),
+            path(
+                "guruh/<int:group_id>/hujjatlar.zip",
+                wrap(documents.package_zip),
+                name="curriculum_lesson_package",
             ),
             path(
                 "reja/<int:course_id>/dars/",

@@ -1,0 +1,74 @@
+{% load i18n %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>{% translate "Imtihon bayonnomasi" %} {{ group.code }}</title>
+{# Imtihon bayonnomasi (apps/curriculum/documents.py:protocol_html). #}
+<style>
+  {{ font_css }}
+  @page { size: A4; margin: 16mm 15mm 18mm;
+          @bottom-center { content: counter(page) " / " counter(pages); font-family: "CertSans", sans-serif; font-size: 9pt; color: #6b7280; } }
+  * { box-sizing: border-box; }
+  body { font-family: "CertSerif", "Times New Roman", serif; font-size: 11pt; line-height: 1.45; color: #16223a; margin: 0; }
+  .brand { text-align: center; font-family: "CertSans", sans-serif; font-weight: 700; color: #244579; font-size: 11pt; }
+  h1 { text-align: center; font-family: "CertSans", sans-serif; font-size: 15pt; margin: 4mm 0 1mm; letter-spacing: .5pt; }
+  .num { text-align: center; font-size: 11pt; margin-bottom: 4mm; }
+  .place { display: table; width: 100%; margin-bottom: 4mm; }
+  .place span { display: table-cell; } .place span + span { text-align: right; }
+  p { margin: 0 0 2.5mm; text-align: justify; }
+  .label { font-weight: 700; }
+  table.list { width: 100%; border-collapse: collapse; margin: 3mm 0 4mm; font-size: 10pt; }
+  .list th, .list td { border: .6pt solid #6b7280; padding: 1.6mm 2mm; vertical-align: top; }
+  .list th { background: #eef2f8; font-family: "CertSans", sans-serif; font-size: 9pt; }
+  .list td.c { text-align: center; white-space: nowrap; }
+  .ok { color: #1f6f3d; font-weight: 700; } .bad { color: #a8322a; font-weight: 700; }
+  .signs { width: 100%; border-collapse: collapse; margin-top: 8mm; page-break-inside: avoid; }
+  .signs td { padding: 5mm 0 0; vertical-align: bottom; font-size: 10.5pt; }
+  .signs .role { width: 45%; }
+  .signs .line { width: 25%; border-bottom: .6pt solid #16223a; }
+  .signs .name { padding-left: 4mm; }
+</style>
+</head>
+<body>
+  <div class="brand">{{ institution }}</div>
+  <h1>{% translate "IMTIHON BAYONNOMASI" %}</h1>
+  <div class="num">№ {{ group.code }}</div>
+  <div class="place"><span>{{ city }}</span><span>{{ date|date:"d.m.Y" }}</span></div>
+
+  <p><span class="label">{% translate "O'quv kursi" %}:</span> {{ course.certificate_title|default:course.title }} ({{ course.hours }} {% translate "soat" %}).</p>
+  <p><span class="label">{% translate "O'qish muddati" %}:</span> {{ group.start_date|date:"d.m.Y" }} – {{ group.end_date|date:"d.m.Y" }}{% if group.location %}, {{ group.location }}{% endif %}{% if group.organization %}; {% translate "buyurtmachi" %}: {{ group.organization }}{% endif %}.</p>
+  {% if commission %}
+  <p><span class="label">{% translate "Komissiya tarkibi" %}:</span>
+    {% for c in commission %}{{ c.position }}{% if c.position and c.name %} {% endif %}{{ c.name }}{% if not forloop.last %}; {% endif %}{% endfor %}.</p>
+  {% endif %}
+  <p>{% translate "Komissiya quyidagi tinglovchilarning mehnat muhofazasi bo'yicha bilimini tekshirdi:" %}</p>
+
+  <table class="list">
+    <thead><tr><th>№</th><th>{% translate "F.I.Sh." %}</th><th>{% translate "Korxona, lavozim" %}</th><th>{% translate "Ball" %}</th><th>{% translate "Natija" %}</th><th>{% translate "Sertifikat №" %}</th></tr></thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td class="c">{{ forloop.counter }}</td>
+        <td>{{ r.p.person.full_name }}</td>
+        <td>{{ r.organization }}{% if r.organization and r.position %}, {% endif %}{{ r.position }}</td>
+        <td class="c">{% if r.p.exam_score is not None %}{{ r.p.exam_score }}{% endif %}</td>
+        <td class="c">{% if r.p.passed %}<span class="ok">{% translate "o'tdi" %}</span>{% elif r.p.exam_score is not None %}<span class="bad">{% translate "o'tmadi" %}</span>{% else %}—{% endif %}</td>
+        <td class="c">{{ r.certificate }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p>{% blocktranslate %}Jami tinglovchilar: {{ total }}. Imtihondan o'tdi: {{ passed }}. O'tmadi: {{ failed }}.{% endblocktranslate %}</p>
+  <p><span class="label">{% translate "Komissiya qarori" %}:</span> {% translate "imtihondan o'tgan tinglovchilarga belgilangan namunadagi sertifikat berilsin." %}</p>
+
+  <table class="signs">
+    {% for c in commission %}
+      <tr><td class="role">{% if forloop.first %}{% translate "Komissiya raisi" %}{% else %}{% translate "Komissiya a'zosi" %}{% endif %}</td><td class="line"></td><td class="name">{{ c.name }}</td></tr>
+    {% empty %}
+      <tr><td class="role">{% translate "Komissiya raisi" %}</td><td class="line"></td><td class="name"></td></tr>
+      <tr><td class="role">{% translate "Komissiya a'zosi" %}</td><td class="line"></td><td class="name"></td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

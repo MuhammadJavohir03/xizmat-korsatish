@@ -7184,3 +7184,133 @@ msgstr "Тест завершён"
 #: .\templates\quiz\wait.html:14
 msgid "Bu testga endi javob qabul qilinmaydi."
 msgstr "Ответы на этот тест больше не принимаются."
+
+#: .\apps\curriculum\documents.py:99
+msgid "Davomat saqlandi."
+msgstr "Посещаемость сохранена."
+
+#: .\apps\curriculum\documents.py:106
+#, python-format
+msgid "Davomat: %(code)s"
+msgstr "Посещаемость: %(code)s"
+
+#: .\apps\curriculum\models.py:417
+msgid "davomat"
+msgstr "посещаемость"
+
+#: .\apps\training\admin.py:287
+msgid "Davomat"
+msgstr "Посещаемость"
+
+#: .\templates\admin\curriculum\attendance.html:11
+msgid "kun"
+msgstr "дней"
+
+#: .\templates\admin\curriculum\attendance.html:14
+msgid "Davomat PDF"
+msgstr "Посещаемость PDF"
+
+#: .\templates\admin\curriculum\attendance.html:15
+msgid "Qo‘lda to‘ldirish va imzo uchun"
+msgstr "Для заполнения вручную и подписи"
+
+#: .\templates\admin\curriculum\attendance.html:15
+msgid "Bo'sh varaq"
+msgstr "Пустой бланк"
+
+#: .\templates\admin\curriculum\attendance.html:21
+msgid "Guruhda hali tinglovchi yo'q."
+msgstr "В группе пока нет слушателей."
+
+#: .\templates\admin\curriculum\attendance.html:32
+msgid "Hammasi keldi"
+msgstr "Все присутствовали"
+
+#: .\templates\admin\curriculum\attendance.html:35
+msgid "Jami"
+msgstr "Итого"
+
+#: .\templates\admin\curriculum\attendance.html:52
+msgid "Testga kirgan tinglovchi o'sha kuni avtomatik «keldi» deb belgilanadi."
+msgstr ""
+"Слушатель, вошедший в тест, автоматически отмечается присутствующим в этот "
+"день."
+
+#: .\templates\admin\curriculum\group.html:29
+msgid "Guruh hujjatlari:"
+msgstr "Документы группы:"
+
+#: .\templates\admin\curriculum\group.html:33
+msgid "Bayonnoma, davomat, o‘quv reja va sertifikatlar bitta ZIP faylda"
+msgstr "Протокол, посещаемость, учебный план и сертификаты одним ZIP-файлом"
+
+#: .\templates\admin\curriculum\group.html:33
+msgid "Korxona uchun paket (ZIP)"
+msgstr "Пакет для предприятия (ZIP)"
+
+#: .\templates\curriculum\pdf\attendance.html:29
+msgid "Tinglovchilar davomati"
+msgstr "Посещаемость слушателей"
+
+#: .\templates\curriculum\pdf\attendance.html:45
+msgid "+ keldi, – kelmadi"
+msgstr "+ присутствовал, – отсутствовал"
+
+#: .\templates\curriculum\pdf\protocol.html:34
+msgid "IMTIHON BAYONNOMASI"
+msgstr "ПРОТОКОЛ ЭКЗАМЕНА"
+
+#: .\templates\curriculum\pdf\protocol.html:38
+msgid "O'quv kursi"
+msgstr "Учебный курс"
+
+#: .\templates\curriculum\pdf\protocol.html:39
+msgid "O'qish muddati"
+msgstr "Срок обучения"
+
+#: .\templates\curriculum\pdf\protocol.html:39
+msgid "buyurtmachi"
+msgstr "заказчик"
+
+#: .\templates\curriculum\pdf\protocol.html:41
+msgid "Komissiya tarkibi"
+msgstr "Состав комиссии"
+
+#: .\templates\curriculum\pdf\protocol.html:44
+msgid ""
+"Komissiya quyidagi tinglovchilarning mehnat muhofazasi bo'yicha bilimini "
+"tekshirdi:"
+msgstr ""
+"Комиссия провела проверку знаний по охране труда у следующих слушателей:"
+
+#: .\templates\curriculum\pdf\protocol.html:47
+msgid "Sertifikat №"
+msgstr "Сертификат №"
+
+#: .\templates\curriculum\pdf\protocol.html:62
+#, python-format
+msgid ""
+"Jami tinglovchilar: %(total)s. Imtihondan o'tdi: %(passed)s. O'tmadi: "
+"%(failed)s."
+msgstr ""
+"Всего слушателей: %(total)s. Сдали экзамен: %(passed)s. Не сдали: "
+"%(failed)s."
+
+#: .\templates\curriculum\pdf\protocol.html:63
+msgid "Komissiya qarori"
+msgstr "Решение комиссии"
+
+#: .\templates\curriculum\pdf\protocol.html:63
+msgid ""
+"imtihondan o'tgan tinglovchilarga belgilangan namunadagi sertifikat "
+"berilsin."
+msgstr ""
+"выдать слушателям, сдавшим экзамен, сертификаты установленного образца."
+
+#: .\templates\curriculum\pdf\protocol.html:67
+msgid "Komissiya raisi"
+msgstr "Председатель комиссии"
+
+#: .\templates\curriculum\pdf\protocol.html:67
+msgid "Komissiya a'zosi"
+msgstr "Член комиссии"

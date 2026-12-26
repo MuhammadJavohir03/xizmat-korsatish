@@ -1,0 +1,48 @@
+{% load i18n %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>{% translate "Davomat" %} {{ group.code }}</title>
+{# Davomat varag'i (apps/curriculum/documents.py:attendance_html). blank — qo'lda to'ldirish uchun bo'sh katakchalar. #}
+<style>
+  {{ font_css }}
+  @page { size: A4 landscape; margin: 12mm 12mm 14mm;
+          @bottom-center { content: counter(page) " / " counter(pages); font-family: "CertSans", sans-serif; font-size: 8.5pt; color: #6b7280; } }
+  * { box-sizing: border-box; }
+  body { font-family: "CertSans", Calibri, sans-serif; font-size: 9.5pt; color: #16223a; margin: 0; }
+  .brand { font-weight: 700; color: #244579; font-size: 10pt; }
+  h1 { font-size: 14pt; margin: 1mm 0; }
+  .muted { color: #5b6678; font-size: 9pt; margin-bottom: 3mm; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: .6pt solid #6b7280; padding: 1.4mm 1.2mm; text-align: center; }
+  th { background: #eef2f8; font-size: 8.5pt; }
+  td.name { text-align: left; white-space: nowrap; }
+  td.n { width: 7mm; color: #5b6678; }
+  td.cell { height: 7mm; }
+  td.sign { width: 28mm; }
+  .legend { margin-top: 3mm; font-size: 8.5pt; color: #5b6678; }
+  .footer { margin-top: 8mm; font-size: 10pt; }
+</style>
+</head>
+<body>
+  <div class="brand">{{ institution }}</div>
+  <h1>{% translate "Tinglovchilar davomati" %}</h1>
+  <div class="muted">{{ course.title }} · {% translate "guruh" %} {{ group.code }} · {{ group.start_date|date:"d.m.Y" }} – {{ group.end_date|date:"d.m.Y" }}{% if group.organization %} · {{ group.organization }}{% endif %}{% if group.location %} · {{ group.location }}{% endif %}</div>
+  <table>
+    <thead><tr><th>№</th><th>{% translate "F.I.Sh." %}</th>{% for d in days %}<th>{{ d|date:"d.m" }}</th>{% endfor %}{% if not blank %}<th>{% translate "Jami" %}</th>{% endif %}<th>{% translate "Imzo" %}</th></tr></thead>
+    <tbody>
+      {% for r in rows %}
+        <tr>
+          <td class="n">{{ forloop.counter }}</td>
+          <td class="name">{{ r.p.person.full_name }}</td>
+          {% for d, ok in r.cells %}<td class="cell">{% if not blank %}{% if ok %}+{% else %}–{% endif %}{% endif %}</td>{% endfor %}
+          {% if not blank %}<td>{{ r.present }}/{{ days|length }}</td>{% endif %}
+          <td class="sign"></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if not blank %}<div class="legend">{% translate "+ keldi, – kelmadi" %}</div>{% endif %}
+  <div class="footer">{% translate "Trener" %}: ____________________ {% if group.trainer %}{{ group.trainer.get_full_name|default:group.trainer.username }}{% endif %}</div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{% extends "admin/base_site.html" %}{% load i18n %}
+{% comment %}Guruh davomati (apps/curriculum/documents.py:attendance_view): tinglovchi × kun.{% endcomment %}
+{% block content %}
+{% include "admin/curriculum/_styles.html" %}
+<div class="cu" style="max-width:none">
+  <div class="cu-box cu-head">
+    <div>
+      <div class="cu-muted">{% translate "Guruh" %} {{ group.code }}{% if group.organization %} · {{ group.organization }}{% endif %}</div>
+      <h2 class="cu-title">{{ group.course.title }}</h2>
+      <div class="cu-stats"><span>📅 {{ group.start_date|date:"d.m.Y" }} – {{ group.end_date|date:"d.m.Y" }}</span><span>{{ rows|length }} {% translate "tinglovchi" %}</span><span>{{ days|length }} {% translate "kun" %}</span></div>
+    </div>
+    <div class="cu-actions">
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_attendance_pdf' group.pk %}">⬇ {% translate "Davomat PDF" %}</a>
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_attendance_pdf' group.pk %}?blank=1" title="{% translate 'Qo‘lda to‘ldirish va imzo uchun' %}">🖨 {% translate "Bo'sh varaq" %}</a>
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_group' group.pk %}">← {% translate "Dars rejasi" %}</a>
+    </div>
+  </div>
+
+  {% if not rows %}
+    <div class="cu-box">{% translate "Guruhda hali tinglovchi yo'q." %}</div>
+  {% else %}
+  <form method="post" class="cu-box" style="overflow-x:auto">
+    {% csrf_token %}
+    <table class="cu-att">
+      <thead>
+        <tr>
+          <th class="cu-sticky">#</th><th class="cu-sticky cu-name">{% translate "F.I.Sh." %}</th>
+          {% for d in days %}
+            <th class="{% if d == today %}cu-today{% endif %}">
+              <div>{{ d|date:"d.m" }}</div><div class="cu-muted">{{ d|date:"D" }}</div>
+              {% if can_change %}<button type="button" class="cu-col" data-col="{{ d|date:'Y-m-d' }}" title="{% translate 'Hammasi keldi' %}">✓</button>{% endif %}
+            </th>
+          {% endfor %}
+          <th>{% translate "Jami" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+          <tr>
+            <td class="cu-sticky cu-muted">{{ forloop.counter }}</td>
+            <td class="cu-sticky cu-name">{{ r.p.person.full_name }}</td>
+            {% for d, ok in r.cells %}
+              <td class="{% if d == today %}cu-today{% endif %}"><input type="checkbox" name="a" value="{{ r.p.pk }}_{{ d|date:'Y-m-d' }}" data-day="{{ d|date:'Y-m-d' }}"{% if ok %} checked{% endif %}{% if not can_change %} disabled{% endif %} aria-label="{{ r.p.person.full_name }} {{ d|date:'d.m.Y' }}"></td>
+            {% endfor %}
+            <td><b>{{ r.present }}</b> / {{ days|length }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if can_change %}<div class="cu-actions" style="margin-top:14px"><button type="submit" class="cu-btn primary">✓ {% translate "Saqlash" %}</button>
+      <span class="cu-muted">{% translate "Testga kirgan tinglovchi o'sha kuni avtomatik «keldi» deb belgilanadi." %}</span></div>{% endif %}
+  </form>
+  {% endif %}
+</div>
+<style>
+  .cu-att { border-collapse:collapse; font-size:14px; }
+  .cu-att th, .cu-att td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:center; white-space:nowrap; }
+  .cu-att .cu-name { text-align:left; min-width:220px; }
+  .cu-att .cu-sticky { position:sticky; left:0; background:var(--card); z-index:1; }
+  .cu-att th.cu-sticky.cu-name, .cu-att td.cu-sticky.cu-name { left:36px; }
+  .cu-att input { width:18px; height:18px; cursor:pointer; }
+  .cu-today { background:rgba(36,69,121,.08); }
+  .cu-col { margin-top:4px; font-size:11px; padding:1px 6px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--text); cursor:pointer; }
+</style>
+<script>
+document.querySelectorAll("[data-col]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var boxes = document.querySelectorAll('input[data-day="' + b.dataset.col + '"]');
+    var all = Array.prototype.every.call(boxes, function (x) { return x.checked; });
+    boxes.forEach(function (x) { x.checked = !all; });
+  });
+});
+</script>
+{% endblock %}

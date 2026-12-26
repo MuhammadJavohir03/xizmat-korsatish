@@ -68,6 +68,10 @@ def start_attempt(exam: Exam, participation) -> ExamAttempt:
     if exam.shuffle:
         for choices in order.values():
             random.shuffle(choices)  # noqa: S311
+    if participation is not None:  # testga kirgan — shu kuni darsda bo'lgan
+        from .documents import mark_present
+
+        mark_present(participation)
     return ExamAttempt.objects.create(
         exam=exam,
         participation=participation,
