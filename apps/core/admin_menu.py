@@ -8,6 +8,7 @@ Yangi model admin'ga qo'shilsa, shu ro'yxatga ham qo'shing (test tekshiradi).
 from django.apps import apps
 from django.contrib import admin
 from django.urls import NoReverseMatch, reverse
+from django.utils.html import format_html
 from django.utils.text import capfirst
 from django.utils.translation import gettext_lazy as _
 
@@ -16,6 +17,9 @@ from apps.bot.admin_views import can_see_status
 from .admin_views import can_see_metrika
 
 BOT_STATUS = "bot:status"  # model emas: admin_bot_status sahifasi
+
+# Guruh sarlavhasi oldidagi ikonka (Material Symbols), GROUPS tartibida.
+GROUP_ICONS = ["handshake", "smart_toy", "school", "engineering", "web", "menu_book", "settings"]
 
 # (guruh nomi, yig'iladimi, [(model, ikonka), ...])
 GROUPS = [
@@ -179,10 +183,15 @@ def sidebar(request):
             ],
         }
     ]
-    for title, collapsible, items in GROUPS:
+    for (title, collapsible, items), group_icon in zip(GROUPS, GROUP_ICONS, strict=True):
         built = [item for label, icon in items if (item := _item(label, icon))]
+        heading = format_html(
+            '<span class="material-symbols-outlined mt-group-icon" aria-hidden="true">{}</span>{}',
+            group_icon,
+            title,
+        )
         groups.append(
-            {"title": title, "collapsible": collapsible, "separator": True, "items": built}
+            {"title": heading, "collapsible": collapsible, "separator": True, "items": built}
         )
     return groups
 

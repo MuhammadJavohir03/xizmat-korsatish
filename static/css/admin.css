@@ -46,6 +46,105 @@ body {
   transform: translateX(2px);
 }
 
+/* Sirpanuvchi fon (static/js/admin-sidebar.js): tanlangan bo'lim ostida logo rangi */
+#nav-sidebar-apps {
+  position: relative;
+}
+.mt-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  border-radius: 12px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(135deg, var(--mt-navy-2), var(--mt-navy));
+  box-shadow:
+    0 12px 24px -14px rgb(36 69 121 / 0.9),
+    inset 0 1px 0 rgb(255 255 255 / 0.14);
+  transition:
+    transform 0.55s cubic-bezier(0.34, 1.32, 0.64, 1),
+    width 0.35s var(--mt-ease),
+    height 0.35s var(--mt-ease),
+    opacity 0.2s;
+  will-change: transform;
+}
+.mt-pill.no-anim {
+  transition: none;
+}
+.dark .mt-pill {
+  background: linear-gradient(135deg, #3b6cc0, var(--mt-navy-2));
+}
+.mt-has-pill ol a {
+  /* fon ustida; ol/li joylashtirilmaydi — Unfold offsetTop bilan faol bandga aylantiradi */
+  position: relative;
+  z-index: 1;
+}
+.mt-has-pill a.active {
+  background: transparent !important;
+}
+.mt-init a {
+  transition: none !important;
+}
+.mt-has-pill a[class*="bg-base-100"]::before {
+  display: none;
+}
+.mt-has-pill a:not(.mt-current):hover {
+  background: rgb(36 69 121 / 0.06);
+}
+.dark .mt-has-pill a:not(.mt-current):hover {
+  background: rgb(255 255 255 / 0.05);
+}
+.mt-has-pill a.mt-current,
+.mt-has-pill a.mt-current:hover,
+.mt-has-pill li:hover > a.mt-current {
+  color: #fff !important;
+  font-weight: 600;
+  transform: none;
+}
+.mt-has-pill a.mt-current .material-symbols-outlined {
+  color: #fff !important;
+  animation: mt-pop 0.5s var(--mt-ease);
+}
+.mt-has-pill a.mt-current [class*="bg-"] {
+  /* yangi arizalar soni belgisi ko'k fonda ham ko'rinsin */
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85);
+}
+@keyframes mt-pop {
+  0% { transform: scale(0.6) rotate(-12deg); }
+  60% { transform: scale(1.18) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* Guruh sarlavhasi ikonkasi (apps/core/admin_menu.py GROUP_ICONS) */
+.mt-group-icon {
+  font-size: 18px !important;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--mt-navy);
+  background: linear-gradient(135deg, rgb(36 69 121 / 0.1), rgb(249 115 22 / 0.12));
+  flex: none;
+}
+.dark .mt-group-icon {
+  color: #9fbbe6;
+  background: rgb(255 255 255 / 0.06);
+}
+
+/* Pirpirash yo'q: Unfold sahifani Alpine ishga tushguncha yashiradi (<html x-cloak>), brauzer esa
+   shu vaqt eski sahifani ushlab turadi. Menyu holati x-cloak olingan zahoti, chizishdan oldin tiklanadi.
+   View Transitions ataylab ishlatilmaydi: u yashirin (bo'sh) yangi sahifani ko'rsatib yuboradi. */
+@media (prefers-reduced-motion: reduce) {
+  .mt-pill,
+  .mt-has-pill a.mt-current .material-symbols-outlined {
+    transition: none;
+    animation: none;
+  }
+}
+
 /* Forma bo'limlari va jadvallar: kartochka kabi soya */
 fieldset.module > div[class*="border"],
 fieldset.module > .border,
