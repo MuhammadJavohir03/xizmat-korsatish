@@ -5906,3 +5906,8 @@ msgstr ""
 #: .\templates\training\schedule.html:23
 msgid "Hozircha ochiq guruh yo'q."
 msgstr ""
+
+#: apps/core/idle_logout.py:41
+#, python-format
+msgid "%(minutes)s daqiqa faolsizlik sababli tizimdan chiqdingiz. Qaytadan kiring."
+msgstr ""

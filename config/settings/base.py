@@ -93,6 +93,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    "apps.core.idle_logout.AdminIdleLogoutMiddleware",  # admin: 5 daqiqa faolsizlikda chiqarish
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django_htmx.middleware.HtmxMiddleware",
     "csp.middleware.CSPMiddleware",
@@ -151,6 +152,10 @@ AUTH_USER_MODEL = "accounts.User"
 # Admin sessiyasi 12 soat (standart 2 hafta). Sertifikat beradigan panel uzoq ochiq qolmasin.
 SESSION_COOKIE_AGE = env.int("SESSION_COOKIE_AGE", default=12 * 60 * 60)
 LOGIN_URL = reverse_lazy("admin:login")
+# Admin panelda shuncha soniya hech qanday harakat bo'lmasa avtomatik chiqariladi (0 = o'chirilgan).
+# Server brauzerdan GRACE soniya kechroq chiqaradi (apps/core/idle_logout.py).
+ADMIN_IDLE_TIMEOUT = env.int("ADMIN_IDLE_TIMEOUT", default=5 * 60)
+ADMIN_IDLE_GRACE = 60
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {
@@ -290,6 +295,7 @@ UNFOLD = {
     "BORDER_RADIUS": "10px",
     # Bezak: soyalar, gradient tugmalar, firuza fokus, meros qiymatlar (placeholder) ko'rinishi.
     "STYLES": [lambda request: static("css/admin.css")],
+    "SCRIPTS": ["apps.core.idle_logout.script_url"],  # faolsizlikda avtomatik chiqish
     "LOGIN": {"image": lambda request: static("illustrations/inspector-column.svg")},
     "SHOW_LANGUAGES": True,
     "DASHBOARD_CALLBACK": "apps.core.dashboard.dashboard_callback",

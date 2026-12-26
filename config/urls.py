@@ -14,6 +14,7 @@ from apps.bot import admin_views as bot_admin_views
 from apps.bot import views as bot_views
 from apps.certificates import views as certificate_views
 from apps.core import admin_views as core_admin_views
+from apps.core import idle_logout
 from apps.core import views as core_views
 from apps.core.sitemaps import SITEMAPS
 
@@ -30,6 +31,10 @@ urlpatterns = [
         f"{settings.ADMIN_URL}bot-holati/amal/",
         bot_admin_views.status_action,
         name="admin_bot_status_action",
+    ),
+    path(f"{settings.ADMIN_URL}faollik/", idle_logout.ping, name="admin_idle_ping"),
+    path(
+        f"{settings.ADMIN_URL}faollik/chiqish/", idle_logout.idle_logout, name="admin_idle_logout"
     ),
     path(settings.ADMIN_URL, admin.site.urls),
     path("i18n/", include("django.conf.urls.i18n")),

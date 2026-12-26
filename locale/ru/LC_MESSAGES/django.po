@@ -6174,3 +6174,8 @@ msgstr "Показать"
 #: .\templates\training\schedule.html:23
 msgid "Hozircha ochiq guruh yo'q."
 msgstr "Пока открытых групп нет."
+
+#: apps/core/idle_logout.py:41
+#, python-format
+msgid "%(minutes)s daqiqa faolsizlik sababli tizimdan chiqdingiz. Qaytadan kiring."
+msgstr "Вы вышли из системы после %(minutes)s мин. бездействия. Войдите снова."
