@@ -1,0 +1,69 @@
+{% load i18n %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>{{ exam.title }}</title>
+{# Testning qog'oz varianti va javoblar kaliti (apps/curriculum/quiz_admin.py:exam_paper). #}
+<style>
+  {{ font_css }}
+  @page { size: A4; margin: 15mm 16mm 17mm;
+          @bottom-center { content: counter(page) " / " counter(pages); font-family: "CertSans", sans-serif; font-size: 9pt; color: #6b7280; } }
+  * { box-sizing: border-box; }
+  body { font-family: "CertSerif", "Times New Roman", serif; font-size: 11pt; line-height: 1.45; color: #16223a; margin: 0; }
+  .sans, h1 { font-family: "CertSans", Calibri, sans-serif; }
+  .brand { font-family: "CertSans", sans-serif; font-weight: 700; color: #244579; letter-spacing: .5pt; font-size: 9.5pt; }
+  h1 { font-size: 16pt; margin: 2mm 0 1mm; }
+  .muted { color: #5b6678; font-size: 9.5pt; }
+  .head { border-bottom: 1.5pt solid #244579; padding-bottom: 4mm; margin-bottom: 5mm; }
+  .fields { width: 100%; border-collapse: collapse; margin-top: 4mm; font-size: 10.5pt; }
+  .fields td { padding: 2.2mm 0 0; }
+  .fields td.l { width: 34mm; color: #5b6678; }
+  .fields td.v { border-bottom: .6pt solid #16223a; }
+  .q { page-break-inside: avoid; margin: 0 0 4mm; }
+  .q .t { font-weight: 700; }
+  .q .n { color: #B8952E; font-family: "CertSans", sans-serif; }
+  .q img { display: block; max-width: 100%; max-height: 60mm; margin: 2mm 0; }
+  .opt { margin: 1mm 0 0 6mm; }
+  .opt b { display: inline-block; width: 6mm; height: 6mm; border: .8pt solid #16223a; border-radius: 50%; text-align: center;
+           line-height: 5.6mm; font-family: "CertSans", sans-serif; font-size: 8.5pt; margin-right: 2mm; }
+  .key { width: 100%; border-collapse: collapse; font-family: "CertSans", sans-serif; }
+  .key td { border: .6pt solid #9aa3b5; padding: 1.5mm 2mm; text-align: center; width: 10%; }
+  .key .n { color: #5b6678; font-size: 9pt; }
+  .key .a { font-weight: 700; font-size: 12pt; }
+  .sign { margin-top: 10mm; font-size: 10.5pt; }
+</style>
+</head>
+<body>
+<div class="head">
+  <div class="brand">"MAG‘RUR TEX NAZORAT" MCHJ</div>
+  <h1>{{ exam.title }}{% if with_key %} — {% translate "javoblar kaliti" %}{% endif %}</h1>
+  <div class="muted">{{ exam.group.course.title }} · {% translate "guruh" %} {{ exam.group.code }} · {{ today|date:"d.m.Y" }} ·
+    {% blocktranslate with n=items|length p=exam.pass_percent %}{{ n }} ta savol, o'tish bali {{ p }}%{% endblocktranslate %}</div>
+  {% if not with_key %}
+  <table class="fields">
+    <tr><td class="l">{% translate "F.I.Sh." %}</td><td class="v">&nbsp;</td></tr>
+    <tr><td class="l">{% translate "Korxona, lavozim" %}</td><td class="v">&nbsp;</td></tr>
+  </table>
+  <div class="muted" style="margin-top:3mm">{% translate "Har savolda bitta to'g'ri javob harfini doiraga oling." %}</div>
+  {% endif %}
+</div>
+
+{% if with_key %}
+  <table class="key">
+    {% for item in items %}{% if forloop.counter0|divisibleby:10 %}<tr>{% endif %}
+      <td><div class="n">{{ item.number }}</div><div class="a">{% for letter, c in item.choices %}{% if c.is_correct %}{{ letter }}{% endif %}{% endfor %}</div></td>
+    {% if forloop.counter|divisibleby:10 or forloop.last %}</tr>{% endif %}{% endfor %}
+  </table>
+  <p class="muted">{% translate "Ball = to'g'ri javoblar soni / savollar soni × 100. Natijani guruhdagi tinglovchi qatoriga kiriting." %}</p>
+{% else %}
+  {% for item in items %}
+    <div class="q">
+      <div class="t"><span class="n">{{ item.number }}.</span> {{ item.q.text|linebreaksbr }}</div>
+      {% if item.img %}<img src="{{ item.img }}" alt="">{% endif %}
+      {% for letter, c in item.choices %}<div class="opt"><b>{{ letter }}</b>{{ c.text }}</div>{% endfor %}
+    </div>
+  {% endfor %}
+  <div class="sign">{% translate "Imzo" %}: ____________________ &nbsp;&nbsp; {% translate "Natija" %}: ______ / {{ items|length }}</div>
+{% endif %}
+</body>
+</html>

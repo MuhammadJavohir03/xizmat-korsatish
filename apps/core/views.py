@@ -238,6 +238,7 @@ def robots_txt(request):
             "Disallow: /panel/",
             "Disallow: /i18n/",
             "Disallow: /verify/",
+            "Disallow: /t/",
             "Disallow: /*/verify/*/",
             "",
             f"Sitemap: {seo.base_url()}{reverse('sitemap')}",

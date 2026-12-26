@@ -1,0 +1,53 @@
+{% extends "admin/base_site.html" %}{% load i18n %}
+{% comment %}Savollarni matndan qo'shish (apps/curriculum/quiz_admin.py:question_import).{% endcomment %}
+{% block content %}
+{% include "admin/curriculum/_styles.html" %}
+<div class="cu">
+  <form method="post" class="cu-box" style="display:flex;flex-direction:column;gap:12px">
+    {% csrf_token %}
+    <div class="cu-actions">
+      <label>{% translate "Mavzu (kutubxonadan)" %}<br>
+        <select name="lesson" required class="cu-input">
+          <option value="">—</option>
+          {% for l in lessons %}<option value="{{ l.pk }}"{% if lesson and l.pk == lesson.pk %} selected{% endif %}>{{ l.title }}</option>{% endfor %}
+        </select></label>
+    </div>
+    <div class="cu-muted">{% translate "Savollar mavzuga biriktiriladi: shu mavzu qaysi o'quv rejaga qo'shilsa, testda uning savollari ham chiqadi." %}</div>
+    <div class="cu-muted">{% translate "Har savol yangi qatordan. To'g'ri javob oldiga +, noto'g'ri javoblar oldiga - qo'ying. Word'dan nusxa olsa ham bo'ladi." %}</div>
+<pre class="cu-muted" style="margin:0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px">1. Elektr qurilmasida ishlashdan oldin nima qilinadi?
++ Kuchlanish o'chiriladi va tekshiriladi
+- Qo'lqop kiyiladi xolos
+- Hech narsa
+
+2. Yong'in o'chirgichni necha oyda tekshirish kerak?
+- 24 oyda
++ 12 oyda
+- Tekshirilmaydi</pre>
+    <textarea name="text" rows="16" class="cu-input" style="width:100%;font-family:inherit" placeholder="{% translate 'Savollarni shu yerga qo‘ying' %}">{{ text }}</textarea>
+    <div class="cu-actions">
+      <button type="submit" name="preview" value="1" class="cu-btn">{% translate "Tekshirish" %}</button>
+      {% if valid %}<button type="submit" name="save" value="1" class="cu-btn primary">✓ {% blocktranslate %}{{ valid }} ta savolni saqlash{% endblocktranslate %}</button>{% endif %}
+    </div>
+  </form>
+
+  {% if parsed %}
+  <div class="cu-box">
+    <ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;list-style:decimal">
+      {% for p in parsed %}
+        <li>
+          <b>{{ p.text|linebreaksbr }}</b>
+          {% if p.error %}<div class="cu-warn">⚠ {{ p.error }} ({% blocktranslate with n=p.line %}{{ n }}-qator{% endblocktranslate %})</div>{% endif %}
+          <ul style="list-style:none;margin:4px 0 0;padding:0">
+            {% for body, ok in p.choices %}<li class="{% if ok %}cu-ok{% else %}cu-muted{% endif %}">{% if ok %}✔{% else %}–{% endif %} {{ body }}</li>{% endfor %}
+          </ul>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+</div>
+<style>
+  .cu-input { margin-top:4px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); min-width:260px; }
+  .cu-ok { color:#1f8a4c; font-weight:600; }
+</style>
+{% endblock %}

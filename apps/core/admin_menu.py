@@ -48,6 +48,8 @@ GROUPS = [
             ("training.Course", "school"),
             ("curriculum.Lesson", "menu_book"),
             ("curriculum.CurriculumModule", "account_tree"),
+            ("curriculum.Question", "quiz"),
+            ("curriculum.Exam", "fact_check"),
             ("training.CourseCategory", "category"),
             ("registry.TrainingParticipation", "checklist"),
             ("registry.ImportBatch", "upload_file"),

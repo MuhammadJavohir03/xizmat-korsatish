@@ -23,6 +23,7 @@
                     {% elif m.kind == Kind.LOCAL %}<span class="cu-chip">💻 {{ m.local_name }}</span>
                     {% else %}<span class="cu-chip">📄 {{ m.filename }}</span>{% endif %}
                   {% endfor %}
+                  {% if lesson.question_count %}<a class="cu-chip" href="{% url 'admin:curriculum_question_changelist' %}?lesson__id__exact={{ lesson.pk }}">❓ {% blocktranslate count n=lesson.question_count %}{{ n }} ta savol{% plural %}{{ n }} ta savol{% endblocktranslate %}</a>{% endif %}
                 </div>
               </div>
             </li>

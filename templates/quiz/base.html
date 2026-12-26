@@ -1,0 +1,19 @@
+{% load static i18n %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'uz' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+{% block head %}{% endblock %}
+<title>{% block title %}{{ exam.title }}{% endblock %} — MAG‘RUR TEX NAZORAT</title>
+<link rel="stylesheet" href="{% static 'css/quiz.css' %}">
+<script src="{% static 'js/quiz.js' %}" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">MAG‘RUR TEX NAZORAT</div>
+  <div class="sub">{{ exam.title }} · {{ exam.group.code }}</div>
+</header>
+<main class="wrap">{% block content %}{% endblock %}</main>
+</body>
+</html>

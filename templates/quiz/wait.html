@@ -1,0 +1,17 @@
+{% extends "quiz/base.html" %}{% load i18n %}
+{% block head %}{% if exam.status == "draft" or empty %}<meta http-equiv="refresh" content="5">{% endif %}{% endblock %}
+{% block content %}
+<div class="card center">
+  {% if empty %}
+    <h1>{% translate "Savollar hali kiritilmagan" %}</h1>
+    <p class="muted">{% translate "Trener savollarni qo'shgach, sahifa o'zi yangilanadi." %}</p>
+  {% elif exam.status == "draft" %}
+    <div class="spinner" aria-hidden="true"></div>
+    <h1>{% translate "Test hali boshlanmadi" %}</h1>
+    <p class="muted">{% translate "Trener testni boshlashi bilan sahifa o'zi ochiladi. Kutib turing." %}</p>
+  {% else %}
+    <h1>{% translate "Test yakunlangan" %}</h1>
+    <p class="muted">{% translate "Bu testga endi javob qabul qilinmaydi." %}</p>
+  {% endif %}
+</div>
+{% endblock %}

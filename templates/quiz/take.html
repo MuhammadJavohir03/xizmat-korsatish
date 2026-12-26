@@ -1,0 +1,22 @@
+{% extends "quiz/base.html" %}{% load i18n %}
+{% block content %}
+<form method="post" id="quiz" data-save="{% url 'quiz_save' exam.token %}" data-left="{{ seconds_left }}">
+  {% csrf_token %}
+  <div class="sticky">
+    <div><b>{{ attempt.name }}</b></div>
+    <div class="stat"><span data-answered>0</span> / {{ questions|length }}{% if seconds_left != '' %} · <span class="timer" data-timer>--:--</span>{% endif %}</div>
+  </div>
+  {% for item in questions %}
+    <fieldset class="card q" id="q{{ item.q.pk }}">
+      <legend><span class="num">{{ item.number }}.</span> {{ item.q.text|linebreaksbr }}</legend>
+      {% if item.q.image %}<img src="{% url 'quiz_image' exam.token item.q.pk %}" alt="" class="qimg" loading="lazy">{% endif %}
+      {% for c in item.choices %}
+        <label class="opt"><input type="radio" name="q{{ item.q.pk }}" value="{{ c.pk }}"{% if item.chosen == c.pk %} checked{% endif %}><span>{{ c.text }}</span></label>
+      {% endfor %}
+    </fieldset>
+  {% endfor %}
+  <p class="muted small" data-unanswered hidden>{% translate "Javob berilmagan savollar bor. Baribir yakunlaysizmi?" %}</p>
+  <button type="submit" class="primary wide" data-confirm="{% translate 'Testni yakunlaysizmi? Keyin javoblarni o‘zgartirib bo‘lmaydi.' %}">{% translate "Yakunlash" %}</button>
+  <p class="muted small">{% translate "Javoblaringiz har tanlovda saqlanadi. Vaqt tugasa, test o'zi yakunlanadi." %}</p>
+</form>
+{% endblock %}

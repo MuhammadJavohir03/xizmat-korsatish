@@ -50,6 +50,8 @@ urlpatterns = [
     ),
     # QR ichidagi manzil (tilsiz): tegishli tildagi sahifaga yo'naltiradi
     path("verify/<str:token>/", certificate_views.verify_redirect, name="verify_redirect"),
+    # Telefondagi test (trener ekranidagi QR): login'siz, tilsiz qisqa manzil
+    path("t/", include("apps.curriculum.quiz_urls")),
 ]
 
 # Ommaviy sahifalar: /uz/, /oz/, /ru/

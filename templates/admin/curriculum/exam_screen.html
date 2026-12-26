@@ -1,0 +1,141 @@
+{% load i18n %}<!doctype html>
+{% comment %}Trener ekrani: proyektorga QR chiqadi, tinglovchilar telefonda yechadi (apps/curriculum/quiz_admin.py:exam_screen).{% endcomment %}
+<html lang="{{ LANGUAGE_CODE|default:'uz' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ exam.title }} · {{ exam.group.code }}</title>
+<style>
+  :root { --bg:#0e1626; --panel:#16223a; --line:#2a3956; --text:#eef2f8; --muted:#9aa7bd; --gold:#e2bd55; --accent:#5b8bd9;
+          --ok:#3ccf7d; --bad:#ff6b5e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif; min-height:100vh; }
+  .grid { display:grid; grid-template-columns:minmax(320px,46vw) 1fr; gap:3vw; padding:3vh 3vw 2vh; min-height:100vh; }
+  @media (max-width: 900px) { .grid { grid-template-columns:1fr; } }
+  .left { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:2vh; }
+  .kicker { color:var(--gold); font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:clamp(13px,1.2vw,18px); }
+  h1 { margin:0; font-size:clamp(24px,2.6vw,44px); line-height:1.15; }
+  .qr { background:#fff; border-radius:18px; padding:14px; line-height:0; }
+  .qr svg { width:min(40vw,58vh); height:auto; }
+  .url { font-size:clamp(18px,2vw,34px); font-weight:700; word-break:break-all; }
+  .muted { color:var(--muted); }
+  .facts { display:flex; flex-wrap:wrap; gap:10px 22px; justify-content:center; color:var(--muted); font-size:clamp(14px,1.2vw,18px); }
+  .facts b { color:var(--text); }
+  .right { display:flex; flex-direction:column; gap:14px; min-width:0; }
+  .counters { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .counter { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px; text-align:center; }
+  .counter b { display:block; font-size:clamp(24px,2.4vw,40px); }
+  .counter span { color:var(--muted); font-size:13px; }
+  .status { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .pill { padding:6px 12px; border-radius:999px; font-weight:700; font-size:14px; background:var(--panel); border:1px solid var(--line); }
+  .pill.open { background:rgba(60,207,125,.15); border-color:var(--ok); color:var(--ok); }
+  .pill.closed { background:rgba(255,107,94,.12); border-color:var(--bad); color:var(--bad); }
+  button, .btn { font:inherit; cursor:pointer; border:1px solid var(--line); background:var(--panel); color:var(--text);
+                 padding:9px 16px; border-radius:10px; text-decoration:none; font-weight:600; }
+  .btn.go { background:#1f8a4c; border-color:#1f8a4c; }
+  .btn.stop { background:#a8322a; border-color:#a8322a; }
+  .list { background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:auto; flex:1; min-height:200px; max-height:62vh; }
+  table { width:100%; border-collapse:collapse; }
+  td { padding:9px 12px; border-bottom:1px solid var(--line); font-size:clamp(14px,1.1vw,17px); }
+  td.state { white-space:nowrap; text-align:right; }
+  .s-none { color:var(--muted); } .s-writing { color:var(--gold); } .s-passed { color:var(--ok); font-weight:700; } .s-failed { color:var(--bad); font-weight:700; }
+  .reset { padding:3px 8px; font-size:12px; margin-left:8px; }
+  .msg { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 12px; }
+  .hide-names td.name { filter:blur(6px); }
+</style>
+</head>
+<body>
+<div class="grid">
+  <section class="left">
+    <div class="kicker">{{ exam.group.code }} · {{ exam.group.course.title }}</div>
+    <h1>{{ exam.title }}</h1>
+    <div class="qr" aria-label="QR">{{ qr }}</div>
+    <div class="url">{{ short_url }}</div>
+    <div class="facts">
+      <span>{% translate "Savollar" %}: <b>{{ count }}</b></span>
+      <span>{% translate "Vaqt" %}: <b>{% if exam.duration_minutes %}{{ exam.duration_minutes }} {% translate "daqiqa" %}{% else %}—{% endif %}</b></span>
+      <span>{% translate "O'tish bali" %}: <b>{{ exam.pass_percent }}%</b></span>
+    </div>
+    <div class="muted">{% translate "Telefon kamerasi bilan QR kodni skanerlang va ro'yxatdan ismingizni tanlang." %}</div>
+  </section>
+
+  <section class="right">
+    {% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}
+    <div class="status">
+      <span class="pill {{ live.status }}" data-status>{{ live.status_label }}</span>
+      {% if can_change %}
+        <form method="post">{% csrf_token %}
+          {% if exam.status != "open" %}<button class="btn go" name="do" value="open">▶ {% if exam.status == "closed" %}{% translate "Qayta ochish" %}{% else %}{% translate "Testni boshlash" %}{% endif %}</button>
+          {% else %}<button class="btn stop" name="do" value="close" onclick="return confirm('{% translate "Testni yakunlaysizmi? Tugatmaganlar saqlangan javoblari bo‘yicha baholanadi." %}')">■ {% translate "Yakunlash" %}</button>{% endif %}
+        </form>
+      {% endif %}
+      <a class="btn" href="{% url 'admin:curriculum_exam_results' exam.pk %}">{% translate "Natijalar" %}</a>
+      <button type="button" class="btn" data-blur title="{% translate 'Proyektorda ismlarni yashirish' %}">👁</button>
+    </div>
+    <div class="counters">
+      <div class="counter"><b data-c="people">{{ live.people }}</b><span>{% translate "guruhda" %}</span></div>
+      <div class="counter"><b data-c="writing">{{ live.writing }}</b><span>{% translate "yozmoqda" %}</span></div>
+      <div class="counter"><b data-c="finished">{{ live.finished }}</b><span>{% translate "tugatdi" %}</span></div>
+      <div class="counter"><b data-c="passed">{{ live.passed }}</b><span>{% translate "o'tdi" %}</span></div>
+    </div>
+    <div class="list"><table><tbody data-rows></tbody></table></div>
+  </section>
+</div>
+{% if can_change %}<form method="post" id="reset-form" hidden>{% csrf_token %}<input type="hidden" name="do" value="reset"><input type="hidden" name="attempt"></form>{% endif %}
+{{ live|json_script:"live-data" }}
+<script>
+(function () {
+  var labels = {
+    none: "{{ _('kirmagan')|escapejs }}",
+    writing: "{{ _('yozmoqda')|escapejs }}",
+    passed: "{{ _('o‘tdi')|escapejs }}",
+    failed: "{{ _('o‘tmadi')|escapejs }}",
+    reset: "{{ _('bekor qilish')|escapejs }}",
+    confirmReset: "{{ _('Bu tinglovchining urinishi o‘chiriladi va u qayta topshiradi. Davom etasizmi?')|escapejs }}"
+  };
+  var canChange = {{ can_change|yesno:"true,false" }};
+  var tbody = document.querySelector("[data-rows]");
+  var lastStatus = "{{ live.status }}";
+
+  function cell(text, cls) { var td = document.createElement("td"); if (cls) td.className = cls; td.textContent = text; return td; }
+  function render(data) {
+    ["people", "writing", "finished", "passed"].forEach(function (k) { document.querySelector('[data-c="' + k + '"]').textContent = data[k]; });
+    var pill = document.querySelector("[data-status]");
+    pill.textContent = data.status_label; pill.className = "pill " + data.status;
+    if (data.status !== lastStatus) { location.reload(); return; }
+    tbody.textContent = "";
+    data.rows.forEach(function (r, i) {
+      var tr = document.createElement("tr");
+      tr.appendChild(cell(i + 1, "muted"));
+      tr.appendChild(cell(r.name, "name"));
+      var text = labels[r.state];
+      if (r.state === "writing") text += " · " + r.answered + "/" + r.total;
+      if (r.score !== null) text += " · " + r.score + "%";
+      var st = cell(text, "state s-" + r.state);
+      if (canChange && r.attempt) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "reset"; b.textContent = labels.reset;
+        b.addEventListener("click", function () {
+          if (!confirm(labels.confirmReset)) return;
+          var f = document.getElementById("reset-form"); f.attempt.value = r.attempt; f.submit();
+        });
+        st.appendChild(b);
+      }
+      tr.appendChild(st);
+      tbody.appendChild(tr);
+    });
+  }
+  render(JSON.parse(document.getElementById("live-data").textContent));
+  function poll() {
+    fetch("{% url 'admin:curriculum_exam_live' exam.pk %}", { credentials: "same-origin" })
+      .then(function (r) { if (r.status === 401 || r.status === 403) throw 0; return r.json(); })
+      .then(render).catch(function () {}).then(function () { if (lastStatus !== "closed") setTimeout(poll, 3000); });
+  }
+  // Yakunlangan testda kuzatish to'xtaydi: so'rovlar bo'lmasa admin 5 daqiqada o'zi chiqadi.
+  if (lastStatus !== "closed") setTimeout(poll, 3000);
+  document.querySelector("[data-blur]").addEventListener("click", function () { document.body.classList.toggle("hide-names"); });
+})();
+</script>
+</body>
+</html>

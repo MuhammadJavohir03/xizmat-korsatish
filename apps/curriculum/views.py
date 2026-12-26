@@ -6,6 +6,7 @@ from pathlib import Path
 
 from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied
+from django.db.models import Count
 from django.http import FileResponse, Http404, HttpResponse, StreamingHttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
@@ -18,7 +19,7 @@ from django.views.decorators.http import require_POST
 from apps.training.models import Course, TrainingGroup
 
 from . import slides
-from .models import CurriculumModule, GroupLessonSkip, Lesson, LessonMedia
+from .models import CurriculumModule, GroupLessonSkip, Lesson, LessonMedia, Question
 
 RANGE = re.compile(r"bytes=(\d*)-(\d*)$")
 CHUNK = 512 * 1024
@@ -38,8 +39,15 @@ def plan_modules(course):
     modules = list(
         CurriculumModule.objects.filter(course=course).prefetch_related("items__lesson__media")
     )
+    counts = dict(
+        Question.objects.filter(lesson__modules__course=course, is_active=True)
+        .values_list("lesson_id")
+        .annotate(n=Count("pk", distinct=True))
+    )
     for module in modules:
         module.lesson_list = [item.lesson for item in module.items.all()]
+        for lesson in module.lesson_list:
+            lesson.question_count = counts.get(lesson.pk, 0)
         module.total_hours = sum((lesson.hours for lesson in module.lesson_list), 0)
     return modules
 

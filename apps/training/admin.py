@@ -196,6 +196,7 @@ class TrainingGroupAdmin(TranslatedAdmin):
     date_hierarchy = "start_date"
     actions_detail = [
         "open_lessons",
+        "open_exam",
         "add_person",
         "import_excel",
         "download_template",
@@ -281,6 +282,10 @@ class TrainingGroupAdmin(TranslatedAdmin):
     @action(description=_("Dars rejasi"), url_path="lessons", icon="co_present")
     def open_lessons(self, request, object_id):
         return redirect("admin:curriculum_lesson_group", object_id)
+
+    @action(description=_("Test (QR)"), url_path="exam", icon="quiz")
+    def open_exam(self, request, object_id):
+        return redirect("admin:curriculum_exam_group", object_id)
 
     @action(
         description=_("Tinglovchi qo'shish"),

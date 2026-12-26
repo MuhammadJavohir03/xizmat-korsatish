@@ -1,0 +1,21 @@
+{% extends "quiz/base.html" %}{% load i18n %}
+{% block content %}
+<div class="card center">
+  <div class="score {% if attempt.passed %}ok{% else %}bad{% endif %}">{{ attempt.score }}%</div>
+  <h1>{% if attempt.passed %}{% translate "Tabriklaymiz, testdan o'tdingiz!" %}{% else %}{% translate "Afsuski, testdan o'ta olmadingiz" %}{% endif %}</h1>
+  <p>{% blocktranslate with c=attempt.correct t=attempt.total %}{{ c }} ta to'g'ri javob, jami {{ t }} ta savol.{% endblocktranslate %}</p>
+  <p class="muted">{{ attempt.name }} · {% blocktranslate with p=exam.pass_percent %}o'tish bali {{ p }}%{% endblocktranslate %}</p>
+  {% if not attempt.passed %}<p class="muted small">{% translate "Qayta topshirish uchun trenerga murojaat qiling." %}</p>{% endif %}
+</div>
+{% for item in questions %}
+  <div class="card q review">
+    <div class="legend"><span class="num">{{ item.number }}.</span> {{ item.q.text|linebreaksbr }}</div>
+    {% for c in item.choices %}
+      <div class="opt{% if c.pk == item.correct %} right{% elif c.pk == item.chosen %} wrong{% endif %}">
+        {% if c.pk == item.correct %}✔{% elif c.pk == item.chosen %}✖{% else %}·{% endif %} {{ c.text }}
+      </div>
+    {% endfor %}
+    {% if not item.chosen %}<div class="muted small">{% translate "Javob berilmagan" %}</div>{% endif %}
+  </div>
+{% endfor %}
+{% endblock %}

@@ -6650,3 +6650,537 @@ msgstr "Заметка"
 #: .\templates\curriculum\present.html:157
 msgid "Bu mavzuga eslatma yo'q."
 msgstr "К этой теме заметок нет."
+
+#: .\apps\curriculum\admin.py:90
+msgid "test savollari"
+msgstr "тестовые вопросы"
+
+#: .\apps\curriculum\admin.py:95
+msgid "Test savollari"
+msgstr "Тестовые вопросы"
+
+#: .\apps\curriculum\admin.py:228
+msgid "Kamida 2 ta javob varianti kiriting."
+msgstr "Введите не менее 2 вариантов ответа."
+
+#: .\apps\curriculum\admin.py:230
+msgid "Aynan bitta javobni to'g'ri deb belgilang."
+msgstr "Отметьте ровно один правильный ответ."
+
+#: .\apps\curriculum\admin.py:239
+msgid "Javob variantlari (bittasi to'g'ri)"
+msgstr "Варианты ответа (один правильный)"
+
+#: .\apps\curriculum\admin.py:269
+msgid "variantlar"
+msgstr "варианты"
+
+#: .\apps\curriculum\admin.py:274
+msgid "Matndan qo'shish"
+msgstr "Добавить из текста"
+
+#: .\apps\curriculum\admin.py:300
+msgid "Natijalar"
+msgstr "Результаты"
+
+#: .\apps\curriculum\admin.py:355
+#, python-format
+msgid "bazada %(n)s ta yaroqli savol"
+msgstr "в базе пригодных вопросов: %(n)s"
+
+#: .\apps\curriculum\admin.py:358
+msgid "topshirgan"
+msgstr "сдали"
+
+#: .\apps\curriculum\admin.py:362
+msgid "o'tgan"
+msgstr "сдали успешно"
+
+#: .\apps\curriculum\admin.py:366
+msgid "Ekranga chiqarish (QR)"
+msgstr "Вывести на экран (QR)"
+
+#: .\apps\curriculum\admin.py:374
+msgid "Qog'oz varianti (PDF)"
+msgstr "Бумажный вариант (PDF)"
+
+#: .\apps\curriculum\admin.py:378
+msgid "Javoblar kaliti (PDF)"
+msgstr "Ключ ответов (PDF)"
+
+#: .\apps\curriculum\models.py:268
+msgid "test savoli"
+msgstr "тестовый вопрос"
+
+#: .\apps\curriculum\models.py:280
+msgid "javob varianti"
+msgstr "вариант ответа"
+
+#: .\apps\curriculum\models.py:281
+msgid "to'g'ri"
+msgstr "правильный"
+
+#: .\apps\curriculum\models.py:286
+msgid "javob variantlari"
+msgstr "варианты ответа"
+
+#: .\apps\curriculum\models.py:297
+msgid "Boshlanmagan"
+msgstr "Не начат"
+
+#: .\apps\curriculum\models.py:298
+msgid "Ochiq (yechilmoqda)"
+msgstr "Открыт (идёт тест)"
+
+#: .\apps\curriculum\models.py:299
+msgid "Yakunlangan"
+msgstr "Завершён"
+
+#: .\apps\curriculum\models.py:307
+msgid "Yakuniy test"
+msgstr "Итоговый тест"
+
+#: .\apps\curriculum\models.py:309
+msgid "savollar soni"
+msgstr "количество вопросов"
+
+#: .\apps\curriculum\models.py:311
+msgid "Bazadan shuncha savol tasodifiy olinadi. 0 — hammasi."
+msgstr "Столько вопросов выбирается случайно из базы. 0 — все."
+
+#: .\apps\curriculum\models.py:314
+msgid "o'tish bali (%)"
+msgstr "проходной балл (%)"
+
+#: .\apps\curriculum\models.py:317
+msgid "vaqt (daqiqa)"
+msgstr "время (минут)"
+
+#: .\apps\curriculum\models.py:317
+msgid "0 — vaqt cheklanmaydi."
+msgstr "0 — без ограничения времени."
+
+#: .\apps\curriculum\models.py:320
+msgid "aralashtirish"
+msgstr "перемешивать"
+
+#: .\apps\curriculum\models.py:323
+msgid ""
+"Har kimga savollar va javoblar boshqa tartibda chiqadi (ko'chirishga "
+"qarshi)."
+msgstr ""
+"Каждому вопросы и ответы показываются в своём порядке (против списывания)."
+
+#: .\apps\curriculum\models.py:326
+msgid "oxirida to'g'ri javoblarni ko'rsatish"
+msgstr "показать правильные ответы в конце"
+
+#: .\apps\curriculum\models.py:331
+msgid "ochilgan"
+msgstr "открыт"
+
+#: .\apps\curriculum\models.py:332
+msgid "yopilgan"
+msgstr "закрыт"
+
+#: .\apps\curriculum\models.py:335
+msgid "tuzgan"
+msgstr "создал"
+
+#: .\apps\curriculum\models.py:344
+msgid "test"
+msgstr "тест"
+
+#: .\apps\curriculum\models.py:345
+msgid "testlar"
+msgstr "тесты"
+
+#: .\apps\curriculum\models.py:369
+msgid "boshlagan"
+msgstr "начал"
+
+#: .\apps\curriculum\models.py:370
+msgid "tugatgan"
+msgstr "завершил"
+
+#: .\apps\curriculum\models.py:371
+msgid "to'g'ri javoblar"
+msgstr "правильные ответы"
+
+#: .\apps\curriculum\models.py:373
+msgid "ball (%)"
+msgstr "балл (%)"
+
+#: .\apps\curriculum\models.py:374
+msgid "o'tdi"
+msgstr "сдал"
+
+#: .\apps\curriculum\models.py:377
+msgid "test natijasi"
+msgstr "результат теста"
+
+#: .\apps\curriculum\models.py:378
+msgid "test natijalari"
+msgstr "результаты теста"
+
+#: .\apps\curriculum\quiz.py:220
+msgid "kamida 2 ta javob varianti kerak"
+msgstr "нужно не менее 2 вариантов ответа"
+
+#: .\apps\curriculum\quiz.py:223
+msgid "aynan bitta to'g'ri javob (+) bo'lishi kerak"
+msgstr "должен быть ровно один правильный ответ (+)"
+
+#: .\apps\curriculum\quiz_admin.py:47
+msgid "Mavzuni tanlang."
+msgstr "Выберите тему."
+
+#: .\apps\curriculum\quiz_admin.py:49
+msgid "Saqlanadigan to'g'ri savol topilmadi."
+msgstr "Не найдено корректных вопросов для сохранения."
+
+#: .\apps\curriculum\quiz_admin.py:55
+#, python-format
+msgid "%(n)s ta savol qo'shildi."
+msgstr "Добавлено вопросов: %(n)s."
+
+#: .\apps\curriculum\quiz_admin.py:57
+#, python-format
+msgid "Xatoli %(n)s tasi o'tkazib yuborildi."
+msgstr "С ошибками пропущено: %(n)s."
+
+#: .\apps\curriculum\quiz_admin.py:71
+msgid "Savollarni matndan qo'shish"
+msgstr "Добавить вопросы из текста"
+
+#: .\apps\curriculum\quiz_admin.py:93
+msgid ""
+"Yangi test tayyorlandi. Sozlamalarni (savollar soni, vaqt) shu yerda "
+"o'zgartirish mumkin."
+msgstr ""
+"Новый тест подготовлен. Настройки (число вопросов, время) можно изменить "
+"здесь."
+
+#: .\apps\curriculum\quiz_admin.py:156
+msgid ""
+"Rejadagi mavzularda yaroqli savol yo'q: avval mavzularga savol qo'shing."
+msgstr ""
+"В темах плана нет пригодных вопросов: сначала добавьте вопросы к темам."
+
+#: .\apps\curriculum\quiz_admin.py:165
+#, python-format
+msgid "%(n)s ta tugatilmagan test saqlangan javoblar bo'yicha baholandi."
+msgstr "Незавершённых тестов оценено по сохранённым ответам: %(n)s."
+
+#: .\apps\curriculum\quiz_admin.py:174
+#, python-format
+msgid "%(name)s: urinish bekor qilindi, qayta topshirishi mumkin."
+msgstr "%(name)s: попытка отменена, можно пересдать."
+
+#: .\apps\curriculum\quiz_admin.py:214
+#, python-format
+msgid "Test natijalari: %(code)s"
+msgstr "Результаты теста: %(code)s"
+
+#: .\apps\curriculum\quiz_views.py:70
+msgid "Ro'yxatdan ismingizni tanlang."
+msgstr "Выберите своё имя в списке."
+
+#: .\apps\curriculum\quiz_views.py:72
+msgid "Bu ism bilan test allaqachon boshlangan. Trenerga ayting."
+msgstr "Под этим именем тест уже начат. Сообщите тренеру."
+
+#: .\apps\training\admin.py:286
+msgid "Test (QR)"
+msgstr "Тест (QR)"
+
+#: .\templates\admin\curriculum\_modules.html:26
+#, python-format
+msgid "%(n)s ta savol"
+msgid_plural "%(n)s ta savol"
+msgstr[0] "%(n)s вопрос"
+msgstr[1] "%(n)s вопроса"
+msgstr[2] "%(n)s вопросов"
+msgstr[3] "%(n)s вопроса"
+
+#: .\templates\admin\curriculum\exam_results.html:12
+msgid "Topshirgan"
+msgstr "Сдали"
+
+#: .\templates\admin\curriculum\exam_results.html:13
+msgid "O'tgan"
+msgstr "Успешно"
+
+#: .\templates\admin\curriculum\exam_results.html:14
+msgid "O'rtacha"
+msgstr "Средний"
+
+#: .\templates\admin\curriculum\exam_results.html:15
+msgid "O'tish bali"
+msgstr "Проходной балл"
+
+#: .\templates\admin\curriculum\exam_results.html:19
+msgid "Ekran (QR)"
+msgstr "Экран (QR)"
+
+#: .\templates\admin\curriculum\exam_results.html:27
+msgid "To'g'ri"
+msgstr "Верно"
+
+#: .\templates\admin\curriculum\exam_results.html:27
+msgid "Tugatgan"
+msgstr "Завершил"
+
+#: .\templates\admin\curriculum\exam_results.html:34
+msgid "topshirmagan"
+msgstr "не сдавал"
+
+#: .\templates\admin\curriculum\exam_results.html:34
+msgid "yozmoqda"
+msgstr "пишет"
+
+#: .\templates\admin\curriculum\exam_results.html:34
+msgid "o'tmadi"
+msgstr "не сдал"
+
+#: .\templates\admin\curriculum\exam_results.html:47
+msgid "Mavzular bo'yicha (sustidan boshlab)"
+msgstr "По темам (начиная со слабых)"
+
+#: .\templates\admin\curriculum\exam_results.html:51
+msgid ""
+"Foiz past bo'lgan mavzuni keyingi darsda qayta tushuntirish tavsiya etiladi."
+msgstr ""
+"Темы с низким процентом рекомендуется объяснить повторно на следующем "
+"занятии."
+
+#: .\templates\admin\curriculum\exam_screen.html:57
+msgid "Savollar"
+msgstr "Вопросы"
+
+#: .\templates\admin\curriculum\exam_screen.html:58
+msgid "Vaqt"
+msgstr "Время"
+
+#: .\templates\admin\curriculum\exam_screen.html:58
+msgid "daqiqa"
+msgstr "мин"
+
+#: .\templates\admin\curriculum\exam_screen.html:61
+msgid ""
+"Telefon kamerasi bilan QR kodni skanerlang va ro'yxatdan ismingizni tanlang."
+msgstr "Отсканируйте QR-код камерой телефона и выберите своё имя в списке."
+
+#: .\templates\admin\curriculum\exam_screen.html:70
+msgid "Qayta ochish"
+msgstr "Открыть снова"
+
+#: .\templates\admin\curriculum\exam_screen.html:70
+msgid "Testni boshlash"
+msgstr "Начать тест"
+
+#: .\templates\admin\curriculum\exam_screen.html:71
+msgid ""
+"Testni yakunlaysizmi? Tugatmaganlar saqlangan javoblari bo‘yicha baholanadi."
+msgstr "Завершить тест? Незавершившие будут оценены по сохранённым ответам."
+
+#: .\templates\admin\curriculum\exam_screen.html:71
+msgid "Yakunlash"
+msgstr "Завершить"
+
+#: .\templates\admin\curriculum\exam_screen.html:75
+msgid "Proyektorda ismlarni yashirish"
+msgstr "Скрыть имена на проекторе"
+
+#: .\templates\admin\curriculum\exam_screen.html:78
+msgid "guruhda"
+msgstr "в группе"
+
+#: .\templates\admin\curriculum\exam_screen.html:80
+msgid "tugatdi"
+msgstr "завершили"
+
+#: .\templates\admin\curriculum\exam_screen.html:91
+msgid "kirmagan"
+msgstr "не вошёл"
+
+#: .\templates\admin\curriculum\exam_screen.html:93
+msgid "o‘tdi"
+msgstr "сдал"
+
+#: .\templates\admin\curriculum\exam_screen.html:94
+msgid "o‘tmadi"
+msgstr "не сдал"
+
+#: .\templates\admin\curriculum\exam_screen.html:95
+msgid "bekor qilish"
+msgstr "отменить"
+
+#: .\templates\admin\curriculum\exam_screen.html:96
+msgid ""
+"Bu tinglovchining urinishi o‘chiriladi va u qayta topshiradi. Davom "
+"etasizmi?"
+msgstr "Попытка слушателя будет удалена, и он сдаст заново. Продолжить?"
+
+#: .\templates\admin\curriculum\question_import.html:10
+msgid "Mavzu (kutubxonadan)"
+msgstr "Тема (из библиотеки)"
+
+#: .\templates\admin\curriculum\question_import.html:16
+msgid ""
+"Savollar mavzuga biriktiriladi: shu mavzu qaysi o'quv rejaga qo'shilsa, "
+"testda uning savollari ham chiqadi."
+msgstr ""
+"Вопросы привязываются к теме: в какой бы учебный план ни вошла тема, её "
+"вопросы попадут в тест."
+
+#: .\templates\admin\curriculum\question_import.html:17
+msgid ""
+"Har savol yangi qatordan. To'g'ri javob oldiga +, noto'g'ri javoblar oldiga "
+"- qo'ying. Word'dan nusxa olsa ham bo'ladi."
+msgstr ""
+"Каждый вопрос с новой строки. Перед правильным ответом поставьте +, перед "
+"неправильными -. Можно скопировать из Word."
+
+#: .\templates\admin\curriculum\question_import.html:27
+msgid "Savollarni shu yerga qo‘ying"
+msgstr "Вставьте вопросы сюда"
+
+#: .\templates\admin\curriculum\question_import.html:30
+#, python-format
+msgid "%(valid)s ta savolni saqlash"
+msgstr "Сохранить вопросы: %(valid)s"
+
+#: .\templates\admin\curriculum\question_import.html:40
+#, python-format
+msgid "%(n)s-qator"
+msgstr "строка %(n)s"
+
+#: .\templates\curriculum\pdf\exam_paper.html:39
+msgid "javoblar kaliti"
+msgstr "ключ ответов"
+
+#: .\templates\curriculum\pdf\exam_paper.html:41
+#, python-format
+msgid "%(n)s ta savol, o'tish bali %(p)s%%"
+msgstr "%(n)s вопросов, проходной балл %(p)s%%"
+
+#: .\templates\curriculum\pdf\exam_paper.html:45
+msgid "Korxona, lavozim"
+msgstr "Предприятие, должность"
+
+#: .\templates\curriculum\pdf\exam_paper.html:47
+msgid "Har savolda bitta to'g'ri javob harfini doiraga oling."
+msgstr "В каждом вопросе обведите букву одного правильного ответа."
+
+#: .\templates\curriculum\pdf\exam_paper.html:57
+msgid ""
+"Ball = to'g'ri javoblar soni / savollar soni × 100. Natijani guruhdagi "
+"tinglovchi qatoriga kiriting."
+msgstr ""
+"Балл = число правильных ответов / число вопросов × 100. Внесите результат в "
+"строку слушателя группы."
+
+#: .\templates\curriculum\pdf\exam_paper.html:66
+msgid "Imzo"
+msgstr "Подпись"
+
+#: .\templates\quiz\result.html:5
+msgid "Tabriklaymiz, testdan o'tdingiz!"
+msgstr "Поздравляем, вы сдали тест!"
+
+#: .\templates\quiz\result.html:5
+msgid "Afsuski, testdan o'ta olmadingiz"
+msgstr "К сожалению, тест не сдан"
+
+#: .\templates\quiz\result.html:6
+#, python-format
+msgid "%(c)s ta to'g'ri javob, jami %(t)s ta savol."
+msgstr "Правильных ответов: %(c)s из %(t)s."
+
+#: .\templates\quiz\result.html:7
+#, python-format
+msgid "o'tish bali %(p)s%%"
+msgstr "проходной балл %(p)s%%"
+
+#: .\templates\quiz\result.html:8
+msgid "Qayta topshirish uchun trenerga murojaat qiling."
+msgstr "Для пересдачи обратитесь к тренеру."
+
+#: .\templates\quiz\result.html:18
+msgid "Javob berilmagan"
+msgstr "Нет ответа"
+
+#: .\templates\quiz\start.html:5
+msgid "Ismingizni tanlang"
+msgstr "Выберите своё имя"
+
+#: .\templates\quiz\start.html:6
+#, python-format
+msgid "Savollar: %(count)s ta."
+msgstr "Вопросов: %(count)s."
+
+#: .\templates\quiz\start.html:7
+#, python-format
+msgid "Vaqt: %(m)s daqiqa."
+msgstr "Время: %(m)s мин."
+
+#: .\templates\quiz\start.html:7
+msgid "Vaqt cheklanmagan."
+msgstr "Время не ограничено."
+
+#: .\templates\quiz\start.html:8
+#, python-format
+msgid "O'tish uchun kamida %(p)s%% to'g'ri javob kerak."
+msgstr "Для сдачи нужно не менее %(p)s%% правильных ответов."
+
+#: .\templates\quiz\start.html:10
+msgid "Familiya bo‘yicha qidirish"
+msgstr "Поиск по фамилии"
+
+#: .\templates\quiz\start.html:21
+msgid "Guruh ro'yxati bo'sh. Trenerga ayting."
+msgstr "Список группы пуст. Сообщите тренеру."
+
+#: .\templates\quiz\start.html:25
+msgid "Ismingiz ro'yxatda bo'lmasa yoki xato bo'lsa, trenerga ayting."
+msgstr "Если вашего имени нет в списке или оно с ошибкой, сообщите тренеру."
+
+#: .\templates\quiz\take.html:18
+msgid "Javob berilmagan savollar bor. Baribir yakunlaysizmi?"
+msgstr "Есть вопросы без ответа. Всё равно завершить?"
+
+#: .\templates\quiz\take.html:19
+msgid "Testni yakunlaysizmi? Keyin javoblarni o‘zgartirib bo‘lmaydi."
+msgstr "Завершить тест? После этого ответы изменить нельзя."
+
+#: .\templates\quiz\take.html:20
+msgid ""
+"Javoblaringiz har tanlovda saqlanadi. Vaqt tugasa, test o'zi yakunlanadi."
+msgstr ""
+"Ответы сохраняются при каждом выборе. Когда время выйдет, тест завершится "
+"сам."
+
+#: .\templates\quiz\wait.html:6
+msgid "Savollar hali kiritilmagan"
+msgstr "Вопросы ещё не добавлены"
+
+#: .\templates\quiz\wait.html:7
+msgid "Trener savollarni qo'shgach, sahifa o'zi yangilanadi."
+msgstr "Когда тренер добавит вопросы, страница обновится сама."
+
+#: .\templates\quiz\wait.html:10
+msgid "Test hali boshlanmadi"
+msgstr "Тест ещё не начался"
+
+#: .\templates\quiz\wait.html:11
+msgid "Trener testni boshlashi bilan sahifa o'zi ochiladi. Kutib turing."
+msgstr "Как только тренер начнёт тест, страница откроется сама. Подождите."
+
+#: .\templates\quiz\wait.html:13
+msgid "Test yakunlangan"
+msgstr "Тест завершён"
+
+#: .\templates\quiz\wait.html:14
+msgid "Bu testga endi javob qabul qilinmaydi."
+msgstr "Ответы на этот тест больше не принимаются."

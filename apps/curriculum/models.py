@@ -10,12 +10,14 @@ Materiallar ichki, shuning uchun tarjima (uz/oz/ru) qilinmaydi.
 """
 
 import re
+import secrets
+from datetime import timedelta
 from decimal import Decimal
 from pathlib import Path
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.core.validators import MinValueValidator
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import Sum
 from django.utils.translation import gettext_lazy as _
@@ -234,3 +236,160 @@ class GroupLessonSkip(models.Model):
 
     def __str__(self):
         return f"{self.group} − {self.lesson}"
+
+
+# --- Test (telefon orqali QR bilan) ----------------------------------------------------------
+def new_token() -> str:
+    return secrets.token_urlsafe(6)
+
+
+def new_key() -> str:
+    return secrets.token_urlsafe(16)
+
+
+class Question(TimeStampedModel):
+    """Mavzuga biriktirilgan test savoli. Guruh testida o'quv rejadagi mavzularning savollaridan olinadi
+    (guruhda o'tilmaydigan mavzular savollari tushmaydi)."""
+
+    lesson = models.ForeignKey(
+        Lesson,
+        verbose_name=_("mavzu"),
+        on_delete=models.CASCADE,
+        related_name="questions",
+    )
+    text = models.TextField(_("savol"))
+    image = models.ImageField(
+        _("rasm"), storage=private_storage, upload_to="curriculum/test/%Y/%m/", blank=True
+    )
+    is_active = models.BooleanField(_("faol"), default=True)
+    order = models.PositiveIntegerField(_("tartib"), default=0)
+
+    class Meta:
+        verbose_name = _("test savoli")
+        verbose_name_plural = _("test savollari")
+        ordering = ["lesson", "order", "pk"]
+
+    def __str__(self):
+        return self.text if len(self.text) <= 90 else self.text[:87] + "..."
+
+
+class Choice(models.Model):
+    question = models.ForeignKey(
+        Question, verbose_name=_("savol"), on_delete=models.CASCADE, related_name="choices"
+    )
+    text = models.CharField(_("javob varianti"), max_length=500)
+    is_correct = models.BooleanField(_("to'g'ri"), default=False)
+    order = models.PositiveIntegerField(_("tartib"), default=0)
+
+    class Meta:
+        verbose_name = _("javob varianti")
+        verbose_name_plural = _("javob variantlari")
+        ordering = ["order", "pk"]
+
+    def __str__(self):
+        return self.text
+
+
+class Exam(TimeStampedModel):
+    """Guruh uchun test: trener ekranga QR chiqaradi, tinglovchilar telefonda yechadi."""
+
+    class Status(models.TextChoices):
+        DRAFT = "draft", _("Boshlanmagan")
+        OPEN = "open", _("Ochiq (yechilmoqda)")
+        CLOSED = "closed", _("Yakunlangan")
+
+    group = models.ForeignKey(
+        "training.TrainingGroup",
+        verbose_name=_("guruh"),
+        on_delete=models.CASCADE,
+        related_name="exams",
+    )
+    title = models.CharField(_("nomi"), max_length=200, default=_("Yakuniy test"))
+    question_count = models.PositiveSmallIntegerField(
+        _("savollar soni"),
+        default=20,
+        help_text=_("Bazadan shuncha savol tasodifiy olinadi. 0 — hammasi."),
+    )
+    pass_percent = models.PositiveSmallIntegerField(
+        _("o'tish bali (%)"), default=70, validators=[MaxValueValidator(100)]
+    )
+    duration_minutes = models.PositiveSmallIntegerField(
+        _("vaqt (daqiqa)"), default=30, help_text=_("0 — vaqt cheklanmaydi.")
+    )
+    shuffle = models.BooleanField(
+        _("aralashtirish"),
+        default=True,
+        help_text=_(
+            "Har kimga savollar va javoblar boshqa tartibda chiqadi (ko'chirishga qarshi)."
+        ),
+    )
+    show_answers = models.BooleanField(_("oxirida to'g'ri javoblarni ko'rsatish"), default=False)
+    status = models.CharField(
+        _("holati"), max_length=10, choices=Status.choices, default=Status.DRAFT
+    )
+    token = models.CharField(max_length=16, unique=True, default=new_token, editable=False)
+    opened_at = models.DateTimeField(_("ochilgan"), null=True, blank=True, editable=False)
+    closed_at = models.DateTimeField(_("yopilgan"), null=True, blank=True, editable=False)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        verbose_name=_("tuzgan"),
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        editable=False,
+        related_name="+",
+    )
+
+    class Meta:
+        verbose_name = _("test")
+        verbose_name_plural = _("testlar")
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.group.code} — {self.title}"
+
+
+class ExamAttempt(models.Model):
+    exam = models.ForeignKey(
+        Exam, verbose_name=_("test"), on_delete=models.CASCADE, related_name="attempts"
+    )
+    participation = models.ForeignKey(
+        "registry.TrainingParticipation",
+        verbose_name=_("tinglovchi"),
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="exam_attempts",
+    )
+    name = models.CharField(_("F.I.Sh."), max_length=250)
+    key = models.CharField(max_length=32, unique=True, default=new_key, editable=False)
+    question_ids = models.JSONField(default=list)
+    choice_order = models.JSONField(default=dict)
+    answers = models.JSONField(default=dict)
+    started_at = models.DateTimeField(_("boshlagan"), auto_now_add=True)
+    finished_at = models.DateTimeField(_("tugatgan"), null=True, blank=True)
+    correct = models.PositiveSmallIntegerField(_("to'g'ri javoblar"), default=0)
+    total = models.PositiveSmallIntegerField(_("savollar"), default=0)
+    score = models.PositiveSmallIntegerField(_("ball (%)"), null=True, blank=True)
+    passed = models.BooleanField(_("o'tdi"), default=False)
+
+    class Meta:
+        verbose_name = _("test natijasi")
+        verbose_name_plural = _("test natijalari")
+        ordering = ["name", "pk"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["exam", "participation"],
+                condition=models.Q(participation__isnull=False),
+                name="uniq_exam_attempt",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.name} — {self.exam}"
+
+    @property
+    def deadline(self):
+        if not self.exam.duration_minutes:
+            return None
+        return self.started_at + timedelta(minutes=self.exam.duration_minutes)

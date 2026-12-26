@@ -1,0 +1,63 @@
+{% extends "admin/base_site.html" %}{% load i18n %}
+{% comment %}Test natijalari (apps/curriculum/quiz_admin.py:exam_results).{% endcomment %}
+{% block content %}
+{% include "admin/curriculum/_styles.html" %}
+<div class="cu">
+  <div class="cu-box cu-head">
+    <div>
+      <div class="cu-muted">{{ exam.title }} · {{ exam.get_status_display }}</div>
+      <h2 class="cu-title">{{ exam.group.course.title }}</h2>
+      <div class="cu-stats">
+        <span>{% translate "Topshirgan" %}: <b>{{ finished }}</b> / {{ rows|length }}</span>
+        <span>{% translate "O'tgan" %}: <b>{{ passed }}</b></span>
+        {% if average is not None %}<span>{% translate "O'rtacha" %}: <b>{{ average }}%</b></span>{% endif %}
+        <span>{% translate "O'tish bali" %}: {{ exam.pass_percent }}%</span>
+      </div>
+    </div>
+    <div class="cu-actions">
+      <a class="cu-btn" href="{% url 'admin:curriculum_exam_screen' exam.pk %}" target="_blank">▣ {% translate "Ekran (QR)" %}</a>
+      {% if can_issue and passed %}<a class="cu-btn primary" href="{{ issue_url }}">🏅 {% translate "O'tganlarga sertifikat berish" %}</a>{% endif %}
+      <a class="cu-btn" href="{% url 'admin:curriculum_exam_change' exam.pk %}">✎ {% translate "Sozlamalar" %}</a>
+    </div>
+  </div>
+
+  <div class="cu-box" style="overflow-x:auto">
+    <table class="cu-table">
+      <thead><tr><th>#</th><th>{% translate "F.I.Sh." %}</th><th>{% translate "Natija" %}</th><th>{% translate "Ball" %}</th><th>{% translate "To'g'ri" %}</th><th>{% translate "Tugatgan" %}</th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ r.name }}</td>
+          {% with a=r.attempt %}
+          <td>{% if not a %}<span class="cu-muted">{% translate "topshirmagan" %}</span>{% elif not a.finished_at %}<span class="cu-chip">{% translate "yozmoqda" %}</span>{% elif a.passed %}<span class="cu-pass">✔ {% translate "o'tdi" %}</span>{% else %}<span class="cu-fail">✖ {% translate "o'tmadi" %}</span>{% endif %}</td>
+          <td>{% if a.finished_at %}<b>{{ a.score }}%</b>{% endif %}</td>
+          <td>{% if a.finished_at %}{{ a.correct }} / {{ a.total }}{% endif %}</td>
+          <td class="cu-muted">{% if a.finished_at %}{{ a.finished_at|date:"d.m.Y H:i" }}{% endif %}</td>
+          {% endwith %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if stats %}
+  <div class="cu-box">
+    <h3 class="cu-module-title" style="margin:0 0 10px">{% translate "Mavzular bo'yicha (sustidan boshlab)" %}</h3>
+    {% for s in stats %}
+      <div class="cu-bar"><span>{{ s.title }}</span><div class="cu-track"><div class="cu-fill" style="width:{{ s.percent }}%"></div></div><b>{{ s.percent }}%</b></div>
+    {% endfor %}
+    <p class="cu-muted">{% translate "Foiz past bo'lgan mavzuni keyingi darsda qayta tushuntirish tavsiya etiladi." %}</p>
+  </div>
+  {% endif %}
+</div>
+<style>
+  .cu-table { width:100%; border-collapse:collapse; font-size:14px; }
+  .cu-table th, .cu-table td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  .cu-table th { color:var(--muted); font-weight:600; }
+  .cu-pass { color:#1f8a4c; font-weight:700; } .cu-fail { color:#c0392b; font-weight:700; }
+  .cu-bar { display:grid; grid-template-columns:minmax(160px,1fr) 2fr 48px; gap:10px; align-items:center; margin:6px 0; font-size:14px; }
+  .cu-track { height:10px; border-radius:999px; background:var(--line); overflow:hidden; }
+  .cu-fill { height:100%; background:#244579; }
+</style>
+{% endblock %}

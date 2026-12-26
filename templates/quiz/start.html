@@ -1,0 +1,27 @@
+{% extends "quiz/base.html" %}{% load i18n %}
+{% block content %}
+<form method="post" class="card">
+  {% csrf_token %}
+  <h1>{% translate "Ismingizni tanlang" %}</h1>
+  <p class="muted">{% blocktranslate %}Savollar: {{ count }} ta.{% endblocktranslate %}
+    {% if exam.duration_minutes %}{% blocktranslate with m=exam.duration_minutes %}Vaqt: {{ m }} daqiqa.{% endblocktranslate %}{% else %}{% translate "Vaqt cheklanmagan." %}{% endif %}
+    {% blocktranslate with p=exam.pass_percent %}O'tish uchun kamida {{ p }}% to'g'ri javob kerak.{% endblocktranslate %}</p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <input type="search" class="filter" placeholder="{% translate 'Familiya bo‘yicha qidirish' %}" data-filter aria-label="{% translate 'Qidirish' %}">
+  <ul class="people">
+    {% for row in people %}
+      <li data-name="{{ row.p.person.full_name|lower }}">
+        <label class="person{% if row.taken %} taken{% endif %}">
+          <input type="radio" name="participation" value="{{ row.p.pk }}"{% if row.taken %} disabled{% endif %} required>
+          <span>{{ row.p.person.full_name }}</span>
+          {% if row.taken %}<small>{% translate "boshlagan" %}</small>{% endif %}
+        </label>
+      </li>
+    {% empty %}
+      <li class="muted">{% translate "Guruh ro'yxati bo'sh. Trenerga ayting." %}</li>
+    {% endfor %}
+  </ul>
+  <button type="submit" class="primary wide">{% translate "Testni boshlash" %}</button>
+  <p class="muted small">{% translate "Ismingiz ro'yxatda bo'lmasa yoki xato bo'lsa, trenerga ayting." %}</p>
+</form>
+{% endblock %}
