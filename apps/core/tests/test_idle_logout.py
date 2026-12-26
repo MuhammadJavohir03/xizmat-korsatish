@@ -33,8 +33,6 @@ def test_idle_session_logged_out(admin_client, settings):
     assert response.status_code == 302
     assert response.url.startswith(reverse("admin:login")) and "next=" in response.url
     assert "_auth_user_id" not in admin_client.session
-    # login sahifasida sabab ko'rsatiladi
-    assert "faolsizlik" in admin_client.get(response.url).content.decode()
 
 
 def test_idle_ping_returns_401(admin_client, settings):

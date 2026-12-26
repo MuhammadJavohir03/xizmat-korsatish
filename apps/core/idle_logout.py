@@ -2,8 +2,8 @@
 
 Ikki qatlam:
 1. Brauzer (static/js/admin-idle.js): sichqoncha, klaviatura, skroll, teginish kuzatiladi.
-   ADMIN_IDLE_TIMEOUT (5 daqiqa) davomida hech narsa bo'lmasa sahifa o'zi chiqib ketadi,
-   oxirgi daqiqada ogohlantirish chiqadi. Bir nechta tab bir-biri bilan localStorage orqali
+   ADMIN_IDLE_TIMEOUT (5 daqiqa) davomida hech narsa bo'lmasa sahifa o'zi chiqib ketadi
+   va login sahifasi ochiladi. Bir nechta tab bir-biri bilan localStorage orqali
    kelishadi: bitta tabda ishlansa, qolganlari ham "faol" hisoblanadi.
 2. Server (shu middleware): admin'ga kelgan har so'rov sessiyaga vaqt yozadi. Brauzer yopilgan,
    JS o'chirilgan yoki kompyuter uxlab qolgan bo'lsa ham, keyingi so'rovda muddat tekshiriladi.
@@ -17,13 +17,11 @@ import time
 from urllib.parse import urlencode
 
 from django.conf import settings
-from django.contrib import messages
 from django.contrib.auth import logout
 from django.contrib.auth.views import redirect_to_login
 from django.http import HttpResponse
 from django.templatetags.static import static
 from django.urls import reverse
-from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
@@ -34,15 +32,6 @@ WRITE_EVERY = 15
 
 def _timeout() -> int:
     return int(getattr(settings, "ADMIN_IDLE_TIMEOUT", 0) or 0)
-
-
-def _expired_message(request) -> None:
-    minutes = max(1, round(_timeout() / 60))
-    messages.warning(
-        request,
-        _("%(minutes)s daqiqa faolsizlik sababli tizimdan chiqdingiz. Qaytadan kiring.")
-        % {"minutes": minutes},
-    )
 
 
 class AdminIdleLogoutMiddleware:
@@ -65,7 +54,6 @@ class AdminIdleLogoutMiddleware:
         last = request.session.get(SESSION_KEY)
         if isinstance(last, int) and now - last > timeout + settings.ADMIN_IDLE_GRACE:
             logout(request)
-            _expired_message(request)
             if request.path == reverse("admin_idle_ping") or request.headers.get("HX-Request"):
                 return HttpResponse(status=401)
             return redirect_to_login(request.get_full_path(), reverse("admin:login"))
@@ -88,7 +76,6 @@ def idle_logout(request):
     """Brauzer 5 daqiqa faolsizlikni sezganda shu yerga POST qiladi (CSRF bilan)."""
     if request.user.is_authenticated:
         logout(request)
-        _expired_message(request)
     return HttpResponse(status=204)
 
 

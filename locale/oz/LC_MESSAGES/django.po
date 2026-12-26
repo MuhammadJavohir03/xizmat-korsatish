@@ -6138,8 +6138,3 @@ msgstr "Кўрсатиш"
 #: .\templates\training\schedule.html:23
 msgid "Hozircha ochiq guruh yo'q."
 msgstr "Ҳозирча очиқ гуруҳ ёъқ."
-
-#: apps/core/idle_logout.py:41
-#, python-format
-msgid "%(minutes)s daqiqa faolsizlik sababli tizimdan chiqdingiz. Qaytadan kiring."
-msgstr "%(minutes)s дақиқа фаолсизлик сабабли тизимдан чиқдингиз. Қайтадан киринг."

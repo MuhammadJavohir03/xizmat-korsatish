@@ -9,17 +9,8 @@
   if (!timeout) return; // login sahifasi yoki o'chirilgan
 
   var PING_EVERY = 30 * 1000; // faol bo'lsa serverga shuncha vaqtda bir marta xabar
-  var WARN_BEFORE = Math.min(60 * 1000, timeout / 2); // oxirgi daqiqada ogohlantirish
   var KEY_ACTIVITY = "adminIdle:lastActivity";
   var KEY_LOGOUT = "adminIdle:logout";
-
-  var TEXT = {
-    uz: ["Faolsizlik sababli", "soniyadan keyin tizimdan chiqasiz.", "Davom etish"],
-    oz: ["Фаолсизлик сабабли", "сониядан кейин тизимдан чиқасиз.", "Давом этиш"],
-    ru: ["Из-за бездействия вы выйдете из системы через", "сек.", "Продолжить"],
-  };
-  var lang = (document.documentElement.lang || "uz").slice(0, 2);
-  var text = TEXT[lang] || TEXT.uz;
 
   function storageGet(key) {
     try { return parseInt(localStorage.getItem(key), 10) || 0; } catch (e) { return 0; }
@@ -77,7 +68,6 @@
     lastActivity = now;
     if (now - lastStored > 1000) { lastStored = now; storageSet(KEY_ACTIVITY, now); }
     if (now - lastPing >= PING_EVERY) ping();
-    if (banner && !banner.hidden) banner.hidden = true;
   }
 
   ["mousemove", "mousedown", "keydown", "wheel", "scroll", "touchstart", "input"].forEach(
@@ -90,39 +80,10 @@
     if (event.key === KEY_LOGOUT && event.newValue && !done) { done = true; goToLogin(); }
   });
 
-  // Ogohlantirish oynachasi (admin.css'dagi .admin-idle-banner)
-  var banner = null;
-  var counter = null;
-  function ensureBanner() {
-    if (banner || !document.body) return;
-    banner = document.createElement("div");
-    banner.className = "admin-idle-banner";
-    banner.setAttribute("role", "alert");
-    banner.hidden = true;
-    var message = document.createElement("span");
-    counter = document.createElement("strong");
-    message.append(text[0] + " ", counter, " " + text[1]);
-    var button = document.createElement("button");
-    button.type = "button";
-    button.textContent = text[2];
-    button.addEventListener("click", onActivity);
-    banner.append(message, button);
-    document.body.appendChild(banner);
-  }
-
   function tick() {
     if (done) return;
     var left = timeout - (Date.now() - lastSeen());
-    if (left <= 0) { logout(); return; }
-    if (left <= WARN_BEFORE) {
-      ensureBanner();
-      if (banner) {
-        counter.textContent = String(Math.ceil(left / 1000));
-        banner.hidden = false;
-      }
-    } else if (banner && !banner.hidden) {
-      banner.hidden = true; // boshqa tabda ishlashdi
-    }
+    if (left <= 0) logout();
   }
 
   setInterval(tick, 1000);
