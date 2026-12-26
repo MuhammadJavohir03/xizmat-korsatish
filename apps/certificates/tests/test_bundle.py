@@ -57,7 +57,7 @@ def test_admin_action_downloads_one_pdf_sorted_by_number(client, issuer, certs):
     assert response.status_code == 200
     assert response["Content-Type"] == "application/pdf"
     assert 'filename="sertifikatlar.pdf"' in response["Content-Disposition"]
-    assert page_widths(response.content) == [500, 501, 502]  # 00001, 00002, 00003
+    assert page_widths(response.content) == [500, 501, 502]  # 000001, 000002, 000003
 
 
 def test_admin_action_without_pdfs_warns(client, issuer, certs):

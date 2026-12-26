@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>{{ number }}</title>
+{# Yangi (v2) o'quv sertifikati. Ramka, naqsh va "SERTIFIKAT" so'zi fon rasmida (apps/certificates/blanks/v2), #}
+{# qolgan hamma matn sertifikat ma'lumotidan (data) olinadi. Joylashuv namunadagi blankaga mm aniqlikda mos. #}
+<style>
+  {{ font_css }}
+  @page { size: 210mm 297mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; color: #323D47;
+         font-family: "CertBody", serif; font-size: 12pt; }
+  .page { position: relative; width: 210mm; height: 297mm; overflow: hidden; background: #fff; }
+  .bg { position: absolute; left: 0; top: 0; width: 210mm; height: 297mm; }
+  /* .t: "top" — matnning tayanch chizig'i (baseline). line-height 0 da baseline (A-D)/2 em pastda turadi,
+     margin-top shuni qaytaradi (har shrift uchun o'lchab olingan). */
+  .t { position: absolute; white-space: nowrap; line-height: 0; margin-top: -0.39em; }
+  .t.title { margin-top: -0.35em; }
+  .t.cap { margin-top: -0.36em; }
+  .t.val { margin-top: -0.34em; }
+  .t.val.b { margin-top: -0.35em; }
+  .c { text-align: center; }
+  .val { font-family: "CertData", serif; color: #000; font-size: 12.75pt; }
+  .b { font-weight: 700; }
+  .line { position: absolute; height: 0; border-top: 0.26mm solid #5B646C; }
+  .cap { font-family: "CertCaption", sans-serif; font-size: 8.3pt; color: #999; }
+  .emblem { position: absolute; left: 91.2mm; top: 15.6mm; width: 27.4mm; }
+  .title { font-family: "CertTitle", serif; font-weight: 700; font-size: 11.7pt; }
+  .inst { font-style: italic; font-size: 12.8pt; }
+  /* Lavozim: bir necha qatorga o'zi bo'linadi. pos_top = birinchi qator baseline'i - 4.34mm (pdf.py). */
+  .pos { position: absolute; left: 23.4mm; width: 59.5mm; line-height: 5.4mm; }
+  .qr { position: absolute; left: 162mm; top: 257.5mm; width: 26mm; height: 26mm; }
+  .qr svg { width: 100%; height: 100%; }
+  .draft { position: absolute; left: 0; top: 42%; width: 100%; text-align: center; font-size: 62pt; font-weight: 700;
+           color: rgba(191, 0, 0, .12); transform: rotate(-32deg); letter-spacing: 6pt; font-family: "CertData", serif; }
+</style>
+</head>
+<body>
+<div class="page">
+  {% if background %}<img class="bg" src="{{ background }}" alt="">{% endif %}
+  {% if emblem %}<img class="emblem" src="{{ emblem }}" alt="">{% endif %}
+
+  <div class="t c title" style="left:20mm;width:170mm;top:53.2mm">{{ d.title_text }}</div>
+  <div class="t" style="left:85.3mm;top:85.6mm">№</div>
+  <div class="t val b" style="left:101.5mm;top:85.6mm">{{ number }}</div>
+
+  {# F.I.Sh. #}
+  <div class="t c val b" style="left:22.9mm;width:164.3mm;top:103.7mm;font-size:16.5pt">{{ d.holder_last_name }} {{ d.holder_first_name }} {{ d.holder_middle_name }}</div>
+  <div class="line" style="left:22.9mm;width:164.3mm;top:105.1mm"></div>
+  <div class="t c cap" style="left:22.9mm;width:164.3mm;top:108.1mm">(familiyasi, ismi, otasining ismi)</div>
+
+  {# Kurs sanalari: 20__ yil «__» ______ dan   20__ yil «__» ______ gacha #}
+  <div class="t" style="left:22.9mm;top:117.2mm">20</div>
+  <div class="line" style="left:28.2mm;width:7.5mm;top:117.9mm"></div>
+  <div class="t c val" style="left:28.2mm;width:7.5mm;top:117mm">{{ start|date:"y" }}</div>
+  <div class="t" style="left:36.6mm;top:117.2mm">yil «</div>
+  <div class="line" style="left:46mm;width:7.6mm;top:117.9mm"></div>
+  <div class="t c val" style="left:46mm;width:7.6mm;top:117mm">{{ start|date:"d" }}</div>
+  <div class="t" style="left:53.7mm;top:117.2mm">»</div>
+  <div class="line" style="left:55.9mm;width:30.1mm;top:117.9mm"></div>
+  <div class="t c val" style="left:55.9mm;width:30.1mm;top:117mm">{{ start_month }}</div>
+  <div class="t" style="left:87.6mm;top:117.2mm">dan</div>
+
+  <div class="t" style="left:110.4mm;top:117.2mm">20</div>
+  <div class="line" style="left:115.8mm;width:7.5mm;top:117.9mm"></div>
+  <div class="t c val" style="left:115.8mm;width:7.5mm;top:117mm">{{ end|date:"y" }}</div>
+  <div class="t" style="left:124.2mm;top:117.2mm">yil «</div>
+  <div class="line" style="left:133.5mm;width:7.5mm;top:117.9mm"></div>
+  <div class="t c val" style="left:133.5mm;width:7.5mm;top:117mm">{{ end|date:"d" }}</div>
+  <div class="t" style="left:141.2mm;top:117.2mm">»</div>
+  <div class="line" style="left:143.6mm;width:29.8mm;top:117.9mm"></div>
+  <div class="t c val" style="left:143.6mm;width:29.8mm;top:117mm">{{ end_month }}</div>
+  <div class="t" style="left:175.1mm;top:117.2mm">gacha</div>
+
+  {# Ta'lim muassasasi (firma nomi): bitta chiziq #}
+  <div class="t c inst" style="left:22.9mm;width:164.3mm;top:131.2mm">{{ d.institution_name }}</div>
+  <div class="line" style="left:22.9mm;width:164.3mm;top:132.6mm"></div>
+  <div class="t c cap" style="left:22.9mm;width:164.3mm;top:135.7mm">(malaka oshirish va qayta tayyorlash ta’lim muassasasining nomi)</div>
+
+  {# Dastur va soat #}
+  <div class="t c val b" style="left:22.9mm;width:164.3mm;top:144.7mm;font-size:12.87pt">{{ d.program }}</div>
+  <div class="line" style="left:22.9mm;width:164.3mm;top:146.4mm"></div>
+  <div class="t c cap" style="left:22.9mm;width:164.3mm;top:149.5mm">(xodimlar malakasini oshirish dasturining nomi)</div>
+  <div class="t" style="left:22.9mm;top:156.9mm">dastur bo‘yicha</div>
+  <div class="line" style="left:55.3mm;width:10.4mm;top:157.6mm"></div>
+  <div class="t c val b" style="left:55.3mm;width:10.4mm;top:156.7mm">{{ d.hours }}</div>
+  <div class="t" style="left:65.9mm;top:156.9mm">soat hajmida malaka oshirish kursida o‘qidi.</div>
+
+  {# Imzolovchilar: imzo va muhr qog'ozga qo'lda qo'yiladi #}
+  <div class="t" style="left:23.4mm;top:185mm">Muhr o‘rni</div>
+  {% for s in signers %}
+    <div class="pos" style="top:{{ s.pos_top }}mm">{{ s.position|linebreaksbr }}</div>
+    <div class="line" style="left:79.6mm;width:26.6mm;top:{{ s.line_top }}mm"></div>
+    <div class="t c cap" style="left:79.6mm;width:26.6mm;top:{{ s.cap_top }}mm">(imzo)</div>
+    <div class="t c val" style="left:122.9mm;width:65mm;top:{{ s.name_top }}mm">{{ s.name }}</div>
+    <div class="line" style="left:122.9mm;width:65mm;top:{{ s.line_top }}mm"></div>
+    <div class="t c cap" style="left:122.9mm;width:65mm;top:{{ s.cap_top }}mm">(F.I.Sh.)</div>
+  {% endfor %}
+
+  {# Shahar, sana, ro'yxatdan olish raqami, QR #}
+  <div class="t" style="left:23.4mm;top:251.8mm">Shahar (tuman)</div>
+  <div class="line" style="left:55.6mm;width:47mm;top:252.1mm"></div>
+  <div class="t c val" style="left:55.6mm;width:47mm;top:251.2mm">{{ d.city_text }}</div>
+  <div class="t" style="left:122.8mm;top:251.8mm">Sana</div>
+  <div class="line" style="left:133.3mm;width:54.6mm;top:252.1mm"></div>
+  <div class="t c val" style="left:133.3mm;width:54.6mm;top:250.8mm">{{ issued_at|date:"d.m.Y" }}</div>
+  <div class="t" style="left:23.4mm;top:265mm">Ro‘yxatdan olish raqami</div>
+  <div class="line" style="left:73.8mm;width:28.8mm;top:265.3mm"></div>
+  <div class="t c val" style="left:73.8mm;width:28.8mm;top:264.6mm">{{ registration_number }}</div>
+
+  <div class="qr">{{ qr }}</div>
+  {% if is_draft %}<div class="draft">QORALAMA</div>{% endif %}
+</div>
+</body>
+</html>

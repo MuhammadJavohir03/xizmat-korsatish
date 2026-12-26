@@ -38,9 +38,9 @@ class CertificateSettings(TimeStampedModel):
     number_format_training = models.CharField(
         _("o'quv sertifikati raqami formati"),
         max_length=60,
-        default="{seq:05d}",
+        default="{seq:06d}",
         help_text=_(
-            "{prefix}, {year}, {seq} o'rniga qiymat qo'yiladi. Masalan: {seq:05d} → 00412; "
+            "{prefix}, {year}, {seq} o'rniga qiymat qo'yiladi. Masalan: {seq:06d} → 000412; "
             "{prefix}-{year}-{seq:06d} → OQ-2026-000412"
         ),
     )
@@ -79,6 +79,13 @@ class CertificateSettings(TimeStampedModel):
         blank=True,
         default="Uch yil davomida",
         help_text=_("Bo'sh bo'lsa sana bilan yoziladi."),
+    )
+    city_text = models.CharField(
+        _("shahar (tuman)"),
+        max_length=120,
+        blank=True,
+        default="Toshkent sh.",
+        help_text=_("O'quv sertifikatining pastida, sana yonida chiqadi."),
     )
     equipment_title_text = models.TextField(
         _("uskuna sertifikati sarlavhasi"),
@@ -198,6 +205,13 @@ class CertificateQuerySet(models.QuerySet):
             valid_until__gte=today,
             valid_until__lte=today + dt.timedelta(days=days),
         )
+
+
+# Sertifikat dizayni (blanka). Berilgan sertifikat qaysi dizaynda chiqqan bo'lsa, shunda qoladi:
+# data["design"] da saqlanadi. Eski (v1) sertifikatlar keyin ham eski ko'rinishda ochiladi va PDF'i
+# qayta yaratilsa ham o'zgarmaydi. Yangi o'quv sertifikatlari CURRENT_DESIGN bilan chiqadi.
+DESIGN_LEGACY = "v1"
+CURRENT_DESIGN = "v2"
 
 
 class Certificate(TimeStampedModel):
@@ -321,6 +335,13 @@ class Certificate(TimeStampedModel):
     @property
     def is_draft(self) -> bool:
         return self.status == self.Status.DRAFT
+
+    @property
+    def design(self) -> str:
+        """Blanka dizayni. Uskuna sertifikatining dizayni bitta (v1)."""
+        if self.kind != self.Kind.TRAINING:
+            return DESIGN_LEGACY
+        return self.data.get("design") or CURRENT_DESIGN
 
     @property
     def holder_display(self) -> str:

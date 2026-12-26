@@ -23,7 +23,7 @@ def verify_url(cert, lang="uz"):
 # --- berish ------------------------------------------------------------------------------
 def test_issue_assigns_number_token_dates_and_pdf(issued, course):
     assert issued.status == Certificate.Status.ACTIVE
-    assert issued.number == "00001"
+    assert issued.number == "000001"
     assert len(issued.verify_token) >= 22
     assert issued.issued_at == dt.date(2026, 3, 6)  # guruh tugagan sana
     assert issued.valid_until == dt.date(2029, 3, 6)  # + 36 oy
@@ -40,7 +40,7 @@ def test_tokens_unique_and_numbers_sequential(group, organization):
         )
         p = group.participations.create(person=person, passed=True)
         certs.append(services.issue(services.create_training_draft(p), render=False))
-    assert [c.number for c in certs] == ["00001", "00002", "00003"]
+    assert [c.number for c in certs] == ["000001", "000002", "000003"]
     assert len({c.verify_token for c in certs}) == 3
 
 
@@ -53,9 +53,9 @@ def test_issue_group_numbers_follow_list_order(group, organization, issuer):
         group.participations.create(person=person, passed=True)
     certs = services.issue_group(group, issuer, render=False)
     assert [(c.number, c.data["holder_last_name"]) for c in certs] == [
-        ("00001", "Yusupov"),
-        ("00002", "Aminov"),
-        ("00003", "Karimov"),
+        ("000001", "Yusupov"),
+        ("000002", "Aminov"),
+        ("000003", "Karimov"),
     ]
 
 
@@ -275,15 +275,15 @@ def test_admin_editor_issue_and_pdf(client, participation, issuer):
     page = client.get(admin_url("change", draft.pk))
     assert page.status_code == 200 and "cert-editor" in page.content.decode()
     data = {key: draft.data.get(key, "") for key, _l, _t in services.TRAINING_FIELDS}
-    data["position"] = "Payvandchi"
+    data["program"] = "Payvandchilar xavfsizligi"
     preview = client.post(admin_url("preview", draft.pk), data)
-    assert preview.status_code == 200 and "Payvandchi" in preview.content.decode()
+    assert preview.status_code == 200 and "Payvandchilar xavfsizligi" in preview.content.decode()
     draft.refresh_from_db()
-    assert draft.data["position"] != "Payvandchi"  # ko'rinish bazaga yozmaydi
+    assert draft.data["program"] != "Payvandchilar xavfsizligi"  # ko'rinish bazaga yozmaydi
     response = client.post(admin_url("change", draft.pk), {**data, "_issue": "1"})
     assert response.status_code == 302
     draft.refresh_from_db()
-    assert draft.status == "active" and draft.data["position"] == "Payvandchi"
+    assert draft.status == "active" and draft.data["program"] == "Payvandchilar xavfsizligi"
     pdf = client.get(admin_url("pdf", draft.pk))
     assert pdf.status_code == 200 and pdf["Content-Type"] == "application/pdf"
 

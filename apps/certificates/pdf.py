@@ -22,9 +22,11 @@ from django.templatetags.static import static
 from django.urls import reverse
 from django.utils.safestring import mark_safe
 
-from .models import Certificate, CertificateSettings
+from .models import DESIGN_LEGACY, Certificate, CertificateSettings
 
 FONT_DIR = Path(settings.BASE_DIR) / "static" / "fonts" / "pdf"
+# Yangi dizayn blankasi (ramka, naqsh, "SERTIFIKAT" so'zi) va gerb: ommaga berilmaydigan papka.
+BLANKS_DIR = Path(__file__).resolve().parent / "blanks"
 
 
 UNICODE_RANGES = {
@@ -55,6 +57,51 @@ def font_face_css(for_preview: bool = False) -> str:
                 rules.append(
                     f'@font-face {{ font-family: "{css_name}"; font-weight: {weight}; '
                     f'src: url("{url}") format("woff"); unicode-range: {unicode_range}; }}'
+                )
+    return "\n".join(rules)
+
+
+# Yangi (v2) dizayn shriftlari: CSS nomi → (fayl prefiksi, [(weight, style, fayl qo'shimchasi)]).
+# CertBody ≈ namunadagi matn (Noto Serif), CertTitle — sarlavha (Merriweather), CertCaption — chiziq
+# tagidagi kulrang izohlar (Montserrat), CertData — kiritilgan ma'lumotlar (DejaVu Serif Condensed).
+FONT_FAMILIES_V2 = {
+    "CertBody": ("notoserif", [("400", "normal", "400"), ("400", "italic", "400i")]),
+    "CertTitle": ("merriweather", [("700", "normal", "700")]),
+    "CertCaption": ("montserrat", [("400", "normal", "400")]),
+    "CertData": ("dejavu", [("400", "normal", "400"), ("700", "normal", "700")]),
+}
+MONTHS_UZ = [
+    "Yanvar",
+    "Fevral",
+    "Mart",
+    "Aprel",
+    "May",
+    "Iyun",
+    "Iyul",
+    "Avgust",
+    "Sentabr",
+    "Oktabr",
+    "Noyabr",
+    "Dekabr",
+]
+
+
+@cache
+def font_face_css_v2(for_preview: bool = False) -> str:
+    rules = []
+    for css_name, (file_prefix, variants) in FONT_FAMILIES_V2.items():
+        for weight, style, suffix in variants:
+            for subset, unicode_range in UNICODE_RANGES.items():
+                name = f"{file_prefix}-{subset}-{suffix}.woff"
+                url = (
+                    static(f"fonts/pdf/{name}")
+                    if for_preview
+                    else (FONT_DIR / name).resolve().as_uri()
+                )
+                rules.append(
+                    f'@font-face {{ font-family: "{css_name}"; font-weight: {weight}; '
+                    f'font-style: {style}; src: url("{url}") format("woff"); '
+                    f"unicode-range: {unicode_range}; }}"
                 )
     return "\n".join(rules)
 
@@ -175,9 +222,65 @@ def certificate_context(cert: Certificate, for_preview: bool = False) -> dict:
     }
 
 
+def _blank_uri(name: str, for_preview: bool) -> str:
+    if for_preview:
+        asset = "v2-" + Path(name).stem
+        return reverse("admin:certificates_certificatesettings_asset", args=[asset])
+    return (BLANKS_DIR / name).resolve().as_uri()
+
+
+# Imzolovchi qatorlari (yangi dizayn): lavozim, F.I.Sh. chizig'i va izohning tayanch chiziqlari, mm.
+SIGNER_ROWS = (
+    ("chairman", 195.7, 194.8, 196.3, 199.2),
+    ("head", 211.8, 210.7, 212.4, 215.2),
+    ("inspector", 228.0, 226.6, 227.8, 230.7),
+)
+
+
+def v2_context(cert: Certificate, for_preview: bool = False) -> dict:
+    """Yangi dizayn uchun qo'shimcha qiymatlar: kurs sanalari, imzolovchilar qatori, rasmlar."""
+    data = cert.data
+    start, end = _date(data.get("course_start")), _date(data.get("course_end"))
+    signers = []
+    for key, label_top, name_top, line_top, cap_top in SIGNER_ROWS:
+        # mm qiymatlari matn bo'lib beriladi: rus tilida Django kasrni vergul bilan yozib CSS'ni buzmasin.
+        signers.append(
+            {
+                "position": data.get(f"{key}_position", ""),
+                "pos_top": f"{label_top - 4.34:.2f}",  # line-height 5.4mm, Noto Serif 12pt
+                "name": data.get(f"{key}_name", ""),
+                "name_top": f"{name_top:.2f}",
+                "line_top": f"{line_top:.2f}",
+                "cap_top": f"{cap_top:.2f}",
+            }
+        )
+    return {
+        "start": start,
+        "end": end,
+        "start_month": MONTHS_UZ[start.month - 1] if start else "",
+        "end_month": MONTHS_UZ[end.month - 1] if end else "",
+        "signers": signers,
+        "registration_number": data.get("registration_number", ""),
+        "background": _blank_uri("v2/fon.png", for_preview),
+        "emblem": _blank_uri("v2/gerb.png", for_preview),
+        "frame": "",
+        "font_css": mark_safe(font_face_css_v2(for_preview)),  # noqa: S308 - o'zimiz yasagan CSS
+        "page_width": 210,
+        "page_height": 297,
+    }
+
+
+def template_name(cert: Certificate) -> str:
+    if cert.kind == Certificate.Kind.TRAINING and cert.design != DESIGN_LEGACY:
+        return f"certificates/pdf/{cert.kind}_{cert.design}.html"
+    return f"certificates/pdf/{cert.kind}.html"
+
+
 def render_certificate_html(cert: Certificate, for_preview: bool = False) -> str:
-    template = f"certificates/pdf/{cert.kind}.html"
-    return render_to_string(template, certificate_context(cert, for_preview))
+    context = certificate_context(cert, for_preview)
+    if cert.kind == Certificate.Kind.TRAINING and cert.design != DESIGN_LEGACY:
+        context.update(v2_context(cert, for_preview))
+    return render_to_string(template_name(cert), context)
 
 
 def render_certificate_pdf(cert: Certificate) -> bytes:

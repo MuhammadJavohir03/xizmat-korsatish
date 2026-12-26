@@ -14,7 +14,7 @@ from unfold.decorators import action, display
 
 from . import services
 from .models import Certificate, CertificateSettings, CertificateStatusLog, VerificationLog
-from .pdf import PdfEngineError, render_certificate_html
+from .pdf import BLANKS_DIR, PdfEngineError, render_certificate_html
 
 
 @admin.register(CertificateSettings)
@@ -37,6 +37,7 @@ class CertificateSettingsAdmin(ModelAdmin):
                     "title_text",
                     "equipment_title_text",
                     "institution_name",
+                    "city_text",
                     "license_text",
                     "curriculum_template",
                     "validity_text",
@@ -99,7 +100,8 @@ class CertificateSettingsAdmin(ModelAdmin):
             for cert in Certificate.objects.exclude(status=Certificate.Status.REVOKED).order_by(
                 "kind", "number", "pk"
             )
-            if any(
+            if services.follows_blank(cert)
+            and any(
                 cert.data.get(key) != value
                 for key, value in services.blank_values(cert.kind, cert.data, settings).items()
             )
@@ -125,6 +127,8 @@ class CertificateSettingsAdmin(ModelAdmin):
         )
 
     ASSETS = ("emblem", "background", "signature_image", "stamp_image")
+    # Yangi dizaynning o'z rasmlari (apps/certificates/blanks/), sozlamalardagi rasmlarga bog'liq emas.
+    BLANK_ASSETS = {"v2-fon": "v2/fon.png", "v2-gerb": "v2/gerb.png"}
 
     def get_urls(self):
         view = self.admin_site.admin_view(self.asset_view)
@@ -135,7 +139,13 @@ class CertificateSettingsAdmin(ModelAdmin):
 
     def asset_view(self, request, name):
         """Yopiq papkadagi blanka rasmlari: faqat admin ko'rinishi uchun."""
-        if name not in self.ASSETS or not request.user.has_perm("certificates.view_certificate"):
+        if not request.user.has_perm("certificates.view_certificate"):
+            raise Http404
+        if name in self.BLANK_ASSETS:
+            response = FileResponse((BLANKS_DIR / self.BLANK_ASSETS[name]).open("rb"))
+            response["Cache-Control"] = "private, max-age=300"
+            return response
+        if name not in self.ASSETS:
             raise Http404
         field = getattr(CertificateSettings.load(), name)
         if not field:

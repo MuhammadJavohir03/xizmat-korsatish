@@ -13,6 +13,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from .models import (
+    CURRENT_DESIGN,
     Certificate,
     CertificateNumberSequence,
     CertificateSettings,
@@ -30,8 +31,11 @@ TRAINING_FIELDS = [
     ("position", "Kasbi (lavozimi)", "line"),
     ("program", "O'quv dasturi", "text"),
     ("hours", "Hajmi (soat)", "int"),
+    ("course_start", "Kurs boshlanishi", "date"),
+    ("course_end", "Kurs tugashi", "date"),
     ("curriculum_text", "O'quv rejasi (jumla)", "line"),
     ("issued_at", "Berilgan sana", "date"),
+    ("city_text", "Shahar (tuman)", "line"),
     ("valid_until", "Amal qilish muddati (sana)", "date"),
     ("validity_text", "Amal qilish muddati (matn)", "line"),
     ("chairman_position", "Komissiya raisi: lavozimi", "line"),
@@ -113,6 +117,7 @@ def training_data(participation, settings: CertificateSettings | None = None) ->
         return getattr(group, field) or getattr(settings, field)
 
     return {
+        "design": CURRENT_DESIGN,
         "holder_last_name": person.last_name,
         "holder_first_name": person.first_name,
         "holder_middle_name": person.middle_name,
@@ -120,6 +125,8 @@ def training_data(participation, settings: CertificateSettings | None = None) ->
         "position": participation.effective_position,
         "program": course.certificate_title or course.title_uz or course.title,
         "hours": course.hours,
+        "course_start": _iso(group.start_date),
+        "course_end": _iso(group.end_date),
         "curriculum_text": curriculum_text(settings, course.hours),
         "issued_at": _iso(issued),
         "valid_until": _iso(course.valid_until_from(issued)),
@@ -138,6 +145,7 @@ def training_data(participation, settings: CertificateSettings | None = None) ->
         "country_text": settings.country_text,
         "title_text": settings.title_text,
         "institution_name": settings.institution_name,
+        "city_text": settings.city_text,
         "license_text": settings.license_text,
         "legal_text": settings.legal_text,
         "footer_text": settings.footer_text,
@@ -239,7 +247,16 @@ def format_number(template: str, prefix: str, year: int, seq: int) -> str:
 
 
 def next_number(kind: str, issued: dt.date, settings: CertificateSettings | None = None) -> str:
-    """Ketma-ket raqam. select_for_update: bir vaqtda ikki kishi bersa ham raqam takrorlanmaydi."""
+    return next_number_with_seq(kind, issued, settings)[0]
+
+
+def next_number_with_seq(
+    kind: str, issued: dt.date, settings: CertificateSettings | None = None
+) -> tuple[str, int]:
+    """Ketma-ket raqam va tartib soni (ro'yxatdan olish raqami).
+
+    select_for_update: bir vaqtda ikki kishi bersa ham raqam takrorlanmaydi.
+    """
     settings = settings or CertificateSettings.load()
     if kind == Certificate.Kind.TRAINING:
         template, prefix = settings.number_format_training, settings.prefix_training
@@ -257,7 +274,7 @@ def next_number(kind: str, issued: dt.date, settings: CertificateSettings | None
         ).exists():  # format o'zgargan bo'lsa ham to'qnashmasin
             break
     seq.save(update_fields=["last_value"])
-    return number
+    return number, seq.last_value
 
 
 # --- Berish va holat ------------------------------------------------------------------------
@@ -289,7 +306,7 @@ def issue(cert: Certificate, user=None, render=True) -> Certificate:
     old = cert.replaces
     if old is not None and old.status != Certificate.Status.REVOKED:
         # Avval eskisini bekor qilamiz: bitta manbaga bitta faol sertifikat cheklovi buzilmasin.
-        cert.number = next_number(cert.kind, cert.issued_at)
+        cert.number, seq = next_number_with_seq(cert.kind, cert.issued_at)
         _set_status(
             old,
             Certificate.Status.REVOKED,
@@ -297,17 +314,25 @@ def issue(cert: Certificate, user=None, render=True) -> Certificate:
             user,
         )
     else:
-        cert.number = next_number(cert.kind, cert.issued_at)
+        cert.number, seq = next_number_with_seq(cert.kind, cert.issued_at)
 
     cert.verify_token = new_token()
     cert.status = Certificate.Status.ACTIVE
     cert.issued_by = user
     cert.data["number"] = cert.number
+    cert.data["registration_number"] = str(seq)
+    if cert.kind == Certificate.Kind.TRAINING:
+        cert.data["design"] = cert.design  # berilgan dizayn keyin o'zgarmaydi
     cert.save()
     _log(cert, Certificate.Status.DRAFT, Certificate.Status.ACTIVE, "", user)
     if render:
         attach_pdf(cert)
     return cert
+
+
+def follows_blank(cert: Certificate) -> bool:
+    """ "Blankadan yangilash" shu sertifikatga tegadimi: eski dizayndagi o'quv sertifikatlari o'zgarmaydi."""
+    return cert.kind != Certificate.Kind.TRAINING or cert.design == CURRENT_DESIGN
 
 
 def blank_values(kind: str, data: dict, settings: CertificateSettings) -> dict:
@@ -326,6 +351,7 @@ def blank_values(kind: str, data: dict, settings: CertificateSettings) -> dict:
         values["title_text"] = settings.title_text
         values["validity_text"] = settings.validity_text
         values["curriculum_text"] = curriculum_text(settings, data.get("hours"))
+        values["city_text"] = settings.city_text
     else:
         values["title_text"] = settings.equipment_title_text
     return values
@@ -345,6 +371,8 @@ def refresh_from_blank(user=None, render=True) -> dict:
     result = {"updated": 0, "unchanged": 0, "errors": []}
     queryset = Certificate.objects.exclude(status=Certificate.Status.REVOKED).order_by("pk")
     for cert in queryset:
+        if not follows_blank(cert):
+            continue  # eski dizayndagi sertifikat: matni ham, PDF'i ham o'zgarmaydi
         values = blank_values(cert.kind, cert.data, settings)
         if all(cert.data.get(key) == value for key, value in values.items()):
             result["unchanged"] += 1
@@ -424,7 +452,8 @@ def start_reissue(cert: Certificate, user=None) -> Certificate:
     existing = cert.replaced_by.filter(status=Certificate.Status.DRAFT).first()
     if existing:
         return existing
-    data = {k: v for k, v in cert.data.items() if k != "number"}
+    # Dizayn ("design") saqlanadi: tuzatilgan sertifikat asli qaysi blankada bo'lsa, shunda chiqadi.
+    data = {k: v for k, v in cert.data.items() if k not in ("number", "registration_number")}
     draft = Certificate(
         kind=cert.kind, participation=cert.participation, inspection=cert.inspection, replaces=cert
     )
