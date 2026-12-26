@@ -7314,3 +7314,307 @@ msgstr "Председатель комиссии"
 #: .\templates\curriculum\pdf\protocol.html:67
 msgid "Komissiya a'zosi"
 msgstr "Член комиссии"
+
+#: .\apps\curriculum\admin.py:38
+msgid "Kartochkalar (sudrab tartiblang)"
+msgstr "Карточки (перетащите для порядка)"
+
+#: .\apps\curriculum\admin.py:146
+msgid "tayyorlik"
+msgstr "готовность"
+
+#: .\apps\curriculum\admin.py:152
+msgid "kartochkalar"
+msgstr "карточки"
+
+#: .\apps\curriculum\admin.py:311
+msgid "Boshqa mavzuga nusxa"
+msgstr "Копировать в другую тему"
+
+#: .\apps\curriculum\admin.py:326
+#, python-format
+msgid "Kartochka “%(lesson)s” mavzusiga nusxalandi."
+msgstr "Карточка скопирована в тему «%(lesson)s»."
+
+#: .\apps\curriculum\admin.py:334
+msgid "Kartochkani boshqa mavzuga nusxalash"
+msgstr "Копирование карточки в другую тему"
+
+#: .\apps\curriculum\builder.py:163
+#, python-format
+msgid "Guruh %(code)s"
+msgstr "Группа %(code)s"
+
+#: .\apps\curriculum\builder.py:243
+msgid "Umumiy"
+msgstr "Общее"
+
+#: .\apps\curriculum\models.py:45
+msgid "Soha"
+msgstr "Сфера"
+
+#: .\apps\curriculum\models.py:46
+msgid "Kimga"
+msgstr "Для кого"
+
+#: .\apps\curriculum\models.py:124
+msgid "Matn"
+msgstr "Текст"
+
+#: .\apps\curriculum\models.py:125
+msgid "Esda tuting"
+msgstr "Запомните"
+
+#: .\apps\curriculum\models.py:199
+msgid "Matnni yozing."
+msgstr "Введите текст."
+
+#: .\templates\admin\curriculum\_lesson_toolbar.html:20
+msgid "Tayyorlik:"
+msgstr "Готовность:"
+
+#: .\templates\admin\curriculum\_lesson_toolbar.html:23
+msgid "Video"
+msgstr "Видео"
+
+#: .\templates\admin\curriculum\_lesson_toolbar.html:24
+#, python-format
+msgid "Test: %(n)s ta (kamida %(m)s)"
+msgstr "Тест: %(n)s (минимум %(m)s)"
+
+#: .\templates\admin\curriculum\_lesson_toolbar.html:27
+msgid ""
+"Mavzu kartochkalardan iborat: har kartochka darsda bitta slayd. Qo'shish "
+"uchun turini tanlang, tartibini pastdagi ro'yxatda sudrab o'zgartiring."
+msgstr ""
+"Тема состоит из карточек: каждая карточка — один слайд на занятии. Чтобы "
+"добавить, выберите тип; порядок меняйте перетаскиванием в списке ниже."
+
+#: .\templates\admin\curriculum\_lesson_toolbar.html:32
+msgid "Test savoli"
+msgstr "Вопрос теста"
+
+#: .\templates\admin\curriculum\builder.html:96
+#, python-format
+msgid "Kurs hajmi: %(h)s soat"
+msgstr "Объём курса: %(h)s ч"
+
+#: .\templates\admin\curriculum\builder.html:97
+msgid "Guruhlar shu rejadan foydalanadi (o'z rejasi bo'lmasa)"
+msgstr "Группы используют этот план (если нет своего)"
+
+#: .\templates\admin\curriculum\builder.html:108
+msgid "Taqdimotni ko'rish"
+msgstr "Просмотр презентации"
+
+#: .\templates\admin\curriculum\builder.html:125
+msgid "Bu guruhning o'z rejasi. Kursning umumiy rejasi o'zgarmaydi."
+msgstr "Это собственный план группы. Общий план курса не меняется."
+
+#: .\templates\admin\curriculum\builder.html:126
+msgid "Umumiy rejaga qaytarish"
+msgstr "Вернуть общий план"
+
+#: .\templates\admin\curriculum\builder.html:129
+msgid ""
+"Hozir kursning umumiy rejasi ko'rsatilmoqda. O'zgartirib saqlasangiz, faqat "
+"shu guruh uchun alohida reja bo'ladi."
+msgstr ""
+"Сейчас показан общий план курса. Если изменить и сохранить, появится "
+"отдельный план только для этой группы."
+
+#: .\templates\admin\curriculum\builder.html:136
+msgid "Avtomatik reja yoki boshqa rejadan nusxa"
+msgstr "Автоплан или копия другого плана"
+
+#: .\templates\admin\curriculum\builder.html:139
+msgid "Teglar bo'yicha:"
+msgstr "По тегам:"
+
+#: .\templates\admin\curriculum\builder.html:142
+msgid "Reja taklif qil"
+msgstr "Предложить план"
+
+#: .\templates\admin\curriculum\builder.html:145
+msgid "Nusxa olish:"
+msgstr "Копировать:"
+
+#: .\templates\admin\curriculum\builder.html:146
+msgid "— kurs yoki guruh rejasini tanlang —"
+msgstr "— выберите план курса или группы —"
+
+#: .\templates\admin\curriculum\builder.html:147
+msgid "Rejaga yuklash"
+msgstr "Загрузить в план"
+
+#: .\templates\admin\curriculum\builder.html:149
+msgid ""
+"Taklif yoki nusxa hozirgi rejaning o'rniga qo'yiladi. Ko'rib, kerak bo'lsa "
+"o'zgartirib, keyin «Saqlash» tugmasini bosing."
+msgstr ""
+"Предложение или копия заменит текущий план. Проверьте, при необходимости "
+"измените и нажмите «Сохранить»."
+
+#: .\templates\admin\curriculum\builder.html:158
+msgid "Kutubxona"
+msgstr "Библиотека"
+
+#: .\templates\admin\curriculum\builder.html:160
+msgid "Yangi mavzu"
+msgstr "Новая тема"
+
+#: .\templates\admin\curriculum\builder.html:162
+msgid "Mavzu qidirish…"
+msgstr "Поиск темы…"
+
+#: .\templates\admin\curriculum\builder.html:164
+msgid "Faqat tayyor mavzular"
+msgstr "Только готовые темы"
+
+#: .\templates\admin\curriculum\builder.html:165
+msgid "Rejadagilarni yashirish"
+msgstr "Скрыть темы из плана"
+
+#: .\templates\admin\curriculum\builder.html:183
+msgid "Butun reja PDF qilib:"
+msgstr "Весь план в PDF:"
+
+#: .\templates\admin\curriculum\builder.html:184
+msgid "trener eslatmalari bilan"
+msgstr "с заметками тренера"
+
+#: .\templates\admin\curriculum\builder.html:208
+msgid "kurs hajmi"
+msgstr "объём курса"
+
+#: .\templates\admin\curriculum\builder.html:210
+msgid "bo‘lim"
+msgstr "раздел."
+
+#: .\templates\admin\curriculum\builder.html:211
+msgid "Bo‘lim"
+msgstr "Раздел"
+
+#: .\templates\admin\curriculum\builder.html:212
+msgid "Saqlangan"
+msgstr "Сохранено"
+
+#: .\templates\admin\curriculum\builder.html:213
+msgid "Saqlanmagan o‘zgarishlar bor"
+msgstr "Есть несохранённые изменения"
+
+#: .\templates\admin\curriculum\builder.html:214
+msgid "Saqlanmoqda…"
+msgstr "Сохранение…"
+
+#: .\templates\admin\curriculum\builder.html:215
+msgid "Saqlab bo‘lmadi. Sahifani yangilab, qayta urinib ko‘ring."
+msgstr "Не удалось сохранить. Обновите страницу и попробуйте снова."
+
+#: .\templates\admin\curriculum\builder.html:216
+msgid "Mavzuni shu yerga sudrang yoki kutubxonadagi «+» tugmasini bosing"
+msgstr "Перетащите тему сюда или нажмите «+» в библиотеке"
+
+#: .\templates\admin\curriculum\builder.html:217
+msgid ""
+"Reja bo‘sh. «Bo‘lim qo‘shish» tugmasini bosing yoki avtomatik rejadan "
+"foydalaning."
+msgstr "План пуст. Нажмите «Добавить раздел» или воспользуйтесь автопланом."
+
+#: .\templates\admin\curriculum\builder.html:218
+msgid "Mos mavzu topilmadi"
+msgstr "Подходящих тем нет"
+
+#: .\templates\admin\curriculum\builder.html:219
+msgid "Rejaga qo‘shish"
+msgstr "Добавить в план"
+
+#: .\templates\admin\curriculum\builder.html:220
+msgid "Yuqoriga"
+msgstr "Вверх"
+
+#: .\templates\admin\curriculum\builder.html:221
+msgid "Pastga"
+msgstr "Вниз"
+
+#: .\templates\admin\curriculum\builder.html:222
+msgid "Rejadan olib tashlash"
+msgstr "Убрать из плана"
+
+#: .\templates\admin\curriculum\builder.html:223
+msgid "Bo‘limni o‘chirish"
+msgstr "Удалить раздел"
+
+#: .\templates\admin\curriculum\builder.html:224
+msgid ""
+"Bo‘lim va undagi mavzular rejadan olib tashlansinmi? Kutubxonadagi mavzular "
+"o‘chmaydi."
+msgstr "Убрать раздел и его темы из плана? Темы в библиотеке не удаляются."
+
+#: .\templates\admin\curriculum\builder.html:225
+msgid "Hozirgi reja o‘rniga qo‘yilsinmi?"
+msgstr "Заменить текущий план?"
+
+#: .\templates\admin\curriculum\builder.html:226
+msgid "Guruhning o‘z rejasi o‘chirilib, kursning umumiy rejasi ishlatilsinmi?"
+msgstr "Удалить план группы и использовать общий план курса?"
+
+#: .\templates\admin\curriculum\builder.html:227
+msgid "Avval rejani saqlang."
+msgstr "Сначала сохраните план."
+
+#: .\templates\admin\curriculum\builder.html:228
+msgid "Teglarga mos mavzu topilmadi."
+msgstr "Нет тем с такими тегами."
+
+#: .\templates\admin\curriculum\builder.html:229
+msgid "Kamida bitta teg tanlang."
+msgstr "Выберите хотя бы один тег."
+
+#: .\templates\admin\curriculum\builder.html:231
+msgid "rejada"
+msgstr "в плане"
+
+#: .\templates\admin\curriculum\builder.html:232
+msgid "Ko‘rish"
+msgstr "Открыть"
+
+#: .\templates\admin\curriculum\builder.html:237
+msgid "Rejada mavzu yo‘q."
+msgstr "В плане нет тем."
+
+#: .\templates\admin\curriculum\builder.html:464
+msgid "Tayyor emas: matn yoki test savollari yetishmaydi"
+msgstr "Не готово: не хватает текста или вопросов теста"
+
+#: .\templates\admin\curriculum\card_copy.html:10
+msgid "hozirgi mavzu:"
+msgstr "текущая тема:"
+
+#: .\templates\admin\curriculum\card_copy.html:14
+msgid "Qaysi mavzuga nusxalansin?"
+msgstr "В какую тему скопировать?"
+
+#: .\templates\admin\curriculum\card_copy.html:20
+msgid ""
+"Nusxa mavzu oxiriga qo'shiladi. Fayl ham nusxalanadi: asl kartochka "
+"o'chirilsa ham nusxa saqlanib qoladi."
+msgstr ""
+"Копия добавится в конец темы. Файл тоже копируется: копия сохранится, даже "
+"если удалить оригинал."
+
+#: .\templates\admin\curriculum\card_copy.html:22
+msgid "Nusxalash"
+msgstr "Копировать"
+
+#: .\templates\admin\curriculum\lesson.html:28
+msgid "Guruhlar:"
+msgstr "Группы:"
+
+#: .\templates\admin\curriculum\lesson.html:64
+msgid "Mavzuda hali kartochka yo'q."
+msgstr "В теме пока нет карточек."
+
+#: .\templates\admin\curriculum\lesson.html:65
+msgid "Kartochka qo'shish"
+msgstr "Добавить карточку"

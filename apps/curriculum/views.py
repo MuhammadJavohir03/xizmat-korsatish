@@ -4,11 +4,10 @@ import mimetypes
 import re
 from pathlib import Path
 
-from django.contrib import admin, messages
+from django.contrib import admin
 from django.core.exceptions import PermissionDenied
-from django.db.models import Count
 from django.http import FileResponse, Http404, HttpResponse, StreamingHttpResponse
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import get_object_or_404, render
 from django.template.loader import render_to_string
 from django.utils import timezone
 from django.utils.safestring import mark_safe
@@ -16,10 +15,11 @@ from django.utils.text import slugify
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
+from apps.core.templatetags.content import rich
 from apps.training.models import Course, TrainingGroup
 
 from . import slides
-from .models import CurriculumModule, GroupLessonSkip, Lesson, LessonMedia, Question
+from .models import Lesson, LessonMedia, readiness
 
 RANGE = re.compile(r"bytes=(\d*)-(\d*)$")
 CHUNK = 512 * 1024
@@ -34,56 +34,9 @@ def _require(request):
         raise PermissionDenied
 
 
-def plan_modules(course):
-    """Reja: bo'limlar, ularning mavzulari va materiallari (bitta so'rovlar to'plami bilan)."""
-    modules = list(
-        CurriculumModule.objects.filter(course=course).prefetch_related("items__lesson__media")
-    )
-    counts = dict(
-        Question.objects.filter(lesson__modules__course=course, is_active=True)
-        .values_list("lesson_id")
-        .annotate(n=Count("pk", distinct=True))
-    )
-    for module in modules:
-        module.lesson_list = [item.lesson for item in module.items.all()]
-        for lesson in module.lesson_list:
-            lesson.question_count = counts.get(lesson.pk, 0)
-        module.total_hours = sum((lesson.hours for lesson in module.lesson_list), 0)
-    return modules
-
-
-def plan_view(request, course_id):
-    _require(request)
-    course = get_object_or_404(Course, pk=course_id)
-    modules = plan_modules(course)
-    total = sum((m.total_hours for m in modules), 0)
-    lessons = [lesson for m in modules for lesson in m.lesson_list]
-    counts = {kind: 0 for kind in LessonMedia.Kind.values}
-    for lesson in lessons:
-        for media in lesson.media.all():
-            counts[media.kind] += 1
-    return render(
-        request,
-        "admin/curriculum/plan.html",
-        {
-            **admin.site.each_context(request),
-            "title": _("O'quv reja: %(course)s") % {"course": course.title},
-            "course": course,
-            "modules": modules,
-            "total_hours": total,
-            "hours_mismatch": bool(course.hours) and total != course.hours,
-            "lesson_count": len(lessons),
-            "counts": counts,
-            "Kind": LessonMedia.Kind,
-            "skipped": set(),
-        },
-    )
-
-
 def lesson_view(request, pk):
     _require(request)
-    lesson = get_object_or_404(Lesson.objects.prefetch_related("media"), pk=pk)
-    media = list(lesson.media.all())
+    lesson = get_object_or_404(Lesson.objects.prefetch_related("media", "tags"), pk=pk)
     return render(
         request,
         "admin/curriculum/lesson.html",
@@ -91,10 +44,10 @@ def lesson_view(request, pk):
             **admin.site.each_context(request),
             "title": lesson.title,
             "lesson": lesson,
-            "images": [m for m in media if m.kind == LessonMedia.Kind.IMAGE],
-            "videos": [m for m in media if m.is_video],
-            "files": [m for m in media if m.kind == LessonMedia.Kind.FILE],
+            "cards": list(lesson.media.all()),
+            "ready": readiness(lesson),
             "courses": Course.objects.filter(curriculum_modules__items__lesson=lesson).distinct(),
+            "groups": TrainingGroup.objects.filter(plan_modules__items__lesson=lesson).distinct(),
             "Kind": LessonMedia.Kind,
         },
     )
@@ -167,25 +120,17 @@ def lessons_pdf_html(lessons, title: str, with_notes: bool = False) -> str:
 
     items = []
     for lesson in lessons:
-        media = list(lesson.media.all())
-        videos = []
-        for m in media:
-            if m.kind == LessonMedia.Kind.YOUTUBE:
-                videos.append({"m": m, "qr": mark_safe(qr_svg(m.url, size_mm=22))})  # noqa: S308
-            elif m.is_video:
-                videos.append({"m": m, "qr": ""})
-        items.append(
-            {
-                "lesson": lesson,
-                "images": [
-                    {"m": m, "src": _file_uri(m)}
-                    for m in media
-                    if m.kind == LessonMedia.Kind.IMAGE and m.file
-                ],
-                "videos": videos,
-                "files": [m for m in media if m.kind == LessonMedia.Kind.FILE],
-            }
-        )
+        cards = []
+        for m in lesson.media.all():  # kartochkalar o'z tartibida
+            card = {"m": m, "kind": m.kind}
+            if m.kind in LessonMedia.TEXT_KINDS:
+                card["html"] = rich(m.body)
+            elif m.kind == LessonMedia.Kind.IMAGE and m.file:
+                card["src"] = _file_uri(m)
+            elif m.kind == LessonMedia.Kind.YOUTUBE:
+                card["qr"] = mark_safe(qr_svg(m.url, size_mm=22))  # noqa: S308
+            cards.append(card)
+        items.append({"lesson": lesson, "cards": cards})
     return render_to_string(
         "curriculum/pdf/lessons.html",
         {
@@ -243,46 +188,6 @@ def _group(request, group_id):
         raise PermissionDenied
     return get_object_or_404(
         TrainingGroup.objects.select_related("course", "organization", "trainer"), pk=group_id
-    )
-
-
-def group_view(request, group_id):
-    group = _group(request, group_id)
-    modules = plan_modules(group.course)
-    all_ids = {lesson.pk for m in modules for lesson in m.lesson_list}
-    if request.method == "POST" and request.POST.get("save"):
-        if not request.user.has_perm("curriculum.add_grouplessonskip"):
-            raise PermissionDenied
-        chosen = {int(i) for i in request.POST.getlist("lessons") if i.isdigit()}
-        skip = all_ids - chosen
-        GroupLessonSkip.objects.filter(group=group).exclude(lesson_id__in=skip).delete()
-        GroupLessonSkip.objects.bulk_create(
-            [GroupLessonSkip(group=group, lesson_id=pk) for pk in skip], ignore_conflicts=True
-        )
-        messages.success(
-            request,
-            _("Saqlandi: %(n)s ta mavzu o'tiladi.") % {"n": len(all_ids & chosen)},
-        )
-        return redirect("admin:curriculum_lesson_group", group.pk)
-    skipped = slides.skipped_ids(group)
-    included = {
-        lesson.pk: lesson for m in modules for lesson in m.lesson_list if lesson.pk not in skipped
-    }
-    return render(
-        request,
-        "admin/curriculum/group.html",
-        {
-            **admin.site.each_context(request),
-            "title": _("Dars rejasi: %(code)s") % {"code": group.code},
-            "group": group,
-            "course": group.course,
-            "modules": modules,
-            "skipped": skipped,
-            "lesson_count": len(all_ids),
-            "included": len(included),
-            "included_hours": sum((lesson.hours for lesson in included.values()), 0),
-            "Kind": LessonMedia.Kind,
-        },
     )
 
 

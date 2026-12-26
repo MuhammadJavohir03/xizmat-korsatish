@@ -7273,3 +7273,310 @@ msgstr "Комиссия раиси"
 #: .\templates\curriculum\pdf\protocol.html:67
 msgid "Komissiya a'zosi"
 msgstr "Комиссия аъзоси"
+
+#: .\apps\curriculum\admin.py:38
+msgid "Kartochkalar (sudrab tartiblang)"
+msgstr "Карточкалар (судраб тартибланг)"
+
+#: .\apps\curriculum\admin.py:146
+msgid "tayyorlik"
+msgstr "тайёрлик"
+
+#: .\apps\curriculum\admin.py:152
+msgid "kartochkalar"
+msgstr "карточкалар"
+
+#: .\apps\curriculum\admin.py:311
+msgid "Boshqa mavzuga nusxa"
+msgstr "Бошқа мавзуга нусха"
+
+#: .\apps\curriculum\admin.py:326
+#, python-format
+msgid "Kartochka “%(lesson)s” mavzusiga nusxalandi."
+msgstr "Карточка “%(lesson)s” мавзусига нусхаланди."
+
+#: .\apps\curriculum\admin.py:334
+msgid "Kartochkani boshqa mavzuga nusxalash"
+msgstr "Карточкани бошқа мавзуга нусхалаш"
+
+#: .\apps\curriculum\builder.py:163
+#, python-format
+msgid "Guruh %(code)s"
+msgstr "Гуруҳ %(code)s"
+
+#: .\apps\curriculum\builder.py:243
+msgid "Umumiy"
+msgstr "Умумий"
+
+#: .\apps\curriculum\models.py:45
+msgid "Soha"
+msgstr "Соҳа"
+
+#: .\apps\curriculum\models.py:46
+msgid "Kimga"
+msgstr "Кимга"
+
+#: .\apps\curriculum\models.py:124
+msgid "Matn"
+msgstr "Матн"
+
+#: .\apps\curriculum\models.py:125
+msgid "Esda tuting"
+msgstr "Эсда тутинг"
+
+#: .\apps\curriculum\models.py:199
+msgid "Matnni yozing."
+msgstr "Матнни ёзинг."
+
+#: .\templates\admin\curriculum\_lesson_toolbar.html:20
+msgid "Tayyorlik:"
+msgstr "Тайёрлик:"
+
+#: .\templates\admin\curriculum\_lesson_toolbar.html:23
+msgid "Video"
+msgstr "Видео"
+
+#: .\templates\admin\curriculum\_lesson_toolbar.html:24
+#, python-format
+msgid "Test: %(n)s ta (kamida %(m)s)"
+msgstr "Тест: %(n)s та (камида %(m)s)"
+
+#: .\templates\admin\curriculum\_lesson_toolbar.html:27
+msgid ""
+"Mavzu kartochkalardan iborat: har kartochka darsda bitta slayd. Qo'shish "
+"uchun turini tanlang, tartibini pastdagi ro'yxatda sudrab o'zgartiring."
+msgstr ""
+"Мавзу карточкалардан иборат: ҳар карточка дарсда битта слайд. Қўшиш учун "
+"турини танланг, тартибини пастдаги рўйхатда судраб ўзгартиринг."
+
+#: .\templates\admin\curriculum\_lesson_toolbar.html:32
+msgid "Test savoli"
+msgstr "Тест саволи"
+
+#: .\templates\admin\curriculum\builder.html:96
+#, python-format
+msgid "Kurs hajmi: %(h)s soat"
+msgstr "Курс ҳажми: %(h)s соат"
+
+#: .\templates\admin\curriculum\builder.html:97
+msgid "Guruhlar shu rejadan foydalanadi (o'z rejasi bo'lmasa)"
+msgstr "Гуруҳлар шу режадан фойдаланади (ўз режаси бўлмаса)"
+
+#: .\templates\admin\curriculum\builder.html:108
+msgid "Taqdimotni ko'rish"
+msgstr "Тақдимотни кўриш"
+
+#: .\templates\admin\curriculum\builder.html:125
+msgid "Bu guruhning o'z rejasi. Kursning umumiy rejasi o'zgarmaydi."
+msgstr "Бу гуруҳнинг ўз режаси. Курснинг умумий режаси ўзгармайди."
+
+#: .\templates\admin\curriculum\builder.html:126
+msgid "Umumiy rejaga qaytarish"
+msgstr "Умумий режага қайтариш"
+
+#: .\templates\admin\curriculum\builder.html:129
+msgid ""
+"Hozir kursning umumiy rejasi ko'rsatilmoqda. O'zgartirib saqlasangiz, faqat "
+"shu guruh uchun alohida reja bo'ladi."
+msgstr ""
+"Ҳозир курснинг умумий режаси кўрсатилмоқда. Ўзгартириб сақласангиз, фақат шу"
+" гуруҳ учун алоҳида режа бўлади."
+
+#: .\templates\admin\curriculum\builder.html:136
+msgid "Avtomatik reja yoki boshqa rejadan nusxa"
+msgstr "Автоматик режа ёки бошқа режадан нусха"
+
+#: .\templates\admin\curriculum\builder.html:139
+msgid "Teglar bo'yicha:"
+msgstr "Теглар бўйича:"
+
+#: .\templates\admin\curriculum\builder.html:142
+msgid "Reja taklif qil"
+msgstr "Режа таклиф қил"
+
+#: .\templates\admin\curriculum\builder.html:145
+msgid "Nusxa olish:"
+msgstr "Нусха олиш:"
+
+#: .\templates\admin\curriculum\builder.html:146
+msgid "— kurs yoki guruh rejasini tanlang —"
+msgstr "— курс ёки гуруҳ режасини танланг —"
+
+#: .\templates\admin\curriculum\builder.html:147
+msgid "Rejaga yuklash"
+msgstr "Режага юклаш"
+
+#: .\templates\admin\curriculum\builder.html:149
+msgid ""
+"Taklif yoki nusxa hozirgi rejaning o'rniga qo'yiladi. Ko'rib, kerak bo'lsa "
+"o'zgartirib, keyin «Saqlash» tugmasini bosing."
+msgstr ""
+"Таклиф ёки нусха ҳозирги режанинг ўрнига қўйилади. Кўриб, керак бўлса "
+"ўзгартириб, кейин «Сақлаш» тугмасини босинг."
+
+#: .\templates\admin\curriculum\builder.html:158
+msgid "Kutubxona"
+msgstr "Кутубхона"
+
+#: .\templates\admin\curriculum\builder.html:160
+msgid "Yangi mavzu"
+msgstr "Янги мавзу"
+
+#: .\templates\admin\curriculum\builder.html:162
+msgid "Mavzu qidirish…"
+msgstr "Мавзу қидириш…"
+
+#: .\templates\admin\curriculum\builder.html:164
+msgid "Faqat tayyor mavzular"
+msgstr "Фақат тайёр мавзулар"
+
+#: .\templates\admin\curriculum\builder.html:165
+msgid "Rejadagilarni yashirish"
+msgstr "Режадагиларни яшириш"
+
+#: .\templates\admin\curriculum\builder.html:183
+msgid "Butun reja PDF qilib:"
+msgstr "Бутун режа PDF қилиб:"
+
+#: .\templates\admin\curriculum\builder.html:184
+msgid "trener eslatmalari bilan"
+msgstr "тренер эслатмалари билан"
+
+#: .\templates\admin\curriculum\builder.html:208
+msgid "kurs hajmi"
+msgstr "курс ҳажми"
+
+#: .\templates\admin\curriculum\builder.html:210
+msgid "bo‘lim"
+msgstr "бўлим"
+
+#: .\templates\admin\curriculum\builder.html:211
+msgid "Bo‘lim"
+msgstr "Бўлим"
+
+#: .\templates\admin\curriculum\builder.html:212
+msgid "Saqlangan"
+msgstr "Сақланган"
+
+#: .\templates\admin\curriculum\builder.html:213
+msgid "Saqlanmagan o‘zgarishlar bor"
+msgstr "Сақланмаган ўзгаришлар бор"
+
+#: .\templates\admin\curriculum\builder.html:214
+msgid "Saqlanmoqda…"
+msgstr "Сақланмоқда…"
+
+#: .\templates\admin\curriculum\builder.html:215
+msgid "Saqlab bo‘lmadi. Sahifani yangilab, qayta urinib ko‘ring."
+msgstr "Сақлаб бўлмади. Саҳифани янгилаб, қайта уриниб кўринг."
+
+#: .\templates\admin\curriculum\builder.html:216
+msgid "Mavzuni shu yerga sudrang yoki kutubxonadagi «+» tugmasini bosing"
+msgstr "Мавзуни шу ерга судранг ёки кутубхонадаги «+» тугмасини босинг"
+
+#: .\templates\admin\curriculum\builder.html:217
+msgid ""
+"Reja bo‘sh. «Bo‘lim qo‘shish» tugmasini bosing yoki avtomatik rejadan "
+"foydalaning."
+msgstr ""
+"Режа бўш. «Бўлим қўшиш» тугмасини босинг ёки автоматик режадан фойдаланинг."
+
+#: .\templates\admin\curriculum\builder.html:218
+msgid "Mos mavzu topilmadi"
+msgstr "Мос мавзу топилмади"
+
+#: .\templates\admin\curriculum\builder.html:219
+msgid "Rejaga qo‘shish"
+msgstr "Режага қўшиш"
+
+#: .\templates\admin\curriculum\builder.html:220
+msgid "Yuqoriga"
+msgstr "Юқорига"
+
+#: .\templates\admin\curriculum\builder.html:221
+msgid "Pastga"
+msgstr "Пастга"
+
+#: .\templates\admin\curriculum\builder.html:222
+msgid "Rejadan olib tashlash"
+msgstr "Режадан олиб ташлаш"
+
+#: .\templates\admin\curriculum\builder.html:223
+msgid "Bo‘limni o‘chirish"
+msgstr "Бўлимни ўчириш"
+
+#: .\templates\admin\curriculum\builder.html:224
+msgid ""
+"Bo‘lim va undagi mavzular rejadan olib tashlansinmi? Kutubxonadagi mavzular "
+"o‘chmaydi."
+msgstr ""
+"Бўлим ва ундаги мавзулар режадан олиб ташлансинми? Кутубхонадаги мавзулар "
+"ўчмайди."
+
+#: .\templates\admin\curriculum\builder.html:225
+msgid "Hozirgi reja o‘rniga qo‘yilsinmi?"
+msgstr "Ҳозирги режа ўрнига қўйилсинми?"
+
+#: .\templates\admin\curriculum\builder.html:226
+msgid "Guruhning o‘z rejasi o‘chirilib, kursning umumiy rejasi ishlatilsinmi?"
+msgstr "Гуруҳнинг ўз режаси ўчирилиб, курснинг умумий режаси ишлатилсинми?"
+
+#: .\templates\admin\curriculum\builder.html:227
+msgid "Avval rejani saqlang."
+msgstr "Аввал режани сақланг."
+
+#: .\templates\admin\curriculum\builder.html:228
+msgid "Teglarga mos mavzu topilmadi."
+msgstr "Тегларга мос мавзу топилмади."
+
+#: .\templates\admin\curriculum\builder.html:229
+msgid "Kamida bitta teg tanlang."
+msgstr "Камида битта тег танланг."
+
+#: .\templates\admin\curriculum\builder.html:231
+msgid "rejada"
+msgstr "режада"
+
+#: .\templates\admin\curriculum\builder.html:232
+msgid "Ko‘rish"
+msgstr "Кўриш"
+
+#: .\templates\admin\curriculum\builder.html:237
+msgid "Rejada mavzu yo‘q."
+msgstr "Режада мавзу ёъқ."
+
+#: .\templates\admin\curriculum\builder.html:464
+msgid "Tayyor emas: matn yoki test savollari yetishmaydi"
+msgstr "Тайёр эмас: матн ёки тест саволлари етишмайди"
+
+#: .\templates\admin\curriculum\card_copy.html:10
+msgid "hozirgi mavzu:"
+msgstr "ҳозирги мавзу:"
+
+#: .\templates\admin\curriculum\card_copy.html:14
+msgid "Qaysi mavzuga nusxalansin?"
+msgstr "Қайси мавзуга нусхалансин?"
+
+#: .\templates\admin\curriculum\card_copy.html:20
+msgid ""
+"Nusxa mavzu oxiriga qo'shiladi. Fayl ham nusxalanadi: asl kartochka "
+"o'chirilsa ham nusxa saqlanib qoladi."
+msgstr ""
+"Нусха мавзу охирига қўшилади. Файл ҳам нусхаланади: асл карточка ўчирилса "
+"ҳам нусха сақланиб қолади."
+
+#: .\templates\admin\curriculum\card_copy.html:22
+msgid "Nusxalash"
+msgstr "Нусхалаш"
+
+#: .\templates\admin\curriculum\lesson.html:28
+msgid "Guruhlar:"
+msgstr "Гуруҳлар:"
+
+#: .\templates\admin\curriculum\lesson.html:64
+msgid "Mavzuda hali kartochka yo'q."
+msgstr "Мавзуда ҳали карточка ёъқ."
+
+#: .\templates\admin\curriculum\lesson.html:65
+msgid "Kartochka qo'shish"
+msgstr "Карточка қўшиш"

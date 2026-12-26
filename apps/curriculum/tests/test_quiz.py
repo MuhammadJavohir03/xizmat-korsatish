@@ -14,7 +14,6 @@ from apps.curriculum.models import (
     CurriculumModule,
     Exam,
     ExamAttempt,
-    GroupLessonSkip,
     Lesson,
     ModuleLesson,
     Question,
@@ -383,7 +382,10 @@ def test_exam_uses_only_plan_lessons(exam, topic, bank, course):
     ModuleLesson.objects.create(module=topic.modules.get(), lesson=extra, order=2)
     assert quiz.question_total(exam) == 3
 
-    GroupLessonSkip.objects.create(group=exam.group, lesson=topic)
+    # Guruhning o'z rejasi: faqat "extra" mavzu
+    from apps.curriculum.builder import save_plan
+
+    save_plan([{"id": None, "title": "Qisqa", "lessons": [extra.pk]}], group=exam.group)
     assert quiz.question_total(exam) == 1
     assert {Question.objects.get(pk=i).lesson for i in quiz.pick_questions(exam)} == {extra}
 
@@ -391,4 +393,4 @@ def test_exam_uses_only_plan_lessons(exam, topic, bank, course):
 def test_plan_shows_question_count(client, trainer, course, bank):
     client.force_login(trainer)
     html = client.get(reverse("admin:curriculum_lesson_plan", args=[course.pk])).content.decode()
-    assert "2 ta savol" in html
+    assert '"question_count": 2' in html

@@ -1,0 +1,549 @@
+{% extends "admin/base_site.html" %}{% load i18n static ui %}
+{% comment %}
+Reja konstruktori (apps/curriculum/builder.py): chapda kutubxona, o'ngda reja.
+Kurs rejimi — umumiy o'quv reja; guruh rejimi — shu guruhning o'z rejasi.
+Ma'lumot json_script orqali keladi, saqlash — fetch POST (JSON).
+{% endcomment %}
+{% block content %}
+{% include "admin/curriculum/_styles.html" %}
+<style>
+  .cu.cu-wide { max-width:none; }
+  .bd-grid { display:grid; grid-template-columns:minmax(280px,380px) 1fr; gap:14px; align-items:start; }
+  .bd-grid > *, .bd-plan > * { min-width:0; }
+  @media (max-width:900px) {
+    .bd-grid { grid-template-columns:1fr; }
+    .bd-lib { position:static; max-height:none; }
+    .bd-lib-list { max-height:50vh; }
+    .bd-sec-head { flex-wrap:wrap; }
+    .bd-sec-sum { order:3; flex-basis:100%; padding-left:38px; }
+  }
+  .bd-lib { position:sticky; top:12px; display:flex; flex-direction:column; gap:10px; max-height:calc(100vh - 24px); }
+  .bd-lib-list { overflow:auto; display:flex; flex-direction:column; gap:8px; padding-right:2px; min-height:120px; }
+  .bd-input { width:100%; padding:8px 12px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:14px; }
+  .bd-chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .bd-chip { font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--muted); cursor:pointer; }
+  .bd-chip[aria-pressed="true"] { background:#244579; border-color:#244579; color:#fff; }
+  .bd-chip small { opacity:.7; }
+  .bd-item { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+  .bd-item[draggable="true"] { cursor:grab; }
+  .bd-item.is-used { opacity:.55; }
+  .bd-item.is-off { border-style:dashed; }
+  .bd-item.drag-over { box-shadow:inset 0 3px 0 #244579; }
+  .bd-grip { color:var(--muted); font-size:16px; line-height:1.2; user-select:none; }
+  .bd-main { flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; }
+  .bd-name { font-weight:600; color:var(--text); overflow-wrap:anywhere; }
+  .bd-name a { color:inherit; text-decoration:none; } .bd-name a:hover { text-decoration:underline; }
+  .bd-meta { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:12px; color:var(--muted); }
+  .bd-dots { display:inline-flex; gap:3px; }
+  .bd-dot { display:inline-flex; width:22px; height:22px; align-items:center; justify-content:center; border-radius:6px; }
+  .bd-dot.ok { background:rgba(22,163,74,.12); color:#15803d; }
+  .bd-dot.no { background:rgba(220,38,38,.10); color:#dc2626; }
+  .dark .bd-dot.ok { color:#4ade80; } .dark .bd-dot.no { color:#f87171; }
+  .bd-dot .duo { width:14px; height:14px; color:inherit !important; }
+  .bd-tools { display:flex; gap:4px; flex:none; }
+  .bd-icon { width:30px; height:30px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--navy); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-size:15px; }
+  .bd-icon:disabled { opacity:.35; cursor:default; }
+  .bd-icon.danger { color:#dc2626; }
+  .bd-plan { display:flex; flex-direction:column; gap:12px; }
+  .bd-section { display:flex; flex-direction:column; gap:10px; }
+  .bd-section.is-target { border-color:#244579; box-shadow:0 0 0 2px rgba(36,69,121,.18); }
+  .bd-sec-head { display:flex; gap:8px; align-items:center; }
+  .bd-sec-no { flex:none; width:30px; height:30px; border-radius:50%; background:#244579; color:#fff; font-weight:700; display:inline-flex; align-items:center; justify-content:center; }
+  .bd-sec-title { flex:1; min-width:0; font-size:16px; font-weight:700; border:1px solid transparent; background:transparent; color:var(--text); padding:6px 8px; border-radius:8px; }
+  .bd-sec-title:hover, .bd-sec-title:focus { border-color:var(--line); outline:none; background:var(--card); }
+  .bd-sec-sum { font-size:13px; color:var(--muted); white-space:nowrap; }
+  .bd-drop { display:flex; flex-direction:column; gap:8px; min-height:54px; padding:6px; border-radius:12px; border:2px dashed transparent; }
+  .bd-drop.drag-over { border-color:#244579; background:rgba(36,69,121,.05); }
+  .bd-empty-drop { text-align:center; color:var(--muted); font-size:13px; padding:14px; border:2px dashed var(--line); border-radius:12px; }
+  .bd-num { flex:none; font-size:12px; color:var(--muted); min-width:28px; padding-top:2px; }
+  .bd-bar { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .bd-total { display:flex; flex-wrap:wrap; gap:14px; font-size:14px; }
+  .bd-total b { font-size:16px; }
+  .bd-over { color:#b45309; }
+  .bd-state { font-size:13px; color:var(--muted); }
+  .bd-state.dirty { color:#b45309; font-weight:600; }
+  .bd-panel { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .bd-panel select, .bd-panel input[type=number] { padding:7px 10px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:14px; }
+  .bd-panel input[type=number] { width:90px; }
+  .bd-banner { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:10px 14px; border-radius:12px; font-size:14px; }
+  .bd-banner.own { background:rgba(36,69,121,.08); }
+  .bd-banner.common { background:rgba(217,119,6,.10); color:#92400e; }
+  .dark .bd-banner.common { color:#fbbf24; }
+  .bd-msg { font-size:13px; color:#15803d; }
+  details.bd-more > summary { cursor:pointer; font-weight:600; font-size:14px; color:var(--navy); list-style:none; display:inline-flex; gap:6px; align-items:center; }
+  details.bd-more > summary::-webkit-details-marker { display:none; }
+  details.bd-more[open] > summary { margin-bottom:12px; }
+  .bd-sub { font-size:13px; font-weight:600; color:var(--muted); margin-right:4px; }
+</style>
+
+<div class="cu cu-wide" id="bd">
+  {# --- Sarlavha ------------------------------------------------------------------------- #}
+  <div class="cu-box cu-head">
+    <div>
+      {% if group %}
+        <div class="cu-muted">{% translate "Guruh" %} {{ group.code }} · {{ group.get_format_display }}</div>
+        <h2 class="cu-title">{{ course.title }}</h2>
+        <div class="cu-stats">
+          {% if group.organization %}<span>{% duo "factory" %} <b>{{ group.organization }}</b></span>{% endif %}
+          <span>{% duo "calendar-dots" %} {{ group.start_date|date:"d.m.Y" }} – {{ group.end_date|date:"d.m.Y" }}</span>
+          {% if group.location %}<span>{% duo "map-pin" %} {{ group.location }}</span>{% endif %}
+          {% if group.trainer %}<span>{% duo "user" %} {{ group.trainer.get_full_name|default:group.trainer.username }}</span>{% endif %}
+        </div>
+      {% else %}
+        <div class="cu-muted">{% translate "O'quv reja" %}</div>
+        <h2 class="cu-title">{{ course.title }}</h2>
+        <div class="cu-stats">
+          {% if course.hours %}<span>{% duo "calendar-dots" %} {% blocktranslate with h=course.hours %}Kurs hajmi: {{ h }} soat{% endblocktranslate %}</span>{% endif %}
+          <span>{% duo "users-three" %} {% translate "Guruhlar shu rejadan foydalanadi (o'z rejasi bo'lmasa)" %}</span>
+        </div>
+      {% endif %}
+    </div>
+    <div class="cu-actions">
+      {% if group %}
+        <a class="cu-btn primary" data-needs-save href="{% url 'admin:curriculum_lesson_present_group' group.pk %}" target="_blank">{% duo "play-circle" %} {% translate "Darsni boshlash" %}</a>
+        <a class="cu-btn" data-needs-save href="{% url 'admin:curriculum_lesson_offline' group.pk %}">{% duo "download-simple" %} {% translate "Oflayn paket" %}</a>
+        <a class="cu-btn" data-needs-save href="{% url 'admin:curriculum_lesson_offline' group.pk %}?videos=0" title="{% translate 'Admin panelga yuklangan videolarsiz: kichik fayl' %}">{% duo "download-simple" %} {% translate "Oflayn (videolarsiz)" %}</a>
+        <a class="cu-btn" href="{% url 'admin:training_traininggroup_change' group.pk %}">{% duo "pencil-simple" %} {% translate "Guruh" %}</a>
+      {% else %}
+        <a class="cu-btn primary" data-needs-save href="{% url 'admin:curriculum_lesson_present_course' course.pk %}" target="_blank">{% duo "presentation-chart" %} {% translate "Taqdimotni ko'rish" %}</a>
+        <a class="cu-btn" href="{% url 'admin:training_course_change' course.pk %}">{% duo "pencil-simple" %} {% translate "Kurs" %}</a>
+      {% endif %}
+    </div>
+    {% if group %}
+    <div class="cu-actions" style="flex-basis:100%">
+      <span class="cu-muted">{% translate "Guruh hujjatlari:" %}</span>
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_attendance' group.pk %}">{% duo "calendar-check" %} {% translate "Davomat" %}</a>
+      <a class="cu-btn" data-needs-save href="{% url 'admin:curriculum_exam_group' group.pk %}">{% duo "qr-code" %} {% translate "Test (QR)" %}</a>
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_protocol_pdf' group.pk %}">{% duo "download-simple" %} {% translate "Imtihon bayonnomasi" %}</a>
+      <a class="cu-btn" data-needs-save href="{% url 'admin:curriculum_lesson_package' group.pk %}" title="{% translate 'Bayonnoma, davomat, o‘quv reja va sertifikatlar bitta ZIP faylda' %}">{% duo "package" %} {% translate "Korxona uchun paket (ZIP)" %}</a>
+    </div>
+    {% endif %}
+  </div>
+
+  {% if group %}
+    {% if own_plan %}
+      <div class="bd-banner own">{% duo "check-circle" %} <span>{% translate "Bu guruhning o'z rejasi. Kursning umumiy rejasi o'zgarmaydi." %}</span>
+        {% if can_edit %}<button type="button" class="cu-btn" id="bd-reset" style="margin-left:auto">{% duo "arrow-left" %} {% translate "Umumiy rejaga qaytarish" %}</button>{% endif %}
+      </div>
+    {% else %}
+      <div class="bd-banner common">{% duo "warning" %} <span>{% translate "Hozir kursning umumiy rejasi ko'rsatilmoqda. O'zgartirib saqlasangiz, faqat shu guruh uchun alohida reja bo'ladi." %}</span></div>
+    {% endif %}
+  {% endif %}
+
+  {# --- Avtomatik reja va nusxa ------------------------------------------------------------- #}
+  {% if can_edit %}
+  <details class="cu-box bd-more" id="bd-more">
+    <summary>{% duo "lightbulb" %} {% translate "Avtomatik reja yoki boshqa rejadan nusxa" %}</summary>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="bd-panel">
+        <span class="bd-sub">{% translate "Teglar bo'yicha:" %}</span>
+        <div class="bd-chips" id="bd-suggest-tags"></div>
+        <label class="cu-muted">{% translate "soat" %} <input type="number" min="0" step="0.5" id="bd-suggest-hours"></label>
+        <button type="button" class="cu-btn" id="bd-suggest">{% duo "lightbulb" %} {% translate "Reja taklif qil" %}</button>
+      </div>
+      <div class="bd-panel">
+        <span class="bd-sub">{% translate "Nusxa olish:" %}</span>
+        <select id="bd-source"><option value="">{% translate "— kurs yoki guruh rejasini tanlang —" %}</option></select>
+        <button type="button" class="cu-btn" id="bd-copy">{% duo "download-simple" %} {% translate "Rejaga yuklash" %}</button>
+      </div>
+      <p class="cu-muted" style="margin:0">{% translate "Taklif yoki nusxa hozirgi rejaning o'rniga qo'yiladi. Ko'rib, kerak bo'lsa o'zgartirib, keyin «Saqlash» tugmasini bosing." %}</p>
+    </div>
+  </details>
+  {% endif %}
+
+  <div class="bd-grid">
+    {# --- Kutubxona ----------------------------------------------------------------------- #}
+    <aside class="cu-box bd-lib">
+      <div style="display:flex;align-items:center;gap:8px">
+        <b style="font-size:16px">{% translate "Kutubxona" %}</b>
+        <span class="cu-muted" id="bd-lib-count"></span>
+        <a class="cu-btn" style="margin-left:auto;padding:6px 10px" href="{{ data.urls.newLesson }}" target="_blank">{% duo "plus" %} {% translate "Yangi mavzu" %}</a>
+      </div>
+      <input type="search" class="bd-input" id="bd-search" placeholder="{% translate 'Mavzu qidirish…' %}">
+      <div class="bd-chips" id="bd-tags"></div>
+      <label class="cu-check" style="font-size:13px"><input type="checkbox" id="bd-only-ready"> {% translate "Faqat tayyor mavzular" %}</label>
+      <label class="cu-check" style="font-size:13px"><input type="checkbox" id="bd-hide-used" checked> {% translate "Rejadagilarni yashirish" %}</label>
+      <div class="bd-lib-list" id="bd-lib"></div>
+    </aside>
+
+    {# --- Reja ---------------------------------------------------------------------------- #}
+    <section class="bd-plan">
+      <div class="cu-box bd-bar">
+        <div class="bd-total" id="bd-total"></div>
+        <span class="bd-state" id="bd-state"></span>
+        {% if can_edit %}<button type="button" class="cu-btn primary" id="bd-save" style="margin-left:auto">{% duo "check" %} {% translate "Saqlash" %}</button>{% endif %}
+      </div>
+      <div class="bd-plan" id="bd-sections"></div>
+      {% if can_edit %}
+      <button type="button" class="cu-btn" id="bd-add-section" style="align-self:flex-start">{% duo "plus" %} {% translate "Bo'lim qo'shish" %}</button>
+      {% endif %}
+      <form method="post" action="{% url 'admin:curriculum_lesson_pdf' %}" class="cu-box cu-pdfbar" id="bd-pdf">
+        {% csrf_token %}
+        <input type="hidden" name="course" value="{{ course.pk }}">
+        <span class="cu-muted">{% translate "Butun reja PDF qilib:" %}</span>
+        <label class="cu-check"><input type="checkbox" name="notes" value="1"> {% translate "trener eslatmalari bilan" %}</label>
+        <button type="submit" class="cu-btn">{% duo "printer" %} {% translate "PDF yuklab olish" %}</button>
+      </form>
+    </section>
+  </div>
+</div>
+
+{# Ikonkalar: JS shu yerdan nusxa oladi #}
+<template id="ic-text">{% duo "file-text" 14 %}</template>
+<template id="ic-image">{% duo "image" 14 %}</template>
+<template id="ic-video">{% duo "film-strip" 14 %}</template>
+<template id="ic-questions">{% duo "question" 14 %}</template>
+{{ data|json_script:"bd-data" }}
+<script>
+(function () {
+  "use strict";
+  var data = JSON.parse(document.getElementById("bd-data").textContent);
+  var canEdit = {{ can_edit|yesno:"true,false" }};
+  var isGroup = {{ group|yesno:"true,false" }};
+  var ownPlan = {{ own_plan|yesno:"true,false" }};
+  var csrf = document.querySelector("#bd-pdf [name=csrfmiddlewaretoken]").value;
+  var T = {
+    lessons: "{{ _('mavzu')|escapejs }}",
+    hours: "{{ _('soat')|escapejs }}",
+    of: "{{ _('kurs hajmi')|escapejs }}",
+    questions: "{{ _('test savoli')|escapejs }}",
+    sections: "{{ _('bo‘lim')|escapejs }}",
+    section: "{{ _('Bo‘lim')|escapejs }}",
+    saved: "{{ _('Saqlangan')|escapejs }}",
+    dirty: "{{ _('Saqlanmagan o‘zgarishlar bor')|escapejs }}",
+    saving: "{{ _('Saqlanmoqda…')|escapejs }}",
+    error: "{{ _('Saqlab bo‘lmadi. Sahifani yangilab, qayta urinib ko‘ring.')|escapejs }}",
+    drop: "{{ _('Mavzuni shu yerga sudrang yoki kutubxonadagi «+» tugmasini bosing')|escapejs }}",
+    empty: "{{ _('Reja bo‘sh. «Bo‘lim qo‘shish» tugmasini bosing yoki avtomatik rejadan foydalaning.')|escapejs }}",
+    noLessons: "{{ _('Mos mavzu topilmadi')|escapejs }}",
+    add: "{{ _('Rejaga qo‘shish')|escapejs }}",
+    up: "{{ _('Yuqoriga')|escapejs }}",
+    down: "{{ _('Pastga')|escapejs }}",
+    remove: "{{ _('Rejadan olib tashlash')|escapejs }}",
+    removeSection: "{{ _('Bo‘limni o‘chirish')|escapejs }}",
+    confirmSection: "{{ _('Bo‘lim va undagi mavzular rejadan olib tashlansinmi? Kutubxonadagi mavzular o‘chmaydi.')|escapejs }}",
+    confirmReplace: "{{ _('Hozirgi reja o‘rniga qo‘yilsinmi?')|escapejs }}",
+    confirmReset: "{{ _('Guruhning o‘z rejasi o‘chirilib, kursning umumiy rejasi ishlatilsinmi?')|escapejs }}",
+    needSave: "{{ _('Avval rejani saqlang.')|escapejs }}",
+    nothing: "{{ _('Teglarga mos mavzu topilmadi.')|escapejs }}",
+    pickTags: "{{ _('Kamida bitta teg tanlang.')|escapejs }}",
+    off: "{{ _('nofaol')|escapejs }}",
+    inPlan: "{{ _('rejada')|escapejs }}",
+    open: "{{ _('Ko‘rish')|escapejs }}",
+    rText: "{{ _('Matn')|escapejs }}",
+    rImage: "{{ _('Rasm')|escapejs }}",
+    rVideo: "{{ _('Video')|escapejs }}",
+    rQuestions: "{{ _('Test savollari')|escapejs }}",
+    pdfEmpty: "{{ _('Rejada mavzu yo‘q.')|escapejs }}"
+  };
+
+  var lib = {};
+  data.library.forEach(function (l) { lib[l.id] = l; });
+  var seen = {};  // mavzu rejada bir marta bo'ladi (eski rejalarda takror bo'lishi mumkin)
+  var sections = data.sections.map(function (s) {
+    return { id: s.id, title: s.title, lessons: s.lessons.filter(function (id) { if (!lib[id] || seen[id]) return false; seen[id] = true; return true; }) };
+  });
+  var target = sections.length - 1;
+  var dirty = false;
+  var filter = { q: "", tags: [], ready: false, hideUsed: true };
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function icon(name) { var t = document.getElementById("ic-" + name); var s = el("span"); s.innerHTML = t.innerHTML; return s.firstElementChild; }
+  function fmt(n) { return (Math.round(n * 10) / 10).toString().replace(".", ","); }
+  function used() { var u = {}; sections.forEach(function (s) { s.lessons.forEach(function (id) { u[id] = true; }); }); return u; }
+
+  function markDirty() { dirty = true; renderState(); }
+  function renderState() {
+    var st = $("bd-state");
+    st.textContent = dirty ? T.dirty : T.saved;
+    st.className = "bd-state" + (dirty ? " dirty" : "");
+  }
+
+  function dots(ready) {
+    var box = el("span", "bd-dots");
+    [["text", T.rText], ["image", T.rImage], ["video", T.rVideo], ["questions", T.rQuestions]].forEach(function (p) {
+      var ok = !!ready[p[0]];
+      var d = el("span", "bd-dot " + (ok ? "ok" : "no"));
+      var label = p[1] + (p[0] === "questions" ? ": " + ready.question_count : "") + (ok ? " ✓" : " ✗");
+      d.title = label; d.setAttribute("aria-label", label);
+      d.appendChild(icon(p[0]));
+      box.appendChild(d);
+    });
+    return box;
+  }
+
+  function lessonMeta(l) {
+    var meta = el("div", "bd-meta");
+    meta.appendChild(el("span", null, fmt(l.hours) + " " + T.hours));
+    meta.appendChild(dots(l.ready));
+    if (!l.active) meta.appendChild(el("span", "cu-chip", T.off));
+    return meta;
+  }
+
+  function nameLink(l) {
+    var name = el("div", "bd-name");
+    var a = el("a", null, l.title); a.href = l.edit; a.target = "_blank"; a.title = T.open;
+    name.appendChild(a);
+    return name;
+  }
+
+  function iconBtn(text, title, onClick, extra) {
+    var b = el("button", "bd-icon" + (extra ? " " + extra : ""), text);
+    b.type = "button"; b.title = title; b.setAttribute("aria-label", title);
+    b.addEventListener("click", onClick);
+    return b;
+  }
+
+  // --- Kutubxona -------------------------------------------------------------------------
+  function renderTagChips(box, selected, onToggle) {
+    box.innerHTML = "";
+    data.tags.forEach(function (t) {
+      var c = el("button", "bd-chip");
+      c.type = "button";
+      c.textContent = t.name + " ";
+      c.appendChild(el("small", null, "· " + t.kind_label.toLowerCase()));
+      c.setAttribute("aria-pressed", selected.indexOf(t.id) >= 0 ? "true" : "false");
+      c.addEventListener("click", function () { onToggle(t.id); });
+      box.appendChild(c);
+    });
+    box.hidden = !data.tags.length;
+  }
+
+  function toggle(list, id) { var i = list.indexOf(id); if (i >= 0) list.splice(i, 1); else list.push(id); }
+
+  function renderLibrary() {
+    renderTagChips($("bd-tags"), filter.tags, function (id) { toggle(filter.tags, id); renderLibrary(); });
+    var u = used(), box = $("bd-lib"), q = filter.q.toLowerCase(), shown = 0;
+    box.innerHTML = "";
+    data.library.forEach(function (l) {
+      if (q && (l.title + " " + l.summary).toLowerCase().indexOf(q) < 0) return;
+      if (filter.ready && !l.ready.ready) return;
+      if (filter.hideUsed && u[l.id]) return;
+      if (filter.tags.length && !filter.tags.every(function (t) { return l.tags.indexOf(t) >= 0; })) return;
+      shown++;
+      var item = el("div", "bd-item" + (u[l.id] ? " is-used" : "") + (l.active ? "" : " is-off"));
+      if (canEdit) {
+        item.draggable = true;
+        item.addEventListener("dragstart", function (e) { e.dataTransfer.setData("text/plain", JSON.stringify({ lesson: l.id })); e.dataTransfer.effectAllowed = "copyMove"; });
+        item.appendChild(el("span", "bd-grip", "⋮⋮"));
+      }
+      var main = el("div", "bd-main");
+      main.appendChild(nameLink(l));
+      var meta = lessonMeta(l);
+      if (u[l.id]) meta.appendChild(el("span", "cu-chip", "✓ " + T.inPlan));
+      main.appendChild(meta);
+      item.appendChild(main);
+      if (canEdit) {
+        var tools = el("div", "bd-tools");
+        tools.appendChild(iconBtn("+", T.add, function () { addLesson(l.id); }));
+        item.appendChild(tools);
+      }
+      box.appendChild(item);
+    });
+    if (!shown) box.appendChild(el("p", "cu-muted", T.noLessons));
+    $("bd-lib-count").textContent = shown + " / " + data.library.length;
+  }
+
+  function addLesson(id) {
+    if (!sections.length) sections.push({ id: null, title: T.section + " 1", lessons: [] });
+    if (target < 0 || target >= sections.length) target = sections.length - 1;
+    removeEverywhere(id);
+    sections[target].lessons.push(id);
+    markDirty(); render();
+  }
+
+  function removeEverywhere(id) {
+    sections.forEach(function (s) { var i = s.lessons.indexOf(id); if (i >= 0) s.lessons.splice(i, 1); });
+  }
+
+  // --- Reja -------------------------------------------------------------------------------
+  function dropHandlers(node, si, li) {
+    node.addEventListener("dragover", function (e) { e.preventDefault(); e.stopPropagation(); node.classList.add("drag-over"); });
+    node.addEventListener("dragleave", function () { node.classList.remove("drag-over"); });
+    node.addEventListener("drop", function (e) {
+      e.preventDefault(); e.stopPropagation(); node.classList.remove("drag-over");
+      var p; try { p = JSON.parse(e.dataTransfer.getData("text/plain")); } catch (err) { return; }
+      if (!p || !lib[p.lesson]) return;
+      var list = sections[si].lessons;
+      var at = li == null ? list.length : li;
+      var from = list.indexOf(p.lesson);
+      if (from >= 0 && from < at) at--;
+      removeEverywhere(p.lesson);
+      list.splice(Math.min(at, list.length), 0, p.lesson);
+      target = si; markDirty(); render();
+    });
+  }
+
+  function renderSections() {
+    var box = $("bd-sections"), number = 0;
+    box.innerHTML = "";
+    if (!sections.length) { box.appendChild(el("div", "cu-box bd-empty-drop", T.empty)); return; }
+    sections.forEach(function (s, si) {
+      var card = el("div", "cu-box bd-section" + (canEdit && si === target ? " is-target" : ""));
+      card.addEventListener("click", function () { if (target !== si) { target = si; renderTargets(); } });
+      var head = el("div", "bd-sec-head");
+      head.appendChild(el("span", "bd-sec-no", String(si + 1)));
+      var title = el("input", "bd-sec-title");
+      title.value = s.title; title.maxLength = 250; title.readOnly = !canEdit;
+      title.setAttribute("aria-label", T.section);
+      title.addEventListener("input", function () { s.title = title.value; markDirty(); });
+      head.appendChild(title);
+      var hours = 0; s.lessons.forEach(function (id) { hours += lib[id].hours; });
+      head.appendChild(el("span", "bd-sec-sum", s.lessons.length + " " + T.lessons + " · " + fmt(hours) + " " + T.hours));
+      if (canEdit) {
+        var tools = el("div", "bd-tools");
+        tools.appendChild(iconBtn("↑", T.up, function (e) { e.stopPropagation(); move(sections, si, -1); target = si - 1; markDirty(); render(); })).disabled = si === 0;
+        tools.appendChild(iconBtn("↓", T.down, function (e) { e.stopPropagation(); move(sections, si, 1); target = si + 1; markDirty(); render(); })).disabled = si === sections.length - 1;
+        tools.appendChild(iconBtn("✕", T.removeSection, function (e) {
+          e.stopPropagation();
+          if (s.lessons.length && !window.confirm(T.confirmSection)) return;
+          sections.splice(si, 1); target = Math.min(target, sections.length - 1); markDirty(); render();
+        }, "danger"));
+        head.appendChild(tools);
+      }
+      card.appendChild(head);
+
+      var drop = el("div", "bd-drop");
+      if (canEdit) dropHandlers(drop, si, null);
+      s.lessons.forEach(function (id, li) {
+        var l = lib[id]; number++;
+        var item = el("div", "bd-item" + (l.active ? "" : " is-off"));
+        if (canEdit) {
+          item.draggable = true;
+          item.addEventListener("dragstart", function (e) { e.dataTransfer.setData("text/plain", JSON.stringify({ lesson: id })); e.dataTransfer.effectAllowed = "move"; });
+          dropHandlers(item, si, li);
+          item.appendChild(el("span", "bd-grip", "⋮⋮"));
+        }
+        item.appendChild(el("span", "bd-num", (si + 1) + "." + (li + 1)));
+        var main = el("div", "bd-main");
+        main.appendChild(nameLink(l));
+        main.appendChild(lessonMeta(l));
+        item.appendChild(main);
+        if (canEdit) {
+          var t = el("div", "bd-tools");
+          t.appendChild(iconBtn("↑", T.up, function () { moveLesson(si, li, -1); })).disabled = si === 0 && li === 0;
+          t.appendChild(iconBtn("↓", T.down, function () { moveLesson(si, li, 1); })).disabled = si === sections.length - 1 && li === s.lessons.length - 1;
+          t.appendChild(iconBtn("✕", T.remove, function () { s.lessons.splice(li, 1); markDirty(); render(); }, "danger"));
+          item.appendChild(t);
+        }
+        drop.appendChild(item);
+      });
+      if (!s.lessons.length) drop.appendChild(el("div", "bd-empty-drop", T.drop));
+      card.appendChild(drop);
+      box.appendChild(card);
+    });
+  }
+
+  function renderTargets() {
+    var cards = $("bd-sections").querySelectorAll(".bd-section");
+    for (var i = 0; i < cards.length; i++) cards[i].classList.toggle("is-target", canEdit && i === target);
+  }
+
+  function move(list, i, d) { var j = i + d; if (j < 0 || j >= list.length) return; var x = list[i]; list[i] = list[j]; list[j] = x; }
+
+  // Mavzu bo'lim chegarasidan o'tsa, qo'shni bo'limga ko'chadi.
+  function moveLesson(si, li, d) {
+    var list = sections[si].lessons, id = list[li];
+    if (li + d >= 0 && li + d < list.length) { move(list, li, d); }
+    else if (d < 0 && si > 0) { list.splice(li, 1); sections[si - 1].lessons.push(id); }
+    else if (d > 0 && si < sections.length - 1) { list.splice(li, 1); sections[si + 1].lessons.unshift(id); }
+    markDirty(); render();
+  }
+
+  function renderTotals() {
+    var count = 0, hours = 0, questions = 0, notReady = 0;
+    sections.forEach(function (s) { s.lessons.forEach(function (id) { var l = lib[id]; count++; hours += l.hours; questions += l.ready.question_count; if (!l.ready.ready) notReady++; }); });
+    var box = $("bd-total"); box.innerHTML = "";
+    function stat(value, label, cls) { var s = el("span", cls); s.appendChild(el("b", null, value)); s.appendChild(document.createTextNode(" " + label)); box.appendChild(s); }
+    stat(String(sections.length), T.sections);
+    stat(String(count), T.lessons);
+    var hl = T.hours + (data.courseHours ? " / " + fmt(data.courseHours) + " (" + T.of + ")" : "");
+    stat(fmt(hours), hl, data.courseHours && hours > data.courseHours ? "bd-over" : "");
+    stat(String(questions), T.questions);
+    if (notReady) { var w = el("span", "bd-over", "⚠ " + notReady); w.title = "{{ _('Tayyor emas: matn yoki test savollari yetishmaydi')|escapejs }}"; box.appendChild(w); }
+  }
+
+  function render() { renderSections(); renderLibrary(); renderTotals(); renderState(); }
+
+  // --- Saqlash ----------------------------------------------------------------------------
+  function post(body) {
+    return fetch(window.location.pathname, {
+      method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json", "X-CSRFToken": csrf },
+      body: JSON.stringify(body)
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+
+  function save() {
+    var st = $("bd-state"); st.textContent = T.saving;
+    var payload = sections.map(function (s) { return { id: s.id, title: s.title, lessons: s.lessons }; });
+    return post({ sections: payload }).then(function (res) {
+      dirty = false;
+      if (isGroup && !ownPlan) { window.location.reload(); return; }
+      sections = res.sections; render();
+    }).catch(function () { st.textContent = T.error; st.className = "bd-state dirty"; });
+  }
+
+  function replaceWith(list) {
+    if (!list.length) { window.alert(T.nothing); return; }
+    if (sections.some(function (s) { return s.lessons.length; }) && !window.confirm(T.confirmReplace)) return;
+    var keepIds = sections.map(function (s) { return s.id; });
+    sections = list.map(function (s, i) { return { id: keepIds[i] || null, title: s.title, lessons: s.lessons.filter(function (id) { return lib[id]; }) }; });
+    target = sections.length - 1; markDirty(); render();
+  }
+
+  if (canEdit) {
+    $("bd-save").addEventListener("click", save);
+    $("bd-add-section").addEventListener("click", function () {
+      sections.push({ id: null, title: T.section + " " + (sections.length + 1), lessons: [] });
+      target = sections.length - 1; markDirty(); render();
+      var inputs = $("bd-sections").querySelectorAll(".bd-sec-title");
+      if (inputs.length) { inputs[inputs.length - 1].focus(); inputs[inputs.length - 1].select(); }
+    });
+    var reset = $("bd-reset");
+    if (reset) reset.addEventListener("click", function () {
+      if (!window.confirm(T.confirmReset)) return;
+      post({ reset: true }).then(function () { dirty = false; window.location.reload(); });
+    });
+
+    var suggestTags = [];
+    var drawSuggest = function () { renderTagChips($("bd-suggest-tags"), suggestTags, function (id) { toggle(suggestTags, id); drawSuggest(); }); };
+    drawSuggest();
+    if (data.courseHours) $("bd-suggest-hours").value = data.courseHours;
+    $("bd-suggest").addEventListener("click", function () {
+      if (!suggestTags.length) { window.alert(T.pickTags); return; }
+      var url = data.urls.suggest + "?tags=" + suggestTags.join(",") + "&hours=" + encodeURIComponent($("bd-suggest-hours").value || "");
+      fetch(url, { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (res) { replaceWith(res.sections); });
+    });
+    var source = $("bd-source");
+    data.sources.forEach(function (s) { var o = el("option", null, s.label); o.value = s.value; source.appendChild(o); });
+    $("bd-copy").addEventListener("click", function () {
+      if (!source.value) return;
+      fetch(data.urls.source + "?from=" + encodeURIComponent(source.value), { credentials: "same-origin" })
+        .then(function (r) { return r.json(); }).then(function (res) { replaceWith(res.sections); });
+    });
+  }
+
+  $("bd-search").addEventListener("input", function (e) { filter.q = e.target.value.trim(); renderLibrary(); });
+  $("bd-only-ready").addEventListener("change", function (e) { filter.ready = e.target.checked; renderLibrary(); });
+  $("bd-hide-used").addEventListener("change", function (e) { filter.hideUsed = e.target.checked; renderLibrary(); });
+
+  // Saqlanmagan reja bilan dars/paket ochilmasin: ular saqlangan rejani oladi.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-needs-save]"), function (a) {
+    a.addEventListener("click", function (e) { if (dirty) { e.preventDefault(); window.alert(T.needSave); } });
+  });
+  // PDF: reja tartibida, hozir ekrandagi holat bo'yicha.
+  $("bd-pdf").addEventListener("submit", function (e) {
+    var form = e.target;
+    Array.prototype.forEach.call(form.querySelectorAll("input[name=lessons]"), function (n) { n.remove(); });
+    var n = 0;
+    sections.forEach(function (s) { s.lessons.forEach(function (id) { var i = el("input"); i.type = "hidden"; i.name = "lessons"; i.value = id; form.appendChild(i); n++; }); });
+    if (!n) { e.preventDefault(); window.alert(T.pdfEmpty); }
+  });
+  window.addEventListener("beforeunload", function (e) { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  render();
+})();
+</script>
+{% endblock %}

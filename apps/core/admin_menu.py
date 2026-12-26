@@ -47,7 +47,7 @@ GROUPS = [
             ("certificates.Certificate", "workspace_premium"),
             ("training.Course", "school"),
             ("curriculum.Lesson", "menu_book"),
-            ("curriculum.CurriculumModule", "account_tree"),
+            ("curriculum.Tag", "sell"),
             ("curriculum.Question", "quiz"),
             ("curriculum.Exam", "fact_check"),
             ("training.CourseCategory", "category"),
@@ -116,7 +116,10 @@ TITLES = {
     "certificates.CertificateSettings": _("Sertifikat blankasi"),
 }
 
-LISTED = {label for _title, _c, items in GROUPS for label, _icon in items}
+# Ro'yxatdan o'tgan, lekin menyuga chiqarilmaydigan modellar (boshqa sahifadan ochiladi).
+HIDDEN = {"curriculum.LessonMedia"}
+
+LISTED = {label for _title, _c, items in GROUPS for label, _icon in items} | HIDDEN
 
 
 def _permission(model):

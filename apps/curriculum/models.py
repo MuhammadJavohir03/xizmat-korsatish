@@ -1,10 +1,13 @@
 """O'quv materiallari: korxonaga chiqib dars o'tish uchun oldindan tayyorlanadigan o'quv rejalar.
 
-Tuzilma:
-    Course (o'quv reja, apps.training)  →  CurriculumModule (bo'lim)  →  ModuleLesson  →  Lesson (mavzu)
-    Lesson  →  LessonMedia (rasm, video, YouTube, fayl)
+Tuzilma (mozaika):
+    Lesson (mavzu, kutubxonada)  →  LessonMedia (kartochka: matn, esda tuting, rasm, video, fayl)
+                                 →  Question (test savoli), Tag (soha, kimga)
+    O'quv reja: CurriculumModule (bo'lim)  →  ModuleLesson  →  Lesson
+        bo'lim kursga (umumiy reja) yoki guruhga (shu guruhning o'z rejasi) tegishli.
 
 Mavzular kutubxonada turadi: bitta mavzu bir nechta rejaga kiradi (masalan, "Birinchi yordam").
+Har bir kartochka dars rejimida bitta slayd bo'ladi.
 Hamma fayllar yopiq papkada (PRIVATE_MEDIA_ROOT): ommaga berilmaydi, faqat admin orqali huquq bilan.
 Materiallar ichki, shuning uchun tarjima (uz/oz/ru) qilinmaydi.
 """
@@ -35,14 +38,36 @@ def youtube_id(url: str) -> str:
     return match.group(1) if match else ""
 
 
+class Tag(models.Model):
+    """Mavzu tegi: kutubxonada qidirish va avtomatik reja tuzish uchun."""
+
+    class Kind(models.TextChoices):
+        FIELD = "field", _("Soha")
+        AUDIENCE = "audience", _("Kimga")
+
+    name = models.CharField(_("nomi"), max_length=80)
+    kind = models.CharField(_("turi"), max_length=10, choices=Kind.choices, default=Kind.FIELD)
+
+    class Meta:
+        verbose_name = _("teg")
+        verbose_name_plural = _("teglar")
+        ordering = ["kind", "name"]
+        constraints = [models.UniqueConstraint(fields=["kind", "name"], name="uniq_tag")]
+
+    def __str__(self):
+        return self.name
+
+
 class Lesson(TimeStampedModel):
     """Mavzu (dars): kutubxonadagi bitta material. Bir nechta o'quv rejaga kirishi mumkin."""
+
+    # Tayyorlik: mavzuda kamida shuncha test savoli bo'lsin.
+    MIN_QUESTIONS = 3
 
     title = models.CharField(_("mavzu nomi"), max_length=250)
     summary = models.TextField(
         _("qisqacha"), blank=True, help_text=_("Reja ko'rinishida mavzu nomi tagida chiqadi.")
     )
-    body = models.TextField(_("dars matni"), blank=True)
     hours = models.DecimalField(
         _("hajmi (akademik soat)"),
         max_digits=5,
@@ -55,6 +80,7 @@ class Lesson(TimeStampedModel):
         blank=True,
         help_text=_("Faqat trener ko'radi: nimaga e'tibor berish, savollar, misollar."),
     )
+    tags = models.ManyToManyField(Tag, verbose_name=_("teglar"), blank=True, related_name="lessons")
     is_active = models.BooleanField(_("faol"), default=True)
 
     class Meta:
@@ -66,8 +92,37 @@ class Lesson(TimeStampedModel):
         return self.title
 
 
+def readiness(lesson, kinds=None, questions=None) -> dict:
+    """Mavzu tayyorligi: matn, rasm, video va test savollari bormi.
+
+    kinds/questions oldindan hisoblangan bo'lsa (ro'yxatlarda) qayta so'rov qilinmaydi.
+    """
+    if kinds is None:
+        kinds = set(lesson.media.values_list("kind", flat=True))
+    if questions is None:
+        questions = lesson.questions.filter(is_active=True).count()
+    K = LessonMedia.Kind
+    items = {
+        "text": bool(kinds & {K.TEXT, K.NOTE}),
+        "image": K.IMAGE in kinds,
+        "video": bool(kinds & {K.VIDEO, K.YOUTUBE, K.LOCAL}),
+        "questions": questions >= Lesson.MIN_QUESTIONS,
+    }
+    return {
+        **items,
+        "question_count": questions,
+        "min_questions": Lesson.MIN_QUESTIONS,
+        "score": sum(items.values()),
+        "ready": items["text"] and items["questions"],
+    }
+
+
 class LessonMedia(models.Model):
+    """Mavzu kartochkasi. Dars rejimida har kartochka — bitta slayd, PDF'da — bitta blok."""
+
     class Kind(models.TextChoices):
+        TEXT = "text", _("Matn")
+        NOTE = "note", _("Esda tuting")
         IMAGE = "image", _("Rasm")
         VIDEO = "video", _("Video (admin'ga yuklangan)")
         YOUTUBE = "youtube", _("Video (YouTube)")
@@ -80,9 +135,14 @@ class LessonMedia(models.Model):
         Kind.FILE: ("pdf", "ppt", "pptx", "doc", "docx", "xls", "xlsx", "odp", "odt"),
     }
 
-    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="media")
-    kind = models.CharField(_("turi"), max_length=10, choices=Kind.choices, default=Kind.IMAGE)
-    title = models.CharField(_("izoh"), max_length=250, blank=True)
+    TEXT_KINDS = (Kind.TEXT, Kind.NOTE)
+
+    lesson = models.ForeignKey(
+        Lesson, verbose_name=_("mavzu"), on_delete=models.CASCADE, related_name="media"
+    )
+    kind = models.CharField(_("turi"), max_length=10, choices=Kind.choices, default=Kind.TEXT)
+    title = models.CharField(_("sarlavha"), max_length=250, blank=True)
+    body = models.TextField(_("matn"), blank=True)
     file = models.FileField(
         _("fayl"),
         upload_to="curriculum/%Y/%m/",
@@ -108,8 +168,8 @@ class LessonMedia(models.Model):
     order = models.PositiveIntegerField(_("tartib"), default=0, db_index=True)
 
     class Meta:
-        verbose_name = _("material")
-        verbose_name_plural = _("materiallar")
+        verbose_name = _("kartochka")
+        verbose_name_plural = _("kartochkalar")
         ordering = ["order", "pk"]
 
     def __str__(self):
@@ -134,6 +194,10 @@ class LessonMedia(models.Model):
         return self.kind in (self.Kind.VIDEO, self.Kind.YOUTUBE, self.Kind.LOCAL)
 
     def clean(self):
+        if self.kind in self.TEXT_KINDS:
+            if not (self.body or "").strip():
+                raise ValidationError({"body": _("Matnni yozing.")})
+            return
         if self.kind == self.Kind.LOCAL:
             name = (self.local_name or "").strip()
             if not name or Path(name).name != name or name.startswith("."):
@@ -172,13 +236,23 @@ class LessonMedia(models.Model):
 
 
 class CurriculumModule(models.Model):
-    """O'quv rejaning bo'limi (modul). O'quv reja — training.Course."""
+    """O'quv rejaning bo'limi: kursning umumiy rejasida yoki guruhning o'z rejasida."""
 
     course = models.ForeignKey(
         "training.Course",
         verbose_name=_("o'quv reja (kurs)"),
         on_delete=models.CASCADE,
         related_name="curriculum_modules",
+        null=True,
+        blank=True,
+    )
+    group = models.ForeignKey(
+        "training.TrainingGroup",
+        verbose_name=_("guruh"),
+        on_delete=models.CASCADE,
+        related_name="plan_modules",
+        null=True,
+        blank=True,
     )
     title = models.CharField(_("bo'lim nomi"), max_length=250)
     description = models.TextField(_("tavsif"), blank=True)
@@ -190,10 +264,17 @@ class CurriculumModule(models.Model):
     class Meta:
         verbose_name = _("o'quv reja bo'limi")
         verbose_name_plural = _("o'quv reja bo'limlari")
-        ordering = ["course", "order", "pk"]
+        ordering = ["order", "pk"]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(course__isnull=False, group__isnull=True)
+                | models.Q(course__isnull=True, group__isnull=False),
+                name="module_course_or_group",
+            )
+        ]
 
     def __str__(self):
-        return f"{self.course} · {self.title}"
+        return f"{self.group or self.course} · {self.title}"
 
     @property
     def hours(self) -> Decimal:
@@ -217,25 +298,6 @@ class ModuleLesson(models.Model):
 
     def __str__(self):
         return str(self.lesson)
-
-
-class GroupLessonSkip(models.Model):
-    """Guruhda o'tilmaydigan mavzu: reja umumiy, lekin aniq korxona uchun bir-ikki mavzu olib tashlanadi."""
-
-    group = models.ForeignKey(
-        "training.TrainingGroup", on_delete=models.CASCADE, related_name="lesson_skips"
-    )
-    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="+")
-
-    class Meta:
-        verbose_name = _("guruhda o'tilmaydigan mavzu")
-        verbose_name_plural = _("guruhda o'tilmaydigan mavzular")
-        constraints = [
-            models.UniqueConstraint(fields=["group", "lesson"], name="uniq_group_lesson_skip")
-        ]
-
-    def __str__(self):
-        return f"{self.group} − {self.lesson}"
 
 
 # --- Test (telefon orqali QR bilan) ----------------------------------------------------------

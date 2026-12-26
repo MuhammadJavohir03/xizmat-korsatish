@@ -1,76 +1,119 @@
-from django.contrib import admin
+from pathlib import Path
+
+from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db.models import Count, Q, Sum
+from django.core.files import File
+from django.db.models import Count, Q
 from django.forms.models import BaseInlineFormSet
-from django.shortcuts import redirect
+from django.shortcuts import get_object_or_404, redirect, render
+from django.template.loader import render_to_string
 from django.urls import path, reverse
-from django.utils.html import format_html
+from django.utils.html import format_html, strip_tags
+from django.utils.text import Truncator
 from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin, TabularInline
 from unfold.decorators import action, display
+from unfold.widgets import UnfoldAdminCheckboxSelectMultipleWidget, UnfoldAdminTextareaWidget
 
 from apps.core.admin_base import RichTextMixin
 
-from . import documents, quiz, quiz_admin, views
-from .models import (
-    Choice,
-    CurriculumModule,
-    Exam,
-    ExamAttempt,
-    Lesson,
-    LessonMedia,
-    ModuleLesson,
-    Question,
-)
+from . import builder, documents, quiz, quiz_admin, views
+from .models import Choice, Exam, ExamAttempt, Lesson, LessonMedia, Question, Tag, readiness
 
 
 def media_url(media) -> str:
     return reverse("admin:curriculum_lesson_media", args=[media.pk])
 
 
-class LessonMediaInline(TabularInline):
+class CardInline(TabularInline):
+    """Mavzu sahifasidagi kartochkalar ro'yxati: sudrab tartiblanadi, tahrirlash alohida sahifada."""
+
     model = LessonMedia
     extra = 0
-    fields = ["kind", "title", "file", "url", "local_name", "preview", "order"]
-    readonly_fields = ["preview"]
+    fields = ["kind", "title", "preview", "order"]
+    readonly_fields = ["kind", "title", "preview"]
     ordering_field = "order"
     hide_ordering_field = True
-    tab = True
-    verbose_name_plural = _("Rasmlar, videolar va fayllar")
+    show_change_link = True
+    verbose_name_plural = _("Kartochkalar (sudrab tartiblang)")
+
+    def has_add_permission(self, request, obj=None):
+        return False  # yangi kartochka tepadagi tugmalardan, turiga mos forma bilan
 
     @display(description=_("ko'rinishi"))
     def preview(self, obj):
-        if not obj.pk:
-            return "—"
-        if obj.kind == LessonMedia.Kind.IMAGE and obj.file:
-            return format_html(
-                '<a href="{0}" target="_blank"><img src="{0}" alt="" '
-                'style="height:56px;max-width:96px;object-fit:cover;border-radius:6px"></a>',
-                media_url(obj),
-            )
-        if obj.kind == LessonMedia.Kind.YOUTUBE and obj.youtube_id:
-            return format_html(
-                '<a href="{}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/{}/default.jpg" '
-                'alt="" style="height:56px;border-radius:6px"></a>',
-                obj.url,
-                obj.youtube_id,
-            )
-        if obj.file:
-            return format_html('<a href="{}" target="_blank">{}</a>', media_url(obj), obj.filename)
-        return obj.local_name or "—"
+        return card_preview(obj)
+
+
+def card_preview(obj):
+    if not obj.pk:
+        return "—"
+    K = LessonMedia.Kind
+    if obj.kind in (K.TEXT, K.NOTE):
+        text = " ".join(strip_tags((obj.body or "").replace("<", " <")).split())
+        return Truncator(text).chars(140) or "—"
+    if obj.kind == K.IMAGE and obj.file:
+        return format_html(
+            '<a href="{0}" target="_blank"><img src="{0}" alt="" '
+            'style="height:56px;max-width:96px;object-fit:cover;border-radius:6px"></a>',
+            media_url(obj),
+        )
+    if obj.kind == K.YOUTUBE and obj.youtube_id:
+        return format_html(
+            '<a href="{}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/{}/default.jpg" '
+            'alt="" style="height:56px;border-radius:6px"></a>',
+            obj.url,
+            obj.youtube_id,
+        )
+    if obj.file:
+        return format_html('<a href="{}" target="_blank">{}</a>', media_url(obj), obj.filename)
+    return obj.local_name or "—"
+
+
+@admin.register(Tag)
+class TagAdmin(ModelAdmin):
+    list_display = ["name", "kind", "lesson_count"]
+    list_filter = ["kind"]
+    search_fields = ["name"]
+    fields = ["name", "kind"]
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).annotate(n=Count("lessons", distinct=True))
+
+    @display(description=_("mavzular"), ordering="n")
+    def lesson_count(self, obj):
+        return obj.n
 
 
 @admin.register(Lesson)
-class LessonAdmin(RichTextMixin, ModelAdmin):
-    rich_fields = ("body",)
-    list_display = ["title", "hours", "materials", "questions_link", "used_in", "is_active"]
-    list_filter = ["is_active", "modules__course"]
-    search_fields = ["title", "summary"]
-    fields = ["title", "summary", "hours", "body", "notes", "is_active"]
-    inlines = [LessonMediaInline]
+class LessonAdmin(ModelAdmin):
+    list_display = [
+        "title",
+        "hours",
+        "ready_badge",
+        "card_count",
+        "questions_link",
+        "used_in",
+        "is_active",
+    ]
+    list_filter = ["is_active", "tags", "modules__course"]
+    search_fields = ["title", "summary", "media__title", "media__body"]
+    fields = ["title", "summary", "hours", "tags", "notes", "is_active"]
+    inlines = [CardInline]
     actions_detail = ["open_preview", "open_questions"]
     actions = ["make_pdf"]
+    change_form_before_template = "admin/curriculum/_lesson_toolbar.html"
     warn_unsaved_form = True
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        if db_field.name in ("summary", "notes"):
+            kwargs["widget"] = UnfoldAdminTextareaWidget(attrs={"rows": 3})
+        return super().formfield_for_dbfield(db_field, request, **kwargs)
+
+    def formfield_for_manytomany(self, db_field, request, **kwargs):
+        if db_field.name == "tags":
+            kwargs["widget"] = UnfoldAdminCheckboxSelectMultipleWidget()
+        return super().formfield_for_manytomany(db_field, request, **kwargs)
 
     def get_queryset(self, request):
         return (
@@ -78,14 +121,41 @@ class LessonAdmin(RichTextMixin, ModelAdmin):
             .get_queryset(request)
             .annotate(
                 media_count=Count("media", distinct=True),
-                plan_count=Count("modules__course", distinct=True),
-                question_count=Count("questions", distinct=True),
+                plan_count=Count("modules", distinct=True),
+                question_count=Count(
+                    "questions", filter=Q(questions__is_active=True), distinct=True
+                ),
             )
         )
 
-    @display(description=_("materiallar"), ordering="media_count")
-    def materials(self, obj):
+    def changelist_view(self, request, extra_context=None):
+        # Tayyorlik belgisi uchun kartochka turlari bitta so'rovda
+        self._kinds = {}
+        for lesson_id, kind in LessonMedia.objects.values_list("lesson_id", "kind"):
+            self._kinds.setdefault(lesson_id, set()).add(kind)
+        return super().changelist_view(request, extra_context)
+
+    def render_change_form(self, request, context, add=False, change=False, form_url="", obj=None):
+        if obj is not None:
+            context["ready"] = readiness(obj)
+            context["card_kinds"] = CARD_BUTTONS
+            context["card_add"] = reverse("admin:curriculum_lessonmedia_add")
+            context["question_add"] = reverse("admin:curriculum_question_add")
+        return super().render_change_form(request, context, add, change, form_url, obj)
+
+    @display(description=_("tayyorlik"))
+    def ready_badge(self, obj):
+        kinds = getattr(self, "_kinds", {}).get(obj.pk, set())
+        ready = readiness(obj, kinds, obj.question_count)
+        return render_to_string("admin/curriculum/_ready.html", {"ready": ready})
+
+    @display(description=_("kartochkalar"), ordering="media_count")
+    def card_count(self, obj):
         return obj.media_count or "—"
+
+    @display(description=_("o'quv rejalarda"), ordering="plan_count")
+    def used_in(self, obj):
+        return obj.plan_count or "—"
 
     @display(description=_("test savollari"), ordering="question_count")
     def questions_link(self, obj):
@@ -97,10 +167,6 @@ class LessonAdmin(RichTextMixin, ModelAdmin):
         return redirect(
             reverse("admin:curriculum_question_changelist") + f"?lesson__id__exact={object_id}"
         )
-
-    @display(description=_("o'quv rejalarda"), ordering="plan_count")
-    def used_in(self, obj):
-        return obj.plan_count or "—"
 
     @admin.action(description=_("Tanlanganlarni PDF qilish"))
     def make_pdf(self, request, queryset):
@@ -115,39 +181,44 @@ class LessonAdmin(RichTextMixin, ModelAdmin):
 
     def get_urls(self):
         wrap = self.admin_site.admin_view
+        group = "guruh/<int:group_id>/"
         return [
-            path("reja/<int:course_id>/", wrap(views.plan_view), name="curriculum_lesson_plan"),
+            path(
+                "reja/<int:course_id>/", wrap(builder.course_builder), name="curriculum_lesson_plan"
+            ),
+            path(
+                "reja/taklif/",
+                wrap(builder.builder_suggest),
+                name="curriculum_lesson_builder_suggest",
+            ),
+            path(
+                "reja/nusxa/", wrap(builder.builder_source), name="curriculum_lesson_builder_source"
+            ),
             path("<int:pk>/korish/", wrap(views.lesson_view), name="curriculum_lesson_view"),
             path("fayl/<int:pk>/", wrap(views.media_view), name="curriculum_lesson_media"),
             path("pdf/", wrap(views.export_pdf), name="curriculum_lesson_pdf"),
-            path("guruh/<int:group_id>/", wrap(views.group_view), name="curriculum_lesson_group"),
+            path(group, wrap(builder.group_builder), name="curriculum_lesson_group"),
             path(
-                "guruh/<int:group_id>/dars/",
-                wrap(views.present_group),
-                name="curriculum_lesson_present_group",
+                f"{group}dars/", wrap(views.present_group), name="curriculum_lesson_present_group"
             ),
+            path(f"{group}oflayn/", wrap(views.offline_view), name="curriculum_lesson_offline"),
             path(
-                "guruh/<int:group_id>/oflayn/",
-                wrap(views.offline_view),
-                name="curriculum_lesson_offline",
-            ),
-            path(
-                "guruh/<int:group_id>/davomat/",
+                f"{group}davomat/",
                 wrap(documents.attendance_view),
                 name="curriculum_lesson_attendance",
             ),
             path(
-                "guruh/<int:group_id>/davomat.pdf",
+                f"{group}davomat.pdf",
                 wrap(documents.attendance_pdf),
                 name="curriculum_lesson_attendance_pdf",
             ),
             path(
-                "guruh/<int:group_id>/bayonnoma.pdf",
+                f"{group}bayonnoma.pdf",
                 wrap(documents.protocol_pdf),
                 name="curriculum_lesson_protocol_pdf",
             ),
             path(
-                "guruh/<int:group_id>/hujjatlar.zip",
+                f"{group}hujjatlar.zip",
                 wrap(documents.package_zip),
                 name="curriculum_lesson_package",
             ),
@@ -160,78 +231,131 @@ class LessonAdmin(RichTextMixin, ModelAdmin):
         ]
 
 
-class ModuleLessonInline(TabularInline):
-    model = ModuleLesson
-    extra = 0
-    fields = ["lesson", "lesson_hours", "order"]
-    readonly_fields = ["lesson_hours"]
+# Mavzu sahifasidagi "kartochka qo'shish" tugmalari: (turi, ikonka)
+CARD_BUTTONS = [
+    (LessonMedia.Kind.TEXT, "file-text"),
+    (LessonMedia.Kind.NOTE, "lightbulb"),
+    (LessonMedia.Kind.IMAGE, "image"),
+    (LessonMedia.Kind.VIDEO, "film-strip"),
+    (LessonMedia.Kind.YOUTUBE, "youtube-logo"),
+    (LessonMedia.Kind.LOCAL, "laptop"),
+    (LessonMedia.Kind.FILE, "paperclip"),
+]
+
+# Kartochka turiga qarab formada faqat kerakli maydon ko'rinadi (Unfold conditional_fields).
+_SHOW = {
+    "body": ["text", "note"],
+    "file": ["image", "video", "file"],
+    "url": ["youtube"],
+    "local_name": ["local"],
+}
+
+
+@admin.register(LessonMedia)
+class CardAdmin(RichTextMixin, ModelAdmin):
+    """Kartochka formasi. Menyuda yo'q: mavzu sahifasidan ochiladi va saqlangach o'sha yerga qaytadi."""
+
+    rich_fields = ("body",)
+    list_display = ["__str__", "kind", "lesson"]
+    list_filter = ["kind"]
+    search_fields = ["title", "body", "lesson__title"]
+    fields = ["lesson", "kind", "title", "body", "file", "url", "local_name"]
     autocomplete_fields = ["lesson"]
-    ordering_field = "order"
-    hide_ordering_field = True
-    verbose_name_plural = _("Bo'limdagi mavzular (sudrab tartiblang)")
+    conditional_fields = {
+        name: " || ".join(f"kind == '{k}'" for k in kinds) for name, kinds in _SHOW.items()
+    }
+    actions_detail = ["copy_to"]
 
-    @display(description=_("soat"))
-    def lesson_hours(self, obj):
-        return obj.lesson.hours if obj.pk else "—"
+    def has_copy_permission(self, request, object_id=None):
+        return self.has_add_permission(request)
 
+    def get_changeform_initial_data(self, request):
+        initial = super().get_changeform_initial_data(request)
+        kind = request.GET.get("kind")
+        if kind in LessonMedia.Kind.values:
+            initial["kind"] = kind
+        return initial
 
-@admin.register(CurriculumModule)
-class CurriculumModuleAdmin(ModelAdmin):
-    list_display = ["title", "course", "lesson_count", "hours_total", "order"]
-    list_filter = ["course"]
-    search_fields = ["title", "course__title"]
-    fields = ["course", "title", "description", "order"]
-    autocomplete_fields = ["course"]
-    inlines = [ModuleLessonInline]
-    warn_unsaved_form = True
+    def save_model(self, request, obj, form, change):
+        if not change:
+            last = LessonMedia.objects.filter(lesson=obj.lesson).order_by("-order").first()
+            obj.order = (last.order + 1) if last else 0
+        super().save_model(request, obj, form, change)
 
-    def get_queryset(self, request):
-        return (
-            super()
-            .get_queryset(request)
-            .select_related("course")
-            .annotate(n=Count("items", distinct=True), h=Sum("items__lesson__hours"))
+    def _back(self, obj):
+        return redirect(
+            reverse("admin:curriculum_lesson_change", args=[obj.lesson_id]) + "#kartochkalar"
         )
 
-    @display(description=_("mavzular"), ordering="n")
-    def lesson_count(self, obj):
-        return obj.n
+    def response_add(self, request, obj, post_url_continue=None):
+        if "_continue" in request.POST or "_addanother" in request.POST:
+            return super().response_add(request, obj, post_url_continue)
+        return self._back(obj)
 
-    @display(description=_("soat"), ordering="h")
-    def hours_total(self, obj):
-        return obj.h or 0
+    def response_change(self, request, obj):
+        if "_continue" in request.POST or "_addanother" in request.POST:
+            return super().response_change(request, obj)
+        return self._back(obj)
 
-    def response_post_save_change(self, request, obj):
-        return redirect(reverse("admin:training_course_change", args=[obj.course_id]))
+    def response_delete(self, request, obj_display, obj_id):
+        lesson_id = getattr(self, "_deleted_lesson", None)
+        if lesson_id:
+            return redirect("admin:curriculum_lesson_change", lesson_id)
+        return super().response_delete(request, obj_display, obj_id)
 
-    def response_post_save_add(self, request, obj):
-        return redirect(reverse("admin:curriculum_curriculummodule_change", args=[obj.pk]))
+    def delete_model(self, request, obj):
+        self._deleted_lesson = obj.lesson_id
+        super().delete_model(request, obj)
 
-
-class CurriculumModuleInline(TabularInline):
-    """Kurs sahifasidagi "O'quv reja" tabi: bo'limlar ro'yxati, mavzular bo'lim sahifasida."""
-
-    model = CurriculumModule
-    extra = 0
-    fields = ["title", "summary", "order"]
-    readonly_fields = ["summary"]
-    ordering_field = "order"
-    hide_ordering_field = True
-    show_change_link = True
-    tab = True
-    verbose_name_plural = _("O'quv reja (bo'limlar)")
-
-    @display(description=_("mavzular"))
-    def summary(self, obj):
-        if not obj.pk:
-            return _("Saqlangandan keyin mavzu qo'shasiz")
-        lessons = [item.lesson.title for item in obj.items.select_related("lesson")]
-        return format_html(
-            '{} · <a href="{}" class="text-primary-600">{} →</a>',
-            _("%(n)s ta mavzu, %(h)s soat") % {"n": len(lessons), "h": obj.hours},
-            reverse("admin:curriculum_curriculummodule_change", args=[obj.pk]),
-            _("mavzularni tahrirlash"),
+    @action(
+        description=_("Boshqa mavzuga nusxa"),
+        url_path="copy",
+        icon="content_copy",
+        permissions=["copy"],
+    )
+    def copy_to(self, request, object_id):
+        card = get_object_or_404(LessonMedia, pk=object_id)
+        if request.method == "POST":
+            target = Lesson.objects.filter(pk=request.POST.get("lesson") or 0).first()
+            if target is None:
+                messages.error(request, _("Mavzuni tanlang."))
+            else:
+                copy_card(card, target)
+                messages.success(
+                    request,
+                    _("Kartochka “%(lesson)s” mavzusiga nusxalandi.") % {"lesson": target.title},
+                )
+                return redirect("admin:curriculum_lesson_change", target.pk)
+        return render(
+            request,
+            "admin/curriculum/card_copy.html",
+            {
+                **self.admin_site.each_context(request),
+                "title": _("Kartochkani boshqa mavzuga nusxalash"),
+                "card": card,
+                "lessons": Lesson.objects.exclude(pk=card.lesson_id).order_by("title"),
+                "opts": self.model._meta,
+            },
         )
+
+
+def copy_card(card: LessonMedia, lesson: Lesson) -> LessonMedia:
+    """Nusxa o'z faylini oladi: asl kartochka o'chirilsa ham nusxa buzilmaydi."""
+    last = LessonMedia.objects.filter(lesson=lesson).order_by("-order").first()
+    copy = LessonMedia(
+        lesson=lesson,
+        kind=card.kind,
+        title=card.title,
+        body=card.body,
+        url=card.url,
+        local_name=card.local_name,
+        order=(last.order + 1) if last else 0,
+    )
+    if card.file:
+        with card.file.open("rb") as fh:
+            copy.file.save(Path(card.file.name).name, File(fh), save=False)
+    copy.save()
+    return copy
 
 
 # --- Test ----------------------------------------------------------------------------------
@@ -316,7 +440,6 @@ class ExamAttemptInline(TabularInline):
     fields = ["name", "started_at", "finished_at", "correct", "total", "score", "passed"]
     readonly_fields = fields
     can_delete = False
-    tab = True
     verbose_name_plural = _("Natijalar")
 
     def has_add_permission(self, request, obj=None):

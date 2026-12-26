@@ -1,0 +1,26 @@
+{% extends "admin/base_site.html" %}{% load i18n ui %}
+{% comment %}Kartochkani boshqa mavzuga nusxalash (CardAdmin.copy_to).{% endcomment %}
+{% block content %}
+{% include "admin/curriculum/_styles.html" %}
+<div class="cu">
+  <form method="post" class="cu-box" style="display:flex;flex-direction:column;gap:14px">
+    {% csrf_token %}
+    <div>
+      <div class="cu-muted">{{ card.get_kind_display }} · {% translate "hozirgi mavzu:" %} {{ card.lesson.title }}</div>
+      <h2 class="cu-title">{{ card.title|default:card.get_kind_display }}</h2>
+    </div>
+    <label style="display:flex;flex-direction:column;gap:6px">
+      <b>{% translate "Qaysi mavzuga nusxalansin?" %}</b>
+      <select name="lesson" required style="padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)">
+        <option value="">—</option>
+        {% for l in lessons %}<option value="{{ l.pk }}">{{ l.title }}</option>{% endfor %}
+      </select>
+    </label>
+    <p class="cu-muted" style="margin:0">{% translate "Nusxa mavzu oxiriga qo'shiladi. Fayl ham nusxalanadi: asl kartochka o'chirilsa ham nusxa saqlanib qoladi." %}</p>
+    <div class="cu-actions">
+      <button type="submit" class="cu-btn primary">{% duo "check" %} {% translate "Nusxalash" %}</button>
+      <a class="cu-btn" href="{% url 'admin:curriculum_lessonmedia_change' card.pk %}">{% translate "Bekor qilish" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

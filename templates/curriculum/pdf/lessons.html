@@ -1,4 +1,4 @@
-{% load i18n content %}<!DOCTYPE html>
+{% load i18n %}<!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -37,6 +37,10 @@
   .video .qr { display: table-cell; width: 25mm; vertical-align: middle; }
   .video .txt { display: table-cell; vertical-align: middle; font-size: 10.5pt; }
   .url { font-family: "CertSans", sans-serif; font-size: 9pt; color: #244579; word-break: break-all; }
+  .remember { margin: 4mm 0; padding: 3mm 4mm; border: .8pt solid #B8952E; border-radius: 2mm; background: #fbf7ea; page-break-inside: avoid; }
+  .remember b { display: block; color: #8a6d1f; margin-bottom: 1mm; }
+  .figure { margin: 4mm 0; text-align: center; page-break-inside: avoid; }
+  .figure img { max-width: 100%; max-height: 110mm; object-fit: contain; border-radius: 2mm; }
   .notes { margin-top: 5mm; padding: 3mm 4mm; border-left: 1.2mm solid #B8952E; background: #fbf7ea; page-break-inside: avoid; }
 </style>
 </head>
@@ -57,36 +61,26 @@
       <h2>{% if items|length > 1 %}{{ forloop.counter }}. {% endif %}{{ it.lesson.title }}</h2>
       <div class="meta muted">{{ it.lesson.hours|floatformat:"-1" }} {% translate "akademik soat" %}</div>
       {% if it.lesson.summary %}<p class="summary">{{ it.lesson.summary }}</p>{% endif %}
-      {% if it.lesson.body %}<div class="body">{{ it.lesson.body|rich }}</div>{% endif %}
-
-      {% if it.images %}
-        <table class="gallery">
-          {% for img in it.images %}{% if forloop.counter0|divisibleby:2 %}<tr>{% endif %}
-            <td>{% if img.src %}<img src="{{ img.src }}" alt="">{% endif %}{% if img.m.title %}<div class="caption">{{ img.m.title }}</div>{% endif %}</td>
-          {% if not forloop.counter0|divisibleby:2 or forloop.last %}</tr>{% endif %}{% endfor %}
-        </table>
-      {% endif %}
-
-      {% if it.videos %}
-        <div class="block"><h3>{% translate "Videolar" %}</h3>
-          {% for v in it.videos %}
-            <div class="video">
-              <div class="qr">{{ v.qr }}</div>
-              <div class="txt"><b>{{ v.m.title|default:v.m.get_kind_display }}</b><br>
-                {% if v.m.kind == Kind.YOUTUBE %}<span class="url">{{ v.m.url }}</span>
-                {% elif v.m.kind == Kind.LOCAL %}<span class="muted">{% translate "Trener kompyuterida:" %} {{ v.m.local_name }}</span>
-                {% else %}<span class="muted">{% translate "Admin paneldagi video:" %} {{ v.m.filename }}</span>{% endif %}
-              </div>
+      {% for c in it.cards %}
+        {% if c.kind == Kind.TEXT %}
+          <div class="body">{% if c.m.title %}<h3>{{ c.m.title }}</h3>{% endif %}{{ c.html }}</div>
+        {% elif c.kind == Kind.NOTE %}
+          <div class="remember"><b class="sans">{{ c.m.title|default:_("Esda tuting") }}</b>{{ c.html }}</div>
+        {% elif c.kind == Kind.IMAGE %}
+          <div class="figure">{% if c.src %}<img src="{{ c.src }}" alt="">{% endif %}{% if c.m.title %}<div class="caption">{{ c.m.title }}</div>{% endif %}</div>
+        {% elif c.kind == Kind.FILE %}
+          <div class="video"><div class="txt"><b>{{ c.m.title|default:c.m.filename }}</b> <span class="muted">({{ c.m.filename }})</span></div></div>
+        {% else %}
+          <div class="video">
+            <div class="qr">{{ c.qr }}</div>
+            <div class="txt"><b>{{ c.m.title|default:c.m.get_kind_display }}</b><br>
+              {% if c.kind == Kind.YOUTUBE %}<span class="url">{{ c.m.url }}</span>
+              {% elif c.kind == Kind.LOCAL %}<span class="muted">{% translate "Trener kompyuterida:" %} {{ c.m.local_name }}</span>
+              {% else %}<span class="muted">{% translate "Admin paneldagi video:" %} {{ c.m.filename }}</span>{% endif %}
             </div>
-          {% endfor %}
-        </div>
-      {% endif %}
-
-      {% if it.files %}
-        <div class="block"><h3>{% translate "Fayllar" %}</h3>
-          <ul>{% for f in it.files %}<li>{{ f.title|default:f.filename }} <span class="muted">({{ f.filename }})</span></li>{% endfor %}</ul>
-        </div>
-      {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
 
       {% if with_notes and it.lesson.notes %}<div class="notes"><b class="sans">{% translate "Trener uchun eslatma" %}</b><br>{{ it.lesson.notes|linebreaksbr }}</div>{% endif %}
     </div>

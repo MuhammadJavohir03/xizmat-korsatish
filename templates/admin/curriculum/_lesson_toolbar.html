@@ -1,0 +1,35 @@
+{% load i18n ui %}
+{% comment %}Mavzu formasi tepasi (LessonAdmin.change_form_before_template): tayyorlik va kartochka qo'shish tugmalari.{% endcomment %}
+{% if original.pk and ready %}
+{% include "admin/curriculum/_styles.html" %}
+<style>
+  .lt { max-width:none; margin-bottom:16px; }
+  .lt-ready { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .lt-pill { display:inline-flex; gap:6px; align-items:center; padding:5px 10px; border-radius:999px; font-size:13px; font-weight:600; }
+  .lt-pill.ok { background:rgba(22,163,74,.12); color:#15803d; }
+  .lt-pill.no { background:rgba(220,38,38,.10); color:#dc2626; }
+  .dark .lt-pill.ok { color:#4ade80; } .dark .lt-pill.no { color:#f87171; }
+  .lt-pill .duo { color:inherit !important; }
+  .lt-add { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+  .lt-add a { justify-content:flex-start; }
+</style>
+<div class="cu lt">
+  <div class="cu-box" style="display:flex;flex-direction:column;gap:12px">
+    <div class="lt-ready">
+      <b>{% translate "Tayyorlik:" %}</b>
+      <span class="lt-pill {{ ready.text|yesno:'ok,no' }}">{% duo "file-text" 16 %} {% translate "Matn" %} {{ ready.text|yesno:"✓,✗" }}</span>
+      <span class="lt-pill {{ ready.image|yesno:'ok,no' }}">{% duo "image" 16 %} {% translate "Rasm" %} {{ ready.image|yesno:"✓,✗" }}</span>
+      <span class="lt-pill {{ ready.video|yesno:'ok,no' }}">{% duo "film-strip" 16 %} {% translate "Video" %} {{ ready.video|yesno:"✓,✗" }}</span>
+      <a class="lt-pill {{ ready.questions|yesno:'ok,no' }}" href="{% url 'admin:curriculum_question_changelist' %}?lesson__id__exact={{ original.pk }}">{% duo "question" 16 %} {% blocktranslate with n=ready.question_count m=ready.min_questions %}Test: {{ n }} ta (kamida {{ m }}){% endblocktranslate %}</a>
+      <a class="cu-btn" style="margin-left:auto" href="{% url 'admin:curriculum_lesson_view' original.pk %}">{% duo "eye" %} {% translate "Ko'rish" %}</a>
+    </div>
+    <div class="cu-muted">{% translate "Mavzu kartochkalardan iborat: har kartochka darsda bitta slayd. Qo'shish uchun turini tanlang, tartibini pastdagi ro'yxatda sudrab o'zgartiring." %}</div>
+    <div class="lt-add" id="kartochkalar">
+      {% for kind, icon in card_kinds %}
+        <a class="cu-btn" href="{{ card_add }}?lesson={{ original.pk }}&kind={{ kind.value }}">{% duo icon 18 %} {{ kind.label }}</a>
+      {% endfor %}
+      <a class="cu-btn" href="{{ question_add }}?lesson={{ original.pk }}">{% duo "list-checks" 18 %} {% translate "Test savoli" %}</a>
+    </div>
+  </div>
+</div>
+{% endif %}

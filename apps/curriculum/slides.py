@@ -22,7 +22,7 @@ from django.utils.text import slugify
 
 from apps.core.templatetags.content import rich
 
-from .models import CurriculumModule, GroupLessonSkip, LessonMedia
+from .models import CurriculumModule, LessonMedia
 
 
 @dataclass
@@ -40,23 +40,25 @@ def offline_name(media: LessonMedia) -> str:
     return f"media/{media.pk}-{stem}{Path(media.filename).suffix.lower()}"
 
 
-def skipped_ids(group) -> set[int]:
-    if group is None:
-        return set()
-    return set(GroupLessonSkip.objects.filter(group=group).values_list("lesson_id", flat=True))
+def has_own_plan(group) -> bool:
+    return group is not None and CurriculumModule.objects.filter(group=group).exists()
+
+
+def modules_for(course, group=None):
+    """Guruhning o'z rejasi bo'lsa o'sha, bo'lmasa kursning umumiy rejasi."""
+    if has_own_plan(group):
+        return CurriculumModule.objects.filter(group=group)
+    return CurriculumModule.objects.filter(course=course)
 
 
 def plan(course, group=None) -> list:
-    """[(bo'lim, [mavzu, ...])] — guruhda olib tashlangan va nofaol mavzularsiz, takrorsiz."""
-    skip, seen, result = skipped_ids(group), set(), []
-    modules = CurriculumModule.objects.filter(course=course).prefetch_related(
-        "items__lesson__media"
-    )
-    for module in modules:
+    """[(bo'lim, [mavzu, ...])] — nofaol mavzularsiz, takrorsiz."""
+    seen, result = set(), []
+    for module in modules_for(course, group).prefetch_related("items__lesson__media"):
         lessons = []
         for item in module.items.all():
             lesson = item.lesson
-            if lesson.pk in skip or not lesson.is_active or lesson.pk in seen:
+            if not lesson.is_active or lesson.pk in seen:
                 continue
             seen.add(lesson.pk)
             lessons.append(lesson)
@@ -84,22 +86,31 @@ def build_deck(course, group=None, offline=False, with_videos=True) -> Deck:
             number += 1
             base = {"module": module, "module_no": module_no, "lesson": lesson, "number": number}
             slides.append({**base, "type": "title"})
-            if lesson.body:
-                slides.append({**base, "type": "text", "html": rich(lesson.body)})
             files = []
-            for media in lesson.media.all():
+
+            def flush_files(files=files, base=base):
+                if files:
+                    slides.append({**base, "type": "files", "files": list(files)})
+                    files.clear()
+
+            K = LessonMedia.Kind
+            for media in lesson.media.all():  # har kartochka — bitta slayd, o'z tartibida
                 kind = media.kind
-                if kind == LessonMedia.Kind.IMAGE and media.file:
+                if kind != K.FILE:
+                    flush_files()
+                if kind in (K.TEXT, K.NOTE) and media.body.strip():
+                    slides.append({**base, "type": kind, "m": media, "html": rich(media.body)})
+                elif kind == K.IMAGE and media.file:
                     slides.append({**base, "type": "image", "m": media, "src": src(media)})
                     deck.media.append(media)
-                elif kind == LessonMedia.Kind.VIDEO and media.file:
+                elif kind == K.VIDEO and media.file:
                     packed = not offline or with_videos
                     slides.append(
                         {**base, "type": "video", "m": media, "src": src(media) if packed else ""}
                     )
                     if packed:
                         deck.media.append(media)
-                elif kind == LessonMedia.Kind.YOUTUBE and media.youtube_id:
+                elif kind == K.YOUTUBE and media.youtube_id:
                     slides.append(
                         {
                             **base,
@@ -108,13 +119,12 @@ def build_deck(course, group=None, offline=False, with_videos=True) -> Deck:
                             "qr": mark_safe(qr_svg(media.url, size_mm=40)),  # noqa: S308
                         }
                     )
-                elif kind == LessonMedia.Kind.LOCAL and media.local_name:
+                elif kind == K.LOCAL and media.local_name:
                     slides.append({**base, "type": "local", "m": media})
-                elif kind == LessonMedia.Kind.FILE and media.file:
+                elif kind == K.FILE and media.file:
                     files.append({"m": media, "src": src(media)})
                     deck.media.append(media)
-            if files:
-                slides.append({**base, "type": "files", "files": files})
+            flush_files()
     slides.append({"type": "end"})
     for index, slide in enumerate(slides, start=1):
         slide["index"] = index
