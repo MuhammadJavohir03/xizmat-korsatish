@@ -296,7 +296,10 @@ UNFOLD = {
     "BORDER_RADIUS": "10px",
     # Bezak: soyalar, gradient tugmalar, firuza fokus, meros qiymatlar (placeholder) ko'rinishi.
     "STYLES": [lambda request: static("css/admin.css")],
-    "SCRIPTS": ["apps.core.idle_logout.script_url"],  # faolsizlikda avtomatik chiqish
+    "SCRIPTS": [
+        "apps.core.idle_logout.script_url",  # faolsizlikda avtomatik chiqish
+        lambda request: static("js/admin-sidebar.js"),  # menyu sahifa almashganda joyida qoladi
+    ],
     "LOGIN": {"image": lambda request: static("illustrations/inspector-column.svg")},
     "SHOW_LANGUAGES": True,
     "DASHBOARD_CALLBACK": "apps.core.dashboard.dashboard_callback",
