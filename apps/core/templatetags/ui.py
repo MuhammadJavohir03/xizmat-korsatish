@@ -67,6 +67,40 @@ def icon(name, cls="size-5", label="", stroke="1.75"):
     )
 
 
+@lru_cache(maxsize=128)
+def _duo_body(name: str) -> str:
+    path = settings.BASE_DIR / "templates" / "icons" / "duo" / f"{name}.svg"
+    svg = _COMMENT.sub("", path.read_text(encoding="utf-8")).strip()
+    return _SVG_OPEN.sub("", svg, count=1).rsplit("</svg>", 1)[0].strip()
+
+
+@register.simple_tag
+def duo(name, size=20, label="", cls=""):
+    """Ikki rangli ikonka (Phosphor Duotone): asosiy chiziq va och fon, rangi joriy matn rangi.
+
+    Storyset rasmlari uslubiga mos (o'quv materiallari, test sahifalari). Inline SVG: oflayn ham ishlaydi.
+    """
+    if not _ICON_NAME.match(name):
+        raise template.TemplateSyntaxError(f"Noto'g'ri ikonka nomi: {name!r}")
+    try:
+        body = _duo_body(name)
+    except FileNotFoundError:
+        return ""
+    a11y = (
+        format_html('role="img" aria-label="{}"', label)
+        if label
+        else mark_safe('aria-hidden="true" focusable="false"')  # noqa: S308
+    )
+    return format_html(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="{0}" height="{0}" '
+        'fill="currentColor" class="duo {1}" {2}>{3}</svg>',
+        size,
+        cls,
+        a11y,
+        mark_safe(body),  # noqa: S308 - fayl loyihaning o'zida
+    )
+
+
 @register.simple_tag
 def picture(image, alt="", cls="", sizes="100vw", widths="480,960,1440", eager=False):
     """Yuklangan rasm: WebP thumbnail'lar srcset bilan, lazy. Rasm bo'lmasa bo'sh satr."""

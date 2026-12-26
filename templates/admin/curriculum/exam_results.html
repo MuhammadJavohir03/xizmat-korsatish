@@ -1,4 +1,4 @@
-{% extends "admin/base_site.html" %}{% load i18n %}
+{% extends "admin/base_site.html" %}{% load i18n ui %}
 {% comment %}Test natijalari (apps/curriculum/quiz_admin.py:exam_results).{% endcomment %}
 {% block content %}
 {% include "admin/curriculum/_styles.html" %}
@@ -15,9 +15,9 @@
       </div>
     </div>
     <div class="cu-actions">
-      <a class="cu-btn" href="{% url 'admin:curriculum_exam_screen' exam.pk %}" target="_blank">▣ {% translate "Ekran (QR)" %}</a>
-      {% if can_issue and passed %}<a class="cu-btn primary" href="{{ issue_url }}">🏅 {% translate "O'tganlarga sertifikat berish" %}</a>{% endif %}
-      <a class="cu-btn" href="{% url 'admin:curriculum_exam_change' exam.pk %}">✎ {% translate "Sozlamalar" %}</a>
+      <a class="cu-btn" href="{% url 'admin:curriculum_exam_screen' exam.pk %}" target="_blank">{% duo "qr-code" %} {% translate "Ekran (QR)" %}</a>
+      {% if can_issue and passed %}<a class="cu-btn primary" href="{{ issue_url }}">{% duo "medal" %} {% translate "O'tganlarga sertifikat berish" %}</a>{% endif %}
+      <a class="cu-btn" href="{% url 'admin:curriculum_exam_change' exam.pk %}">{% duo "pencil-simple" %} {% translate "Sozlamalar" %}</a>
     </div>
   </div>
 
@@ -30,7 +30,7 @@
           <td>{{ forloop.counter }}</td>
           <td>{{ r.name }}</td>
           {% with a=r.attempt %}
-          <td>{% if not a %}<span class="cu-muted">{% translate "topshirmagan" %}</span>{% elif not a.finished_at %}<span class="cu-chip">{% translate "yozmoqda" %}</span>{% elif a.passed %}<span class="cu-pass">✔ {% translate "o'tdi" %}</span>{% else %}<span class="cu-fail">✖ {% translate "o'tmadi" %}</span>{% endif %}</td>
+          <td>{% if not a %}<span class="cu-muted">{% translate "topshirmagan" %}</span>{% elif not a.finished_at %}<span class="cu-chip">{% translate "yozmoqda" %}</span>{% elif a.passed %}<span class="cu-pass">{% duo "check-circle" %} {% translate "o'tdi" %}</span>{% else %}<span class="cu-fail">{% duo "x-circle" %} {% translate "o'tmadi" %}</span>{% endif %}</td>
           <td>{% if a.finished_at %}<b>{{ a.score }}%</b>{% endif %}</td>
           <td>{% if a.finished_at %}{{ a.correct }} / {{ a.total }}{% endif %}</td>
           <td class="cu-muted">{% if a.finished_at %}{{ a.finished_at|date:"d.m.Y H:i" }}{% endif %}</td>

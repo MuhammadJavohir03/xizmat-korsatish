@@ -318,13 +318,14 @@ def test_offline_zip(client, trainer, plan, group, image, video, local_video):
     assert response["Content-Disposition"].startswith("attachment;")
     archive = zipfile.ZipFile(io.BytesIO(b"".join(response.streaming_content)))
     names = archive.namelist()
-    assert {"index.html", "OQING.txt"} <= set(names)
+    assert {"index.html", "OQING.txt", "media/_classroom.svg", "media/_team.svg"} <= set(names)
     media = [n for n in names if n.startswith("media/")]
     assert any(n.endswith(".png") for n in media)
     assert any(n.endswith(".mp4") for n in media)
     html = archive.read("index.html").decode()
     assert "/boshqaruv" not in html  # oflayn sahifa serverga murojaat qilmaydi
     assert 'data-src="video/elektr.mp4"' in html
+    assert 'src="media/_classroom.svg"' in html
     assert "elektr.mp4" in archive.read("OQING.txt").decode()
     assert archive.read(next(n for n in media if n.endswith(".png"))) == png_bytes()
 

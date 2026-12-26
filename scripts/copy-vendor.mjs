@@ -57,5 +57,22 @@ if (missing.length) {
   console.error("Topilmagan ikonkalar:", missing.join(", "));
   process.exit(1);
 }
+// Ikki rangli ikonkalar: Phosphor Duotone (MIT) — Storyset rasmlari uslubida ({% duo %} tegi o'qiydi).
+const duo = readFileSync(out("templates/icons/duo/_list.txt"), "utf8")
+  .split(/\s+/)
+  .filter(Boolean);
+for (const name of duo) {
+  const src = nm(`@phosphor-icons/core/assets/duotone/${name}-duotone.svg`);
+  if (!existsSync(src)) {
+    missing.push(`duo:${name}`);
+    continue;
+  }
+  copy(src, out(`templates/icons/duo/${name}.svg`));
+}
+copy(nm("@phosphor-icons/core/LICENSE"), out("templates/icons/duo/LICENSE-phosphor.txt"));
+if (missing.length) {
+  console.error("Topilmagan ikonkalar:", missing.join(", "));
+  process.exit(1);
+}
 writeFileSync(out("static/js/vendor/.built"), new Date().toISOString());
 console.log(`vendor: ${icons.length} ikonka, htmx, alpine-csp, Inter`);

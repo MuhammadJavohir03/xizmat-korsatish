@@ -190,3 +190,12 @@ def test_service_detail_blocks(client, seeded):
     assert "Siz nima olasiz" in content
     assert "Qonunchilik asosi" in content
     assert "Talab bajarilmasa" not in content  # bo'sh bo'lsa chiqmaydi
+
+
+def test_duo_icon_tag():
+    from apps.core.templatetags.ui import duo
+
+    svg = duo("factory", 18, label="Korxona")
+    assert svg.startswith("<svg") and 'width="18"' in svg and 'aria-label="Korxona"' in svg
+    assert 'opacity="0.2"' in svg  # ikki rangli: och fon qatlami
+    assert duo("yoq-ikonka") == ""

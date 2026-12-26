@@ -1,4 +1,4 @@
-{% load i18n %}<!doctype html>
+{% load i18n ui %}<!doctype html>
 {% comment %}Trener ekrani: proyektorga QR chiqadi, tinglovchilar telefonda yechadi (apps/curriculum/quiz_admin.py:exam_screen).{% endcomment %}
 <html lang="{{ LANGUAGE_CODE|default:'uz' }}">
 <head>
@@ -66,12 +66,12 @@
       <span class="pill {{ live.status }}" data-status>{{ live.status_label }}</span>
       {% if can_change %}
         <form method="post">{% csrf_token %}
-          {% if exam.status != "open" %}<button class="btn go" name="do" value="open">▶ {% if exam.status == "closed" %}{% translate "Qayta ochish" %}{% else %}{% translate "Testni boshlash" %}{% endif %}</button>
-          {% else %}<button class="btn stop" name="do" value="close" onclick="return confirm('{% translate "Testni yakunlaysizmi? Tugatmaganlar saqlangan javoblari bo‘yicha baholanadi." %}')">■ {% translate "Yakunlash" %}</button>{% endif %}
+          {% if exam.status != "open" %}<button class="btn go" name="do" value="open">{% duo "play-circle" %} {% if exam.status == "closed" %}{% translate "Qayta ochish" %}{% else %}{% translate "Testni boshlash" %}{% endif %}</button>
+          {% else %}<button class="btn stop" name="do" value="close" onclick="return confirm('{% translate "Testni yakunlaysizmi? Tugatmaganlar saqlangan javoblari bo‘yicha baholanadi." %}')">{% duo "stop-circle" %} {% translate "Yakunlash" %}</button>{% endif %}
         </form>
       {% endif %}
       <a class="btn" href="{% url 'admin:curriculum_exam_results' exam.pk %}">{% translate "Natijalar" %}</a>
-      <button type="button" class="btn" data-blur title="{% translate 'Proyektorda ismlarni yashirish' %}">👁</button>
+      <button type="button" class="btn" data-blur title="{% translate 'Proyektorda ismlarni yashirish' %}">{% duo "eye-slash" %} </button>
     </div>
     <div class="counters">
       <div class="counter"><b data-c="people">{{ live.people }}</b><span>{% translate "guruhda" %}</span></div>

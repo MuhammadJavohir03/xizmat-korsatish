@@ -1,4 +1,4 @@
-{% load i18n %}<!DOCTYPE html>
+{% load i18n ui %}<!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -22,6 +22,14 @@
   .center { margin:auto 0; }
   .cover .meta { display:flex; flex-wrap:wrap; gap:.6em 2.2em; margin-top:1.6em; font-size:clamp(14px,1.6vw,22px); }
   .cover .meta b { display:block; color:var(--muted); font-weight:500; font-size:.75em; }
+  .cover-grid { display:grid; grid-template-columns:1.25fr 1fr; gap:4vw; align-items:center; }
+  @media (max-aspect-ratio: 1/1) { .cover-grid { grid-template-columns:1fr; } .cover-grid .art { display:none; } }
+  .art { background:#eef3fb; border-radius:28px; padding:2.5vh; display:flex; justify-content:center; }
+  .art img { width:100%; max-height:62vh; object-fit:contain; }
+  .art-end { width:min(42vh,420px); margin:0 auto 3vh; }
+  .duo { vertical-align:-.2em; flex:none; }
+  .credit { position:fixed; top:12px; left:16px; font-size:11px; color:var(--muted); opacity:.5; text-decoration:none; }
+  .pick .duo, .files .duo { color:var(--accent); }
   .brand { font-weight:800; letter-spacing:.06em; color:var(--accent); }
   .agenda { columns:2; column-gap:4vw; font-size:clamp(16px,1.9vw,30px); overflow:auto; }
   .agenda section { break-inside:avoid; margin-bottom:1.1em; }
@@ -68,7 +76,8 @@
            data-where="{% if s.lesson %}{{ s.module_no }}. {{ s.module.title }} · {{ s.number }}. {{ s.lesson.title }}{% else %}{{ course.title }}{% endif %}"
            {% if s.lesson %}data-lesson="{{ s.lesson.pk }}"{% endif %}>
     {% if s.type == "cover" %}
-      <div class="center">
+      <div class="center cover-grid">
+        <div>
         <div class="brand">MAG‘RUR TEX NAZORAT</div>
         <h1>{{ course.title }}</h1>
         {% if course.short_description %}<div class="muted" style="font-size:clamp(16px,1.8vw,24px)">{{ course.short_description }}</div>{% endif %}
@@ -80,6 +89,8 @@
           {% if group.trainer %}<div><b>{% translate "Trener" %}</b>{{ group.trainer.get_full_name|default:group.trainer.username }}</div>{% endif %}
           {% if course.hours %}<div><b>{% translate "Hajmi" %}</b>{{ course.hours }} {% translate "soat" %}</div>{% endif %}
         </div>
+        </div>
+        <div class="art"><img src="{{ art.cover }}" alt=""></div>
       </div>
     {% elif s.type == "agenda" %}
       <h2>{% translate "Dars rejasi" %}</h2>
@@ -117,7 +128,7 @@
       <div class="media">
         <video controls preload="none" data-local="{{ s.m.local_name }}"{% if offline %} data-src="video/{{ s.m.local_name }}"{% endif %}></video>
         <div class="pick" hidden>
-          <div>💻 {% blocktranslate with name=s.m.local_name %}Video kompyuterda: <b>{{ name }}</b>{% endblocktranslate %}</div>
+          <div>{% duo "laptop" 28 %} {% blocktranslate with name=s.m.local_name %}Video kompyuterda: <b>{{ name }}</b>{% endblocktranslate %}</div>
           <button type="button" class="primary" data-pick-folder>{% translate "Videolar papkasini tanlash" %}</button>
           <span class="muted">{% translate "yoki" %}</span>
           <button type="button" data-pick-file>{% translate "Shu faylni tanlash" %}</button>
@@ -126,9 +137,10 @@
     {% elif s.type == "files" %}
       <div class="kicker">{{ s.number }}. {{ s.lesson.title }}</div>
       <h2>{% translate "Fayllar" %}</h2>
-      <ul class="files">{% for f in s.files %}<li>📄 <a href="{{ f.src }}" target="_blank">{{ f.m.title|default:f.m.filename }}</a> <span class="muted">{{ f.m.filename }}</span></li>{% endfor %}</ul>
+      <ul class="files">{% for f in s.files %}<li>{% duo "file-text" 26 %} <a href="{{ f.src }}" target="_blank">{{ f.m.title|default:f.m.filename }}</a> <span class="muted">{{ f.m.filename }}</span></li>{% endfor %}</ul>
     {% elif s.type == "end" %}
       <div class="center end">
+        <div class="art art-end"><img src="{{ art.end }}" alt=""></div>
         <h1>{% translate "E'tiboringiz uchun rahmat!" %}</h1>
         <div class="muted" style="font-size:clamp(18px,2.2vw,30px)">{% translate "Savollar?" %}</div>
       </div>
@@ -137,15 +149,16 @@
   {% endfor %}
 </div>
 
+<a class="credit" href="https://storyset.com/" target="_blank" rel="noopener">Illustrations by Storyset</a>
 <div class="hint">→ ← · F · N · T</div>
 <div class="bar">
-  <button type="button" data-go="-1" aria-label="{% translate 'Oldingi' %}">←</button>
-  <button type="button" data-go="1" aria-label="{% translate 'Keyingi' %}">→</button>
+  <button type="button" data-go="-1" aria-label="{% translate 'Oldingi' %}">{% duo "caret-left" 22 %}</button>
+  <button type="button" data-go="1" aria-label="{% translate 'Keyingi' %}">{% duo "caret-right" 22 %}</button>
   <span id="count"></span>
   <span class="where" id="where"></span>
   <button type="button" data-toggle="toc">{% translate "Mundarija" %}</button>
   <button type="button" data-toggle="notes">{% translate "Eslatma" %}</button>
-  <button type="button" data-fullscreen>⛶</button>
+  <button type="button" data-fullscreen aria-label="F">{% duo "corners-out" 20 %}</button>
 </div>
 <div class="progress" id="progress"></div>
 

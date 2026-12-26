@@ -1,4 +1,4 @@
-{% extends "admin/base_site.html" %}{% load i18n %}
+{% extends "admin/base_site.html" %}{% load i18n ui %}
 {% comment %}Savollarni matndan qo'shish (apps/curriculum/quiz_admin.py:question_import).{% endcomment %}
 {% block content %}
 {% include "admin/curriculum/_styles.html" %}
@@ -26,7 +26,7 @@
     <textarea name="text" rows="16" class="cu-input" style="width:100%;font-family:inherit" placeholder="{% translate 'Savollarni shu yerga qo‘ying' %}">{{ text }}</textarea>
     <div class="cu-actions">
       <button type="submit" name="preview" value="1" class="cu-btn">{% translate "Tekshirish" %}</button>
-      {% if valid %}<button type="submit" name="save" value="1" class="cu-btn primary">✓ {% blocktranslate %}{{ valid }} ta savolni saqlash{% endblocktranslate %}</button>{% endif %}
+      {% if valid %}<button type="submit" name="save" value="1" class="cu-btn primary">{% duo "check" %} {% blocktranslate %}{{ valid }} ta savolni saqlash{% endblocktranslate %}</button>{% endif %}
     </div>
   </form>
 
@@ -36,9 +36,9 @@
       {% for p in parsed %}
         <li>
           <b>{{ p.text|linebreaksbr }}</b>
-          {% if p.error %}<div class="cu-warn">⚠ {{ p.error }} ({% blocktranslate with n=p.line %}{{ n }}-qator{% endblocktranslate %})</div>{% endif %}
+          {% if p.error %}<div class="cu-warn">{% duo "warning" %} {{ p.error }} ({% blocktranslate with n=p.line %}{{ n }}-qator{% endblocktranslate %})</div>{% endif %}
           <ul style="list-style:none;margin:4px 0 0;padding:0">
-            {% for body, ok in p.choices %}<li class="{% if ok %}cu-ok{% else %}cu-muted{% endif %}">{% if ok %}✔{% else %}–{% endif %} {{ body }}</li>{% endfor %}
+            {% for body, ok in p.choices %}<li class="{% if ok %}cu-ok{% else %}cu-muted{% endif %}">{% if ok %}{% duo "check-circle" %} {% else %}–{% endif %} {{ body }}</li>{% endfor %}
           </ul>
         </li>
       {% endfor %}

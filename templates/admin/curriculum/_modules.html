@@ -1,4 +1,4 @@
-{% load i18n %}    {% for module in modules %}
+{% load i18n ui %}    {% for module in modules %}
       <div class="cu-box">
         <div class="cu-module">
           <label class="cu-check cu-module-title"><input type="checkbox" data-cu-module checked>
@@ -18,12 +18,12 @@
                 <div class="cu-thumbs">
                   {% for m in lesson.media.all %}
                     {% if m.kind == Kind.IMAGE %}<img src="{% url 'admin:curriculum_lesson_media' m.pk %}" alt="" loading="lazy">
-                    {% elif m.kind == Kind.YOUTUBE %}<span class="cu-chip">▶ YouTube</span>
-                    {% elif m.kind == Kind.VIDEO %}<span class="cu-chip">▶ {% translate "video" %}</span>
-                    {% elif m.kind == Kind.LOCAL %}<span class="cu-chip">💻 {{ m.local_name }}</span>
-                    {% else %}<span class="cu-chip">📄 {{ m.filename }}</span>{% endif %}
+                    {% elif m.kind == Kind.YOUTUBE %}<span class="cu-chip">{% duo "youtube-logo" 16 %} YouTube</span>
+                    {% elif m.kind == Kind.VIDEO %}<span class="cu-chip">{% duo "film-strip" 16 %} {% translate "video" %}</span>
+                    {% elif m.kind == Kind.LOCAL %}<span class="cu-chip">{% duo "laptop" 16 %} {{ m.local_name }}</span>
+                    {% else %}<span class="cu-chip">{% duo "file-text" 16 %} {{ m.filename }}</span>{% endif %}
                   {% endfor %}
-                  {% if lesson.question_count %}<a class="cu-chip" href="{% url 'admin:curriculum_question_changelist' %}?lesson__id__exact={{ lesson.pk }}">❓ {% blocktranslate count n=lesson.question_count %}{{ n }} ta savol{% plural %}{{ n }} ta savol{% endblocktranslate %}</a>{% endif %}
+                  {% if lesson.question_count %}<a class="cu-chip" href="{% url 'admin:curriculum_question_changelist' %}?lesson__id__exact={{ lesson.pk }}">{% duo "question" 16 %} {% blocktranslate count n=lesson.question_count %}{{ n }} ta savol{% plural %}{{ n }} ta savol{% endblocktranslate %}</a>{% endif %}
                 </div>
               </div>
             </li>

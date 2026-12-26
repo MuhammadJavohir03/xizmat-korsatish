@@ -1,4 +1,4 @@
-{% extends "quiz/base.html" %}{% load i18n %}
+{% extends "quiz/base.html" %}{% load i18n static %}
 {% block head %}{% if exam.status == "draft" or empty %}<meta http-equiv="refresh" content="5">{% endif %}{% endblock %}
 {% block content %}
 <div class="card center">
@@ -6,6 +6,7 @@
     <h1>{% translate "Savollar hali kiritilmagan" %}</h1>
     <p class="muted">{% translate "Trener savollarni qo'shgach, sahifa o'zi yangilanadi." %}</p>
   {% elif exam.status == "draft" %}
+    <img class="art" src="{% static 'illustrations/certificate-qr.svg' %}" alt="" width="500" height="500">
     <div class="spinner" aria-hidden="true"></div>
     <h1>{% translate "Test hali boshlanmadi" %}</h1>
     <p class="muted">{% translate "Trener testni boshlashi bilan sahifa o'zi ochiladi. Kutib turing." %}</p>

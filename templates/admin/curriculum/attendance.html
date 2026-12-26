@@ -1,4 +1,4 @@
-{% extends "admin/base_site.html" %}{% load i18n %}
+{% extends "admin/base_site.html" %}{% load i18n static ui %}
 {% comment %}Guruh davomati (apps/curriculum/documents.py:attendance_view): tinglovchi × kun.{% endcomment %}
 {% block content %}
 {% include "admin/curriculum/_styles.html" %}
@@ -7,17 +7,17 @@
     <div>
       <div class="cu-muted">{% translate "Guruh" %} {{ group.code }}{% if group.organization %} · {{ group.organization }}{% endif %}</div>
       <h2 class="cu-title">{{ group.course.title }}</h2>
-      <div class="cu-stats"><span>📅 {{ group.start_date|date:"d.m.Y" }} – {{ group.end_date|date:"d.m.Y" }}</span><span>{{ rows|length }} {% translate "tinglovchi" %}</span><span>{{ days|length }} {% translate "kun" %}</span></div>
+      <div class="cu-stats"><span>{% duo "calendar-dots" %} {{ group.start_date|date:"d.m.Y" }} – {{ group.end_date|date:"d.m.Y" }}</span><span>{{ rows|length }} {% translate "tinglovchi" %}</span><span>{{ days|length }} {% translate "kun" %}</span></div>
     </div>
     <div class="cu-actions">
-      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_attendance_pdf' group.pk %}">⬇ {% translate "Davomat PDF" %}</a>
-      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_attendance_pdf' group.pk %}?blank=1" title="{% translate 'Qo‘lda to‘ldirish va imzo uchun' %}">🖨 {% translate "Bo'sh varaq" %}</a>
-      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_group' group.pk %}">← {% translate "Dars rejasi" %}</a>
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_attendance_pdf' group.pk %}">{% duo "download-simple" %} {% translate "Davomat PDF" %}</a>
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_attendance_pdf' group.pk %}?blank=1" title="{% translate 'Qo‘lda to‘ldirish va imzo uchun' %}">{% duo "printer" %} {% translate "Bo'sh varaq" %}</a>
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_group' group.pk %}">{% duo "arrow-left" %} {% translate "Dars rejasi" %}</a>
     </div>
   </div>
 
   {% if not rows %}
-    <div class="cu-box">{% translate "Guruhda hali tinglovchi yo'q." %}</div>
+    <div class="cu-box cu-empty"><img class="cu-art" src="{% static 'illustrations/team.svg' %}" alt="">{% translate "Guruhda hali tinglovchi yo'q." %}</div>
   {% else %}
   <form method="post" class="cu-box" style="overflow-x:auto">
     {% csrf_token %}
@@ -28,7 +28,7 @@
           {% for d in days %}
             <th class="{% if d == today %}cu-today{% endif %}">
               <div>{{ d|date:"d.m" }}</div><div class="cu-muted">{{ d|date:"D" }}</div>
-              {% if can_change %}<button type="button" class="cu-col" data-col="{{ d|date:'Y-m-d' }}" title="{% translate 'Hammasi keldi' %}">✓</button>{% endif %}
+              {% if can_change %}<button type="button" class="cu-col" data-col="{{ d|date:'Y-m-d' }}" title="{% translate 'Hammasi keldi' %}">{% duo "checks" 14 %}</button>{% endif %}
             </th>
           {% endfor %}
           <th>{% translate "Jami" %}</th>
@@ -47,7 +47,7 @@
         {% endfor %}
       </tbody>
     </table>
-    {% if can_change %}<div class="cu-actions" style="margin-top:14px"><button type="submit" class="cu-btn primary">✓ {% translate "Saqlash" %}</button>
+    {% if can_change %}<div class="cu-actions" style="margin-top:14px"><button type="submit" class="cu-btn primary">{% duo "check" %} {% translate "Saqlash" %}</button>
       <span class="cu-muted">{% translate "Testga kirgan tinglovchi o'sha kuni avtomatik «keldi» deb belgilanadi." %}</span></div>{% endif %}
   </form>
   {% endif %}

@@ -1,6 +1,7 @@
-{% extends "quiz/base.html" %}{% load i18n %}
+{% extends "quiz/base.html" %}{% load i18n static ui %}
 {% block content %}
 <div class="card center">
+  {% if attempt.passed %}<img class="art" src="{% static 'illustrations/qualification.svg' %}" alt="" width="500" height="500">{% endif %}
   <div class="score {% if attempt.passed %}ok{% else %}bad{% endif %}">{{ attempt.score }}%</div>
   <h1>{% if attempt.passed %}{% translate "Tabriklaymiz, testdan o'tdingiz!" %}{% else %}{% translate "Afsuski, testdan o'ta olmadingiz" %}{% endif %}</h1>
   <p>{% blocktranslate with c=attempt.correct t=attempt.total %}{{ c }} ta to'g'ri javob, jami {{ t }} ta savol.{% endblocktranslate %}</p>
@@ -12,7 +13,7 @@
     <div class="legend"><span class="num">{{ item.number }}.</span> {{ item.q.text|linebreaksbr }}</div>
     {% for c in item.choices %}
       <div class="opt{% if c.pk == item.correct %} right{% elif c.pk == item.chosen %} wrong{% endif %}">
-        {% if c.pk == item.correct %}✔{% elif c.pk == item.chosen %}✖{% else %}·{% endif %} {{ c.text }}
+        {% if c.pk == item.correct %}{% duo "check-circle" %} {% elif c.pk == item.chosen %}{% duo "x-circle" %} {% else %}·{% endif %} {{ c.text }}
       </div>
     {% endfor %}
     {% if not item.chosen %}<div class="muted small">{% translate "Javob berilmagan" %}</div>{% endif %}

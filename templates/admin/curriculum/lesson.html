@@ -1,4 +1,4 @@
-{% extends "admin/base_site.html" %}{% load i18n content %}
+{% extends "admin/base_site.html" %}{% load i18n content ui %}
 {% comment %}Mavzuni ko'rish (apps/curriculum/views.py:lesson_view): matn, rasmlar, videolar, fayllar.{% endcomment %}
 {% block content %}
 {% include "admin/curriculum/_styles.html" %}
@@ -12,10 +12,10 @@
         {% for c in courses %}<a class="cu-link" style="margin:0" href="{% url 'admin:curriculum_lesson_plan' c.pk %}">{{ c.title }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</div>{% endif %}
     </div>
     <div class="cu-actions">
-      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_change' lesson.pk %}">✎ {% translate "Tahrirlash" %}</a>
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_change' lesson.pk %}">{% duo "pencil-simple" %} {% translate "Tahrirlash" %}</a>
       <form method="post" action="{% url 'admin:curriculum_lesson_pdf' %}">{% csrf_token %}
         <input type="hidden" name="lessons" value="{{ lesson.pk }}">
-        <button type="submit" class="cu-btn primary">⬇ PDF</button>
+        <button type="submit" class="cu-btn primary">{% duo "download-simple" %} PDF</button>
       </form>
     </div>
   </div>
@@ -37,7 +37,7 @@
       {% elif m.kind == Kind.VIDEO %}
         <video controls preload="metadata" src="{% url 'admin:curriculum_lesson_media' m.pk %}"></video>
       {% else %}
-        <div class="cu-muted">💻 {% blocktranslate with name=m.local_name %}Video trener kompyuterida: <b>{{ name }}</b>. Ko'rish uchun faylni tanlang:{% endblocktranslate %}</div>
+        <div class="cu-muted">{% duo "laptop" %} {% blocktranslate with name=m.local_name %}Video trener kompyuterida: <b>{{ name }}</b>. Ko'rish uchun faylni tanlang:{% endblocktranslate %}</div>
         <input type="file" accept="video/*" data-local-video>
         <video controls hidden></video>
       {% endif %}
@@ -46,7 +46,7 @@
 
   {% if files %}
     <div class="cu-box"><b>{% translate "Fayllar" %}</b>
-      <ul style="margin:8px 0 0;padding-left:20px">{% for m in files %}<li><a class="cu-link" style="margin:0" href="{% url 'admin:curriculum_lesson_media' m.pk %}">📄 {{ m.title|default:m.filename }}</a> <span class="cu-muted">{{ m.filename }}</span></li>{% endfor %}</ul>
+      <ul style="margin:8px 0 0;padding-left:20px">{% for m in files %}<li><a class="cu-link" style="margin:0" href="{% url 'admin:curriculum_lesson_media' m.pk %}">{% duo "file-text" %} {{ m.title|default:m.filename }}</a> <span class="cu-muted">{{ m.filename }}</span></li>{% endfor %}</ul>
     </div>
   {% endif %}
 

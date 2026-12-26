@@ -1,4 +1,4 @@
-{% extends "admin/base_site.html" %}{% load i18n %}
+{% extends "admin/base_site.html" %}{% load i18n static ui %}
 {% comment %}O'quv reja ko'rinishi (apps/curriculum/views.py:plan_view): bo'limlar, mavzular, materiallar va PDF uchun tanlash.{% endcomment %}
 {% block content %}
 {% include "admin/curriculum/_styles.html" %}
@@ -11,23 +11,24 @@
         <span><b>{{ modules|length }}</b> {% translate "bo'lim" %}</span>
         <span><b>{{ lesson_count }}</b> {% translate "mavzu" %}</span>
         <span><b>{{ total_hours|floatformat:"-1" }}</b> {% translate "soat" %}</span>
-        <span>🖼 {{ counts.image }}</span>
-        <span>▶ {{ counts.video|add:counts.youtube|add:counts.local }}</span>
-        <span>📄 {{ counts.file }}</span>
+        <span>{% duo "image" %} {{ counts.image }}</span>
+        <span>{% duo "film-strip" %} {{ counts.video|add:counts.youtube|add:counts.local }}</span>
+        <span>{% duo "file-text" %} {{ counts.file }}</span>
       </div>
       {% if hours_mismatch %}
         <div class="cu-warn">{% blocktranslate with total=total_hours|floatformat:"-1" hours=course.hours %}Mavzular jami {{ total }} soat, kursda esa {{ hours }} soat yozilgan.{% endblocktranslate %}</div>
       {% endif %}
     </div>
     <div class="cu-actions">
-      <a class="cu-btn primary" href="{% url 'admin:curriculum_lesson_present_course' course.pk %}" target="_blank">▶ {% translate "Dars rejimida ko'rish" %}</a>
-      <a class="cu-btn" href="{% url 'admin:training_course_change' course.pk %}">✎ {% translate "Rejani tahrirlash" %}</a>
-      <a class="cu-btn" href="{% url 'admin:curriculum_curriculummodule_add' %}?course={{ course.pk }}">＋ {% translate "Bo'lim qo'shish" %}</a>
+      <a class="cu-btn primary" href="{% url 'admin:curriculum_lesson_present_course' course.pk %}" target="_blank">{% duo "play-circle" %} {% translate "Dars rejimida ko'rish" %}</a>
+      <a class="cu-btn" href="{% url 'admin:training_course_change' course.pk %}">{% duo "pencil-simple" %} {% translate "Rejani tahrirlash" %}</a>
+      <a class="cu-btn" href="{% url 'admin:curriculum_curriculummodule_add' %}?course={{ course.pk }}">{% duo "plus" %} {% translate "Bo'lim qo'shish" %}</a>
     </div>
   </div>
 
   {% if not modules %}
-    <div class="cu-box">
+    <div class="cu-box cu-empty">
+      <img class="cu-art" src="{% static 'illustrations/classroom.svg' %}" alt="">
       <p>{% translate "Bu rejada hali bo'lim yo'q." %}</p>
       <p class="cu-muted">{% translate "1) Mavzular kutubxonasiga mavzu qo'shing (matn, rasm, video). 2) Bo'lim qo'shib, unga mavzularni tanlang." %}</p>
     </div>
@@ -39,7 +40,7 @@
       <label class="cu-check"><input type="checkbox" data-cu-all checked> {% translate "Hammasini tanlash" %}</label>
       <label class="cu-check"><input type="checkbox" name="notes" value="1"> {% translate "Trener eslatmalari ham" %}</label>
       <span class="cu-muted" data-cu-count></span>
-      <button type="submit" class="cu-btn primary">⬇ {% translate "Tanlanganlarni PDF qilish" %}</button>
+      <button type="submit" class="cu-btn primary">{% duo "download-simple" %} {% translate "Tanlanganlarni PDF qilish" %}</button>
     </div>
 
     {% include "admin/curriculum/_modules.html" %}

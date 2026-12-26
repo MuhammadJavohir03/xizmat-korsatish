@@ -12,7 +12,9 @@ import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from django.conf import settings
 from django.template.loader import render_to_string
+from django.templatetags.static import static
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.safestring import mark_safe
@@ -120,6 +122,20 @@ def build_deck(course, group=None, offline=False, with_videos=True) -> Deck:
     return deck
 
 
+# Storyset rasmlari (bosh sahifadagi bilan bir to'plam): muqova va oxirgi slayd.
+ART = {"cover": "classroom", "end": "team"}
+
+
+def art_path(name: str) -> Path:
+    return Path(settings.BASE_DIR) / "static" / "illustrations" / f"{name}.svg"
+
+
+def art_urls(offline: bool) -> dict:
+    if offline:
+        return {key: f"media/_{name}.svg" for key, name in ART.items()}
+    return {key: static(f"illustrations/{name}.svg") for key, name in ART.items()}
+
+
 def render_deck(deck: Deck, offline: bool) -> str:
     local_videos = sorted(
         {s["m"].local_name for s in deck.slides if s["type"] == "local"}, key=str.lower
@@ -133,6 +149,7 @@ def render_deck(deck: Deck, offline: bool) -> str:
             "slides": deck.slides,
             "offline": offline,
             "local_videos": local_videos,
+            "art": art_urls(offline),
             "generated": timezone.localtime(),
             "Kind": LessonMedia.Kind,
         },
@@ -166,6 +183,9 @@ def build_offline_zip(deck: Deck) -> Path:
         archive.writestr("index.html", render_deck(deck, offline=True))
         archive.writestr("OQING.txt", README.format(title=deck.title, local=local_text))
         archive.writestr("video/.joy", "Bu papkaga trener kompyuteridagi videolarni qo'ying.\n")
+        for name in ART.values():
+            if art_path(name).exists():
+                archive.write(art_path(name), f"media/_{name}.svg")
         written = set()
         for media in deck.media:
             name = offline_name(media)

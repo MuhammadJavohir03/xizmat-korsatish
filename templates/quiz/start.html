@@ -1,7 +1,8 @@
-{% extends "quiz/base.html" %}{% load i18n %}
+{% extends "quiz/base.html" %}{% load i18n static %}
 {% block content %}
 <form method="post" class="card">
   {% csrf_token %}
+  <img class="art art-sm" src="{% static 'illustrations/document-audit.svg' %}" alt="" width="500" height="500">
   <h1>{% translate "Ismingizni tanlang" %}</h1>
   <p class="muted">{% blocktranslate %}Savollar: {{ count }} ta.{% endblocktranslate %}
     {% if exam.duration_minutes %}{% blocktranslate with m=exam.duration_minutes %}Vaqt: {{ m }} daqiqa.{% endblocktranslate %}{% else %}{% translate "Vaqt cheklanmagan." %}{% endif %}
