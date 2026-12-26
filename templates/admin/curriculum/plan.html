@@ -1,0 +1,82 @@
+{% extends "admin/base_site.html" %}{% load i18n %}
+{% comment %}O'quv reja ko'rinishi (apps/curriculum/views.py:plan_view): bo'limlar, mavzular, materiallar va PDF uchun tanlash.{% endcomment %}
+{% block content %}
+{% include "admin/curriculum/_styles.html" %}
+<div class="cu">
+  <div class="cu-box cu-head">
+    <div>
+      <div class="cu-muted">{% translate "O'quv reja" %}</div>
+      <h2 class="cu-title">{{ course.title }}</h2>
+      <div class="cu-stats">
+        <span><b>{{ modules|length }}</b> {% translate "bo'lim" %}</span>
+        <span><b>{{ lesson_count }}</b> {% translate "mavzu" %}</span>
+        <span><b>{{ total_hours|floatformat:"-1" }}</b> {% translate "soat" %}</span>
+        <span>🖼 {{ counts.image }}</span>
+        <span>▶ {{ counts.video|add:counts.youtube|add:counts.local }}</span>
+        <span>📄 {{ counts.file }}</span>
+      </div>
+      {% if hours_mismatch %}
+        <div class="cu-warn">{% blocktranslate with total=total_hours|floatformat:"-1" hours=course.hours %}Mavzular jami {{ total }} soat, kursda esa {{ hours }} soat yozilgan.{% endblocktranslate %}</div>
+      {% endif %}
+    </div>
+    <div class="cu-actions">
+      <a class="cu-btn" href="{% url 'admin:training_course_change' course.pk %}">✎ {% translate "Rejani tahrirlash" %}</a>
+      <a class="cu-btn" href="{% url 'admin:curriculum_curriculummodule_add' %}?course={{ course.pk }}">＋ {% translate "Bo'lim qo'shish" %}</a>
+    </div>
+  </div>
+
+  {% if not modules %}
+    <div class="cu-box">
+      <p>{% translate "Bu rejada hali bo'lim yo'q." %}</p>
+      <p class="cu-muted">{% translate "1) Mavzular kutubxonasiga mavzu qo'shing (matn, rasm, video). 2) Bo'lim qo'shib, unga mavzularni tanlang." %}</p>
+    </div>
+  {% else %}
+  <form method="post" action="{% url 'admin:curriculum_lesson_pdf' %}" class="cu-form" data-cu-select>
+    {% csrf_token %}
+    <input type="hidden" name="course" value="{{ course.pk }}">
+    <div class="cu-box cu-pdfbar">
+      <label class="cu-check"><input type="checkbox" data-cu-all checked> {% translate "Hammasini tanlash" %}</label>
+      <label class="cu-check"><input type="checkbox" name="notes" value="1"> {% translate "Trener eslatmalari ham" %}</label>
+      <span class="cu-muted" data-cu-count></span>
+      <button type="submit" class="cu-btn primary">⬇ {% translate "Tanlanganlarni PDF qilish" %}</button>
+    </div>
+
+    {% for module in modules %}
+      <div class="cu-box">
+        <div class="cu-module">
+          <label class="cu-check cu-module-title"><input type="checkbox" data-cu-module checked>
+            <span>{{ forloop.counter }}. {{ module.title }}</span></label>
+          <span class="cu-muted">{{ module.lesson_list|length }} {% translate "mavzu" %} · {{ module.total_hours|floatformat:"-1" }} {% translate "soat" %}</span>
+          <a class="cu-link" href="{% url 'admin:curriculum_curriculummodule_change' module.pk %}">{% translate "tahrirlash" %}</a>
+        </div>
+        {% if module.description %}<p class="cu-muted">{{ module.description|linebreaksbr }}</p>{% endif %}
+        <ol class="cu-lessons">
+          {% for lesson in module.lesson_list %}
+            <li>
+              <label class="cu-check"><input type="checkbox" name="lessons" value="{{ lesson.pk }}" checked></label>
+              <div class="cu-lesson">
+                <a href="{% url 'admin:curriculum_lesson_view' lesson.pk %}" class="cu-lesson-title">{{ lesson.title }}</a>
+                <span class="cu-muted">{{ lesson.hours|floatformat:"-1" }} {% translate "soat" %}{% if not lesson.is_active %} · {% translate "nofaol" %}{% endif %}</span>
+                {% if lesson.summary %}<div class="cu-muted">{{ lesson.summary }}</div>{% endif %}
+                <div class="cu-thumbs">
+                  {% for m in lesson.media.all %}
+                    {% if m.kind == Kind.IMAGE %}<img src="{% url 'admin:curriculum_lesson_media' m.pk %}" alt="" loading="lazy">
+                    {% elif m.kind == Kind.YOUTUBE %}<span class="cu-chip">▶ YouTube</span>
+                    {% elif m.kind == Kind.VIDEO %}<span class="cu-chip">▶ {% translate "video" %}</span>
+                    {% elif m.kind == Kind.LOCAL %}<span class="cu-chip">💻 {{ m.local_name }}</span>
+                    {% else %}<span class="cu-chip">📄 {{ m.filename }}</span>{% endif %}
+                  {% endfor %}
+                </div>
+              </div>
+            </li>
+          {% empty %}
+            <li class="cu-muted">{% translate "Bo'limda hali mavzu yo'q." %}</li>
+          {% endfor %}
+        </ol>
+      </div>
+    {% endfor %}
+  </form>
+  {% endif %}
+</div>
+{% include "admin/curriculum/_select_script.html" %}
+{% endblock %}

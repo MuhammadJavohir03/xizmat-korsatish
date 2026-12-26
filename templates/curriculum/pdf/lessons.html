@@ -1,0 +1,95 @@
+{% load i18n content %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+{# Tanlangan mavzulardan PDF (apps/curriculum/views.py:lessons_pdf_html). Rasmlar yopiq papkadan file:// orqali. #}
+<style>
+  {{ font_css }}
+  @page { size: A4; margin: 18mm 17mm 20mm;
+          @bottom-center { content: counter(page) " / " counter(pages); font-family: "CertSans", sans-serif; font-size: 9pt; color: #6b7280; } }
+  * { box-sizing: border-box; }
+  body { font-family: "CertSerif", "Times New Roman", serif; font-size: 11.5pt; line-height: 1.55; color: #16223a; margin: 0; }
+  h1, h2, h3, .sans { font-family: "CertSans", Calibri, sans-serif; }
+  .cover { border-bottom: 2px solid #244579; padding-bottom: 8mm; margin-bottom: 8mm; }
+  .brand { font-family: "CertSans", sans-serif; font-weight: 700; color: #244579; letter-spacing: .5pt; font-size: 10pt; }
+  .cover h1 { font-size: 22pt; margin: 4mm 0 2mm; line-height: 1.2; }
+  .muted { color: #5b6678; font-size: 10pt; }
+  .toc { width: 100%; border-collapse: collapse; font-size: 11pt; }
+  .toc td { padding: 1.6mm 0; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  .toc td.n { width: 9mm; color: #244579; font-weight: 700; font-family: "CertSans", sans-serif; }
+  .toc td.h { width: 22mm; text-align: right; color: #5b6678; }
+  .lesson { page-break-before: always; }
+  .lesson h2 { font-size: 17pt; color: #244579; margin: 0 0 1mm; line-height: 1.25; }
+  .lesson .meta { margin-bottom: 4mm; }
+  .summary { font-style: italic; color: #374151; margin: 0 0 4mm; }
+  .body img { max-width: 100%; }
+  .body h2, .body h3 { color: #16223a; font-size: 13pt; margin: 4mm 0 1mm; }
+  .body table { border-collapse: collapse; width: 100%; }
+  .body td, .body th { border: 1px solid #d1d5db; padding: 1.5mm 2mm; }
+  .gallery { width: 100%; border-collapse: separate; border-spacing: 0 3mm; margin-top: 3mm; }
+  .gallery td { width: 50%; vertical-align: top; padding: 0 1.5mm; }
+  .gallery img { width: 100%; max-height: 80mm; object-fit: contain; border-radius: 2mm; }
+  .caption { font-size: 9pt; color: #5b6678; margin-top: 1mm; }
+  .block { margin-top: 5mm; page-break-inside: avoid; }
+  .block h3 { font-size: 12pt; margin: 0 0 2mm; }
+  .video { display: table; width: 100%; padding: 2mm 0; border-bottom: 1px solid #e5e7eb; }
+  .video .qr { display: table-cell; width: 25mm; vertical-align: middle; }
+  .video .txt { display: table-cell; vertical-align: middle; font-size: 10.5pt; }
+  .url { font-family: "CertSans", sans-serif; font-size: 9pt; color: #244579; word-break: break-all; }
+  .notes { margin-top: 5mm; padding: 3mm 4mm; border-left: 1.2mm solid #B8952E; background: #fbf7ea; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="brand">MAG‘RUR TEX NAZORAT</div>
+    <h1>{{ title }}</h1>
+    <div class="muted">{% blocktranslate with n=items|length hours=total_hours|floatformat:"-1" date=today|date:"d.m.Y" %}{{ n }} ta mavzu · {{ hours }} soat · {{ date }}{% endblocktranslate %}</div>
+  </div>
+  {% if items|length > 1 %}
+    <table class="toc">
+      {% for it in items %}<tr><td class="n">{{ forloop.counter }}.</td><td>{{ it.lesson.title }}</td><td class="h">{{ it.lesson.hours|floatformat:"-1" }} {% translate "soat" %}</td></tr>{% endfor %}
+    </table>
+  {% endif %}
+
+  {% for it in items %}
+    <div class="{% if items|length > 1 or not forloop.first %}lesson{% endif %}">
+      <h2>{% if items|length > 1 %}{{ forloop.counter }}. {% endif %}{{ it.lesson.title }}</h2>
+      <div class="meta muted">{{ it.lesson.hours|floatformat:"-1" }} {% translate "akademik soat" %}</div>
+      {% if it.lesson.summary %}<p class="summary">{{ it.lesson.summary }}</p>{% endif %}
+      {% if it.lesson.body %}<div class="body">{{ it.lesson.body|rich }}</div>{% endif %}
+
+      {% if it.images %}
+        <table class="gallery">
+          {% for img in it.images %}{% if forloop.counter0|divisibleby:2 %}<tr>{% endif %}
+            <td>{% if img.src %}<img src="{{ img.src }}" alt="">{% endif %}{% if img.m.title %}<div class="caption">{{ img.m.title }}</div>{% endif %}</td>
+          {% if not forloop.counter0|divisibleby:2 or forloop.last %}</tr>{% endif %}{% endfor %}
+        </table>
+      {% endif %}
+
+      {% if it.videos %}
+        <div class="block"><h3>{% translate "Videolar" %}</h3>
+          {% for v in it.videos %}
+            <div class="video">
+              <div class="qr">{{ v.qr }}</div>
+              <div class="txt"><b>{{ v.m.title|default:v.m.get_kind_display }}</b><br>
+                {% if v.m.kind == Kind.YOUTUBE %}<span class="url">{{ v.m.url }}</span>
+                {% elif v.m.kind == Kind.LOCAL %}<span class="muted">{% translate "Trener kompyuterida:" %} {{ v.m.local_name }}</span>
+                {% else %}<span class="muted">{% translate "Admin paneldagi video:" %} {{ v.m.filename }}</span>{% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if it.files %}
+        <div class="block"><h3>{% translate "Fayllar" %}</h3>
+          <ul>{% for f in it.files %}<li>{{ f.title|default:f.filename }} <span class="muted">({{ f.filename }})</span></li>{% endfor %}</ul>
+        </div>
+      {% endif %}
+
+      {% if with_notes and it.lesson.notes %}<div class="notes"><b class="sans">{% translate "Trener uchun eslatma" %}</b><br>{{ it.lesson.notes|linebreaksbr }}</div>{% endif %}
+    </div>
+  {% endfor %}
+</body>
+</html>

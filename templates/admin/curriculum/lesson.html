@@ -1,0 +1,65 @@
+{% extends "admin/base_site.html" %}{% load i18n content %}
+{% comment %}Mavzuni ko'rish (apps/curriculum/views.py:lesson_view): matn, rasmlar, videolar, fayllar.{% endcomment %}
+{% block content %}
+{% include "admin/curriculum/_styles.html" %}
+<div class="cu">
+  <div class="cu-box cu-head">
+    <div>
+      <div class="cu-muted">{% translate "Mavzu" %} · {{ lesson.hours|floatformat:"-1" }} {% translate "soat" %}</div>
+      <h2 class="cu-title">{{ lesson.title }}</h2>
+      {% if lesson.summary %}<div class="cu-muted">{{ lesson.summary }}</div>{% endif %}
+      {% if courses %}<div class="cu-muted" style="margin-top:6px">{% translate "O'quv rejalarda:" %}
+        {% for c in courses %}<a class="cu-link" style="margin:0" href="{% url 'admin:curriculum_lesson_plan' c.pk %}">{{ c.title }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+    </div>
+    <div class="cu-actions">
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_change' lesson.pk %}">✎ {% translate "Tahrirlash" %}</a>
+      <form method="post" action="{% url 'admin:curriculum_lesson_pdf' %}">{% csrf_token %}
+        <input type="hidden" name="lessons" value="{{ lesson.pk }}">
+        <button type="submit" class="cu-btn primary">⬇ PDF</button>
+      </form>
+    </div>
+  </div>
+
+  {% if lesson.body %}<div class="cu-box cu-body">{{ lesson.body|rich }}</div>{% endif %}
+
+  {% if images %}
+    <div class="cu-box"><div class="cu-gallery">
+      {% for m in images %}<figure><a href="{% url 'admin:curriculum_lesson_media' m.pk %}" target="_blank"><img src="{% url 'admin:curriculum_lesson_media' m.pk %}" alt="{{ m.title }}" loading="lazy"></a>{% if m.title %}<figcaption>{{ m.title }}</figcaption>{% endif %}</figure>{% endfor %}
+    </div></div>
+  {% endif %}
+
+  {% for m in videos %}
+    <div class="cu-box cu-video">
+      <b>{{ m.title|default:m.get_kind_display }}</b>
+      {% if m.kind == Kind.YOUTUBE %}
+        <iframe src="https://www.youtube-nocookie.com/embed/{{ m.youtube_id }}" title="{{ m.title }}" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        <a class="cu-muted" href="{{ m.url }}" target="_blank" rel="noopener">{{ m.url }}</a>
+      {% elif m.kind == Kind.VIDEO %}
+        <video controls preload="metadata" src="{% url 'admin:curriculum_lesson_media' m.pk %}"></video>
+      {% else %}
+        <div class="cu-muted">💻 {% blocktranslate with name=m.local_name %}Video trener kompyuterida: <b>{{ name }}</b>. Ko'rish uchun faylni tanlang:{% endblocktranslate %}</div>
+        <input type="file" accept="video/*" data-local-video>
+        <video controls hidden></video>
+      {% endif %}
+    </div>
+  {% endfor %}
+
+  {% if files %}
+    <div class="cu-box"><b>{% translate "Fayllar" %}</b>
+      <ul style="margin:8px 0 0;padding-left:20px">{% for m in files %}<li><a class="cu-link" style="margin:0" href="{% url 'admin:curriculum_lesson_media' m.pk %}">📄 {{ m.title|default:m.filename }}</a> <span class="cu-muted">{{ m.filename }}</span></li>{% endfor %}</ul>
+    </div>
+  {% endif %}
+
+  {% if lesson.notes %}<div class="cu-box cu-notes"><b>{% translate "Trener uchun eslatma" %}</b><div class="cu-body" style="margin-top:6px">{{ lesson.notes|linebreaksbr }}</div></div>{% endif %}
+</div>
+<script>
+/* "Trener kompyuterida" video: fayl saytga yuklanmaydi, brauzerning o'zida ochiladi. */
+document.querySelectorAll("[data-local-video]").forEach(function (input) {
+  input.addEventListener("change", function () {
+    var video = input.nextElementSibling, file = input.files[0];
+    if (!file) return;
+    video.src = URL.createObjectURL(file); video.hidden = false; video.play();
+  });
+});
+</script>
+{% endblock %}

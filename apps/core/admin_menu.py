@@ -46,6 +46,8 @@ GROUPS = [
             ("training.TrainingGroup", "groups"),
             ("certificates.Certificate", "workspace_premium"),
             ("training.Course", "school"),
+            ("curriculum.Lesson", "menu_book"),
+            ("curriculum.CurriculumModule", "account_tree"),
             ("training.CourseCategory", "category"),
             ("registry.TrainingParticipation", "checklist"),
             ("registry.ImportBatch", "upload_file"),

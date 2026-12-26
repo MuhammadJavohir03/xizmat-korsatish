@@ -12,6 +12,7 @@ from unfold.admin import TabularInline
 from unfold.decorators import action, display
 
 from apps.core.admin_base import TranslatedAdmin
+from apps.curriculum.admin import CurriculumModuleInline
 from apps.registry import importer
 from apps.registry.models import ImportBatch, TrainingParticipation
 
@@ -40,6 +41,8 @@ class CourseAdmin(TranslatedAdmin):
     list_editable = ["order", "is_active"]
     list_filter = ["category", "format", "is_active"]
     search_fields = ["title"]
+    inlines = [CurriculumModuleInline]
+    actions_detail = ["open_plan"]
     fieldsets = [
         (
             None,
@@ -73,6 +76,10 @@ class CourseAdmin(TranslatedAdmin):
             {"fields": ["meta_title", "meta_description", "og_image"], "classes": ["collapse"]},
         ),
     ]
+
+    @action(description=_("O'quv rejani ko'rish"), url_path="open-plan", icon="menu_book")
+    def open_plan(self, request, object_id):
+        return redirect("admin:curriculum_lesson_plan", object_id)
 
 
 class ParticipationForm(forms.ModelForm):

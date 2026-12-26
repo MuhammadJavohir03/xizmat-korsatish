@@ -76,6 +76,7 @@ LOCAL_APPS = [
     "apps.clients",
     "apps.registry",
     "apps.certificates",
+    "apps.curriculum",
     "apps.leads",
     "apps.bot",
     "apps.panel",
@@ -362,3 +363,6 @@ CHROME_PATH = env("CHROME_PATH", default=r"C:\Program Files\Google\Chrome\Applic
 # Ommaga ochiq bo'lmagan fayllar: sertifikat PDF'lari, imzo/muhr rasmlari (apps/core/storage.py).
 # Veb-server bu papkani bermasligi kerak. Zaxira nusxaga media bilan birga kiritiladi.
 PRIVATE_MEDIA_ROOT = env.path("PRIVATE_MEDIA_ROOT", default=BASE_DIR / "private")
+# O'quv materiallari (rasm, video, fayl) uchun bitta fayl hajmi chegarasi, MB. Kattaroq video:
+# YouTube havolasi yoki "trener kompyuterida" turi.
+CURRICULUM_MAX_UPLOAD_MB = env.int("CURRICULUM_MAX_UPLOAD_MB", default=200)

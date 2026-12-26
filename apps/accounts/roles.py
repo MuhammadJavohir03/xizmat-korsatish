@@ -19,6 +19,7 @@ MANAGER = "Menejer"
 CONTENT_EDITOR = "Kontent muharriri"
 CERTIFICATE_ISSUER = "Sertifikat beruvchi"
 INSPECTOR = "Inspektor"
+TRAINER = "Trener"
 
 ALL = "__all__"
 
@@ -43,12 +44,21 @@ ROLES: dict[str, list[str] | str] = {
         "certificates.view_*",
         "training.view_*",
         "services.view_*",
+        "curriculum.view_*",
     ],
-    CONTENT_EDITOR: [f"{app}.*" for app in CONTENT_APPS],
+    CONTENT_EDITOR: [*(f"{app}.*" for app in CONTENT_APPS), "curriculum.*"],
     CERTIFICATE_ISSUER: [
         "registry.*",
         "certificates.*",  # issue_certificate va revoke_certificate shu yerda
         "training.view_*",
+        "curriculum.view_*",
+    ],
+    # Korxonaga chiqib dars o'tadigan trener: materiallarni tayyorlaydi va ko'radi.
+    TRAINER: [
+        "curriculum.*",
+        "training.view_*",
+        "registry.view_organization",
+        "registry.view_trainingparticipation",
     ],
     INSPECTOR: [
         "registry.view_organization",
