@@ -1,13 +1,16 @@
 /* Admin panel chap menyusi:
    1) sahifa almashganda menyu o'z joyida qoladi (aylantirish holati shu oyna uchun eslab qolinadi);
    2) tanlangan bo'lim ostida logo rangidagi fon turadi va bosilgan bo'limga sirpanib boradi
-      (saytdagi mobil pastki panel kabi).
-   Holat sahifa birinchi marta chizilishidan oldin tiklanadi: menyu sakramaydi, pirpiramaydi.
-   Bezagi — static/css/admin.css (.mt-pill). */
+      (saytdagi mobil pastki panel kabi). Sahifa almashsa harakat uzilmaydi: yangi sahifa uni
+      to'xtagan joyidan davom ettiradi;
+   3) qotish yo'q: menyu bandi ustiga kelinganda brauzer o'sha sahifani oldindan tayyorlab qo'yadi
+      (Chrome/Edge: Speculation Rules, prerender) — bosilganda sahifa darhol ochiladi.
+   Holat sahifa birinchi marta chizilishidan oldin tiklanadi. Bezagi — static/css/admin.css (.mt-pill). */
 (function () {
   "use strict";
   var KEY_SCROLL = "adminSidebar:scroll";
-  var KEY_PILL = "adminSidebar:pill";
+  var KEY_MOVE = "adminSidebar:move";
+  var DURATION = 550; // admin.css: .mt-pill transform o'tishi bilan bir xil
 
   function read(key) {
     try { var v = sessionStorage.getItem(key); return v === null ? null : JSON.parse(v); } catch (e) { return null; }
@@ -16,44 +19,57 @@
     try { sessionStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* maxfiy oyna */ }
   }
 
+  // --- Oldindan tayyorlash (prerender) -------------------------------------------------------
+  // Faqat menyu havolalari; ustiga ~0,2 soniya kelinsa yoki bosila boshlaganda. Admin GET
+  // sahifalari ma'lumotni o'zgartirmaydi. Boshqa brauzerlarda bu qism shunchaki ishlamaydi.
+  if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+    var rules = document.createElement("script");
+    rules.type = "speculationrules";
+    rules.textContent = JSON.stringify({
+      prerender: [{
+        where: { and: [
+          { selector_matches: "#nav-sidebar-apps a[href]" },
+          { not: { selector_matches: "[target=_blank], [download]" } },
+          { not: { href_matches: "*/logout*" } }
+        ] },
+        eagerness: "moderate"
+      }]
+    });
+    document.head.appendChild(rules);
+  }
+
   var started = false;
 
   function start(nav) {
     if (started) return;
     started = true;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
     var active = nav.querySelector("a.active");
-    var restored = false;
-    function restore() {
-      if (restored || !nav.clientHeight) return; // telefonda menyu yopiq: ochilganda tiklanadi
-      restored = true;
-      var saved = read(KEY_SCROLL);
-      if (typeof saved === "number") nav.scrollTop = saved;
-      if (active) {
-        // Faol bo'lim ko'rinmay qolsa (boshqa joydan kelindi) — uni o'rtaga olib kelamiz.
-        var n = nav.getBoundingClientRect(), r = active.getBoundingClientRect();
-        if (r.top < n.top || r.bottom > n.bottom) nav.scrollTop += r.top - n.top - (n.height - r.height) / 2;
-      }
-    }
-    restore();
 
     var pill = document.createElement("span");
     pill.className = "mt-pill no-anim";
     pill.setAttribute("aria-hidden", "true");
     nav.insertBefore(pill, nav.firstChild);
     nav.classList.add("mt-has-pill", "mt-init"); // birinchi chizishda rang o'tishlari yo'q
-    requestAnimationFrame(function () { requestAnimationFrame(function () { nav.classList.remove("mt-init"); }); });
 
     var current = null;
     var clicked = false;
+    var restored = false;
 
     function box(link) {
       var n = nav.getBoundingClientRect(), r = link.getBoundingClientRect();
       return { x: r.left - n.left + nav.scrollLeft, y: r.top - n.top + nav.scrollTop, w: r.width, h: r.height };
     }
+    // Hozir ko'rinib turgan joy (harakat o'rtasida bo'lsa ham).
+    function pillBox() {
+      var m = new DOMMatrixReadOnly(getComputedStyle(pill).transform);
+      return { x: m.m41, y: m.m42, w: pill.offsetWidth, h: pill.offsetHeight };
+    }
+    var moving = false; // harakat ketyapti: o'lcham o'zgarishi uni to'xtatmasin
+    pill.addEventListener("transitionend", function (e) { if (e.propertyName === "transform") moving = false; });
     function show(b, animate) {
-      pill.classList.toggle("no-anim", !animate || reduce);
+      moving = !!animate && !reduce;
+      pill.classList.toggle("no-anim", !moving);
       pill.style.width = b.w + "px";
       pill.style.height = b.h + "px";
       pill.style.transform = "translate(" + b.x + "px," + b.y + "px)";
@@ -69,16 +85,52 @@
       show(box(link), animate);
     }
 
-    // Oldingi sahifadagi joydan yangi bo'limga sirpanib keladi (agar joy boshqa bo'lsa).
-    var from = read(KEY_PILL);
-    mark(active);
-    if (active && from && Math.abs(from.y - box(active).y) > 2) {
-      show(from, false);
-      void pill.offsetWidth;
-      requestAnimationFrame(function () { place(active, true); });
-    } else {
-      place(active, false);
+    function restore() {
+      if (restored || !nav.clientHeight) return; // telefonda menyu yopiq: ochilganda tiklanadi
+      restored = true;
+      var saved = read(KEY_SCROLL);
+      if (typeof saved === "number") nav.scrollTop = saved;
+      if (active) {
+        // Faol bo'lim ko'rinmay qolsa (boshqa joydan kelindi) — uni o'rtaga olib kelamiz.
+        var n = nav.getBoundingClientRect(), r = active.getBoundingClientRect();
+        if (r.top < n.top || r.bottom > n.bottom) nav.scrollTop += r.top - n.top - (n.height - r.height) / 2;
+      }
     }
+
+    // Sahifa ko'rsatilganda: menyu joyi va fon. Oldingi sahifada boshlangan harakat davom etadi.
+    function activate() {
+      restored = false;
+      restore();
+      mark(active);
+      var move = read(KEY_MOVE);
+      if (!active) { place(null); return; }
+      var target = box(active);
+      if (!move || !move.from || Math.abs(move.from.y - target.y) < 2) { place(active, false); return; }
+      var elapsed = move.t ? Date.now() - move.t : 0;
+      var sameTarget = move.to && Math.abs(move.to.y - target.y) < 2;
+      if (sameTarget && elapsed >= DURATION) { place(active, false); return; }
+      show(move.from, false);
+      void pill.offsetWidth;
+      if (sameTarget && elapsed > 0) {
+        // Manfiy kechikish: o'tish boshidan emas, eski sahifada to'xtagan joyidan davom etadi.
+        pill.style.transitionDelay = "-" + elapsed + "ms";
+        pill.addEventListener("transitionend", function clear() {
+          pill.style.transitionDelay = "";
+          pill.removeEventListener("transitionend", clear);
+        });
+      }
+      place(active, true);
+    }
+
+    if (document.prerendering) {
+      // Oldindan tayyorlangan sahifa: hozircha jim turadi, ko'rsatilgan zahoti holatni oladi.
+      mark(active);
+      place(active, false);
+      document.addEventListener("prerenderingchange", activate, { once: true });
+    } else {
+      activate();
+    }
+    requestAnimationFrame(function () { requestAnimationFrame(function () { nav.classList.remove("mt-init"); }); });
 
     nav.addEventListener("click", function (e) {
       var link = e.target.closest && e.target.closest("a[href]");
@@ -87,22 +139,26 @@
         return;
       }
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === "_blank") return;
+      // Sahifa ochilishini kutmaymiz: brauzer darhol o'tadi, fon esa yo'lda davom etadi.
       clicked = true;
-      mark(link);
-      place(link, true);
-      write(KEY_PILL, box(link));
+      var from = pill.style.opacity === "1" ? pillBox() : box(link);
+      write(KEY_MOVE, { from: from, to: box(link), t: Date.now() });
       if (restored) write(KEY_SCROLL, nav.scrollTop);
+      mark(link);
+      pill.style.transitionDelay = "";
+      place(link, true);
     }, true);
 
     var timer = null;
     nav.addEventListener("scroll", function () {
       if (timer) return;
-      timer = setTimeout(function () { timer = null; write(KEY_SCROLL, nav.scrollTop); }, 150);
+      timer = setTimeout(function () { timer = null; if (restored) write(KEY_SCROLL, nav.scrollTop); }, 150);
     }, { passive: true });
 
     window.addEventListener("pagehide", function () {
       if (restored) write(KEY_SCROLL, nav.scrollTop);
-      if (!clicked && current) write(KEY_PILL, box(current));
+      // Menyudan emas (havola, orqaga tugmasi): keyingi sahifa fonni shu joydan olib boradi.
+      if (!clicked && current && current.offsetParent) write(KEY_MOVE, { from: box(current), to: null, t: 0 });
     });
     // Orqaga tugmasi (bfcache): sahifa xotiradan qaytsa, fon joyida tursin.
     window.addEventListener("pageshow", function (e) {
@@ -110,12 +166,13 @@
     });
 
     // Menyu kengligi o'zgarsa (Unfold sozlaydi yoki foydalanuvchi suradi) — fon moslashadi.
-    if (window.ResizeObserver) new ResizeObserver(function () { restore(); place(current, false); }).observe(nav);
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () { restore(); if (!moving) place(current, false); }).observe(nav);
+    }
     new MutationObserver(function (list) {
+      if (moving) return;
       for (var i = 0; i < list.length; i++) if (list[i].target !== pill) { place(current, false); return; }
-    }).observe(nav, {
-      subtree: true, attributes: true, attributeFilter: ["style"]
-    });
+    }).observe(nav, { subtree: true, attributes: true, attributeFilter: ["style"] });
   }
 
   // Unfold sahifani Alpine ishga tushguncha yashirib turadi (<html x-cloak>): menyu o'lchami
