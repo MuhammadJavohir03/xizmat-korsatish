@@ -1,8 +1,8 @@
 /* Admin panel chap menyusi:
    1) sahifa almashganda menyu o'z joyida qoladi (aylantirish holati shu oyna uchun eslab qolinadi);
    2) tanlangan bo'lim ostida logo rangidagi fon turadi va bosilgan bo'limga sirpanib boradi
-      (saytdagi mobil pastki panel kabi). Sahifa almashsa harakat uzilmaydi: yangi sahifa uni
-      to'xtagan joyidan davom ettiradi;
+      (saytdagi mobil pastki panel kabi). Bosilganda sahifa darhol ochiladi, fon esa yangi sahifa
+      to'liq chizilib bo'lgach sirpanadi: ikkalasi bir vaqtda bo'lmagani uchun qotish yo'q;
    3) qotish yo'q: menyu bandi ustiga kelinganda brauzer o'sha sahifani oldindan tayyorlab qo'yadi
       (Chrome/Edge: Speculation Rules, prerender) — bosilganda sahifa darhol ochiladi.
    Holat sahifa birinchi marta chizilishidan oldin tiklanadi. Bezagi — static/css/admin.css (.mt-pill). */
@@ -10,7 +10,6 @@
   "use strict";
   var KEY_SCROLL = "adminSidebar:scroll";
   var KEY_MOVE = "adminSidebar:move";
-  var DURATION = 550; // admin.css: .mt-pill transform o'tishi bilan bir xil
 
   function read(key) {
     try { var v = sessionStorage.getItem(key); return v === null ? null : JSON.parse(v); } catch (e) { return null; }
@@ -97,29 +96,29 @@
       }
     }
 
-    // Sahifa ko'rsatilganda: menyu joyi va fon. Oldingi sahifada boshlangan harakat davom etadi.
+    // Sahifa ko'rsatilganda: menyu joyi va fon. Fon eski joyida turadi va sahifa to'liq
+    // chizilib, brauzer bo'shagandan keyin sirpanadi — sahifa ochilishi bilan bir vaqtga
+    // to'g'ri kelmaydi, shuning uchun qotmaydi.
+    function whenIdle(fn) {
+      var run = function () {
+        var idle = window.requestIdleCallback || function (f) { setTimeout(f, 60); };
+        idle(function () { requestAnimationFrame(function () { requestAnimationFrame(fn); }); }, { timeout: 250 });
+      };
+      if (document.readyState === "complete") run();
+      else window.addEventListener("load", run, { once: true });
+    }
     function activate() {
       restored = false;
       restore();
       mark(active);
       var move = read(KEY_MOVE);
+      write(KEY_MOVE, null);
       if (!active) { place(null); return; }
       var target = box(active);
-      if (!move || !move.from || Math.abs(move.from.y - target.y) < 2) { place(active, false); return; }
-      var elapsed = move.t ? Date.now() - move.t : 0;
-      var sameTarget = move.to && Math.abs(move.to.y - target.y) < 2;
-      if (sameTarget && elapsed >= DURATION) { place(active, false); return; }
-      show(move.from, false);
-      void pill.offsetWidth;
-      if (sameTarget && elapsed > 0) {
-        // Manfiy kechikish: o'tish boshidan emas, eski sahifada to'xtagan joyidan davom etadi.
-        pill.style.transitionDelay = "-" + elapsed + "ms";
-        pill.addEventListener("transitionend", function clear() {
-          pill.style.transitionDelay = "";
-          pill.removeEventListener("transitionend", clear);
-        });
-      }
-      place(active, true);
+      if (!move || !move.from || Math.abs(move.from.y - target.y) < 2 || reduce) { place(active, false); return; }
+      show({ x: move.from.x, y: move.from.y, w: target.w, h: target.h }, false);
+      moving = true; // kutish paytida o'lcham kuzatuvchilari fonni joyiga sakratmasin
+      whenIdle(function () { place(active, true); });
     }
 
     if (document.prerendering) {
@@ -139,14 +138,12 @@
         return;
       }
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === "_blank") return;
-      // Sahifa ochilishini kutmaymiz: brauzer darhol o'tadi, fon esa yo'lda davom etadi.
+      // Sahifa darhol ochiladi; fon hozircha joyida, bosilgan band esa yengil yorishadi.
+      // Fon yangi sahifada, u to'liq chizilgandan keyin sirpanadi.
       clicked = true;
-      var from = pill.style.opacity === "1" ? pillBox() : box(link);
-      write(KEY_MOVE, { from: from, to: box(link), t: Date.now() });
+      write(KEY_MOVE, { from: pill.style.opacity === "1" ? pillBox() : box(link) });
       if (restored) write(KEY_SCROLL, nav.scrollTop);
-      mark(link);
-      pill.style.transitionDelay = "";
-      place(link, true);
+      if (link !== current) link.classList.add("mt-pending");
     }, true);
 
     var timer = null;
@@ -162,7 +159,13 @@
     });
     // Orqaga tugmasi (bfcache): sahifa xotiradan qaytsa, fon joyida tursin.
     window.addEventListener("pageshow", function (e) {
-      if (e.persisted) { clicked = false; mark(active); place(active, false); }
+      if (e.persisted) {
+        clicked = false;
+        var p = nav.querySelector(".mt-pending");
+        if (p) p.classList.remove("mt-pending");
+        mark(active);
+        place(active, false);
+      }
     });
 
     // Menyu kengligi o'zgarsa (Unfold sozlaydi yoki foydalanuvchi suradi) — fon moslashadi.

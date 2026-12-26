@@ -62,12 +62,10 @@ body {
   box-shadow:
     0 12px 24px -14px rgb(36 69 121 / 0.9),
     inset 0 1px 0 rgb(255 255 255 / 0.14);
-  transition:
-    transform 0.55s cubic-bezier(0.34, 1.32, 0.64, 1),
-    width 0.35s var(--mt-ease),
-    height 0.35s var(--mt-ease),
-    opacity 0.2s;
+  /* faqat transform: harakatni videokarta bajaradi, sahifa ishiga bog'liq emas */
+  transition: transform 0.5s cubic-bezier(0.34, 1.28, 0.64, 1);
   will-change: transform;
+  backface-visibility: hidden;
 }
 .mt-pill.no-anim {
   transition: none;
@@ -85,6 +83,16 @@ body {
 }
 .mt-init a {
   transition: none !important;
+}
+/* Bosildi, sahifa ochilmoqda: fon kelguncha bandning o'zi yorishadi */
+.mt-has-pill a.mt-pending {
+  background: rgb(36 69 121 / 0.12) !important;
+  color: var(--mt-navy) !important;
+  transform: scale(0.98);
+}
+.dark .mt-has-pill a.mt-pending {
+  background: rgb(255 255 255 / 0.1) !important;
+  color: #fff !important;
 }
 .mt-has-pill a[class*="bg-base-100"]::before {
   display: none;
