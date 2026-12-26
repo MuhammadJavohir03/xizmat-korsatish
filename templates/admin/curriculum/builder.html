@@ -158,6 +158,7 @@ Ma'lumot json_script orqali keladi, saqlash — fetch POST (JSON).
         <b style="font-size:16px">{% translate "Kutubxona" %}</b>
         <span class="cu-muted" id="bd-lib-count"></span>
         <a class="cu-btn" style="margin-left:auto;padding:6px 10px" href="{{ data.urls.newLesson }}" target="_blank">{% duo "plus" %} {% translate "Yangi mavzu" %}</a>
+        <a class="cu-btn" style="padding:6px 10px" href="{% url 'admin:curriculum_lesson_import' %}" target="_blank" title="{% translate 'Uzun Word hujjatni mavzularga bo‘lib qo‘shish' %}">{% duo "file-text" %} Word</a>
       </div>
       <input type="search" class="bd-input" id="bd-search" placeholder="{% translate 'Mavzu qidirish…' %}">
       <div class="bd-chips" id="bd-tags"></div>

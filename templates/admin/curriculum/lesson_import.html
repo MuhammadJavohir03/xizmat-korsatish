@@ -1,0 +1,114 @@
+{% extends "admin/base_site.html" %}{% load i18n static ui %}
+{% comment %}Word'dan mavzular (apps/curriculum/views.py:lesson_import): yuklash → oldindan ko'rish → yaratish.{% endcomment %}
+{% block content %}
+{% include "admin/curriculum/_styles.html" %}
+<style>
+  .wi-drop { display:flex; flex-direction:column; align-items:center; gap:8px; padding:22px; border:2px dashed var(--line); border-radius:14px; text-align:center; cursor:pointer; }
+  .wi-drop:hover, .wi-drop.over { border-color:#244579; background:rgba(36,69,121,.04); }
+  .wi-drop input { max-width:100%; }
+  .wi-paste { min-height:180px; max-height:420px; overflow:auto; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--card); line-height:1.6; }
+  .wi-paste:empty::before { content:attr(data-placeholder); color:var(--muted); }
+  .wi-paste h1, .wi-paste h2, .wi-paste h3 { font-weight:700; margin:10px 0 4px; }
+  .wi-paste h1 { font-size:18px; } .wi-paste h2 { font-size:16px; }
+  .wi-or { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:13px; }
+  .wi-or::before, .wi-or::after { content:""; flex:1; border-top:1px solid var(--line); }
+  .wi-rows { display:flex; flex-direction:column; gap:10px; }
+  .wi-row { display:grid; grid-template-columns:auto 1fr 110px; gap:12px; align-items:start; padding:12px; border:1px solid var(--line); border-radius:12px; }
+  .wi-row.off { opacity:.5; }
+  .wi-row input[type=text], .wi-row input[type=number] { width:100%; padding:7px 10px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); font-weight:600; }
+  .wi-sub { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .wi-check { width:18px; height:18px; margin-top:8px; }
+  @media (max-width:640px) { .wi-row { grid-template-columns:auto 1fr; } .wi-row .wi-hours { grid-column:2; } }
+</style>
+<div class="cu">
+  {% if not draft %}
+  <form method="post" enctype="multipart/form-data" class="cu-box" style="display:flex;flex-direction:column;gap:14px" id="wi-form">
+    {% csrf_token %}
+    <input type="hidden" name="step" value="preview">
+    <input type="hidden" name="html"><input type="hidden" name="text">
+    <div>
+      <h2 class="cu-title">{% translate "Word hujjatdan mavzular" %}</h2>
+      <div class="cu-muted">{% translate "Uzun hujjat sarlavhalar bo'yicha bo'linadi: eng katta sarlavha (Sarlavha 1 / Heading 1) — yangi mavzu, keyingisi (Sarlavha 2) — mavzu ichidagi yangi kartochka. Rasmlar alohida kartochka bo'ladi. Saqlashdan oldin natijani ko'rasiz." %}</div>
+    </div>
+    {% if expired %}<div class="cu-warn">{% duo "warning" %} {% translate "Qoralama topilmadi yoki eskirgan. Hujjatni qayta yuklang." %}</div>{% endif %}
+    <label class="wi-drop" id="wi-drop">
+      {% duo "file-text" 40 %}
+      <b>{% translate "Word faylni (.docx) tanlang yoki shu yerga tashlang" %}</b>
+      <span class="cu-muted">{% blocktranslate %}Rasmlari bilan birga olinadi. {{ max_mb }} MB gacha.{% endblocktranslate %}</span>
+      <input type="file" name="docx" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+    </label>
+    <div class="wi-or">{% translate "yoki matnni nusxa olib qo'ying" %}</div>
+    <div class="wi-paste cu-body" id="wi-paste" contenteditable="true" data-placeholder="{% translate 'Word’dan nusxa olib shu yerga qo‘ying (Ctrl+V). Sarlavhalar saqlanadi. Oddiy matnda mavzu nomini alohida qatorga «# Nomi» yoki «1. Nomi» deb yozing.' %}"></div>
+    <div class="cu-actions">
+      <button type="submit" class="cu-btn primary">{% duo "eye" %} {% translate "Bo'lib ko'rish" %}</button>
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_changelist' %}">{% translate "Bekor qilish" %}</a>
+    </div>
+  </form>
+  <script>
+  (function () {
+    var form = document.getElementById("wi-form"), paste = document.getElementById("wi-paste");
+    var drop = document.getElementById("wi-drop"), file = drop.querySelector("input");
+    ["dragover", "dragenter"].forEach(function (e) { drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.add("over"); }); });
+    ["dragleave", "drop"].forEach(function (e) { drop.addEventListener(e, function () { drop.classList.remove("over"); }); });
+    drop.addEventListener("drop", function (ev) { ev.preventDefault(); if (ev.dataTransfer.files.length) { file.files = ev.dataTransfer.files; form.requestSubmit(); } });
+    file.addEventListener("change", function () { if (file.files.length) form.requestSubmit(); });
+    form.addEventListener("submit", function (ev) {
+      form.elements.html.value = paste.innerHTML;
+      form.elements.text.value = paste.innerText;
+      if (!file.files.length && !paste.innerText.trim()) { ev.preventDefault(); paste.focus(); }
+    });
+  })();
+  </script>
+  {% else %}
+  <form method="post" class="cu-box" style="display:flex;flex-direction:column;gap:14px">
+    {% csrf_token %}
+    <input type="hidden" name="step" value="create">
+    <input type="hidden" name="draft" value="{{ draft }}">
+    <div>
+      <h2 class="cu-title">{% blocktranslate count n=rows|length %}{{ n }} ta mavzu topildi{% plural %}{{ n }} ta mavzu topildi{% endblocktranslate %}</h2>
+      <div class="cu-muted">{% translate "Nomini va soatini tekshiring, keraksizini belgidan oling. Kartochkalarni keyin har mavzu sahifasida tahrirlaysiz." %}</div>
+    </div>
+    {% if tags %}
+    <div class="cu-actions">
+      <span class="cu-muted">{% translate "Hammasiga teg:" %}</span>
+      {% for t in tags %}<label class="cu-check" style="font-size:13px"><input type="checkbox" name="tags" value="{{ t.pk }}"> {{ t.name }} <span class="cu-muted">· {{ t.get_kind_display|lower }}</span></label>{% endfor %}
+    </div>
+    {% endif %}
+    <div class="wi-rows">
+      {% for r in rows %}
+      <div class="wi-row" data-row>
+        <input type="checkbox" class="wi-check" name="include" value="{{ r.index }}" checked aria-label="{% translate 'Qo‘shish' %}">
+        <div style="min-width:0">
+          <input type="text" name="title_{{ r.index }}" value="{{ r.title }}" maxlength="250" aria-label="{% translate 'Mavzu nomi' %}">
+          <div class="cu-stats" style="margin-top:6px;font-size:13px">
+            <span>{% duo "file-text" 16 %} {% blocktranslate count n=r.texts %}{{ n }} matn{% plural %}{{ n }} matn{% endblocktranslate %}</span>
+            {% if r.images %}<span>{% duo "image" 16 %} {% blocktranslate count n=r.images %}{{ n }} rasm{% plural %}{{ n }} rasm{% endblocktranslate %}</span>{% endif %}
+            {% if r.exists %}<span class="cu-warn" style="margin:0;padding:2px 8px">{% duo "warning" 14 %} {% translate "Kutubxonada shu nomli mavzu bor" %}</span>{% endif %}
+          </div>
+          {% if r.subtitles %}<div class="wi-sub">{% for s in r.subtitles %}<span class="cu-chip">{{ s }}</span>{% endfor %}</div>{% endif %}
+          {% if r.preview %}<div class="cu-muted" style="margin-top:6px">{{ r.preview }}</div>{% endif %}
+        </div>
+        <label class="wi-hours cu-muted">{% translate "soat" %}<input type="number" name="hours_{{ r.index }}" value="1" min="0.5" max="100" step="0.5"></label>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="cu-actions">
+      <button type="submit" class="cu-btn primary">{% duo "check" %} <span data-count></span> {% translate "Kutubxonaga qo'shish" %}</button>
+      <a class="cu-btn" href="{% url 'admin:curriculum_lesson_import' %}">{% duo "arrow-left" %} {% translate "Boshqa hujjat" %}</a>
+    </div>
+  </form>
+  <script>
+  (function () {
+    var boxes = document.querySelectorAll("[data-row] .wi-check"), out = document.querySelector("[data-count]");
+    function update() {
+      var n = 0;
+      boxes.forEach(function (b) { b.closest("[data-row]").classList.toggle("off", !b.checked); if (b.checked) n++; });
+      out.textContent = n;
+    }
+    boxes.forEach(function (b) { b.addEventListener("change", update); });
+    update();
+  })();
+  </script>
+  {% endif %}
+</div>
+{% endblock %}

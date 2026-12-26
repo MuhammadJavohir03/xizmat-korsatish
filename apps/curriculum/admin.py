@@ -102,6 +102,7 @@ class LessonAdmin(ModelAdmin):
     inlines = [CardInline]
     actions_detail = ["open_preview", "open_questions"]
     actions = ["make_pdf"]
+    actions_list = ["import_word"]
     change_form_before_template = "admin/curriculum/_lesson_toolbar.html"
     warn_unsaved_form = True
 
@@ -168,6 +169,15 @@ class LessonAdmin(ModelAdmin):
             reverse("admin:curriculum_question_changelist") + f"?lesson__id__exact={object_id}"
         )
 
+    @action(
+        description=_("Word'dan qo'shish"),
+        url_path="import-word",
+        icon="upload_file",
+        permissions=["add"],
+    )
+    def import_word(self, request):
+        return redirect("admin:curriculum_lesson_import")
+
     @admin.action(description=_("Tanlanganlarni PDF qilish"))
     def make_pdf(self, request, queryset):
         if not views.can_view(request.user):
@@ -197,6 +207,7 @@ class LessonAdmin(ModelAdmin):
             path("<int:pk>/korish/", wrap(views.lesson_view), name="curriculum_lesson_view"),
             path("fayl/<int:pk>/", wrap(views.media_view), name="curriculum_lesson_media"),
             path("pdf/", wrap(views.export_pdf), name="curriculum_lesson_pdf"),
+            path("word/", wrap(views.lesson_import), name="curriculum_lesson_import"),
             path(group, wrap(builder.group_builder), name="curriculum_lesson_group"),
             path(
                 f"{group}dars/", wrap(views.present_group), name="curriculum_lesson_present_group"

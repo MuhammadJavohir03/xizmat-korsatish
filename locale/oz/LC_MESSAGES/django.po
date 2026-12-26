@@ -7580,3 +7580,146 @@ msgstr "Мавзуда ҳали карточка ёъқ."
 #: .\templates\admin\curriculum\lesson.html:65
 msgid "Kartochka qo'shish"
 msgstr "Карточка қўшиш"
+
+#: .\apps\curriculum\admin.py:173
+msgid "Word'dan qo'shish"
+msgstr "Вордъдан қўшиш"
+
+#: .\apps\curriculum\views.py:256
+msgid "Kamida bitta mavzuni belgilang."
+msgstr "Камида битта мавзуни белгиланг."
+
+#: .\apps\curriculum\views.py:264
+#, python-format
+msgid ""
+"%(n)s ta mavzu kutubxonaga qo'shildi. Endi ularni o'quv rejaga qo'shishingiz"
+" mumkin."
+msgstr ""
+"%(n)s та мавзу кутубхонага қўшилди. Энди уларни ўқув режага қўшишингиз "
+"мумкин."
+
+#: .\apps\curriculum\views.py:278
+msgid ""
+"Faqat .docx fayl (Word 2007 va yangi). Eski .doc faylni Word'da .docx qilib "
+"saqlang."
+msgstr ""
+"Фақат .досх файл (Ворд 2007 ва янги). Эски .дос файлни Вордъда .досх қилиб "
+"сақланг."
+
+#: .\apps\curriculum\views.py:281
+#, python-format
+msgid "Fayl juda katta (%(mb)s MB dan oshmasin)."
+msgstr "Файл жуда катта (%(mb)s MB дан ошмасин)."
+
+#: .\apps\curriculum\views.py:286
+msgid "Faylni o'qib bo'lmadi. U haqiqiy Word (.docx) hujjatimi?"
+msgstr "Файлни ўқиб бўлмади. У ҳақиқий Ворд (.досх) ҳужжатими?"
+
+#: .\apps\curriculum\views.py:298
+msgid "Hujjatda matn topilmadi."
+msgstr "Ҳужжатда матн топилмади."
+
+#: .\apps\curriculum\views.py:325
+msgid "Word'dan mavzular qo'shish"
+msgstr "Вордъдан мавзулар қўшиш"
+
+#: .\templates\admin\curriculum\builder.html:161
+msgid "Uzun Word hujjatni mavzularga bo‘lib qo‘shish"
+msgstr "Узун Ворд ҳужжатни мавзуларга бўлиб қўшиш"
+
+#: .\templates\admin\curriculum\lesson_import.html:31
+msgid "Word hujjatdan mavzular"
+msgstr "Ворд ҳужжатдан мавзулар"
+
+#: .\templates\admin\curriculum\lesson_import.html:32
+msgid ""
+"Uzun hujjat sarlavhalar bo'yicha bo'linadi: eng katta sarlavha (Sarlavha 1 /"
+" Heading 1) — yangi mavzu, keyingisi (Sarlavha 2) — mavzu ichidagi yangi "
+"kartochka. Rasmlar alohida kartochka bo'ladi. Saqlashdan oldin natijani "
+"ko'rasiz."
+msgstr ""
+"Узун ҳужжат сарлавҳалар бўйича бўлинади: энг катта сарлавҳа (Сарлавҳа 1 / "
+"Ҳеадинг 1) — янги мавзу, кейингиси (Сарлавҳа 2) — мавзу ичидаги янги "
+"карточка. Расмлар алоҳида карточка бўлади. Сақлашдан олдин натижани кўрасиз."
+
+#: .\templates\admin\curriculum\lesson_import.html:34
+msgid "Qoralama topilmadi yoki eskirgan. Hujjatni qayta yuklang."
+msgstr "Қоралама топилмади ёки эскирган. Ҳужжатни қайта юкланг."
+
+#: .\templates\admin\curriculum\lesson_import.html:37
+msgid "Word faylni (.docx) tanlang yoki shu yerga tashlang"
+msgstr "Ворд файлни (.досх) танланг ёки шу ерга ташланг"
+
+#: .\templates\admin\curriculum\lesson_import.html:38
+#, python-format
+msgid "Rasmlari bilan birga olinadi. %(max_mb)s MB gacha."
+msgstr "Расмлари билан бирга олинади. %(max_mb)s MB гача."
+
+#: .\templates\admin\curriculum\lesson_import.html:41
+msgid "yoki matnni nusxa olib qo'ying"
+msgstr "ёки матнни нусха олиб қўйинг"
+
+#: .\templates\admin\curriculum\lesson_import.html:42
+msgid ""
+"Word’dan nusxa olib shu yerga qo‘ying (Ctrl+V). Sarlavhalar saqlanadi. Oddiy"
+" matnda mavzu nomini alohida qatorga «# Nomi» yoki «1. Nomi» deb yozing."
+msgstr ""
+"Вордъдан нусха олиб шу ерга қўйинг (Стрл+В). Сарлавҳалар сақланади. Оддий "
+"матнда мавзу номини алоҳида қаторга «# Номи» ёки «1. Номи» деб ёзинг."
+
+#: .\templates\admin\curriculum\lesson_import.html:44
+msgid "Bo'lib ko'rish"
+msgstr "Бўлиб кўриш"
+
+#: .\templates\admin\curriculum\lesson_import.html:69
+#, python-format
+msgid "%(n)s ta mavzu topildi"
+msgid_plural "%(n)s ta mavzu topildi"
+msgstr[0] "%(n)s та мавзу топилди"
+msgstr[1] "%(n)s та мавзу топилди"
+
+#: .\templates\admin\curriculum\lesson_import.html:70
+msgid ""
+"Nomini va soatini tekshiring, keraksizini belgidan oling. Kartochkalarni "
+"keyin har mavzu sahifasida tahrirlaysiz."
+msgstr ""
+"Номини ва соатини текширинг, кераксизини белгидан олинг. Карточкаларни кейин"
+" ҳар мавзу саҳифасида таҳрирлайсиз."
+
+#: .\templates\admin\curriculum\lesson_import.html:74
+msgid "Hammasiga teg:"
+msgstr "Ҳаммасига тег:"
+
+#: .\templates\admin\curriculum\lesson_import.html:81
+msgid "Qo‘shish"
+msgstr "Қўшиш"
+
+#: .\templates\admin\curriculum\lesson_import.html:83
+msgid "Mavzu nomi"
+msgstr "Мавзу номи"
+
+#: .\templates\admin\curriculum\lesson_import.html:85
+#, python-format
+msgid "%(n)s matn"
+msgid_plural "%(n)s matn"
+msgstr[0] "%(n)s матн"
+msgstr[1] "%(n)s матн"
+
+#: .\templates\admin\curriculum\lesson_import.html:86
+#, python-format
+msgid "%(n)s rasm"
+msgid_plural "%(n)s rasm"
+msgstr[0] "%(n)s расм"
+msgstr[1] "%(n)s расм"
+
+#: .\templates\admin\curriculum\lesson_import.html:87
+msgid "Kutubxonada shu nomli mavzu bor"
+msgstr "Кутубхонада шу номли мавзу бор"
+
+#: .\templates\admin\curriculum\lesson_import.html:97
+msgid "Kutubxonaga qo'shish"
+msgstr "Кутубхонага қўшиш"
+
+#: .\templates\admin\curriculum\lesson_import.html:98
+msgid "Boshqa hujjat"
+msgstr "Бошқа ҳужжат"

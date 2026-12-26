@@ -1,14 +1,15 @@
-"""Admin ichidagi sahifalar: o'quv rejani ko'rish, mavzuni ko'rish, yopiq fayllarni berish."""
+"""Admin ichidagi sahifalar: mavzuni ko'rish, yopiq fayllar, PDF, dars rejimi, oflayn paket, Word import."""
 
 import mimetypes
 import re
 from pathlib import Path
 
-from django.contrib import admin
+from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied
 from django.http import FileResponse, Http404, HttpResponse, StreamingHttpResponse
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.safestring import mark_safe
 from django.utils.text import slugify
@@ -19,7 +20,7 @@ from apps.core.templatetags.content import rich
 from apps.training.models import Course, TrainingGroup
 
 from . import slides
-from .models import Lesson, LessonMedia, readiness
+from .models import Lesson, LessonMedia, Tag, readiness
 
 RANGE = re.compile(r"bytes=(\d*)-(\d*)$")
 CHUNK = 512 * 1024
@@ -226,3 +227,106 @@ def offline_view(request, group_id):
     response = FileResponse(handle, as_attachment=True, filename=f"{name}-oflayn.zip")
     response["Cache-Control"] = "private, no-store"
     return response
+
+
+# --- Word'dan mavzular ----------------------------------------------------------------------
+def lesson_import(request):
+    from . import word_import as wi
+
+    _require(request)
+    if not request.user.has_perms(["curriculum.add_lesson", "curriculum.add_lessonmedia"]):
+        raise PermissionDenied
+    url = reverse("admin:curriculum_lesson_import")
+    token = request.POST.get("draft") or request.GET.get("draft") or ""
+    draft = wi.load_draft(token) if token else None
+
+    if request.method == "POST" and request.POST.get("step") == "create" and draft is not None:
+        choices = []
+        for index in request.POST.getlist("include"):
+            if index.isdigit() and int(index) < len(draft):
+                i = int(index)
+                choices.append(
+                    {
+                        "index": i,
+                        "title": request.POST.get(f"title_{i}", "").strip(),
+                        "hours": wi.parse_hours(request.POST.get(f"hours_{i}")),
+                    }
+                )
+        if not choices:
+            messages.error(request, _("Kamida bitta mavzuni belgilang."))
+        else:
+            tags = [t for t in request.POST.getlist("tags") if t.isdigit()]
+            lessons = wi.create_lessons(draft, choices, tags)
+            wi.delete_draft(token)
+            messages.success(
+                request,
+                _(
+                    "%(n)s ta mavzu kutubxonaga qo'shildi. Endi ularni o'quv rejaga qo'shishingiz mumkin."
+                )
+                % {"n": len(lessons)},
+            )
+            return redirect(reverse("admin:curriculum_lesson_changelist"))
+
+    if request.method == "POST" and request.POST.get("step") == "preview":
+        upload = request.FILES.get("docx")
+        html, images, name = "", [], ""
+        error = None
+        if upload:
+            name = Path(upload.name).stem
+            if not upload.name.lower().endswith(".docx"):
+                error = _(
+                    "Faqat .docx fayl (Word 2007 va yangi). Eski .doc faylni Word'da .docx qilib saqlang."
+                )
+            elif upload.size > wi.MAX_DOCX_MB * 1024 * 1024:
+                error = _("Fayl juda katta (%(mb)s MB dan oshmasin).") % {"mb": wi.MAX_DOCX_MB}
+            else:
+                try:
+                    html, images = wi.docx_to_html(upload)
+                except Exception:  # noqa: BLE001 - buzilgan yoki boshqa formatdagi fayl
+                    error = _("Faylni o'qib bo'lmadi. U haqiqiy Word (.docx) hujjatimi?")
+        topics = []
+        if not error:
+            if html:
+                topics = wi.split_topics(html, name)
+            else:
+                pasted, text = request.POST.get("html", ""), request.POST.get("text", "")
+                topics = wi.split_topics(pasted) if pasted.strip() else []
+                from_text = wi.split_topics(wi.text_to_html(text)) if text.strip() else []
+                if len(from_text) > len(topics):
+                    topics = from_text
+            if not topics:
+                error = _("Hujjatda matn topilmadi.")
+        if error:
+            messages.error(request, error)
+            return redirect(url)
+        return redirect(f"{url}?draft={wi.save_draft(topics, images)}")
+
+    rows = []
+    for i, topic in enumerate(draft or []):
+        cards = topic["cards"]
+        texts = [c for c in cards if c["kind"] == "text"]
+        preview = " ".join(wi._text(c["body"]) for c in texts)
+        rows.append(
+            {
+                "index": i,
+                "title": topic["title"],
+                "texts": len(texts),
+                "images": len(cards) - len(texts),
+                "subtitles": [c["title"] for c in cards if c["title"]][:8],
+                "preview": preview[:260] + ("…" if len(preview) > 260 else ""),
+                "exists": Lesson.objects.filter(title__iexact=topic["title"]).exists(),
+            }
+        )
+    return render(
+        request,
+        "admin/curriculum/lesson_import.html",
+        {
+            **admin.site.each_context(request),
+            "title": _("Word'dan mavzular qo'shish"),
+            "draft": token if draft is not None else "",
+            "rows": rows,
+            "tags": Tag.objects.all(),
+            "expired": bool(token) and draft is None,
+            "max_mb": wi.MAX_DOCX_MB,
+        },
+    )
