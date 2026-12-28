@@ -1,7 +1,5 @@
-/* Dizayn tizimi: minimalizm. Toza, rasmiy, ishonchli.
-   Bitta asosiy rang (logodan #244579), oq va och kulrang fon, 1px chegara, 8-12px radius.
-   Gradient, shisha effekti, og'ir soya va bezak animatsiyasi yo'q. Yashil/sariq/qizil faqat holat uchun.
-   Barcha rang, shrift va masofalar pastdagi @theme blokida.
+/* Dizayn tizimi: "muhandislik laboratoriyasi".
+   Toza, aniq, ishonchli: ingichka chegaralar, setka va shkala motivlari, raqamlar tabular.
    Bu fayl static/ dan tashqarida: collectstatic Tailwind manbasini (@import "tailwindcss") o'qimasligi uchun.
    Build: npm run build (yoki npm run watch). Natija: static/css/main.css */
 
@@ -48,58 +46,51 @@
   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
 
-/* --- Tokenlar: rang, shrift, masofa, radius. Dizaynni o'zgartirish uchun shu blok yetarli. --- */
+/* --- Tokenlar --- */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
 
-  /* Fon va matn */
-  --color-paper: #f6f7f9; /* och kulrang fon */
-  --color-surface: #ffffff; /* oq: kartochka, header, forma */
-  --color-ink: #1f2937; /* asosiy matn: to'q kulrang (oqda 14.7:1) */
-  --color-ink-soft: #374151;
-  --color-muted: #4b5563; /* ikkinchi darajali matn (oqda 7.5:1, paper'da 7:1) */
-  --color-line: #e5e7eb; /* kartochka va jadval chegarasi */
-  --color-line-soft: #eef0f3;
-  --color-line-strong: #7b8494; /* forma maydoni chegarasi (oqda 3.8:1, WCAG 1.4.11) */
+  /* Asosiy palitra */
+  --color-paper: #f5f7fa; /* fon: sovuq oq */
+  --color-surface: #ffffff; /* kartochkalar */
+  --color-ink: #16223a; /* matn: to'q ko'k-grafit */
+  --color-ink-soft: #1b3157; /* to'q bo'limlar foni: chuqur ko'k */
+  --color-muted: #526073; /* ikkinchi darajali matn (paper ustida 6:1) */
+  --color-line: #d6dde8; /* chegaralar */
+  --color-line-soft: #e6ebf2;
 
-  /* Yagona asosiy rang: logodan */
-  --color-accent: #244579; /* oqda 9.5:1 */
-  --color-accent-dark: #1b3560; /* hover */
-  --color-accent-soft: #eef2f8; /* yengil fon (ikonka, tanlangan qator) */
-  --color-accent-bright: #d3dae4; /* to'q ko'k fonda ikkinchi darajali matn (6.8:1) */
+  --color-accent: #244579; /* logo rangi: to'q ko'k */
+  --color-accent-dark: #1b3560;
+  --color-accent-soft: #e7edf6;
+  --color-accent-bright: #9fbbe6; /* to'q fonda aksent matn */
 
-  /* Eski "signal" nomlari saqlanadi (shablonlarda ishlatiladi), lekin endi asosiy rangga teng: to'q sariq yo'q */
-  --color-signal: var(--color-accent);
-  --color-signal-dark: var(--color-accent);
-  --color-signal-soft: var(--color-accent-soft);
-  --color-signal-bright: #ffffff;
+  /* Ikkinchi brend rangi: to'q sariq (to'q ko'k bilan juft). Faqat shu 4 qatorni o'zgartirsangiz butun sayt o'zgaradi.
+     Nomi tarixiy sabab bilan "signal": yulduzcha, ofis belgisi, urg'ular, rasmlar va gradientlar shu rangda. */
+  --color-signal: #f97316; /* to'q sariq: urg'u, ikonka, gradient */
+  --color-signal-dark: #c2410c; /* oq fonda matn (5.2:1) */
+  --color-signal-soft: #ffedd5; /* yengil fon */
+  --color-signal-bright: #fdba74; /* to'q fonda urg'u */
 
-  /* Holat ranglari: faqat holat uchun, doim matn bilan birga */
-  --color-ok: #23683f; /* amalda */
+  /* Holatlar (sertifikat tekshirish va h.k.) */
+  --color-ok: #2e7d4f;
   --color-ok-soft: #e3f1e8;
-  --color-warn: #8a5a00; /* muddati tugayapti */
+  --color-warn: #9a6408;
   --color-warn-soft: #fbf0d6;
-  --color-danger: #b3261e; /* bekor qilingan / tugagan */
+  --color-danger: #b3261e;
   --color-danger-soft: #f8e3e1;
 
-  /* Radius: 8-12px */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 12px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
 
-  /* Soya: faqat ochiladigan menyular uchun, yengil */
-  --shadow-card: none;
-  --shadow-pop: 0 6px 16px rgb(17 24 39 / 0.08);
+  /* Qatlamli yumshoq soyalar (ko'k tusli) */
+  --shadow-card: 0 1px 2px rgb(22 34 58 / 0.04), 0 4px 14px -6px rgb(36 69 121 / 0.12);
+  --shadow-pop: 0 24px 48px -16px rgb(36 69 121 / 0.28), 0 6px 14px -6px rgb(22 34 58 / 0.10);
+  --shadow-glow: 0 10px 28px -10px rgb(36 69 121 / 0.55);
+  --shadow-glow-signal: 0 10px 28px -10px rgb(249 115 22 / 0.55);
 
-  /* Harakat: qisqa va oddiy */
-  --duration-ui: 180ms;
-  --ease-ui: ease-out;
-
-  /* Masofalar */
-  --spacing-section: 4rem; /* bo'limlar orasi (telefon) */
-  --spacing-section-lg: 6rem; /* bo'limlar orasi (kompyuter) */
-  --spacing-header: 4rem;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 
   --breakpoint-xs: 26rem;
 }
@@ -111,9 +102,14 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
   }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
   body {
-    @apply bg-paper font-sans text-base leading-7 text-ink antialiased;
-    font-feature-settings: "cv11";
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
   }
   h1,
   h2,
@@ -126,33 +122,13 @@
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-  }
-  /* To'q ko'k fonda fokus oq rangda ko'rinadi */
-  .on-dark :focus-visible,
-  .page-hero :focus-visible,
-  .bg-deep :focus-visible {
-    outline-color: #ffffff;
+    @apply outline-2 outline-offset-2 outline-accent;
   }
   [x-cloak] {
     display: none !important;
   }
   ::selection {
-    background: rgb(36 69 121 / 0.15);
-    color: var(--color-ink);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+    @apply bg-signal/25 text-ink;
   }
 }
 
@@ -162,89 +138,145 @@
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
   .section {
-    padding-block: var(--spacing-section);
-  }
-  @media (min-width: 40rem) {
-    .section {
-      padding-block: var(--spacing-section-lg);
-    }
+    @apply py-14 sm:py-20;
   }
 
-  /* Tugmalar: tekis rang, 8px radius */
+  /* Tugmalar */
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-transparent px-5 py-2.5 text-base font-semibold leading-6
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold
       whitespace-nowrap select-none
       disabled:cursor-not-allowed disabled:opacity-60;
     transition:
-      background-color var(--duration-ui) var(--ease-ui),
-      border-color var(--duration-ui) var(--ease-ui),
-      color var(--duration-ui) var(--ease-ui);
+      transform 0.25s var(--ease-spring),
+      box-shadow 0.25s var(--ease-spring),
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .btn :where(svg) {
+    transition: transform 0.25s var(--ease-spring);
+  }
+  .btn:hover :where(svg:last-child:not(:first-child)) {
+    transform: translateX(3px);
   }
   .btn-lg {
-    @apply min-h-12 px-6 py-3;
+    @apply px-7 py-3.5 text-base;
   }
   .btn-sm {
-    @apply min-h-9 px-3.5 py-1.5 text-sm;
+    @apply px-4 py-1.5 text-sm;
   }
-  /* Asosiy: ko'k fon, oq matn */
-  .btn-primary,
+  /* Asosiy chaqiriq (Ariza qoldirish): logo rangida. Sariq faqat kichik belgilar uchun qoladi. */
   .btn-signal,
-  .btn-warm {
-    @apply bg-accent text-white hover:bg-accent-dark;
+  .btn-primary {
+    @apply text-white;
+    background-image: linear-gradient(135deg, var(--color-accent) 0%, #2d5aa0 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      0 4px 12px -6px rgb(36 69 121 / 0.5);
   }
-  /* Ikkinchi darajali: oq fon, ko'k chegara */
+  .btn-signal:hover,
+  .btn-primary:hover {
+    background-image: linear-gradient(135deg, var(--color-accent-dark) 0%, var(--color-accent) 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      var(--shadow-glow);
+  }
+  /* Ikkinchi rangdagi tugma (kam ishlatiladi: to'q fonda) */
+  .btn-warm {
+    @apply text-ink;
+    background-image: linear-gradient(135deg, var(--color-signal-bright), var(--color-signal));
+  }
+  .btn-warm:hover {
+    box-shadow: var(--shadow-glow-signal);
+  }
   .btn-outline {
-    @apply border-accent bg-surface text-accent hover:bg-accent-soft;
+    @apply border border-line bg-surface text-ink shadow-card hover:border-accent/50 hover:text-accent;
   }
   .btn-ghost {
     @apply text-ink hover:bg-ink/5;
   }
-  /* To'q ko'k fonda */
   .btn-on-dark {
-    @apply border-white/70 bg-transparent text-white hover:bg-white/10;
+    @apply border border-white/25 bg-white/5 text-white backdrop-blur hover:border-white/50 hover:bg-white/15;
   }
 
-  /* Kartochka: 1px chegara, 12px radius, soyasiz */
+  /* Kartochka */
   .card {
-    @apply rounded-lg border border-line bg-surface;
+    @apply rounded-lg border border-line-soft bg-surface shadow-card;
   }
-  /* Bosiladigan kartochka: faqat chegara rangi o'zgaradi */
+  /* Bosiladigan kartochka: ustiga borganda ko'tariladi, soya chuqurlashadi, rasm biroz kattalashadi */
   .card-link {
-    @apply relative block rounded-lg border border-line bg-surface;
-    transition: border-color var(--duration-ui) var(--ease-ui);
+    @apply relative block rounded-lg border border-line-soft bg-surface shadow-card;
+    transition:
+      transform 0.35s var(--ease-spring),
+      box-shadow 0.35s var(--ease-spring),
+      border-color 0.25s;
+  }
+  .card-link::before {
+    /* yuqoridagi ikki rangli chiziq: kartaning yumaloq burchagi ichida qoladi, hoverda chapdan o'ngga chiziladi */
+    content: "";
+    @apply pointer-events-none absolute z-10;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-signal)) left top / 0% 3px no-repeat;
+    transition: background-size 0.45s var(--ease-spring);
   }
   .card-link:hover {
-    @apply border-accent;
+    @apply border-accent/25;
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-pop);
   }
-  .card-link:focus-within {
-    @apply border-accent;
+  .card-link:hover::before {
+    background-size: 100% 3px;
   }
-  /* Ikonka qutisi */
+  .card-link :where(img) {
+    transition: transform 0.6s var(--ease-spring);
+  }
+  .card-link:hover :where(img) {
+    transform: scale(1.035);
+  }
+  /* Ikonka qutisi: ikki rangli gradient */
   .icon-tile {
-    @apply grid size-11 shrink-0 place-items-center rounded-md bg-accent-soft text-accent;
+    @apply grid size-11 shrink-0 place-items-center rounded-md text-white;
+    background-image: linear-gradient(135deg, var(--color-accent), var(--color-signal-dark));
+    box-shadow: 0 8px 18px -10px rgb(36 69 121 / 0.7);
   }
 
-  /* Bo'lim belgisi: kichik ko'k matn */
+  /* Bo'lim sarlavhasi: ustida "o'lchov belgisi" bilan kicker */
+  /* Bo'lim belgisi: kichik "pill", ichida yonib turuvchi nuqta */
   .kicker {
-    @apply text-sm font-semibold tracking-wide text-accent uppercase;
+    @apply inline-flex items-center gap-2 rounded-full border border-signal/30 bg-signal-soft/70 px-3.5 py-1 text-xs font-bold tracking-[0.12em] text-signal-dark uppercase;
+  }
+  .kicker::before {
+    content: "";
+    @apply inline-block size-1.5 rounded-full bg-signal;
+    box-shadow: 0 0 0 4px rgb(249 115 22 / 0.18);
   }
   .text-accent-bright.kicker,
   .kicker.text-accent-bright {
-    @apply text-accent-bright;
+    @apply border-white/20 bg-white/10 text-signal-bright;
   }
 
-  /* Raqamlar */
+  /* Raqamli ko'rsatkich: o'lchov asbobi displeyi */
   .readout {
     @apply font-semibold tabular-nums tracking-tight;
+    font-feature-settings: "tnum", "zero";
   }
 
-  /* Belgilar (badge): holat ranglari faqat holat uchun */
+  /* Belgilar (badge) */
   .badge {
-    @apply inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 text-sm font-semibold;
+    @apply inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 text-xs font-semibold;
   }
-  .badge-accent,
+  .badge-accent {
+    @apply bg-accent-soft text-accent-dark;
+  }
   .badge-signal {
-    @apply bg-accent-soft text-accent;
+    @apply bg-signal-soft text-signal-dark;
   }
   .badge-ok {
     @apply bg-ok-soft text-ok;
@@ -256,16 +288,16 @@
     @apply bg-danger-soft text-danger;
   }
 
-  /* Forma: label tepada, xato pastda */
+  /* Forma */
   .field-label {
-    @apply mb-1.5 block text-base font-medium text-ink;
+    @apply mb-1.5 block text-sm font-medium text-ink;
   }
   .field-input {
-    @apply block w-full rounded-md border border-line-strong bg-surface px-4 py-3 text-base text-ink
-      placeholder:text-muted
-      focus:border-accent focus:ring-2 focus:ring-accent/25 focus:outline-none
-      aria-invalid:border-danger aria-invalid:ring-danger/20;
-    transition: border-color var(--duration-ui) var(--ease-ui);
+    @apply block w-full rounded-md border border-line bg-surface px-4 py-3 text-base text-ink shadow-[inset_0_1px_2px_rgb(22_34_58/0.04)]
+      placeholder:text-muted/70 transition
+      hover:border-accent/40
+      focus:border-signal focus:ring-4 focus:ring-signal/15 focus:outline-none
+      aria-invalid:border-danger aria-invalid:ring-danger/15;
   }
   .field-help {
     @apply mt-1.5 text-sm text-muted;
@@ -279,45 +311,73 @@
     @apply pointer-events-none absolute -left-[10000px] h-px w-px overflow-hidden opacity-0;
   }
 
-  /* Header: oq, ingichka chegara */
+  /* Sarlavha (header): shisha effekt */
   .site-header {
-    @apply sticky top-0 z-40 border-b border-line bg-surface;
+    @apply sticky top-0 z-40 border-b border-white/60 backdrop-blur-xl;
+    background: rgb(245 247 250 / 0.72);
+    box-shadow: 0 8px 30px -20px rgb(36 69 121 / 0.35);
   }
   .nav-link {
-    @apply rounded-md px-3 py-2 text-[15px] font-medium text-ink hover:bg-accent-soft hover:text-accent;
-    transition:
-      background-color var(--duration-ui) var(--ease-ui),
-      color var(--duration-ui) var(--ease-ui);
+    @apply relative rounded-full px-3.5 py-2 text-sm font-medium text-ink/80 transition-colors hover:bg-accent-soft hover:text-accent;
   }
   .nav-link[aria-current="page"] {
     @apply bg-accent-soft text-accent;
   }
 
-  /* Ichki sahifa sarlavhasi: tekis ko'k fon (ichki sahifalar keyingi bosqichda yangilanadi) */
+  /* Ichki sahifa sarlavhasi: to'q ko'k-to'q sariq gradient, nur dog'lari, pastida yumaloq o'tish */
   .page-hero {
-    @apply relative bg-accent text-white;
+    @apply relative isolate overflow-hidden text-white;
+    background:
+      radial-gradient(40rem 22rem at 90% -10%, rgb(249 115 22 / 0.38), transparent 65%),
+      radial-gradient(36rem 24rem at -5% 110%, rgb(45 90 160 / 0.6), transparent 60%),
+      linear-gradient(135deg, #10203d 0%, #1b3560 55%, #244579 100%);
+  }
+  .page-hero::before {
+    /* nozik nuqtali naqsh */
+    content: "";
+    @apply pointer-events-none absolute inset-0 -z-10;
+    background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+  }
+  .page-hero::after {
+    /* aylanib turuvchi halqa */
+    content: "";
+    @apply pointer-events-none absolute -z-10 rounded-full;
+    width: 28rem;
+    height: 28rem;
+    right: -8rem;
+    top: -10rem;
+    border: 2px dashed rgb(253 186 116 / 0.25);
+    animation: spin-slow 60s linear infinite;
   }
   .page-hero h1 {
     @apply text-white;
   }
 
-  /* Mobil pastki panel: ekran tagida oq panel, joriy sahifa ko'k */
+  /* Mobil pastki panel: suzuvchi "pill", joriy sahifa ko'k */
   .mobile-bar {
-    @apply fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-line bg-surface px-1.5 pt-1.5;
-    padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+    @apply fixed inset-x-3 z-30 grid grid-cols-3 rounded-[22px] border border-white/70 p-1.5 backdrop-blur-xl;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    background: rgb(255 255 255 / 0.82);
+    box-shadow:
+      0 20px 40px -18px rgb(36 69 121 / 0.45),
+      0 2px 6px rgb(22 34 58 / 0.06);
   }
-  /* Sirpanuvchi ko'k fon: --i (0, 1, 2) qaysi tugma ostida turishini belgilaydi (static/js/app.js) */
+  /* Sirpanuvchi ko'k fon: --i (0, 1, 2) qaysi tugma ostida turishini belgilaydi */
   .mobile-bar-pill {
-    @apply pointer-events-none absolute top-1.5 left-1.5 rounded-md bg-accent opacity-0;
-    bottom: max(0.375rem, env(safe-area-inset-bottom));
+    @apply pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 rounded-2xl opacity-0;
     width: calc((100% - 0.75rem) / 3);
-    transform: translateX(calc(var(--i, 1) * 100%));
+    background-image: linear-gradient(135deg, #2d5aa0, var(--color-accent));
+    box-shadow: 0 10px 20px -10px rgb(36 69 121 / 0.8);
+    transform: translateX(calc(var(--i, 1) * 100%)) scale(0.9);
     transition:
-      transform var(--duration-ui) var(--ease-ui),
-      opacity var(--duration-ui) var(--ease-ui);
+      transform 0.5s var(--ease-spring),
+      opacity 0.25s;
   }
   .mobile-bar.has-pill .mobile-bar-pill {
     @apply opacity-100;
+    transform: translateX(calc(var(--i, 1) * 100%));
   }
   .mobile-bar.no-anim .mobile-bar-pill,
   .mobile-bar.no-anim .mobile-bar-item,
@@ -325,26 +385,44 @@
     transition: none !important;
   }
   .mobile-bar-item {
-    @apply relative z-[1] flex flex-col items-center justify-center gap-0.5 rounded-md py-1.5 text-sm font-semibold text-ink;
-    transition: color var(--duration-ui) var(--ease-ui);
+    @apply relative z-[1] flex flex-col items-center justify-center gap-0.5 rounded-2xl py-1.5 text-[11px] font-semibold text-ink/75;
+    transition:
+      color 0.3s,
+      transform 0.2s;
+  }
+  .mobile-bar-item:active {
+    transform: scale(0.96);
   }
   .mobile-bar-icon {
-    @apply grid size-7 place-items-center;
+    @apply grid size-8 place-items-center rounded-full;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
   }
-  .mobile-bar-item.is-cta {
-    @apply text-accent;
+  .mobile-bar-item.is-cta .mobile-bar-icon {
+    @apply bg-signal-soft text-signal-dark;
   }
   .mobile-bar-item.is-active {
     @apply text-white;
   }
+  .mobile-bar-item.is-active .mobile-bar-icon {
+    @apply bg-white/15 text-white;
+  }
   /* JS ishlamasa ham joriy sahifa ko'rinadi */
   .mobile-bar:not(.js) .mobile-bar-item.is-active {
-    @apply bg-accent;
+    background-image: linear-gradient(135deg, #2d5aa0, var(--color-accent));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-bar-pill {
+      transition: none;
+    }
   }
 
-  /* Rasm maydoni (kartochka ichida): och kulrang tekis fon */
+  /* Rasm maydoni (kartochka ichida): yumshoq ikki rangli fon */
   .media-soft {
-    @apply bg-paper;
+    background:
+      radial-gradient(70% 80% at 70% 30%, rgb(249 115 22 / 0.12), transparent 70%),
+      linear-gradient(160deg, #eef3fa, #f7fafc);
   }
 
   /* Matnli kontent (sahifa, maqola, xizmat tavsifi) */
@@ -376,36 +454,163 @@
     @apply border-l-2 border-accent pl-4 text-muted;
   }
   .prose-content table {
-    @apply w-full border-collapse text-base;
+    @apply w-full border-collapse text-sm;
   }
   .prose-content th,
   .prose-content td {
-    @apply border border-line px-3 py-2.5 text-left align-top;
+    @apply border border-line px-3 py-2 text-left align-top;
   }
   .prose-content th {
     @apply bg-paper font-semibold;
   }
 }
 
+/* --- Motivlar: setka va shkala (yengil, faqat CSS/SVG) --- */
 @layer utilities {
-  /* To'q ko'k bo'lim (footer, "Biz haqimizda"): tekis rang, gradientsiz */
-  .bg-deep {
-    background-color: var(--color-accent);
+  /* Mayda setka: millimetrovka */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(22 34 58 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(22 34 58 / 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
-  .tabular {
-    font-variant-numeric: tabular-nums;
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  /* Shkala: o'lchov chizg'ichi (har 8px kichik, har 40px katta belgi) */
+  .scale-ticks {
+    background-image:
+      repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 8px),
+      repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 40px);
+    background-size:
+      100% 6px,
+      100% 12px;
+    background-repeat: no-repeat;
+    background-position:
+      left bottom,
+      left bottom;
   }
   .mask-fade-b {
     mask-image: linear-gradient(to bottom, black 60%, transparent);
   }
-  /* Eski bezak klasslari: hali yangilanmagan sahifalarda turibdi, endi hech narsa qilmaydi.
-     Shu sahifalar yangilanganda shablonlardan ham olib tashlanadi. */
-  .bg-grid,
-  .bg-grid-dark,
-  .scale-ticks {
-    background-image: none;
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
+
+  /* Ikki rangli matn (sarlavhadagi urg'u so'z) */
+  .text-gradient {
+    background: linear-gradient(100deg, var(--color-accent) 10%, var(--color-signal-dark) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Hero foni: ko'k va to'q sariq "aurora" dog'lari, sekin suzadi */
+  .bg-aurora {
+    position: relative;
+    isolation: isolate;
+  }
+  .bg-aurora::before,
+  .bg-aurora::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 9999px;
+    filter: blur(70px);
+    pointer-events: none;
+  }
+  .bg-aurora::before {
+    width: 46rem;
+    height: 46rem;
+    right: -12rem;
+    top: -18rem;
+    background: radial-gradient(closest-side, rgb(36 69 121 / 0.22), transparent);
+    animation: aurora 18s ease-in-out infinite alternate;
+  }
+  .bg-aurora::after {
+    width: 36rem;
+    height: 36rem;
+    left: -12rem;
+    bottom: -16rem;
+    background: radial-gradient(closest-side, rgb(249 115 22 / 0.2), transparent);
+    animation: aurora 22s ease-in-out infinite alternate-reverse;
+  }
+  /* To'q bo'lim foni: ko'kdan to'q sariqga o'tadi */
+  .bg-deep {
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, rgb(249 115 22 / 0.22), transparent 60%),
+      radial-gradient(50rem 30rem at 0% 120%, rgb(45 90 160 / 0.45), transparent 60%),
+      linear-gradient(135deg, #12203a, #1b3560);
+  }
+  /* Rasm ramkasi: shisha effekt va sekin "suzish" */
   .frame-glass {
-    @apply rounded-lg border border-line bg-surface p-3;
+    @apply rounded-xl border border-white/70 p-3 sm:p-4;
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.6));
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-pop);
+  }
+  .float-slow {
+    animation: float 7s ease-in-out infinite;
+  }
+  .float-slower {
+    animation: float 9s ease-in-out -3s infinite;
+  }
+  /* Scroll bo'lganda ko'rinish (brauzer qo'llasa; JS kerak emas) */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bg-aurora::before,
+    .bg-aurora::after,
+    .float-slow,
+    .float-slower,
+    .reveal,
+    .page-hero::after {
+      animation: none !important;
+    }
+    .card-link,
+    .btn,
+    .card-link :where(img) {
+      transition: none;
+    }
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes aurora {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-4rem, 3rem, 0) scale(1.15);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
