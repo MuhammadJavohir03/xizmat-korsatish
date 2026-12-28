@@ -7768,3 +7768,27 @@ msgstr "Добавить в библиотеку"
 #: .\templates\admin\curriculum\lesson_import.html:98
 msgid "Boshqa hujjat"
 msgstr "Другой документ"
+
+#: templates/admin/login.html
+msgid "Saytga qaytish"
+msgstr "Вернуться на сайт"
+
+#: templates/admin/login.html
+msgid "Xush kelibsiz"
+msgstr "Добро пожаловать"
+
+#: templates/admin/login.html
+msgid "Davom etish uchun login va parolingizni kiriting."
+msgstr "Чтобы продолжить, введите логин и пароль."
+
+#: templates/admin/login.html
+msgid "Login"
+msgstr "Логин"
+
+#: templates/admin/login.html
+msgid "Parol"
+msgstr "Пароль"
+
+#: templates/admin/login.html
+msgid "Parolni unutdingizmi?"
+msgstr "Забыли пароль?"

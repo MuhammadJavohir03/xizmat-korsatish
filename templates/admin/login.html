@@ -1,0 +1,97 @@
+{% extends 'unfold/layouts/skeleton.html' %}
+{% comment %}Admin kirish sahifasi: chapda sahna (Storyset rasmi, bulutlar, adirlar), o'ngda oq kartochkada forma.
+Unfold'ning login.html'i o'rniga. Forma maydonlari, csrf va xato xabarlari o'zgarmagan, bezak static/css/admin.css ("Kirish sahifasi").{% endcomment %}
+{% load i18n static unfold %}
+
+{% block extrastyle %}{{ block.super }}{{ form.media }}{% endblock %}
+
+{% block title %}{{ title }} | {{ site_title }}{% endblock %}
+
+{% block bodyclass %}{{ block.super }} login mt-login-body{% endblock %}
+
+{% block base %}
+<div class="mt-login">
+  {# Fon: bulutlar va adirlar (tekis ranglar) #}
+  <svg class="mt-login-sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#fff">
+      <ellipse cx="210" cy="150" rx="120" ry="26"/><ellipse cx="280" cy="128" rx="70" ry="30"/>
+      <ellipse cx="1180" cy="110" rx="140" ry="28"/><ellipse cx="1110" cy="92" rx="70" ry="28"/>
+      <ellipse cx="720" cy="70" rx="90" ry="18"/>
+    </g>
+    <path fill="#d5e0f0" d="M0 690C180 610 330 600 520 650S880 720 1060 640 1330 560 1440 600V900H0z"/>
+    <path fill="#c3d3ea" d="M0 760C220 700 420 720 640 770S1060 800 1260 740 1440 720 1440 720V900H0z"/>
+    <path fill="#ffffff" d="M0 830C300 800 560 810 820 840S1240 860 1440 830V900H0z" opacity=".7"/>
+  </svg>
+
+  {% if site_url %}
+    <a href="{{ site_url }}" class="mt-login-back"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>{% translate "Saytga qaytish" %}</a>
+  {% endif %}
+
+  <div class="mt-login-wrap">
+    <div class="mt-login-scene" aria-hidden="true">
+      <span class="mt-login-bubble"><i></i><i></i></span>
+      <img src="{% if login_image %}{{ login_image }}{% else %}{% static 'illustrations/inspector-column.svg' %}{% endif %}" alt="" width="500" height="500">
+    </div>
+
+    <main class="mt-login-card">
+      <div class="mt-login-brand">
+        <img src="{% static 'img/logo-mark.png' %}" alt="" width="40" height="40">
+        <span>{{ site_header|default:"MAGRUR TEX NAZORAT" }}</span>
+      </div>
+
+      <p class="mt-login-kicker">{{ site_title|default:_('Django site admin') }}</p>
+      <h1 class="mt-login-title">{% translate "Xush kelibsiz" %}</h1>
+      <p class="mt-login-lead">{% translate "Davom etish uchun login va parolingizni kiriting." %}</p>
+
+      {% include "unfold/helpers/messages.html" %}
+
+      {% if form.errors or form.non_field_errors %}
+        <div class="mt-login-errors">
+          {% include "unfold/helpers/messages/errornote.html" with errors=form.errors %}
+          {% include "unfold/helpers/messages/error.html" with errors=form.non_field_errors %}
+          {% if user.is_authenticated %}
+            {% blocktranslate trimmed asvar message %}
+              You are authenticated as {{ username }}, but are not authorized to
+              access this page. Would you like to login to a different account?
+            {% endblocktranslate %}
+            {% include "unfold/helpers/messages/error.html" with error=message %}
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% block login_before %}{% endblock %}
+
+      <form action="{{ app_path }}" method="post" id="login-form" class="mt-login-form">
+        {% csrf_token %}
+
+        <div class="mt-field{% if form.username.errors %} errors{% endif %}">
+          <label for="{{ form.username.id_for_label }}">{% translate "Login" %}</label>
+          <div class="mt-field-box">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            {{ form.username }}
+          </div>
+          {% include "unfold/helpers/form_errors.html" with errors=form.username.errors %}
+        </div>
+
+        <div class="mt-field{% if form.password.errors %} errors{% endif %}">
+          <label for="{{ form.password.id_for_label }}">{% translate "Parol" %}</label>
+          <div class="mt-field-box">
+            <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+            {{ form.password }}
+          </div>
+          {% include "unfold/helpers/form_errors.html" with errors=form.password.errors %}
+        </div>
+
+        {% url 'admin_password_reset' as password_reset_url %}
+        {% url 'admin:admin_password_reset' as unfold_password_reset_url %}
+        {% if password_reset_url or unfold_password_reset_url %}
+          <p class="mt-login-forgot"><a href="{{ password_reset_url|default:unfold_password_reset_url }}">{% translate "Parolni unutdingizmi?" %}</a></p>
+        {% endif %}
+
+        <button type="submit" class="mt-login-submit submit-row">{% translate "Kirish" %}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button>
+      </form>
+
+      {% block login_after %}{% endblock %}    </main>
+  </div>
+</div>
+{% endblock %}

@@ -7723,3 +7723,27 @@ msgstr "Кутубхонага қўшиш"
 #: .\templates\admin\curriculum\lesson_import.html:98
 msgid "Boshqa hujjat"
 msgstr "Бошқа ҳужжат"
+
+#: templates/admin/login.html
+msgid "Saytga qaytish"
+msgstr "Сайтга қайтиш"
+
+#: templates/admin/login.html
+msgid "Xush kelibsiz"
+msgstr "Хуш келибсиз"
+
+#: templates/admin/login.html
+msgid "Davom etish uchun login va parolingizni kiriting."
+msgstr "Давом этиш учун логин ва паролингизни киритинг."
+
+#: templates/admin/login.html
+msgid "Login"
+msgstr "Логин"
+
+#: templates/admin/login.html
+msgid "Parol"
+msgstr "Парол"
+
+#: templates/admin/login.html
+msgid "Parolni unutdingizmi?"
+msgstr "Паролни унутдингизми?"
