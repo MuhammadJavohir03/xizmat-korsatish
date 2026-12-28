@@ -2,71 +2,95 @@
 {% block title %}{% firstof company.seo_title company.name %}{% endblock %}
 {% block description %}{% firstof company.seo_description company.tagline %}{% endblock %}
 {% block content %}
+{# Bo'limlar navbat bilan oq (bg-surface) va och kulrang (bg-paper) fonda; orasida 1px chegara. #}
 
 {% with b=blocks.hero %}{% if b %}
-<section class="page-hero">
-  <div class="container-page relative grid gap-12 pt-12 pb-20 sm:pt-16 sm:pb-24 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:pt-20 lg:pb-28">
-    <div class="reveal">
+<section class="border-b border-line bg-surface">
+  <div class="container-page grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16 lg:py-20">
+    <div>
       {% if company.accreditation %}
-        <p class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white/90 backdrop-blur">
-          <span class="relative flex size-2" aria-hidden="true"><span class="absolute inline-flex size-full animate-ping rounded-full bg-signal-bright opacity-70 motion-reduce:hidden"></span><span class="relative inline-flex size-2 rounded-full bg-signal-bright"></span></span>{{ company.accreditation }}
-        </p>
+        <p class="inline-flex items-center gap-2 text-sm font-semibold text-accent">{% icon "badge-check" "size-5" %}{{ company.accreditation }}</p>
       {% endif %}
-      <h1 class="hero-title mt-6 text-4xl leading-[1.06] sm:text-5xl lg:text-[3.6rem]">{{ b.title }}</h1>
-      {% if b.subtitle %}<p class="mt-6 max-w-xl text-lg leading-8 text-white/75">{{ b.subtitle }}</p>{% endif %}
-      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-        <a href="{% url 'leads:submit' %}" class="btn btn-warm btn-lg">{% translate "Ariza qoldirish" %}{% icon "arrow-right" "size-5" %}</a>
-        <a href="{{ verify_url }}" class="btn btn-on-dark btn-lg">{% icon "qr-code" "size-5" %}{% translate "Sertifikatni tekshirish" %}</a>
+      <h1 class="mt-5 text-4xl leading-tight sm:text-5xl lg:text-[3.25rem]">{{ b.title }}</h1>
+      {% if b.subtitle %}<p class="mt-5 max-w-xl text-lg leading-8 text-muted">{{ b.subtitle }}</p>{% endif %}
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="{% url 'leads:submit' %}" class="btn btn-primary btn-lg">{% translate "Ariza qoldirish" %}{% icon "arrow-right" "size-5" %}</a>
+        <a href="{{ verify_url }}" class="btn btn-outline btn-lg">{% icon "qr-code" "size-5" %}{% translate "Sertifikatni tekshirish" %}</a>
       </div>
-      <a href="{% url 'leads:calculator' %}" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-signal-bright hover:text-white">{% icon "calculator" "size-4" %}{% translate "Narxni oldindan hisoblash" %}</a>
+      <a href="{% url 'leads:calculator' %}" class="mt-5 inline-flex items-center gap-2 font-semibold text-accent underline-offset-4 hover:underline">{% icon "calculator" "size-4" %}{% translate "Narxni oldindan hisoblash" %}</a>
       {% if primary_services %}
-        <ul class="mt-9 flex flex-wrap gap-2 text-sm">
-          {% for s in primary_services %}<li><a href="{{ s.get_absolute_url }}" class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-white/85 backdrop-blur transition hover:-translate-y-0.5 hover:border-signal-bright/50 hover:bg-white/10 hover:text-white">{% icon "circle-check" "size-4 text-signal-bright" %}{{ s.menu_title }}</a></li>{% endfor %}
+        <ul class="mt-8 flex flex-wrap gap-2">
+          {% for s in primary_services %}<li><a href="{{ s.get_absolute_url }}" class="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:text-accent">{% icon "circle-check" "size-4 text-accent" %}{{ s.menu_title }}</a></li>{% endfor %}
         </ul>
       {% endif %}
     </div>
-    <div class="relative">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="frame-glass float-slow overflow-hidden">
-        <div class="media-soft overflow-hidden rounded-lg">{% illustration b.illustration|default:"inspector-column" image=b.image cls="h-auto w-full" eager=True %}</div>
-      </div>
+    <div>
+      <div class="media-soft overflow-hidden rounded-lg border border-line">{% illustration b.illustration|default:"inspector-column" image=b.image cls="h-auto w-full" eager=True %}</div>
       {% if permits %}
-        <div class="card float-slower absolute -bottom-6 -left-4 hidden items-center gap-3 px-4 py-3 shadow-pop sm:flex">
-          <span class="icon-tile size-10">{% icon "shield-check" "size-5" %}</span>
-          <span><span class="block text-sm font-semibold text-ink">{% blocktranslate count n=permits|length %}{{ n }} ta ruxsat hujjati{% plural %}{{ n }} ta ruxsat hujjati{% endblocktranslate %}</span><span class="block text-xs text-muted">{% translate "Davlat reyestrida tekshiriladi" %}</span></span>
-        </div>
-        <div class="card float-slow absolute -top-5 -right-3 hidden items-center gap-2.5 px-3.5 py-2.5 shadow-pop md:flex">
-          <span class="grid size-8 place-items-center rounded-full bg-signal-soft text-signal-dark">{% icon "qr-code" "size-4" %}</span>
-          <span class="text-xs font-semibold text-ink">{% translate "QR bilan tekshiriladi" %}</span>
-        </div>
+        <p class="mt-4 flex items-center gap-3 text-sm text-muted">
+          <span class="icon-tile size-9 rounded-sm">{% icon "shield-check" "size-5" %}</span>
+          <span><span class="font-semibold text-ink">{% blocktranslate count n=permits|length %}{{ n }} ta ruxsat hujjati{% plural %}{{ n }} ta ruxsat hujjati{% endblocktranslate %}</span> · {% translate "Davlat reyestrida tekshiriladi" %}</span>
+        </p>
       {% endif %}
     </div>
   </div>
-  <svg class="pointer-events-none absolute inset-x-0 -bottom-px h-10 w-full text-paper sm:h-16" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64h1440V0C1200 46 960 64 720 64S240 46 0 0z" fill="currentColor"/></svg>
 </section>
 {% endif %}{% endwith %}
 
 {% if company.stats %}
-<section class="bg-deep relative overflow-hidden" aria-label="{% translate 'Raqamlarda' %}">
-  <div class="bg-grid-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="container-page relative grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-4">
-    {% for stat in company.stats|slice:":4" %}{% include "components/stat.html" with value=stat.0 suffix=stat.1 label=stat.2 dark=True %}{% endfor %}
+<section class="border-b border-line bg-paper" aria-label="{% translate 'Raqamlarda' %}">
+  <div class="container-page grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-4 lg:divide-x lg:divide-line">
+    {% for stat in company.stats|slice:":4" %}<div class="lg:px-8 lg:first:pl-0">{% include "components/stat.html" with value=stat.0 suffix=stat.1 label=stat.2 %}</div>{% endfor %}
   </div>
 </section>
 {% endif %}
 
 {% with b=blocks.directions %}{% if b and primary_services %}
-<section class="section" aria-labelledby="directions-title">
+{# Xizmatlar: Bento setka. Birinchi yo'nalish katta (2x2), 4 ta bo'lsa ikkinchisi keng (2x1), qolganlari kichik. #}
+<section class="section bg-surface" aria-labelledby="directions-title">
   <div class="container-page">
     {% url "services:list" as all_url %}{% translate "Barcha xizmatlar" as all_label %}
     {% include "components/section_header.html" with kicker=b.kicker title=b.title subtitle=b.subtitle id="directions-title" action_href=all_url action_label=all_label %}
-    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {% for service in primary_services %}{% include "services/_card.html" with number=forloop.counter %}{% endfor %}
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {% for service in primary_services %}
+        {% if forloop.first %}
+          <article class="card-link flex flex-col overflow-hidden sm:col-span-2 lg:row-span-2">
+            <div class="media-soft border-b border-line">{% illustration service.illustration|default:"gauge-dial" image=service.image alt="" cls="mx-auto h-auto w-full max-w-md" sizes="(min-width: 1024px) 50vw, 100vw" %}</div>
+            <div class="flex flex-1 flex-col p-6 sm:p-8">
+              <p class="readout text-sm text-accent">{{ forloop.counter|stringformat:"02d" }}</p>
+              <h3 class="mt-2 text-2xl"><a href="{{ service.get_absolute_url }}" class="after:absolute after:inset-0">{{ service.menu_title }}</a></h3>
+              {% if service.short_description %}<p class="mt-3 text-muted">{{ service.short_description|truncatewords:40 }}</p>{% endif %}
+              {% if service.frequency or service.duration %}
+                <dl class="mt-6 grid grid-cols-2 gap-4 border-t border-line pt-4">
+                  {% if service.frequency %}<div><dt class="text-sm text-muted">{% translate "Davriylik" %}</dt><dd class="mt-0.5 font-semibold">{{ service.frequency }}</dd></div>{% endif %}
+                  {% if service.duration %}<div><dt class="text-sm text-muted">{% translate "Muddat" %}</dt><dd class="mt-0.5 font-semibold">{{ service.duration }}</dd></div>{% endif %}
+                </dl>
+              {% endif %}
+              <span class="mt-auto inline-flex items-center gap-1.5 pt-6 font-semibold text-accent">{% translate "Batafsil" %}{% icon "arrow-right" "size-4" %}</span>
+            </div>
+          </article>
+        {% else %}
+          <article class="card-link flex gap-4 p-6 {% if forloop.counter == 2 and primary_services|length == 4 %}sm:col-span-2{% else %}flex-col{% endif %}">
+            <div class="flex min-w-0 flex-1 flex-col">
+              <p class="readout text-sm text-accent">{{ forloop.counter|stringformat:"02d" }}</p>
+              <h3 class="mt-2 text-lg"><a href="{{ service.get_absolute_url }}" class="after:absolute after:inset-0">{{ service.menu_title }}</a></h3>
+              {% if service.short_description %}<p class="mt-2 text-muted">{{ service.short_description|truncatewords:18 }}</p>{% endif %}
+              {% if service.frequency or service.duration %}
+                <p class="mt-3 text-sm text-muted">{% if service.frequency %}{{ service.frequency }}{% endif %}{% if service.frequency and service.duration %} · {% endif %}{% if service.duration %}{{ service.duration }}{% endif %}</p>
+              {% endif %}
+              <span class="mt-auto inline-flex items-center gap-1.5 pt-4 font-semibold text-accent">{% translate "Batafsil" %}{% icon "arrow-right" "size-4" %}</span>
+            </div>
+            {% if forloop.counter == 2 and primary_services|length == 4 %}
+              <div class="media-soft hidden w-40 shrink-0 self-center overflow-hidden rounded-md sm:block">{% illustration service.illustration|default:"gauge-dial" image=service.image alt="" cls="h-auto w-full" sizes="160px" %}</div>
+            {% endif %}
+          </article>
+        {% endif %}
+      {% endfor %}
     </div>
     {% if other_services %}
-      <div class="mt-8 flex flex-wrap items-center gap-3 text-sm">
-        <span class="text-muted">{% translate "Shuningdek:" %}</span>
-        {% for s in other_services %}<a href="{{ s.get_absolute_url }}" class="rounded-full border border-line bg-surface px-3 py-1.5 font-medium hover:border-accent hover:text-accent">{{ s.menu_title }}</a>{% endfor %}
+      <div class="mt-8 flex flex-wrap items-center gap-2">
+        <span class="mr-1 text-muted">{% translate "Shuningdek:" %}</span>
+        {% for s in other_services %}<a href="{{ s.get_absolute_url }}" class="rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-medium transition-colors duration-150 hover:border-accent hover:text-accent">{{ s.menu_title }}</a>{% endfor %}
       </div>
     {% endif %}
   </div>
@@ -74,11 +98,11 @@
 {% endif %}{% endwith %}
 
 {% with b=blocks.permits %}{% if b and permits %}
-<section class="section border-t border-line bg-surface" aria-labelledby="permits-title">
+<section class="section border-t border-line bg-paper" aria-labelledby="permits-title">
   <div class="container-page">
     {% url "core:licenses" as lic_url %}{% translate "Barcha hujjatlar" as lic_label %}
     {% include "components/section_header.html" with kicker=b.kicker title=b.title subtitle=b.subtitle id="permits-title" action_href=lic_url action_label=lic_label %}
-    <div class="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+    <div class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
       {% for permit in permits|slice:":4" %}{% include "core/_permit_card.html" %}{% endfor %}
     </div>
   </div>
@@ -86,18 +110,18 @@
 {% endif %}{% endwith %}
 
 {% with b=blocks.process %}{% if b and process_steps %}
-<section class="section" aria-labelledby="process-title">
+<section class="section border-t border-line bg-surface" aria-labelledby="process-title">
   <div class="container-page">
     {% include "components/section_header.html" with kicker=b.kicker title=b.title subtitle=b.subtitle id="process-title" %}
-    <ol class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+    <ol class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       {% for step in process_steps %}
-        <li class="card-link reveal p-6">
-          <div class="flex items-center justify-between">
+        <li class="card p-6">
+          <div class="flex items-center justify-between gap-3">
             <span class="readout icon-tile size-10">{{ forloop.counter|stringformat:"02d" }}</span>
             {% if step.duration %}<span class="badge badge-accent">{{ step.duration }}</span>{% endif %}
           </div>
           <h3 class="mt-5 text-lg">{{ step.title }}</h3>
-          {% if step.text %}<p class="mt-2 leading-7 text-muted">{{ step.text }}</p>{% endif %}
+          {% if step.text %}<p class="mt-2 text-muted">{{ step.text }}</p>{% endif %}
         </li>
       {% endfor %}
     </ol>
@@ -117,32 +141,32 @@
 
 {% with b=blocks.verify %}{% if b %}
 <section id="verify" class="section border-t border-line bg-surface" aria-labelledby="verify-title">
-  <div class="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
+  <div class="container-page grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
     <div>
       <p class="kicker">{{ b.kicker }}</p>
       <h2 id="verify-title" class="mt-3 text-3xl sm:text-4xl">{{ b.title }}</h2>
       {% if b.subtitle %}<p class="mt-4 text-lg leading-8 text-muted">{{ b.subtitle }}</p>{% endif %}
       <ol class="mt-8 space-y-4">
         {% for step in verify_steps %}
-          <li class="flex gap-4"><span class="readout grid size-8 shrink-0 place-items-center rounded-full bg-signal-soft text-sm text-signal-dark ring-1 ring-signal/30">{{ forloop.counter }}</span><span class="pt-1">{{ step }}</span></li>
+          <li class="flex gap-4"><span class="readout grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft text-sm text-accent">{{ forloop.counter }}</span><span class="pt-0.5">{{ step }}</span></li>
         {% endfor %}
       </ol>
       <a href="{{ verify_url }}" class="btn btn-primary btn-lg mt-8">{% icon "qr-code" "size-5" %}{% translate "Sertifikatni tekshirish" %}</a>
     </div>
-    <div class="frame-glass float-slow overflow-hidden"><div class="media-soft overflow-hidden rounded-lg">{% illustration b.illustration|default:"certificate-qr" image=b.image cls="h-auto w-full" %}</div></div>
+    <div class="media-soft overflow-hidden rounded-lg border border-line">{% illustration b.illustration|default:"certificate-qr" image=b.image cls="h-auto w-full" %}</div>
   </div>
 </section>
 {% endif %}{% endwith %}
 
 {% with b=blocks.industries %}{% if b and industries %}
-<section class="section" aria-labelledby="industries-title">
+<section class="section border-t border-line bg-paper" aria-labelledby="industries-title">
   <div class="container-page">
     {% url "industries:list" as ind_url %}{% translate "Barcha sohalar" as ind_label %}
     {% include "components/section_header.html" with kicker=b.kicker title=b.title subtitle=b.subtitle id="industries-title" action_href=ind_url action_label=ind_label %}
-    <ul class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+    <ul class="mt-10 grid grid-cols-1 gap-3 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
       {% for industry in industries %}
-        <li class="min-w-0"><a href="{{ industry.get_absolute_url }}" class="card-link group flex h-full items-center gap-3 p-4 font-semibold">
-          <span class="grid size-10 shrink-0 place-items-center rounded-md bg-accent-soft text-accent transition-colors group-hover:bg-signal-soft group-hover:text-signal-dark">{% icon industry.icon|default:"factory" "size-5" %}</span><span class="min-w-0 break-words hyphens-auto">{{ industry.name }}</span>
+        <li class="min-w-0"><a href="{{ industry.get_absolute_url }}" class="card-link flex h-full items-center gap-3 p-4 font-semibold">
+          <span class="icon-tile size-10">{% icon industry.icon|default:"factory" "size-5" %}</span><span class="min-w-0 break-words hyphens-auto">{{ industry.name }}</span>
         </a></li>
       {% endfor %}
     </ul>
@@ -151,27 +175,27 @@
 {% endif %}{% endwith %}
 
 {% with b=blocks.advantages %}{% if b and advantages %}
-<section class="bg-deep relative section overflow-hidden" aria-labelledby="advantages-title">
-  <div class="bg-grid-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="container-page relative">
-    {% include "components/section_header.html" with kicker=b.kicker title=b.title subtitle=b.subtitle id="advantages-title" dark=True %}
+<section class="section border-t border-line bg-surface" aria-labelledby="advantages-title">
+  <div class="container-page">
+    {% include "components/section_header.html" with kicker=b.kicker title=b.title subtitle=b.subtitle id="advantages-title" %}
     <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {% for a in advantages %}
-        <div class="reveal rounded-lg border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-signal/40 hover:bg-white/[0.08]">
+        <div class="card p-6">
           <div class="flex items-center gap-3">
-            {% if a.icon %}<span class="grid size-10 place-items-center rounded-md bg-signal/15 text-signal-bright ring-1 ring-signal/30">{% icon a.icon "size-5" %}</span>{% endif %}
-            {% if a.metric %}<span class="readout text-2xl text-white">{{ a.metric }}</span>{% endif %}
+            {% if a.icon %}<span class="icon-tile size-10">{% icon a.icon "size-5" %}</span>{% endif %}
+            {% if a.metric %}<span class="readout text-2xl text-accent">{{ a.metric }}</span>{% endif %}
           </div>
-          <h3 class="mt-4 text-lg text-white">{{ a.title }}</h3>
-          {% if a.text %}<p class="mt-2 leading-7 text-white/65">{{ a.text }}</p>{% endif %}
+          <h3 class="mt-4 text-lg">{{ a.title }}</h3>
+          {% if a.text %}<p class="mt-2 text-muted">{{ a.text }}</p>{% endif %}
         </div>
       {% endfor %}
     </div>
   </div>
 </section>
 {% endif %}{% endwith %}
+
 {% with b=blocks.testimonials %}{% if b and testimonials %}
-<section class="section" aria-labelledby="testimonials-title">
+<section class="section border-t border-line bg-paper" aria-labelledby="testimonials-title">
   <div class="container-page">
     {% url "clients:list" as cl_url %}{% translate "Mijozlar" as cl_label %}
     {% include "components/section_header.html" with kicker=b.kicker title=b.title subtitle=b.subtitle id="testimonials-title" action_href=cl_url action_label=cl_label %}
